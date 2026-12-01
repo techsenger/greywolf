@@ -36,11 +36,13 @@ import javafx.stage.Window;
  * The popup that lists folders and lets the user pick one.
  *
  * @param <VM> the view model type
+ * @param <T> the type of files
  * @author Pavel Castornii
  */
-public class FolderPopupView<VM extends FolderPopupViewModel<?>> extends AbstractPopupView<VM> {
+public class FolderPopupView<VM extends FolderPopupViewModel<?, T>, T extends GreyWolfFile>
+        extends AbstractPopupView<VM> {
 
-    private final ListView<GreyWolfFile> listView = new ListView<>();
+    private final ListView<T> listView = new ListView<>();
 
     private final StorageDecorator storageDecorator;
 
@@ -62,7 +64,7 @@ public class FolderPopupView<VM extends FolderPopupViewModel<?>> extends Abstrac
         listView.getStylesheets().add(css);
         listView.setCellFactory(lv -> new ListCell<>() {
             @Override
-            protected void updateItem(GreyWolfFile item, boolean empty) {
+            protected void updateItem(T item, boolean empty) {
                 super.updateItem(item, empty);
                 if (empty || item == null) {
                     setText(null);
@@ -104,7 +106,7 @@ public class FolderPopupView<VM extends FolderPopupViewModel<?>> extends Abstrac
         });
     }
 
-    private FontIconView createStorageIconView(GreyWolfFile root) {
+    private FontIconView createStorageIconView(T root) {
         return new FontIconView(storageDecorator.decorate(root.getStorage()).icon());
     }
 }

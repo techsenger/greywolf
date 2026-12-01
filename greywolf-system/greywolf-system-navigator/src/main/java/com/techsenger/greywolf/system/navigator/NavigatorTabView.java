@@ -40,6 +40,7 @@ import com.techsenger.greywolf.shared.location.LocationBarParams;
 import com.techsenger.greywolf.shared.location.LocationBarPort;
 import com.techsenger.greywolf.shared.location.LocationBarView;
 import com.techsenger.greywolf.shared.location.LocationBarViewModel;
+import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.greywolf.storage.ui.view.FileView;
 import com.techsenger.greywolf.storage.ui.view.FileViewProvider;
 import com.techsenger.shellfx.core.area.AreaParams;
@@ -81,7 +82,7 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
         private ToolBarView toolBar;
 
         @LazyInit
-        private LocationBarView<?> locationBar;
+        private LocationBarView<?, GreyWolfFile> locationBar;
 
         @LazyInit
         private NavigatorAreaView area;
@@ -229,12 +230,12 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
             return (GreyWolfShellPort) super.getShellPort();
         }
 
-        public LocationBarView<?> getLocationBar() {
+        public LocationBarView<?, GreyWolfFile> getLocationBar() {
             return locationBar;
         }
 
         @Override
-        public LocationBarPort getLocationBarPort() {
+        public LocationBarPort<GreyWolfFile> getLocationBarPort() {
             return this.locationBar.getViewModel();
         }
 
@@ -268,10 +269,11 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
             return view;
         }
 
-        protected LocationBarView<?> createLocationBar() {
+        protected LocationBarView<?, GreyWolfFile> createLocationBar() {
             var context = getShell().getContext();
             var storageRegistry = context.getFileStorageRegistry();
-            var params = new LocationBarParams(() -> storageRegistry.getAllStorages(), context.getSettings());
+            var params = new LocationBarParams<GreyWolfFile>(() -> storageRegistry.getAllStorages(),
+                    context.getSettings());
             var viewModel = new LocationBarViewModel<>(params);
             var builder = new ControlBuilder(context.getSlotRegistry(), context.getControlRegistry());
             var view = new LocationBarView<>(viewModel, context.getStylesheetRegistry(), builder, this::getParent);

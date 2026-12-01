@@ -34,22 +34,23 @@ import javafx.beans.property.ReadOnlyObjectWrapper;
  * The view model of the popup that lists folders.
  *
  * @param <C> the composer type
+ * @param <T> the type of files
  * @author Pavel Castornii
  */
-public class FolderPopupViewModel<C extends PopupComposer> extends AbstractPopupViewModel<C>
-        implements FolderPopupPort {
+public class FolderPopupViewModel<C extends PopupComposer, T extends GreyWolfFile> extends AbstractPopupViewModel<C>
+        implements FolderPopupPort<T> {
 
-    private final List<GreyWolfFile> files;
+    private final List<T> files;
 
-    private final @Nullable GreyWolfFile initialFile;
+    private final @Nullable T initialFile;
 
     private final boolean showStorageIcon;
 
-    private final ReadOnlyObjectWrapper<@Nullable GreyWolfFile> file = new ReadOnlyObjectWrapper<>();
+    private final ReadOnlyObjectWrapper<@Nullable T> file = new ReadOnlyObjectWrapper<>();
 
     private final ReadOnlyBooleanWrapper submitted = new ReadOnlyBooleanWrapper();
 
-    public FolderPopupViewModel(FolderPopupParams params) {
+    public FolderPopupViewModel(FolderPopupParams<T> params) {
         super(params);
         this.files = params.getFiles();
         this.initialFile = params.getInitialFile();
@@ -67,12 +68,12 @@ public class FolderPopupViewModel<C extends PopupComposer> extends AbstractPopup
     }
 
     @Override
-    public @Nullable GreyWolfFile getFile() {
+    public @Nullable T getFile() {
         return file.get();
     }
 
     @Override
-    public ReadOnlyObjectProperty<@Nullable GreyWolfFile> fileProperty() {
+    public ReadOnlyObjectProperty<@Nullable T> fileProperty() {
         return file.getReadOnlyProperty();
     }
 
@@ -92,11 +93,11 @@ public class FolderPopupViewModel<C extends PopupComposer> extends AbstractPopup
         return getSettings().getAppearance().getTheme();
     }
 
-    protected List<GreyWolfFile> getFiles() {
+    protected List<T> getFiles() {
         return files;
     }
 
-    protected @Nullable GreyWolfFile getInitialFile() {
+    protected @Nullable T getInitialFile() {
         return initialFile;
     }
 
@@ -117,7 +118,7 @@ public class FolderPopupViewModel<C extends PopupComposer> extends AbstractPopup
      * Written directly by the view, which binds it to the selection of its list; direct invocation by user code
      * results in undefined behavior.
      */
-    ReadOnlyObjectWrapper<@Nullable GreyWolfFile> fileWrapper() {
+    ReadOnlyObjectWrapper<@Nullable T> fileWrapper() {
         return file;
     }
 

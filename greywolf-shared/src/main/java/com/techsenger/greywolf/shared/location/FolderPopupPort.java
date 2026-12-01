@@ -25,18 +25,19 @@ import javafx.beans.property.ReadOnlyObjectProperty;
 /**
  * Provides full access to the client API of the popup that lists folders.
  *
+ * @param <T> the type of files
  * @author Pavel Castornii
  */
-public interface FolderPopupPort extends PopupPort {
+public interface FolderPopupPort<T extends GreyWolfFile> extends PopupPort {
 
     /**
      * Returns the file the list currently has selected, or {@code null} if it has none.
      *
      * @return the current file
      */
-    @Nullable GreyWolfFile getFile();
+    @Nullable T getFile();
 
-    ReadOnlyObjectProperty<@Nullable GreyWolfFile> fileProperty();
+    ReadOnlyObjectProperty<@Nullable T> fileProperty();
 
     /**
      * Returns whether the user has submitted the current file with a click or Enter. It becomes {@code true} once,

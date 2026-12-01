@@ -29,11 +29,12 @@ import javafx.collections.ObservableList;
 /**
  * Provides full access to the component's client API.
  *
+ * @param <T> the type of files
  * @author Pavel Castornii
  */
-public interface LocationBarPort extends AreaPort {
+public interface LocationBarPort<T extends GreyWolfFile> extends AreaPort {
 
-    @Unmodifiable ObservableList<GreyWolfFile> getPathFiles();
+    @Unmodifiable ObservableList<T> getPathFiles();
 
     boolean isShowStorageIcon();
 
@@ -52,11 +53,11 @@ public interface LocationBarPort extends AreaPort {
 
     ReadOnlyBooleanProperty editModeProperty();
 
-    @Nullable GreyWolfFile getDirectory();
+    @Nullable T getDirectory();
 
-    void setDirectory(GreyWolfFile directory);
+    void setDirectory(T directory);
 
-    ObjectProperty<@Nullable GreyWolfFile> directoryProperty();
+    ObjectProperty<@Nullable T> directoryProperty();
 
     /**
      * Returns the folder of the segment the context menu was last requested for, so the handlers of the items of that

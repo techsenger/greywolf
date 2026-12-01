@@ -26,13 +26,14 @@ import java.util.List;
 /**
  * The parameters of the popup that lists folders.
  *
+ * @param <T> the type of files
  * @author Pavel Castornii
  */
-public class FolderPopupParams extends PopupParams {
+public class FolderPopupParams<T extends GreyWolfFile> extends PopupParams {
 
-    private final List<GreyWolfFile> files;
+    private final List<T> files;
 
-    private final @Nullable GreyWolfFile initialFile;
+    private final @Nullable T initialFile;
 
     private final boolean showStorageIcon;
 
@@ -44,7 +45,7 @@ public class FolderPopupParams extends PopupParams {
      * @param initialFile the file selected when the popup opens, or {@code null} for none
      * @param showStorageIcon whether a storage root is listed with its icon
      */
-    public FolderPopupParams(ShellSettings settings, List<GreyWolfFile> files, @Nullable GreyWolfFile initialFile,
+    public FolderPopupParams(ShellSettings settings, List<T> files, @Nullable T initialFile,
             boolean showStorageIcon) {
         super(null, WindowType.TOP_LEVEL, settings);
         this.files = List.copyOf(files);
@@ -52,11 +53,11 @@ public class FolderPopupParams extends PopupParams {
         this.showStorageIcon = showStorageIcon;
     }
 
-    public List<GreyWolfFile> getFiles() {
+    public List<T> getFiles() {
         return files;
     }
 
-    public @Nullable GreyWolfFile getInitialFile() {
+    public @Nullable T getInitialFile() {
         return initialFile;
     }
 

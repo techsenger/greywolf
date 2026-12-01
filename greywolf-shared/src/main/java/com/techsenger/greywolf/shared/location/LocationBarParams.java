@@ -17,26 +17,28 @@
 package com.techsenger.greywolf.shared.location;
 
 import com.techsenger.greywolf.core.GreyWolfSettings;
-import com.techsenger.greywolf.storage.base.GreyWolfStorageProvider;
+import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.shellfx.core.area.AreaParams;
+import com.techsenger.shellfx.storage.base.StorageProvider;
 
 /**
  *
+ * @param <T> the type of files
  * @author Pavel Castornii
  */
-public class LocationBarParams extends AreaParams {
+public class LocationBarParams<T extends GreyWolfFile> extends AreaParams {
 
-    private final GreyWolfStorageProvider storageProvider;
+    private final StorageProvider<T> storageProvider;
 
     private final GreyWolfSettings settings;
 
-    public LocationBarParams(GreyWolfStorageProvider storageProvider, GreyWolfSettings settings) {
+    public LocationBarParams(StorageProvider<T> storageProvider, GreyWolfSettings settings) {
         super(null);
         this.storageProvider = storageProvider;
         this.settings = settings;
     }
 
-    public GreyWolfStorageProvider getStorageProvider() {
+    public StorageProvider<T> getStorageProvider() {
         return storageProvider;
     }
 

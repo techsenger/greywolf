@@ -54,16 +54,19 @@ import javafx.stage.Window;
 
 /**
  *
+ * @param <VM> the view model type
+ * @param <T> the type of files
  * @author Pavel Castornii
  */
-public class LocationBarView<VM extends LocationBarViewModel<?>> extends AbstractAreaView<VM>
-        implements FileView<VM> {
+public class LocationBarView<VM extends LocationBarViewModel<?, T>, T extends GreyWolfFile>
+        extends AbstractAreaView<VM> implements FileView<VM> {
 
     private static final PseudoClass EDIT_MODE = PseudoClass.getPseudoClass("edit-mode");
 
     private static final double SPACING = 0;
 
-    protected class Composer extends AbstractAreaView<VM>.Composer implements LocationBarComposer, FileView.Composer {
+    protected class Composer extends AbstractAreaView<VM>.Composer
+            implements LocationBarComposer<T>, FileView.Composer {
 
         @LazyInit
         private StylesheetRegistry stylesheetRegistry;
@@ -71,7 +74,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?>> extends Abstrac
         @LazyInit
         private Supplier<@Nullable TabContainerView<?>> tabContainerSupplier;
 
-        private @Nullable FolderPopupPort folderPopup;
+        private @Nullable FolderPopupPort<T> folderPopup;
 
         @Override
         public @Nullable TabContainerView<?> getTabContainer() {
@@ -79,7 +82,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?>> extends Abstrac
         }
 
         @Override
-        public @Nullable FolderPopupPort openFolderPopup(FolderPopupParams params) {
+        public @Nullable FolderPopupPort<T> openFolderPopup(FolderPopupParams<T> params) {
             if (folderPopup != null) {
                 folderPopup.closeSafely();
             }
@@ -88,7 +91,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?>> extends Abstrac
                 return null;
             }
             var view = createFolderPopup(params, anchor.getScene().getWindow());
-            FolderPopupPort port = view.getViewModel();
+            FolderPopupPort<T> port = view.getViewModel();
             port.setOnClosed(() -> {
                 this.folderPopup = null;
                 if (arrowNodes.contains(anchor)) {
@@ -107,11 +110,11 @@ public class LocationBarView<VM extends LocationBarViewModel<?>> extends Abstrac
         }
 
         @Override
-        public @Nullable FolderPopupPort getFolderPopupPort() {
+        public @Nullable FolderPopupPort<T> getFolderPopupPort() {
             return folderPopup;
         }
 
-        protected FolderPopupView<?> createFolderPopup(FolderPopupParams params, Window owner) {
+        protected FolderPopupView<?, T> createFolderPopup(FolderPopupParams<T> params, Window owner) {
             var viewModel = new FolderPopupViewModel<>(params);
             var view = new FolderPopupView<>(viewModel, stylesheetRegistry, owner);
             view.initialize();
@@ -127,7 +130,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?>> extends Abstrac
 
     private final HBox root = new HBox();
 
-    private final List<GreyWolfFile> segments = new ArrayList<>();
+    private final List<T> segments = new ArrayList<>();
 
     /** Parallel to the segments list: {@code segmentNodes.get(i)} is the button for {@code segments.get(i)}. */
     private final List<Node> segmentNodes = new ArrayList<>();
@@ -167,7 +170,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?>> extends Abstrac
     private final StorageDecorator storageDecorator;
 
     @LazyInit
-    private Controls<LocationBarView<VM>, ContextMenu> contextMenuControls;
+    private Controls<LocationBarView<VM, T>, ContextMenu> contextMenuControls;
 
     /**
      * Creates the location bar.
@@ -188,6 +191,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?>> extends Abstrac
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public Composer getComposer() {
         return (Composer) super.getComposer();
     }
@@ -251,7 +255,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?>> extends Abstrac
                 applyShowStorageIcon(newV));
         viewModel.themeProperty().addListener((ov, oldV, newV) ->
                 applyShowStorageIcon(viewModel.isShowStorageIcon()));
-        viewModel.getPathFiles().addListener((ListChangeListener<GreyWolfFile>) change ->
+        viewModel.getPathFiles().addListener((ListChangeListener<T>) change ->
                 applySegments(viewModel.getPathFiles()));
         ValueUtils.callAndAddListener(viewModel.editModeProperty(), (ov, oldV, newV) -> {
             if (newV) {
@@ -370,11 +374,11 @@ public class LocationBarView<VM extends LocationBarViewModel<?>> extends Abstrac
         trailingRegion.setVisible(visible);
     }
 
-    private FontIconView createStorageIconView(GreyWolfFile root) {
+    private FontIconView createStorageIconView(T root) {
         return new FontIconView(storageDecorator.decorate(root.getStorage()).icon());
     }
 
-    private Node createSegmentNode(GreyWolfFile segment) {
+    private Node createSegmentNode(T segment) {
         var isStorage = segment.isRoot();
         var button = new Button(isStorage ? segment.getStorage().getName() : segment.getName());
         button.setMinWidth(Button.USE_PREF_SIZE);
@@ -399,7 +403,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?>> extends Abstrac
         return button;
     }
 
-    private Node createArrowNode(GreyWolfFile precedingSegment) {
+    private Node createArrowNode(T precedingSegment) {
         var button = new Button(null, new FontIconView(SharedIcons.MENU_RIGHT));
         button.getStyleClass().addAll("location-bar-arrow", StyleClasses.SQUARE, StyleClasses.SIZE_S,
                 Styles.FLAT);
@@ -421,7 +425,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?>> extends Abstrac
         }
     }
 
-    private void applySegments(List<GreyWolfFile> newSegments) {
+    private void applySegments(List<T> newSegments) {
         segments.clear();
         segments.addAll(newSegments);
         rebuildNodes();

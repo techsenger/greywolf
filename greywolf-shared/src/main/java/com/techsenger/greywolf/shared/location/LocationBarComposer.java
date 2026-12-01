@@ -17,14 +17,16 @@
 package com.techsenger.greywolf.shared.location;
 
 import com.techsenger.annotations.Nullable;
+import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.patternfx.mvvm.ChildComposer;
 
 /**
  * The composer of the location bar.
  *
+ * @param <T> the type of files
  * @author Pavel Castornii
  */
-public interface LocationBarComposer extends ChildComposer {
+public interface LocationBarComposer<T extends GreyWolfFile> extends ChildComposer {
 
     /**
      * Opens the popup that lists folders under the button the user clicked last, closing the popup that is already
@@ -33,12 +35,12 @@ public interface LocationBarComposer extends ChildComposer {
      * @param params the parameters of the popup
      * @return the port of the popup, or {@code null} if there is no such button any more and nothing was opened
      */
-    @Nullable FolderPopupPort openFolderPopup(FolderPopupParams params);
+    @Nullable FolderPopupPort<T> openFolderPopup(FolderPopupParams<T> params);
 
     /**
      * Returns the port of the open popup that lists folders.
      *
      * @return the port, or {@code null} if no such popup is open
      */
-    @Nullable FolderPopupPort getFolderPopupPort();
+    @Nullable FolderPopupPort<T> getFolderPopupPort();
 }
