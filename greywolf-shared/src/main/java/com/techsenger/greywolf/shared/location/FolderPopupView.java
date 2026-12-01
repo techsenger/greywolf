@@ -16,6 +16,7 @@
 
 package com.techsenger.greywolf.shared.location;
 
+import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.shellfx.core.popup.AbstractPopupView;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
@@ -86,12 +87,13 @@ public class FolderPopupView<VM extends FolderPopupViewModel<?, T>, T extends Gr
     protected void bind() {
         super.bind();
         getViewModel().fileWrapper().bind(listView.getSelectionModel().selectedItemProperty());
-        listView.getItems().setAll(getViewModel().getFiles());
-        var initialFile = getViewModel().getInitialFile();
-        if (initialFile != null) {
-            listView.getSelectionModel().select(initialFile);
-            listView.scrollTo(initialFile);
-        }
+        listView.setItems(getViewModel().getFiles());
+    }
+
+    @Override
+    protected void addListeners() {
+        super.addListeners();
+        getViewModel().fileSource().addListener(file -> updateFile(file));
     }
 
     @Override
@@ -108,5 +110,14 @@ public class FolderPopupView<VM extends FolderPopupViewModel<?, T>, T extends Gr
 
     private FontIconView createStorageIconView(T root) {
         return new FontIconView(storageDecorator.decorate(root.getStorage()).icon());
+    }
+
+    private void updateFile(@Nullable T file) {
+        if (file == null) {
+            listView.getSelectionModel().clearSelection();
+        } else {
+            listView.getSelectionModel().select(file);
+            listView.scrollTo(file);
+        }
     }
 }

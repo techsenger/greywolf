@@ -17,10 +17,12 @@
 package com.techsenger.greywolf.shared.location;
 
 import com.techsenger.annotations.Nullable;
+import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.shellfx.core.popup.PopupPort;
 import javafx.beans.property.ReadOnlyBooleanProperty;
 import javafx.beans.property.ReadOnlyObjectProperty;
+import javafx.collections.ObservableList;
 
 /**
  * Provides full access to the client API of the popup that lists folders.
@@ -29,6 +31,8 @@ import javafx.beans.property.ReadOnlyObjectProperty;
  * @author Pavel Castornii
  */
 public interface FolderPopupPort<T extends GreyWolfFile> extends PopupPort {
+
+    @Unmodifiable ObservableList<T> getFiles();
 
     /**
      * Returns the file the list currently has selected, or {@code null} if it has none.

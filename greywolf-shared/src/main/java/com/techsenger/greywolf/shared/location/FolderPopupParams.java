@@ -33,7 +33,7 @@ public class FolderPopupParams<T extends GreyWolfFile> extends PopupParams {
 
     private final List<T> files;
 
-    private final @Nullable T initialFile;
+    private final @Nullable T file;
 
     private final boolean showStorageIcon;
 
@@ -42,14 +42,13 @@ public class FolderPopupParams<T extends GreyWolfFile> extends PopupParams {
      *
      * @param settings the settings of the shell
      * @param files the files to list
-     * @param initialFile the file selected when the popup opens, or {@code null} for none
+     * @param file the file selected when the popup opens, or {@code null} for none
      * @param showStorageIcon whether a storage root is listed with its icon
      */
-    public FolderPopupParams(ShellSettings settings, List<T> files, @Nullable T initialFile,
-            boolean showStorageIcon) {
+    public FolderPopupParams(ShellSettings settings, List<T> files, @Nullable T file, boolean showStorageIcon) {
         super(null, WindowType.TOP_LEVEL, settings);
         this.files = List.copyOf(files);
-        this.initialFile = initialFile;
+        this.file = file;
         this.showStorageIcon = showStorageIcon;
     }
 
@@ -57,8 +56,8 @@ public class FolderPopupParams<T extends GreyWolfFile> extends PopupParams {
         return files;
     }
 
-    public @Nullable T getInitialFile() {
-        return initialFile;
+    public @Nullable T getFile() {
+        return file;
     }
 
     public boolean isShowStorageIcon() {

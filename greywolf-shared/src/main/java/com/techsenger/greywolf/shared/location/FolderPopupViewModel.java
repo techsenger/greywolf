@@ -17,18 +17,23 @@
 package com.techsenger.greywolf.shared.location;
 
 import com.techsenger.annotations.Nullable;
+import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.popup.AbstractPopupViewModel;
 import com.techsenger.shellfx.core.popup.PopupComposer;
 import com.techsenger.shellfx.material.theme.Theme;
-import java.util.List;
+import com.techsenger.toolkit.fx.value.ObservableSource;
+import com.techsenger.toolkit.fx.value.SimpleObservableSource;
+import java.util.Objects;
 import java.util.function.Consumer;
 import javafx.beans.property.ReadOnlyBooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 /**
  * The view model of the popup that lists folders.
@@ -40,20 +45,24 @@ import javafx.beans.property.ReadOnlyObjectWrapper;
 public class FolderPopupViewModel<C extends PopupComposer, T extends GreyWolfFile> extends AbstractPopupViewModel<C>
         implements FolderPopupPort<T> {
 
-    private final List<T> files;
+    private @Nullable FolderPopupParams<T> params;
 
-    private final @Nullable T initialFile;
+    private final ObservableList<T> modifiableFiles = FXCollections.observableArrayList();
 
-    private final boolean showStorageIcon;
+    private final ObservableList<T> files = FXCollections.unmodifiableObservableList(modifiableFiles);
 
     private final ReadOnlyObjectWrapper<@Nullable T> file = new ReadOnlyObjectWrapper<>();
 
+    private final ObservableSource<@Nullable T> fileSource = new SimpleObservableSource<>();
+
     private final ReadOnlyBooleanWrapper submitted = new ReadOnlyBooleanWrapper();
+
+    private final boolean showStorageIcon;
 
     public FolderPopupViewModel(FolderPopupParams<T> params) {
         super(params);
-        this.files = params.getFiles();
-        this.initialFile = params.getInitialFile();
+        this.params = params;
+        this.modifiableFiles.setAll(params.getFiles());
         this.showStorageIcon = params.isShowStorageIcon();
     }
 
@@ -65,6 +74,11 @@ public class FolderPopupViewModel<C extends PopupComposer, T extends GreyWolfFil
     @Override
     public void prepareToClose(Consumer<ClosePreparationResult> resultCallback) {
         throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public @Unmodifiable ObservableList<T> getFiles() {
+        return files;
     }
 
     @Override
@@ -93,12 +107,8 @@ public class FolderPopupViewModel<C extends PopupComposer, T extends GreyWolfFil
         return getSettings().getAppearance().getTheme();
     }
 
-    protected List<T> getFiles() {
-        return files;
-    }
-
-    protected @Nullable T getInitialFile() {
-        return initialFile;
+    protected ObservableList<T> getModifiableFiles() {
+        return modifiableFiles;
     }
 
     protected boolean isShowStorageIcon() {
@@ -114,6 +124,15 @@ public class FolderPopupViewModel<C extends PopupComposer, T extends GreyWolfFil
         }
     }
 
+    @Override
+    protected void postInitialize() {
+        super.postInitialize();
+        var params = Objects.requireNonNull(this.params);
+        setAutoHide(true);
+        fileSource.next(params.getFile());
+        this.params = null;
+    }
+
     /**
      * Written directly by the view, which binds it to the selection of its list; direct invocation by user code
      * results in undefined behavior.
@@ -122,9 +141,7 @@ public class FolderPopupViewModel<C extends PopupComposer, T extends GreyWolfFil
         return file;
     }
 
-    @Override
-    protected void postInitialize() {
-        super.postInitialize();
-        setAutoHide(true);
+    ObservableSource<@Nullable T> fileSource() {
+        return fileSource;
     }
 }
