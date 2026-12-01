@@ -27,7 +27,6 @@ import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.shellfx.core.ShellView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
 import com.techsenger.shellfx.core.tab.AbstractTabView;
-import com.techsenger.shellfx.core.tab.TabContainerView;
 import com.techsenger.shellfx.material.pane.CollapsibleSplitPane;
 import com.techsenger.shellfx.material.pane.SplitPaneItem;
 import com.techsenger.shellfx.material.style.Spacing;
@@ -62,9 +61,6 @@ public final class LocationTabView extends AbstractTabView<LocationTabViewModel>
         private @Nullable DirectoryTreeView<?> directoryTree;
 
         private @Nullable PlacesAreaView placesArea;
-
-        @LazyInit
-        private Supplier<@Nullable TabContainerView<?>> tabContainerSupplier;
 
         @LazyInit
         private Supplier<NavigatorAreaPort> areaPortSupplier;
@@ -117,7 +113,7 @@ public final class LocationTabView extends AbstractTabView<LocationTabViewModel>
             var viewModel = new DirectoryTreeViewModel<>(params);
             var context = getShell().getContext();
             var builder = new ControlBuilder(context.getSlotRegistry(), context.getControlRegistry());
-            var view = new DirectoryTreeView<>(viewModel, builder, tabContainerSupplier);
+            var view = new DirectoryTreeView<>(viewModel, builder);
             view.initialize();
             return view;
         }
@@ -210,9 +206,7 @@ public final class LocationTabView extends AbstractTabView<LocationTabViewModel>
             return new VBox(headerBox, separator);
         }
 
-        private void setSuppliers(Supplier<@Nullable TabContainerView<?>> tabContainerSupplier,
-                Supplier<NavigatorAreaPort> areaPortSupplier) {
-            this.tabContainerSupplier = tabContainerSupplier;
+        private void setAreaPortSupplier(Supplier<NavigatorAreaPort> areaPortSupplier) {
             this.areaPortSupplier = areaPortSupplier;
         }
     }
@@ -222,15 +216,12 @@ public final class LocationTabView extends AbstractTabView<LocationTabViewModel>
      *
      * @param viewModel the view model
      * @param shell the shell the tab belongs to
-     * @param tabContainerSupplier provides the container of the navigator tab this tab belongs to, or
-     *     {@code null} while that tab is not attached to one
      * @param areaPortSupplier provides the area of the navigator tab this tab belongs to
      */
     public LocationTabView(LocationTabViewModel viewModel, ShellView<?> shell,
-            Supplier<@Nullable TabContainerView<?>> tabContainerSupplier,
             Supplier<NavigatorAreaPort> areaPortSupplier) {
         super(viewModel, shell);
-        getComposer().setSuppliers(tabContainerSupplier, areaPortSupplier);
+        getComposer().setAreaPortSupplier(areaPortSupplier);
     }
 
     @Override

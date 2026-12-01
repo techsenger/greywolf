@@ -26,7 +26,7 @@ import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
 import com.techsenger.greywolf.system.navigator.location.LocationTabView;
 import com.techsenger.greywolf.storage.ui.view.FileRecipient;
-import com.techsenger.greywolf.storage.ui.view.FileView;
+import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
 import com.techsenger.patternfx.mvvm.ChildView;
 import com.techsenger.shellfx.core.tab.TabView;
 import javafx.beans.property.SimpleObjectProperty;
@@ -68,7 +68,7 @@ public final class ComponentUtils {
      * Returns the port of the area of the navigator tab that {@code view}, the location bar or the directory tree
      * of the tab, belongs to, or {@code null} if it is neither.
      */
-    public static @Nullable NavigatorAreaPort getAreaPort(FileView<?> view) {
+    public static @Nullable NavigatorAreaPort getAreaPort(ActionFileOwnerView<?> view) {
         if (!(view instanceof ChildView<?> child)) {
             return null;
         }

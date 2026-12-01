@@ -19,7 +19,7 @@ package com.techsenger.greywolf.shared.registrars;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfSlotRegistrar;
 import com.techsenger.greywolf.shared.slots.LocationBarSlots.SegmentMenu;
-import com.techsenger.greywolf.storage.ui.slots.FileViewSlots;
+import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
 
 /**
  * Puts the groups of the context menu of a segment of the location bar into place: open, send, properties and
@@ -35,7 +35,7 @@ public class LocationBarSlotRegistrar extends AbstractGreyWolfSlotRegistrar {
 
     @Override
     public void register() {
-        register(SegmentMenu.MENU, 100, FileViewSlots.OPEN_GROUP);
+        register(SegmentMenu.MENU, 100, ActionFileOwnerSlots.OPEN_GROUP);
         register(SegmentMenu.MENU, 200, SegmentMenu.CLIPBOARD_GROUP);
         register(SegmentMenu.MENU, 300, SegmentMenu.SEND_GROUP);
         register(SegmentMenu.MENU, 400, SegmentMenu.PROPERTIES_GROUP);

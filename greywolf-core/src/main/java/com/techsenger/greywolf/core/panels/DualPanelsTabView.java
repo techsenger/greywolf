@@ -20,8 +20,6 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolfShellPort;
 import com.techsenger.greywolf.core.GreyWolfShellView;
-import com.techsenger.greywolf.storage.ui.view.FileView;
-import com.techsenger.greywolf.storage.ui.view.FileViewProvider;
 import com.techsenger.patternfx.mvvm.ChildView;
 import com.techsenger.patternfx.mvvm.ParentView;
 import com.techsenger.shellfx.core.tab.AbstractHostTabView;
@@ -40,8 +38,6 @@ import com.techsenger.tabpanepro.core.skin.DragAndDropContext;
 import com.techsenger.toolkit.fx.value.ValueUtils;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
-import javafx.beans.property.SimpleObjectProperty;
-import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ChangeListener;
 import javafx.geometry.Orientation;
 import javafx.geometry.Side;
@@ -56,7 +52,7 @@ public final class DualPanelsTabView extends AbstractHostTabView<DualPanelsTabVi
         implements UtilityDockContainerView<DualPanelsTabViewModel> {
 
     public class Composer extends AbstractHostTabView<DualPanelsTabViewModel>.Composer
-            implements DualPanelsTabComposer, FileViewProvider {
+            implements DualPanelsTabComposer {
 
         public static final double DEFAULT_TAB_DOCK_SIZE = 250;
 
@@ -186,16 +182,6 @@ public final class DualPanelsTabView extends AbstractHostTabView<DualPanelsTabVi
 
         public @Nullable TabView<?> getCurrentTab() {
             return this.currentTab.get();
-        }
-
-        @Override
-        public ObservableValue<@Nullable FileView<?>> observeFileView() {
-            return currentTabProperty().flatMap(tab -> {
-                if (tab != null && tab.getComposer() instanceof FileViewProvider provider) {
-                    return provider.observeFileView();
-                }
-                return new SimpleObjectProperty<@Nullable FileView<?>>();
-            });
         }
 
         @Override

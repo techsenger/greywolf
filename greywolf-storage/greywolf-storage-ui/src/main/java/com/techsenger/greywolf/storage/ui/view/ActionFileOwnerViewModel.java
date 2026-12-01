@@ -23,18 +23,19 @@ import com.techsenger.patternfx.mvvm.ParentViewModel;
 import javafx.beans.property.ReadOnlyObjectProperty;
 
 /**
- * The view model of a component that shows the content of a directory of a storage.
+ * The view model of a component that exposes a file of a storage, so that actions of other plugins and modules can
+ * be performed on it without knowing the type of the component.
  *
  * @param <C> the type of the composer of the component
  * @author Pavel Castornii
  */
-public interface FileViewModel<C extends Composer> extends ParentViewModel<C> {
+public interface ActionFileOwnerViewModel<C extends Composer> extends ParentViewModel<C> {
 
     /**
-     * Returns the file the component currently acts on, such as the focused or context menu entry, or {@code null}
-     * if there is none.
+     * Returns the single file that the actions of other plugins and modules are performed on, or {@code null} if
+     * there is none. It is not necessarily the selected file of the component.
      */
-    @Nullable GreyWolfFile getFile();
+    @Nullable GreyWolfFile getActionFile();
 
-    ReadOnlyObjectProperty<@Nullable GreyWolfFile> fileProperty();
+    ReadOnlyObjectProperty<@Nullable GreyWolfFile> actionFileProperty();
 }

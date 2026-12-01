@@ -19,13 +19,15 @@ package com.techsenger.greywolf.system.terminal.registrars;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.GreyWolfShellView;
+import com.techsenger.greywolf.core.panels.DualPanelsTabView;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
 import com.techsenger.greywolf.core.slots.GreyWolfShellSlots;
 import com.techsenger.greywolf.storage.base.StorageCategory;
-import com.techsenger.greywolf.storage.ui.view.FileView;
-import com.techsenger.greywolf.storage.ui.view.FileViewProvider;
+import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
+import com.techsenger.greywolf.storage.ui.view.ActionFileTabView;
 import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
+import com.techsenger.shellfx.core.tab.TabView;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ObservableValue;
@@ -40,14 +42,21 @@ import javafx.scene.control.MenuItem;
  */
 public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
 
-    private static ObservableValue<@Nullable FileView<?>> observeFileView(GreyWolfShellView shell) {
+    private static ObservableValue<@Nullable ActionFileOwnerView<?>> observeActionFileOwner(GreyWolfShellView shell) {
         var workspace = shell.getComposer().getWorkspace();
         return workspace.getComposer().selectedTabProperty().flatMap(tab -> {
-            if (tab != null && tab.getComposer() instanceof FileViewProvider provider) {
-                return provider.observeFileView();
+            if (tab instanceof DualPanelsTabView dualPanels) {
+                return dualPanels.getComposer().currentTabProperty().map(ShellControlRegistrar::getActionFileOwner);
             }
-            return new SimpleObjectProperty<@Nullable FileView<?>>();
+            return new SimpleObjectProperty<@Nullable ActionFileOwnerView<?>>(getActionFileOwner(tab));
         });
+    }
+
+    private static @Nullable ActionFileOwnerView<?> getActionFileOwner(@Nullable TabView<?> tab) {
+        if (tab instanceof ActionFileTabView<?> actionFileTab) {
+            return actionFileTab.getComposer().getActionFileOwner();
+        }
+        return null;
     }
 
     public ShellControlRegistrar(GreyWolf greyWolf) {
@@ -76,12 +85,12 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
             @Override
             public void initialize(GreyWolfShellView shell) {
                 super.initialize(shell);
-                var fileView = observeFileView(shell);
-                getControl().visibleProperty().bind(fileView
-                        .flatMap(view -> view.getViewModel().fileProperty())
+                var fileOwner = observeActionFileOwner(shell);
+                getControl().visibleProperty().bind(fileOwner
+                        .flatMap(view -> view.getViewModel().actionFileProperty())
                         .map(file -> file.isRunnable())
                         .orElse(false));
-                getControl().setOnAction(new RunInTerminalItemHandler(getGreyWolf(), fileView::getValue));
+                getControl().setOnAction(new RunInTerminalItemHandler(getGreyWolf(), fileOwner::getValue));
             }
 
             @Override
@@ -100,9 +109,9 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
             @Override
             public void initialize(GreyWolfShellView shell) {
                 super.initialize(shell);
-                var fileView = observeFileView(shell);
+                var fileView = observeActionFileOwner(shell);
                 getControl().visibleProperty().bind(fileView
-                        .flatMap(view -> view.getViewModel().fileProperty())
+                        .flatMap(view -> view.getViewModel().actionFileProperty())
                         .map(file -> file.isDirectory() && file.getStorage().getCategory() == StorageCategory.SYSTEM)
                         .orElse(false));
                 getControl().setOnAction(new OpenInTerminalItemHandler(getGreyWolf(), fileView::getValue));

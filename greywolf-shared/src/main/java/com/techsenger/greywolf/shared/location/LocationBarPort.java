@@ -63,7 +63,7 @@ public interface LocationBarPort<T extends GreyWolfFile> extends AreaPort {
      * Returns the folder of the segment the context menu was last requested for, so the handlers of the items of that
      * menu know what to act on.
      */
-    @Nullable GreyWolfFile getFile();
+    @Nullable GreyWolfFile getActionFile();
 
-    ReadOnlyObjectProperty<@Nullable GreyWolfFile> fileProperty();
+    ReadOnlyObjectProperty<@Nullable GreyWolfFile> actionFileProperty();
 }

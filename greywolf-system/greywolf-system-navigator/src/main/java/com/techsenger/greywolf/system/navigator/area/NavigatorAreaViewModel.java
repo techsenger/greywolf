@@ -51,7 +51,7 @@ import com.techsenger.greywolf.storage.ui.transfer.SourceDialogParams;
 import com.techsenger.greywolf.storage.ui.transfer.TargetDialogConfig;
 import com.techsenger.greywolf.storage.ui.transfer.TargetDialogParams;
 import com.techsenger.greywolf.storage.ui.transfer.TransferOperationType;
-import com.techsenger.greywolf.storage.ui.view.FileViewModel;
+import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerViewModel;
 import com.techsenger.shellfx.core.area.AbstractAreaViewModel;
 import com.techsenger.shellfx.core.config.ConfigListener;
 import com.techsenger.shellfx.core.config.ConfigManager;
@@ -128,7 +128,7 @@ import org.slf4j.LoggerFactory;
  * @author Pavel Castornii
  */
 public final class NavigatorAreaViewModel extends AbstractAreaViewModel<NavigatorAreaComposer>
-        implements NavigatorAreaPort, FileViewModel<NavigatorAreaComposer> {
+        implements NavigatorAreaPort, ActionFileOwnerViewModel<NavigatorAreaComposer> {
 
     @FunctionalInterface
     private interface EntryCreator {
@@ -417,6 +417,16 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     @Override
     public ReadOnlyObjectProperty<@Nullable GreyWolfFile> fileProperty() {
+        return file.getReadOnlyProperty();
+    }
+
+    @Override
+    public @Nullable GreyWolfFile getActionFile() {
+        return file.get();
+    }
+
+    @Override
+    public ReadOnlyObjectProperty<@Nullable GreyWolfFile> actionFileProperty() {
         return file.getReadOnlyProperty();
     }
 

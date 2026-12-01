@@ -24,7 +24,7 @@ import com.techsenger.greywolf.system.navigator.area.ContextTarget;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
 import com.techsenger.greywolf.system.navigator.slots.NavigatorAreaSlots;
-import com.techsenger.greywolf.storage.ui.slots.FileViewSlots;
+import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
 import com.techsenger.shellfx.core.registries.ActionRegistry;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
@@ -108,8 +108,8 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
     @Override
     public void register() {
         register(NavigatorAreaSlots.AreaMenu.MENU, AreaMenuProvider::new);
-        register(FileViewSlots.RUN_GROUP, SimpleGroupProvider::new);
-        register(FileViewSlots.OPEN_GROUP, SimpleGroupProvider::new);
+        register(ActionFileOwnerSlots.RUN_GROUP, SimpleGroupProvider::new);
+        register(ActionFileOwnerSlots.OPEN_GROUP, SimpleGroupProvider::new);
         register(NavigatorAreaSlots.AreaMenu.CREATE_GROUP, SimpleGroupProvider::new);
         register(NavigatorAreaSlots.AreaMenu.CLIPBOARD_GROUP, SimpleGroupProvider::new);
         register(NavigatorAreaSlots.AreaMenu.OTHER_PANEL_GROUP, SimpleGroupProvider::new);
@@ -128,7 +128,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
     }
 
     private void registerRunItems() {
-        register(FileViewSlots.RUN_GROUP, 100, NavigatorAreaView.class, () -> new ActionControlProvider<>(
+        register(ActionFileOwnerSlots.RUN_GROUP, 100, NavigatorAreaView.class, () -> new ActionControlProvider<>(
                 new MenuItem("_Run"), Name.RUN, actionRegistry) {
 
             @Override
@@ -148,7 +148,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
     }
 
     private void registerOpenItems() {
-        register(FileViewSlots.OPEN_GROUP, 100, NavigatorAreaView.class, () -> new ActionControlProvider<>(
+        register(ActionFileOwnerSlots.OPEN_GROUP, 100, NavigatorAreaView.class, () -> new ActionControlProvider<>(
                 new MenuItem("_Open"), Name.OPEN, actionRegistry) {
 
             @Override
@@ -166,7 +166,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
             }
         });
 
-        register(FileViewSlots.OPEN_GROUP, 200, NavigatorAreaView.class, () -> new ActionControlProvider<>(
+        register(ActionFileOwnerSlots.OPEN_GROUP, 200, NavigatorAreaView.class, () -> new ActionControlProvider<>(
                 new MenuItem("Open in New _Tab"), Name.OPEN_IN_NEW_TAB, actionRegistry) {
 
             @Override
@@ -185,7 +185,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
             }
         });
 
-        register(FileViewSlots.OPEN_GROUP, 300, NavigatorAreaView.class, () -> new ActionControlProvider<>(
+        register(ActionFileOwnerSlots.OPEN_GROUP, 300, NavigatorAreaView.class, () -> new ActionControlProvider<>(
                 new MenuItem("Open in _System"), Name.OPEN_IN_SYSTEM, actionRegistry) {
 
             @Override

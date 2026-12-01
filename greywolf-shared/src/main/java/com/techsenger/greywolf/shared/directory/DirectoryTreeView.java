@@ -24,11 +24,10 @@ import com.techsenger.greywolf.storage.base.GreyWolfStorage;
 import com.techsenger.greywolf.storage.base.StorageCategory;
 import com.techsenger.greywolf.storage.ui.style.GreyWolfFileIconResolver;
 import com.techsenger.greywolf.storage.ui.style.GreyWolfFileStyleResolver;
-import com.techsenger.greywolf.storage.ui.view.FileView;
+import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
 import com.techsenger.shellfx.core.area.AbstractAreaView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
 import com.techsenger.shellfx.core.registries.Controls;
-import com.techsenger.shellfx.core.tab.TabContainerView;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.material.style.StyleClasses;
 import com.techsenger.shellfx.storage.ui.DecorationCellUtils;
@@ -44,7 +43,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Supplier;
 import javafx.collections.ListChangeListener;
 import javafx.collections.MapChangeListener;
 import javafx.scene.Node;
@@ -67,7 +65,7 @@ import org.slf4j.LoggerFactory;
  * @author Pavel Castornii
  */
 public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends AbstractAreaView<VM>
-        implements FileView<VM> {
+        implements ActionFileOwnerView<VM> {
 
     private static final class FileCell extends TreeCell<GreyWolfFile> {
 
@@ -130,21 +128,6 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
         return removed;
     }
 
-    public class Composer extends AbstractAreaView<VM>.Composer implements FileView.Composer {
-
-        @LazyInit
-        private Supplier<@Nullable TabContainerView<?>> tabContainerSupplier;
-
-        @Override
-        public @Nullable TabContainerView<?> getTabContainer() {
-            return tabContainerSupplier.get();
-        }
-
-        private void setTabContainerSupplier(Supplier<@Nullable TabContainerView<?>> tabContainerSupplier) {
-            this.tabContainerSupplier = tabContainerSupplier;
-        }
-    }
-
     private final VBox node = new VBox();
 
     private final TreeView<GreyWolfFile> treeView = new TreeView<>();
@@ -171,23 +154,14 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
      *
      * @param viewModel the view model
      * @param controlBuilder builds the context menu of a node from what is registered for its slot
-     * @param tabContainerSupplier provides the container of the tab the tree belongs to, or {@code null} while the
-     *     tab is not attached to one
      */
-    public DirectoryTreeView(VM viewModel, ControlBuilder controlBuilder,
-            Supplier<@Nullable TabContainerView<?>> tabContainerSupplier) {
+    public DirectoryTreeView(VM viewModel, ControlBuilder controlBuilder) {
         super(viewModel);
         this.controlBuilder = controlBuilder;
-        getComposer().setTabContainerSupplier(tabContainerSupplier);
         this.fileDecorator = new FileDecorator<>(new GreyWolfFileIconResolver(), new GreyWolfFileStyleResolver(),
                 file -> FileDecorationType.FINAL, viewModel::getTheme);
         this.storageDecorator = new StorageDecorator(new DefaultStorageIconResolver(),
                 new DefaultStorageStyleResolver(), viewModel::getTheme);
-    }
-
-    @Override
-    public Composer getComposer() {
-        return (Composer) super.getComposer();
     }
 
     @Override
@@ -198,11 +172,6 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
     @Override
     public VBox getNode() {
         return node;
-    }
-
-    @Override
-    protected Composer createComposer() {
-        return new Composer();
     }
 
     @Override

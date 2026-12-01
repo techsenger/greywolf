@@ -70,7 +70,7 @@ public class DirectoryTreeControlRegistrar extends AbstractGreyWolfControlRegist
             public void initialize(DirectoryTreeView<?> view) {
                 super.initialize(view);
                 var port = view.getViewModel();
-                getControl().setOnAction(new FilePropertiesItemHandler(getGreyWolf(), view, port::getFile));
+                getControl().setOnAction(new FilePropertiesItemHandler(getGreyWolf(), view, port::getActionFile));
             }
         });
 
@@ -82,7 +82,7 @@ public class DirectoryTreeControlRegistrar extends AbstractGreyWolfControlRegist
                 super.initialize(view);
                 var port = view.getViewModel();
                 getControl().disableProperty().bind(ClipboardFiles.presentIn(getGreyWolf().getClipboard()).not());
-                getControl().setOnAction(new PasteIntoFolderItemHandler(getGreyWolf(), view, port::getFile,
+                getControl().setOnAction(new PasteIntoFolderItemHandler(getGreyWolf(), view, port::getActionFile,
                         folder -> port.onDirectoryRefresh(folder)));
             }
 

@@ -19,7 +19,7 @@ package com.techsenger.greywolf.system.navigator.registrars;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfSlotRegistrar;
 import com.techsenger.greywolf.system.navigator.slots.NavigatorAreaSlots;
-import com.techsenger.greywolf.storage.ui.slots.FileViewSlots;
+import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
 
 /**
  * Puts the groups of the context menu of the navigator area into place: run file, open file, create,
@@ -35,8 +35,8 @@ public class AreaSlotRegistrar extends AbstractGreyWolfSlotRegistrar {
 
     @Override
     public void register() {
-        register(NavigatorAreaSlots.AreaMenu.MENU, 100, FileViewSlots.RUN_GROUP);
-        register(NavigatorAreaSlots.AreaMenu.MENU, 200, FileViewSlots.OPEN_GROUP);
+        register(NavigatorAreaSlots.AreaMenu.MENU, 100, ActionFileOwnerSlots.RUN_GROUP);
+        register(NavigatorAreaSlots.AreaMenu.MENU, 200, ActionFileOwnerSlots.OPEN_GROUP);
         register(NavigatorAreaSlots.AreaMenu.MENU, 300, NavigatorAreaSlots.AreaMenu.CREATE_GROUP);
         register(NavigatorAreaSlots.AreaMenu.MENU, 400, NavigatorAreaSlots.AreaMenu.CLIPBOARD_GROUP);
         register(NavigatorAreaSlots.AreaMenu.MENU, 500, NavigatorAreaSlots.AreaMenu.MODIFY_GROUP);

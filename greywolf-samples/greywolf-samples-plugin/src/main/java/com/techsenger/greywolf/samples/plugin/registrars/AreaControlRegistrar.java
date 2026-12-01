@@ -20,7 +20,7 @@ import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
 import com.techsenger.greywolf.samples.plugin.style.PluginIcons;
-import com.techsenger.greywolf.storage.ui.slots.FileViewSlots;
+import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import javafx.scene.control.MenuItem;
@@ -40,7 +40,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
 
     @Override
     public void register() {
-        register(FileViewSlots.OPEN_GROUP, 1000, NavigatorAreaView.class,
+        register(ActionFileOwnerSlots.OPEN_GROUP, 1000, NavigatorAreaView.class,
                 () -> new SimpleControlProvider<NavigatorAreaView, MenuItem>() {
 
             @Override

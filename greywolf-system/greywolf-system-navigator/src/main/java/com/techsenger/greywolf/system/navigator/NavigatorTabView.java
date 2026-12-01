@@ -41,8 +41,8 @@ import com.techsenger.greywolf.shared.location.LocationBarPort;
 import com.techsenger.greywolf.shared.location.LocationBarView;
 import com.techsenger.greywolf.shared.location.LocationBarViewModel;
 import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.ui.view.FileView;
-import com.techsenger.greywolf.storage.ui.view.FileViewProvider;
+import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
+import com.techsenger.greywolf.storage.ui.view.ActionFileTabView;
 import com.techsenger.shellfx.core.area.AreaParams;
 import com.techsenger.shellfx.core.dialog.DialogView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
@@ -57,8 +57,6 @@ import com.techsenger.shellfx.layout.dockhost.TabDockView;
 import com.techsenger.shellfx.layout.dockhost.TabDockViewModel;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
-import javafx.beans.property.SimpleObjectProperty;
-import javafx.beans.value.ObservableValue;
 import javafx.geometry.Orientation;
 import javafx.geometry.Side;
 import javafx.scene.control.SplitPane;
@@ -69,10 +67,11 @@ import javafx.scene.layout.VBox;
  *
  * @author Pavel Castornii
  */
-public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabViewModel> {
+public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabViewModel>
+        implements ActionFileTabView<NavigatorTabViewModel> {
 
     public class Composer extends AbstractHostTabView<NavigatorTabViewModel>.Composer
-            implements NavigatorTabComposer, FileViewProvider {
+            implements NavigatorTabComposer, ActionFileTabView.Composer {
 
         private static final double ACCESSORY_TAB_DOCK_SIZE = 250;
 
@@ -188,8 +187,8 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
         }
 
         @Override
-        public ObservableValue<@Nullable FileView<?>> observeFileView() {
-            return new SimpleObjectProperty<@Nullable FileView<?>>(area);
+        public ActionFileOwnerView<?> getActionFileOwner() {
+            return area;
         }
 
         @Override
@@ -276,7 +275,7 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
                     context.getSettings());
             var viewModel = new LocationBarViewModel<>(params);
             var builder = new ControlBuilder(context.getSlotRegistry(), context.getControlRegistry());
-            var view = new LocationBarView<>(viewModel, context.getStylesheetRegistry(), builder, this::getParent);
+            var view = new LocationBarView<>(viewModel, context.getStylesheetRegistry(), builder);
             view.initialize();
             return view;
         }
@@ -300,7 +299,7 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
 
         protected LocationTabView createLocationTab(LocationTabParams params) {
             var viewModel = new LocationTabViewModel(params);
-            var view = new LocationTabView(viewModel, getShell(), this::getParent, this::getAreaPort);
+            var view = new LocationTabView(viewModel, getShell(), this::getAreaPort);
             view.initialize();
             return view;
         }

@@ -26,7 +26,7 @@ import com.techsenger.greywolf.storage.base.GreyWolfFileRefiner;
 import com.techsenger.greywolf.storage.base.GreyWolfStorage;
 import com.techsenger.greywolf.storage.base.GreyWolfStorageProvider;
 import com.techsenger.greywolf.storage.base.StorageCategory;
-import com.techsenger.greywolf.storage.ui.view.FileViewModel;
+import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerViewModel;
 import com.techsenger.patternfx.mvvm.ChildComposer;
 import com.techsenger.shellfx.base.registry.ItemRegistry;
 import com.techsenger.shellfx.base.registry.ItemRegistryListener;
@@ -67,7 +67,7 @@ import org.slf4j.LoggerFactory;
  * @author Pavel Castornii
  */
 public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAreaViewModel<C>
-        implements DirectoryTreePort, FileViewModel<C> {
+        implements DirectoryTreePort, ActionFileOwnerViewModel<C> {
 
     private static final Logger logger = LoggerFactory.getLogger(DirectoryTreeViewModel.class);
 
@@ -141,7 +141,7 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
 
     private final ObservableSource<GreyWolfFile> directorySource = new SimpleObservableSource<>();
 
-    private final ReadOnlyObjectWrapper<@Nullable GreyWolfFile> file = new ReadOnlyObjectWrapper<>();
+    private final ReadOnlyObjectWrapper<@Nullable GreyWolfFile> actionFile = new ReadOnlyObjectWrapper<>();
 
     private final ObservableList<GreyWolfStorage> modifiableStorages = FXCollections.observableArrayList();
 
@@ -196,13 +196,13 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
     }
 
     @Override
-    public @Nullable GreyWolfFile getFile() {
-        return file.get();
+    public @Nullable GreyWolfFile getActionFile() {
+        return actionFile.get();
     }
 
     @Override
-    public ReadOnlyObjectProperty<@Nullable GreyWolfFile> fileProperty() {
-        return file.getReadOnlyProperty();
+    public ReadOnlyObjectProperty<@Nullable GreyWolfFile> actionFileProperty() {
+        return actionFile.getReadOnlyProperty();
     }
 
     @Override
@@ -301,7 +301,7 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
      * @param node the folder of the node the menu is requested for
      */
     protected void onContextRequested(GreyWolfFile node) {
-        file.set(node);
+        actionFile.set(node);
     }
 
     protected void onNodeExpanded(GreyWolfFile dir) {

@@ -19,7 +19,8 @@ package com.techsenger.greywolf.system.terminal.registrars;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
-import com.techsenger.greywolf.storage.ui.view.FileView;
+import com.techsenger.greywolf.core.utils.TabContainerUtils;
+import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
 import com.techsenger.greywolf.system.terminal.TerminalTabConfig;
 import com.techsenger.greywolf.system.terminal.TerminalTabParams;
 import com.techsenger.greywolf.system.terminal.TerminalTabView;
@@ -36,21 +37,21 @@ import javafx.event.ActionEvent;
  */
 public class OpenInTerminalItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
 
-    private final Supplier<@Nullable FileView<?>> fileViewSupplier;
+    private final Supplier<@Nullable ActionFileOwnerView<?>> fileOwnerSupplier;
 
-    public OpenInTerminalItemHandler(GreyWolf greyWolf, Supplier<@Nullable FileView<?>> fileViewSupplier) {
+    public OpenInTerminalItemHandler(GreyWolf greyWolf, Supplier<@Nullable ActionFileOwnerView<?>> fileOwnerSupplier) {
         super(greyWolf);
-        this.fileViewSupplier = fileViewSupplier;
+        this.fileOwnerSupplier = fileOwnerSupplier;
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var fileView = fileViewSupplier.get();
+        var fileView = fileOwnerSupplier.get();
         if (fileView == null) {
             return;
         }
-        var file = fileView.getViewModel().getFile();
-        var container = fileView.getComposer().getTabContainer();
+        var file = fileView.getViewModel().getActionFile();
+        var container = TabContainerUtils.find(fileView);
         var path = file == null ? null : TerminalUtils.getDirectoryPath(file);
         if (path == null || container == null) {
             return;

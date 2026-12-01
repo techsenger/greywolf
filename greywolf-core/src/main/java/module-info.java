@@ -54,6 +54,7 @@ module com.techsenger.greywolf.core {
     exports com.techsenger.greywolf.core.registries;
     exports com.techsenger.greywolf.core.slots;
     exports com.techsenger.greywolf.core.style;
+    exports com.techsenger.greywolf.core.utils;
     exports com.techsenger.greywolf.core.workspace;
 
     opens com.techsenger.greywolf.core.internal to javafx.graphics;

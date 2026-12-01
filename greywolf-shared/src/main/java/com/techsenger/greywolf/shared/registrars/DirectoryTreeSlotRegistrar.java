@@ -19,7 +19,7 @@ package com.techsenger.greywolf.shared.registrars;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfSlotRegistrar;
 import com.techsenger.greywolf.shared.slots.DirectoryTreeSlots.NodeMenu;
-import com.techsenger.greywolf.storage.ui.slots.FileViewSlots;
+import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
 
 /**
  * Puts the groups of the context menu of a node of the directory tree into place: open, send, properties,
@@ -35,7 +35,7 @@ public class DirectoryTreeSlotRegistrar extends AbstractGreyWolfSlotRegistrar {
 
     @Override
     public void register() {
-        register(NodeMenu.MENU, 100, FileViewSlots.OPEN_GROUP);
+        register(NodeMenu.MENU, 100, ActionFileOwnerSlots.OPEN_GROUP);
         register(NodeMenu.MENU, 200, NodeMenu.CLIPBOARD_GROUP);
         register(NodeMenu.MENU, 300, NodeMenu.SEND_GROUP);
         register(NodeMenu.MENU, 400, NodeMenu.TREE_GROUP);

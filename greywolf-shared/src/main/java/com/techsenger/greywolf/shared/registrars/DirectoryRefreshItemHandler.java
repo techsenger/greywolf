@@ -37,7 +37,7 @@ public class DirectoryRefreshItemHandler extends AbstractGreyWolfHandler<ActionE
 
     @Override
     public void handle(ActionEvent event) {
-        var directory = tree.getFile();
+        var directory = tree.getActionFile();
         if (directory != null) {
             tree.onDirectoryRefresh(directory);
         }

@@ -20,16 +20,6 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolfSettings;
 import com.techsenger.greywolf.core.panels.PanelTabDockView;
-import com.techsenger.greywolf.system.navigator.NavigatorFileColumns;
-import com.techsenger.greywolf.system.navigator.NavigatorTabView;
-import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
-import com.techsenger.greywolf.system.navigator.mark.MarkDialogPort;
-import com.techsenger.greywolf.system.navigator.mark.MarkDialogView;
-import com.techsenger.greywolf.system.navigator.mark.MarkDialogViewModel;
-import com.techsenger.greywolf.system.navigator.slots.NavigatorAreaSlots;
-import com.techsenger.greywolf.system.navigator.style.NavigatorIconResolver;
-import com.techsenger.greywolf.system.navigator.style.NavigatorIcons;
-import com.techsenger.greywolf.system.navigator.style.NavigatorStyleResolver;
 import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.greywolf.storage.ui.delete.DefaultDeleteComposer;
 import com.techsenger.greywolf.storage.ui.delete.DeleteOperation;
@@ -43,7 +33,17 @@ import com.techsenger.greywolf.storage.ui.transfer.CopyOperation;
 import com.techsenger.greywolf.storage.ui.transfer.DefaultTransferComposer;
 import com.techsenger.greywolf.storage.ui.transfer.MoveOperation;
 import com.techsenger.greywolf.storage.ui.transfer.TransferDialogParams;
-import com.techsenger.greywolf.storage.ui.view.FileView;
+import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
+import com.techsenger.greywolf.system.navigator.NavigatorFileColumns;
+import com.techsenger.greywolf.system.navigator.NavigatorTabView;
+import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
+import com.techsenger.greywolf.system.navigator.mark.MarkDialogPort;
+import com.techsenger.greywolf.system.navigator.mark.MarkDialogView;
+import com.techsenger.greywolf.system.navigator.mark.MarkDialogViewModel;
+import com.techsenger.greywolf.system.navigator.slots.NavigatorAreaSlots;
+import com.techsenger.greywolf.system.navigator.style.NavigatorIconResolver;
+import com.techsenger.greywolf.system.navigator.style.NavigatorIcons;
+import com.techsenger.greywolf.system.navigator.style.NavigatorStyleResolver;
 import com.techsenger.shellfx.core.area.AbstractAreaView;
 import com.techsenger.shellfx.core.config.ConfigManager;
 import com.techsenger.shellfx.core.dialog.DialogPort;
@@ -52,7 +52,6 @@ import com.techsenger.shellfx.core.registries.ControlBuilder;
 import com.techsenger.shellfx.core.registries.ControlUtils;
 import com.techsenger.shellfx.core.registries.Controls;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
-import com.techsenger.shellfx.core.tab.TabContainerView;
 import com.techsenger.shellfx.core.window.AcceleratorAware;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogPort;
@@ -124,26 +123,20 @@ import javafx.scene.layout.VBox;
  * @author Pavel Castornii
  */
 public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewModel>
-        implements AcceleratorAware, FileView<NavigatorAreaViewModel> {
+        implements AcceleratorAware, ActionFileOwnerView<NavigatorAreaViewModel> {
 
     private static boolean isMarkRangeKey(KeyCode code) {
         return code == KeyCode.UP || code == KeyCode.DOWN || code == KeyCode.LEFT || code == KeyCode.RIGHT
                 || code == KeyCode.HOME || code == KeyCode.END;
     }
 
-    public class Composer extends AbstractAreaView<NavigatorAreaViewModel>.Composer
-            implements NavigatorAreaComposer, FileView.Composer {
+    public class Composer extends AbstractAreaView<NavigatorAreaViewModel>.Composer implements NavigatorAreaComposer {
 
         @LazyInit
         private NavigatorTabView tab;
 
         public NavigatorTabView getTab() {
             return this.tab;
-        }
-
-        @Override
-        public @Nullable TabContainerView<?> getTabContainer() {
-            return tab.getComposer().getParent();
         }
 
         @Override

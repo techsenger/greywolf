@@ -19,60 +19,60 @@ package com.techsenger.greywolf.system.terminal.registrars;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
 import com.techsenger.greywolf.storage.base.StorageCategory;
-import com.techsenger.greywolf.storage.ui.slots.FileViewSlots;
-import com.techsenger.greywolf.storage.ui.view.FileView;
+import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
+import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
 import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import javafx.scene.control.MenuItem;
 
 /**
- * Registers the controls the Terminal plugin contributes to the components that show files - the &quot;Open in
- * Terminal&quot; and &quot;Run in Terminal&quot; items, which only the Terminal plugin can create.
+ * Registers the controls the Terminal plugin contributes to the components that own a file for actions - the
+ * &quot;Open in Terminal&quot; and &quot;Run in Terminal&quot; items, which only the Terminal plugin can create.
  *
  * @author Pavel Castornii
  */
-public class FileViewControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class ActionFileOwnerControlRegistrar extends AbstractGreyWolfControlRegistrar {
 
-    public FileViewControlRegistrar(GreyWolf greyWolf) {
+    public ActionFileOwnerControlRegistrar(GreyWolf greyWolf) {
         super(greyWolf);
     }
 
     @Override
     public void register() {
-        register(FileViewSlots.RUN_GROUP, 200, () -> new SimpleControlProvider<FileView<?>, MenuItem>(
+        register(ActionFileOwnerSlots.RUN_GROUP, 200, () -> new SimpleControlProvider<ActionFileOwnerView<?>, MenuItem>(
                 new MenuItem("Run in _Terminal", new FontIconView(TerminalIcons.TERMINAL))) {
 
             @Override
-            public void initialize(FileView<?> view) {
+            public void initialize(ActionFileOwnerView<?> view) {
                 super.initialize(view);
-                var file = view.getViewModel().fileProperty();
+                var file = view.getViewModel().actionFileProperty();
                 getControl().visibleProperty().bind(file.map(f -> f.isRunnable()));
                 getControl().setOnAction(new RunInTerminalItemHandler(getGreyWolf(), () -> view));
             }
 
             @Override
-            public void deinitialize(FileView<?> view) {
+            public void deinitialize(ActionFileOwnerView<?> view) {
                 super.deinitialize(view);
                 getControl().visibleProperty().unbind();
                 getControl().setOnAction(null);
             }
         });
 
-        register(FileViewSlots.OPEN_GROUP, 400, () -> new SimpleControlProvider<FileView<?>, MenuItem>(
-                new MenuItem("Open in _Terminal", new FontIconView(TerminalIcons.TERMINAL))) {
+        register(ActionFileOwnerSlots.OPEN_GROUP, 400, () -> new SimpleControlProvider<ActionFileOwnerView<?>,
+                MenuItem>(new MenuItem("Open in _Terminal", new FontIconView(TerminalIcons.TERMINAL))) {
 
             @Override
-            public void initialize(FileView<?> view) {
+            public void initialize(ActionFileOwnerView<?> view) {
                 super.initialize(view);
-                var file = view.getViewModel().fileProperty();
+                var file = view.getViewModel().actionFileProperty();
                 getControl().visibleProperty().bind(file.map(
                         f -> f.isDirectory() && f.getStorage().getCategory() == StorageCategory.SYSTEM));
                 getControl().setOnAction(new OpenInTerminalItemHandler(getGreyWolf(), () -> view));
             }
 
             @Override
-            public void deinitialize(FileView<?> view) {
+            public void deinitialize(ActionFileOwnerView<?> view) {
                 super.deinitialize(view);
                 getControl().visibleProperty().unbind();
                 getControl().setOnAction(null);

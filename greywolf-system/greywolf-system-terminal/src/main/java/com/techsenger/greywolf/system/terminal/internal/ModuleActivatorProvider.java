@@ -19,7 +19,7 @@ package com.techsenger.greywolf.system.terminal.internal;
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.config.AbstractConfigModuleActivator;
-import com.techsenger.greywolf.system.terminal.registrars.FileViewControlRegistrar;
+import com.techsenger.greywolf.system.terminal.registrars.ActionFileOwnerControlRegistrar;
 import com.techsenger.greywolf.system.terminal.registrars.PanelControlRegistrar;
 import com.techsenger.greywolf.system.terminal.registrars.ShellControlRegistrar;
 import com.techsenger.greywolf.system.terminal.registrars.ToolBarControlRegistrar;
@@ -46,7 +46,7 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
                 new ToolBarSlotRegistrar(greyWolf),
                 new ShellControlRegistrar(greyWolf),
                 new PanelControlRegistrar(greyWolf),
-                new FileViewControlRegistrar(greyWolf),
+                new ActionFileOwnerControlRegistrar(greyWolf),
                 new WorkspaceControlRegistrar(greyWolf),
                 new ToolBarControlRegistrar(greyWolf)));
         registrarManager.registerAll();

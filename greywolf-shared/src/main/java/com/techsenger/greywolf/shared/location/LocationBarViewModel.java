@@ -20,7 +20,7 @@ import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.core.GreyWolfSettings;
 import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.ui.view.FileViewModel;
+import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerViewModel;
 import com.techsenger.shellfx.core.area.AbstractAreaViewModel;
 import com.techsenger.shellfx.core.settings.SettingsListener;
 import com.techsenger.shellfx.material.UiExecutor;
@@ -52,7 +52,7 @@ import org.slf4j.LoggerFactory;
  * @author Pavel Castornii
  */
 public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends GreyWolfFile>
-        extends AbstractAreaViewModel<C> implements LocationBarPort<T>, FileViewModel<C> {
+        extends AbstractAreaViewModel<C> implements LocationBarPort<T>, ActionFileOwnerViewModel<C> {
 
     private static final Logger logger = LoggerFactory.getLogger(LocationBarViewModel.class);
 
@@ -75,7 +75,7 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
 
     private final ObjectProperty<@Nullable T> directory = new SimpleObjectProperty<>();
 
-    private final ReadOnlyObjectWrapper<@Nullable GreyWolfFile> file = new ReadOnlyObjectWrapper<>();
+    private final ReadOnlyObjectWrapper<@Nullable GreyWolfFile> actionFile = new ReadOnlyObjectWrapper<>();
 
     /**
      * The most recently requested popup anchor - an arrow's parent, or a clicked storage-root segment - used
@@ -166,13 +166,13 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
     }
 
     @Override
-    public @Nullable GreyWolfFile getFile() {
-        return file.get();
+    public @Nullable GreyWolfFile getActionFile() {
+        return actionFile.get();
     }
 
     @Override
-    public ReadOnlyObjectProperty<@Nullable GreyWolfFile> fileProperty() {
-        return file.getReadOnlyProperty();
+    public ReadOnlyObjectProperty<@Nullable GreyWolfFile> actionFileProperty() {
+        return actionFile.getReadOnlyProperty();
     }
 
     @Override
@@ -208,7 +208,7 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
      * @param segment the segment the menu is requested for
      */
     protected void onContextRequested(T segment) {
-        file.set(segment);
+        actionFile.set(segment);
     }
 
     /**

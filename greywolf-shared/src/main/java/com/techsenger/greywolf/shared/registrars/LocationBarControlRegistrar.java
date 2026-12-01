@@ -55,7 +55,7 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
             public void initialize(LocationBarView<?, ?> view) {
                 super.initialize(view);
                 var port = view.getViewModel();
-                getControl().setOnAction(new FilePropertiesItemHandler(getGreyWolf(), view, port::getFile));
+                getControl().setOnAction(new FilePropertiesItemHandler(getGreyWolf(), view, port::getActionFile));
             }
         });
 
@@ -67,7 +67,7 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
                 super.initialize(view);
                 var port = view.getViewModel();
                 getControl().disableProperty().bind(ClipboardFiles.presentIn(getGreyWolf().getClipboard()).not());
-                getControl().setOnAction(new PasteIntoFolderItemHandler(getGreyWolf(), view, port::getFile,
+                getControl().setOnAction(new PasteIntoFolderItemHandler(getGreyWolf(), view, port::getActionFile,
                         folder -> { }));
             }
 

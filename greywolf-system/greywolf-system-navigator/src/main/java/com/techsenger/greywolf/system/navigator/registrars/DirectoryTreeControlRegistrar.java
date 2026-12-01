@@ -21,7 +21,7 @@ import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
 import com.techsenger.greywolf.system.navigator.utils.ComponentUtils;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeView;
 import com.techsenger.greywolf.shared.slots.DirectoryTreeSlots.NodeMenu;
-import com.techsenger.greywolf.storage.ui.slots.FileViewSlots;
+import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import javafx.scene.control.MenuItem;
 
@@ -48,7 +48,7 @@ public class DirectoryTreeControlRegistrar extends AbstractGreyWolfControlRegist
 
     @Override
     public void register() {
-        register(FileViewSlots.OPEN_GROUP, 100, VIEW_CLASS, () -> new SimpleControlProvider<>(
+        register(ActionFileOwnerSlots.OPEN_GROUP, 100, VIEW_CLASS, () -> new SimpleControlProvider<>(
                 new MenuItem("_Open")) {
 
             @Override
@@ -56,11 +56,11 @@ public class DirectoryTreeControlRegistrar extends AbstractGreyWolfControlRegist
                 super.initialize(view);
                 var port = view.getViewModel();
                 getControl().setOnAction(new OpenInItemHandler(getGreyWolf(),
-                        () -> ComponentUtils.getAreaPort(view), area -> port.getFile()));
+                        () -> ComponentUtils.getAreaPort(view), area -> port.getActionFile()));
             }
         });
 
-        register(FileViewSlots.OPEN_GROUP, 200, VIEW_CLASS, () -> new SimpleControlProvider<>(
+        register(ActionFileOwnerSlots.OPEN_GROUP, 200, VIEW_CLASS, () -> new SimpleControlProvider<>(
                 new MenuItem("Open in New _Tab")) {
 
             @Override
@@ -68,7 +68,7 @@ public class DirectoryTreeControlRegistrar extends AbstractGreyWolfControlRegist
                 super.initialize(view);
                 var port = view.getViewModel();
                 getControl().setOnAction(new OpenInNewTabItemHandler(getGreyWolf(),
-                        () -> ComponentUtils.getAreaPort(view), area -> port.getFile()));
+                        () -> ComponentUtils.getAreaPort(view), area -> port.getActionFile()));
             }
         });
 
@@ -80,7 +80,7 @@ public class DirectoryTreeControlRegistrar extends AbstractGreyWolfControlRegist
                 super.initialize(view);
                 var port = view.getViewModel();
                 getControl().setOnAction(new SendItemHandler(getGreyWolf(),
-                        () -> ComponentUtils.getAreaPort(view), area -> port.getFile()));
+                        () -> ComponentUtils.getAreaPort(view), area -> port.getActionFile()));
             }
         });
     }

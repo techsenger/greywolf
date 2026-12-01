@@ -22,12 +22,11 @@ import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.shared.slots.LocationBarSlots.SegmentMenu;
 import com.techsenger.greywolf.shared.style.SharedIcons;
 import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.ui.view.FileView;
+import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
 import com.techsenger.shellfx.core.area.AbstractAreaView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
 import com.techsenger.shellfx.core.registries.Controls;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
-import com.techsenger.shellfx.core.tab.TabContainerView;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.material.style.Spacing;
 import com.techsenger.shellfx.material.style.StyleClasses;
@@ -37,7 +36,6 @@ import com.techsenger.shellfx.storage.ui.style.StorageDecorator;
 import com.techsenger.toolkit.fx.value.ValueUtils;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Supplier;
 import javafx.collections.ListChangeListener;
 import javafx.css.PseudoClass;
 import javafx.scene.Node;
@@ -59,27 +57,19 @@ import javafx.stage.Window;
  * @author Pavel Castornii
  */
 public class LocationBarView<VM extends LocationBarViewModel<?, T>, T extends GreyWolfFile>
-        extends AbstractAreaView<VM> implements FileView<VM> {
+        extends AbstractAreaView<VM> implements ActionFileOwnerView<VM> {
 
     private static final PseudoClass EDIT_MODE = PseudoClass.getPseudoClass("edit-mode");
 
     private static final double SPACING = 0;
 
     protected class Composer extends AbstractAreaView<VM>.Composer
-            implements LocationBarComposer<T>, FileView.Composer {
+            implements LocationBarComposer<T> {
 
         @LazyInit
         private StylesheetRegistry stylesheetRegistry;
 
-        @LazyInit
-        private Supplier<@Nullable TabContainerView<?>> tabContainerSupplier;
-
         private @Nullable FolderPopupPort<T> folderPopup;
-
-        @Override
-        public @Nullable TabContainerView<?> getTabContainer() {
-            return tabContainerSupplier.get();
-        }
 
         @Override
         public @Nullable FolderPopupPort<T> openFolderPopup(FolderPopupParams<T> params) {
@@ -121,10 +111,8 @@ public class LocationBarView<VM extends LocationBarViewModel<?, T>, T extends Gr
             return view;
         }
 
-        private void setDependencies(StylesheetRegistry stylesheetRegistry,
-                Supplier<@Nullable TabContainerView<?>> tabContainerSupplier) {
+        private void setStylesheetRegistry(StylesheetRegistry stylesheetRegistry) {
             this.stylesheetRegistry = stylesheetRegistry;
-            this.tabContainerSupplier = tabContainerSupplier;
         }
     }
 
@@ -178,16 +166,13 @@ public class LocationBarView<VM extends LocationBarViewModel<?, T>, T extends Gr
      * @param viewModel the view model
      * @param stylesheetRegistry the registry of the stylesheets that every window applies
      * @param controlBuilder builds the context menu of a segment from what is registered for its slot
-     * @param tabContainerSupplier provides the container of the tab the bar belongs to, or {@code null} while the tab
-     *     is not attached to one
      */
-    public LocationBarView(VM viewModel, StylesheetRegistry stylesheetRegistry, ControlBuilder controlBuilder,
-            Supplier<@Nullable TabContainerView<?>> tabContainerSupplier) {
+    public LocationBarView(VM viewModel, StylesheetRegistry stylesheetRegistry, ControlBuilder controlBuilder) {
         super(viewModel);
         this.controlBuilder = controlBuilder;
         this.storageDecorator = new StorageDecorator(new DefaultStorageIconResolver(),
                 new DefaultStorageStyleResolver(), viewModel::getTheme);
-        getComposer().setDependencies(stylesheetRegistry, tabContainerSupplier);
+        getComposer().setStylesheetRegistry(stylesheetRegistry);
     }
 
     @Override

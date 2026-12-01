@@ -16,20 +16,15 @@
 
 package com.techsenger.greywolf.storage.ui.view;
 
-import com.techsenger.annotations.Nullable;
-import javafx.beans.value.ObservableValue;
+import com.techsenger.patternfx.mvvm.ParentView;
 
 /**
- * Implemented by the composer of a top-level tab to tell which file view the main menu acts on. A tab that holds
- * the file view itself returns it, a tab that holds other tabs, such as dual panels, returns the one of the tab
- * that is current in it.
+ * A view of a component that exposes a file of a storage for actions of other plugins and modules. They register their
+ * controls for this type, so they work with any such component without depending on its module.
  *
+ * @param <VM> the type of the view model of the component
  * @author Pavel Castornii
  */
-public interface FileViewProvider {
+public interface ActionFileOwnerView<VM extends ActionFileOwnerViewModel<?>> extends ParentView<VM> {
 
-    /**
-     * Returns the file view the main menu acts on; it is {@code null} while the tab has none.
-     */
-    ObservableValue<@Nullable FileView<?>> observeFileView();
 }
