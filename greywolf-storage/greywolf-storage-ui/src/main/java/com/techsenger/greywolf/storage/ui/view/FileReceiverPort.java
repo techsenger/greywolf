@@ -24,13 +24,13 @@ import com.techsenger.greywolf.storage.base.GreyWolfFile;
  *
  * @author Pavel Castornii
  */
-public interface FileRecipient {
+public interface FileReceiverPort {
 
     /**
      * Takes the file and acts on it.
      *
-     * @param file the file sent to the recipient
-     * @return {@code true} if the file was accepted; {@code false} if the recipient cannot use it, in which case
+     * @param file the file sent to the receiver
+     * @return {@code true} if the file was accepted; {@code false} if the receiver cannot use it, in which case
      *     nothing has changed
      */
     boolean receive(GreyWolfFile file);

@@ -25,7 +25,7 @@ import com.techsenger.greywolf.system.navigator.NavigatorTabView;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
 import com.techsenger.greywolf.system.navigator.location.LocationTabView;
-import com.techsenger.greywolf.storage.ui.view.FileRecipient;
+import com.techsenger.greywolf.storage.ui.view.FileReceiverPort;
 import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
 import com.techsenger.patternfx.mvvm.ChildView;
 import com.techsenger.shellfx.core.tab.TabView;
@@ -80,10 +80,10 @@ public final class ComponentUtils {
     }
 
     /**
-     * Returns the recipient that is the selected tab of the panel other than the one {@code placement} names, or
+     * Returns the receiver that is the selected tab of the panel other than the one {@code placement} names, or
      * {@code null} if the placement is not a panel, the shell shows no dual panels tab, or that tab cannot receive.
      */
-    public static @Nullable FileRecipient getOtherPanelRecipient(GreyWolfShellView shell,
+    public static @Nullable FileReceiverPort getOtherPanelReceiver(GreyWolfShellView shell,
             @Nullable Placement placement) {
         if (placement == null || !placement.isPanel()) {
             return null;
@@ -93,8 +93,8 @@ public final class ComponentUtils {
             return null;
         }
         var panel = placement == Placement.FIRST_PANEL ? Panel.FIRST : Panel.SECOND;
-        return dualPanels.getComposer().getSelectedTabPort(panel.getOther()) instanceof FileRecipient recipient
-                ? recipient : null;
+        return dualPanels.getComposer().getSelectedTabPort(panel.getOther()) instanceof FileReceiverPort receiver
+                ? receiver : null;
     }
 
     /**

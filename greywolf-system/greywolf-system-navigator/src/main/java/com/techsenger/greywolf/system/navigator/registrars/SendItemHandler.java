@@ -50,13 +50,13 @@ public class SendItemHandler extends AbstractAreaItemHandler {
 
     @Override
     protected void handle(NavigatorAreaPort area) {
-        var recipient = ComponentUtils.getOtherPanelRecipient(getShell(), area.getPlacement());
-        if (recipient == null) {
+        var receiver = ComponentUtils.getOtherPanelReceiver(getShell(), area.getPlacement());
+        if (receiver == null) {
             return;
         }
         var file = fileSelector.apply(area);
         if (file != null) {
-            recipient.receive(file);
+            receiver.receive(file);
         }
     }
 }

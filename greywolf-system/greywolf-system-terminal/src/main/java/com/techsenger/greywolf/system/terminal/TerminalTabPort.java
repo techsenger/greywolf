@@ -18,7 +18,7 @@ package com.techsenger.greywolf.system.terminal;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.panels.Placement;
-import com.techsenger.greywolf.storage.ui.view.FileRecipient;
+import com.techsenger.greywolf.storage.ui.view.FileReceiverPort;
 import com.techsenger.greywolf.system.terminal.area.TerminalAreaPort;
 import com.techsenger.shellfx.core.tab.TabPort;
 
@@ -27,7 +27,7 @@ import com.techsenger.shellfx.core.tab.TabPort;
  *
  * @author Pavel Castornii
  */
-public interface TerminalTabPort extends TabPort, FileRecipient {
+public interface TerminalTabPort extends TabPort, FileReceiverPort {
 
     interface ComposerAccess extends TabPort.ComposerAccess {
 

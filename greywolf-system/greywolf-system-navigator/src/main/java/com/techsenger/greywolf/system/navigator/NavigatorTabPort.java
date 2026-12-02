@@ -26,7 +26,7 @@ import com.techsenger.greywolf.system.navigator.location.LocationTabPort;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarPort;
 import com.techsenger.greywolf.shared.location.LocationBarPort;
 import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.ui.view.FileRecipient;
+import com.techsenger.greywolf.storage.ui.view.FileReceiverPort;
 import com.techsenger.shellfx.core.tab.HostTabPort;
 import javafx.beans.property.ReadOnlyObjectProperty;
 
@@ -36,7 +36,7 @@ import javafx.beans.property.ReadOnlyObjectProperty;
  *
  * @author Pavel Castornii
  */
-public interface NavigatorTabPort extends HostTabPort, FileRecipient {
+public interface NavigatorTabPort extends HostTabPort, FileReceiverPort {
 
     /**
      * Scene-graph-side lookups this tab's siblings (chiefly the area) can use to reach the ports of this tab's
