@@ -18,11 +18,11 @@ package com.techsenger.greywolf.system.navigator;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.panels.Placement;
+import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.greywolf.storage.ui.view.DirectoryListenerPort;
 import com.techsenger.greywolf.system.navigator.location.LocationMode;
 import com.techsenger.greywolf.system.navigator.location.LocationTabParams;
 import com.techsenger.greywolf.system.navigator.style.NavigatorIcons;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.ui.view.FolderContentListener;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.tab.AbstractHostTabViewModel;
@@ -36,7 +36,7 @@ import javafx.beans.property.ReadOnlyObjectWrapper;
  * @author Pavel Castornii
  */
 public final class NavigatorTabViewModel extends AbstractHostTabViewModel<NavigatorTabComposer>
-        implements NavigatorTabPort, FolderContentListener {
+        implements NavigatorTabPort, DirectoryListenerPort {
 
     /**
      * Tells whether both placements are of the same kind - both a panel (whichever one) or both the workspace -
@@ -83,8 +83,8 @@ public final class NavigatorTabViewModel extends AbstractHostTabViewModel<Naviga
     }
 
     @Override
-    public void onContentChanged(GreyWolfFile folder) {
-        getComposerAccess().getAreaPort().onContentChanged(folder);
+    public void onDirectoryContentChanged(GreyWolfFile directory) {
+        getComposerAccess().getAreaPort().onContentChanged(directory);
     }
 
     /**

@@ -19,17 +19,17 @@ package com.techsenger.greywolf.storage.ui.view;
 import com.techsenger.greywolf.storage.base.GreyWolfFile;
 
 /**
- * A component that shows folders and wants to know that the content of a folder was changed by an operation that did
- * not run in the component itself, such as a paste started from a context menu of a component inside it.
+ * A component that shows directories and wants to know that the content of a directory was changed by an operation
+ * that did not run in the component itself, such as a paste started from a context menu of a component inside it.
  *
  * @author Pavel Castornii
  */
-public interface FolderContentListener {
+public interface DirectoryListenerPort {
 
     /**
-     * Tells that the content of the folder has changed.
+     * Tells that the content of the directory has changed.
      *
-     * @param folder the folder whose content has changed
+     * @param directory the directory whose content has changed
      */
-    void onContentChanged(GreyWolfFile folder);
+    void onDirectoryContentChanged(GreyWolfFile directory);
 }

@@ -18,7 +18,7 @@ package com.techsenger.greywolf.shared.internal;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.ui.view.FolderContentListener;
+import com.techsenger.greywolf.storage.ui.view.DirectoryListenerPort;
 import com.techsenger.patternfx.mvvm.ChildView;
 import com.techsenger.patternfx.mvvm.ParentView;
 import com.techsenger.shellfx.core.window.WindowContainerView;
@@ -49,15 +49,15 @@ public final class ContainerUtils {
     }
 
     /**
-     * Tells the components above {@code view} that implement the listener that the content of a folder has changed.
+     * Tells the components above {@code view} that implement the port that the content of a directory has changed.
      *
      * @param view the component to start from
-     * @param folder the folder whose content has changed
+     * @param directory the directory whose content has changed
      */
-    public static void notifyContentChanged(ParentView<?> view, GreyWolfFile folder) {
+    public static void notifyContentChanged(ParentView<?> view, GreyWolfFile directory) {
         for (var parent = getParent(view); parent != null; parent = getParent(parent)) {
-            if (parent.getViewModel() instanceof FolderContentListener listener) {
-                listener.onContentChanged(folder);
+            if (parent.getViewModel() instanceof DirectoryListenerPort port) {
+                port.onDirectoryContentChanged(directory);
             }
         }
     }

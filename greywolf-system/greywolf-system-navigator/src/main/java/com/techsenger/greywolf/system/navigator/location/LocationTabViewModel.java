@@ -21,7 +21,7 @@ import com.techsenger.greywolf.core.GreyWolfSettings;
 import com.techsenger.greywolf.core.registries.FileStorageRegistry;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeParams;
 import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.ui.view.FolderContentListener;
+import com.techsenger.greywolf.storage.ui.view.DirectoryListenerPort;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.tab.AbstractTabViewModel;
@@ -35,7 +35,7 @@ import javafx.beans.property.SimpleObjectProperty;
  * @author Pavel Castornii
  */
 public final class LocationTabViewModel extends AbstractTabViewModel<LocationTabComposer>
-        implements LocationTabPort, FolderContentListener {
+        implements LocationTabPort, DirectoryListenerPort {
 
     private @Nullable LocationTabParams params;
 
@@ -95,8 +95,8 @@ public final class LocationTabViewModel extends AbstractTabViewModel<LocationTab
     }
 
     @Override
-    public void onContentChanged(GreyWolfFile folder) {
-        getComposer().getAreaPort().onContentChanged(folder);
+    public void onDirectoryContentChanged(GreyWolfFile directory) {
+        getComposer().getAreaPort().onContentChanged(directory);
     }
 
     @Override

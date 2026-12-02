@@ -64,7 +64,7 @@ Maven multi-module reactor, root `pom.xml`, Java 25, JPMS (every module has a `m
   `greywolf-core`); plugins fill the groups, and the handlers read the folder the menu was requested for from
   `LocationBarPort#getActionFile` / `DirectoryTreePort#getActionFile`. The items that need no navigator - properties and paste
   into a folder - are filled by shared itself: they run the operations of `greywolf-storage-ui` in the window
-  container above the component and tell the components above it (`FolderContentListener`) that the content of a
+  container above the component and tell the components above it (`DirectoryListenerPort`) that the content of a
   folder has changed.
 - `greywolf-core` — the main application: shell (`GreyWolfShellViewModel`/`GreyWolfShellView`), the
   dual panels tab (`DualPanelsTabView`/`PanelTabDockView` in `core/panels`), slot catalogs shared
