@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.storage.base.transfer;
 
-import com.techsenger.greywolf.storage.base.GreyWolfStorage;
+import com.techsenger.shellfx.storage.base.FileStorage;
 import com.techsenger.shellfx.storage.base.OperationType;
 import com.techsenger.shellfx.storage.base.UriUtils;
 import java.io.IOException;
@@ -65,7 +65,7 @@ public final class Mover extends AbstractTransferer {
     }
 
     @Override
-    protected void transfer(TransferTask task, URI effectiveTarget, GreyWolfStorage targetStorage,
+    protected void transfer(TransferTask task, URI effectiveTarget, FileStorage targetStorage,
             TransferPlan plan, TransferListener listener) throws IOException {
         var source = task.source();
         var sourceStorage = source.getStorage();
@@ -103,7 +103,7 @@ public final class Mover extends AbstractTransferer {
      * Returns {@code false} when the storage can't do it that way (an existing target, another file system), so
      * the caller falls back to copying. A missing or inaccessible entry is not hidden.
      */
-    private boolean moveInPlace(GreyWolfStorage storage, URI sourceUri, URI targetUri) throws IOException {
+    private boolean moveInPlace(FileStorage storage, URI sourceUri, URI targetUri) throws IOException {
         try {
             var storageUri = storage.getUri();
             if (Objects.equals(UriUtils.getParentUri(storageUri, sourceUri),

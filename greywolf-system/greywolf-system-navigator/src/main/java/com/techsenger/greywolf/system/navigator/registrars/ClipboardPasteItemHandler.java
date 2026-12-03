@@ -19,7 +19,7 @@ package com.techsenger.greywolf.system.navigator.registrars;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -31,7 +31,7 @@ import java.util.function.Supplier;
  */
 public class ClipboardPasteItemHandler extends AbstractAreaItemHandler {
 
-    private final Function<NavigatorAreaPort, @Nullable GreyWolfFile> directorySelector;
+    private final Function<NavigatorAreaPort, @Nullable StorageFile> directorySelector;
 
     /**
      * Creates a handler.
@@ -42,7 +42,7 @@ public class ClipboardPasteItemHandler extends AbstractAreaItemHandler {
      *     directory of the area
      */
     public ClipboardPasteItemHandler(GreyWolf greyWolf, Supplier<@Nullable NavigatorAreaPort> areaSupplier,
-            Function<NavigatorAreaPort, @Nullable GreyWolfFile> directorySelector) {
+            Function<NavigatorAreaPort, @Nullable StorageFile> directorySelector) {
         super(greyWolf, areaSupplier);
         this.directorySelector = directorySelector;
     }

@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.storage.base.transfer;
 
-import com.techsenger.greywolf.storage.base.GreyWolfStorage;
+import com.techsenger.shellfx.storage.base.FileStorage;
 import java.util.List;
 
 /**
@@ -32,7 +32,7 @@ import java.util.List;
  * @param skippedEntries entries excluded from {@code tasks} during scanning, already reported as failures.
  * @author Pavel Castornii
  */
-public record TransferPlan(List<TransferTask> tasks, GreyWolfStorage targetStorage, long totalBytes, int totalFiles,
-        int totalFolders, List<FailedOperation> skippedEntries) {
+public record TransferPlan(List<TransferTask> tasks, FileStorage targetStorage, long totalBytes,
+        int totalFiles, int totalFolders, List<FailedOperation> skippedEntries) {
 
 }

@@ -31,16 +31,16 @@ public final class LocationBarSlots {
 
     public static final class SegmentMenu {
 
-        public static final ContextMenuSlot<LocationBarView<?, ?>> MENU =
+        public static final ContextMenuSlot<LocationBarView<?>> MENU =
                 new ContextMenuSlot<>(LocationBarView.class, "Segment");
 
-        public static final GroupSlot<LocationBarView<?, ?>, MenuItem> SEND_GROUP =
+        public static final GroupSlot<LocationBarView<?>, MenuItem> SEND_GROUP =
                 new GroupSlot<>(LocationBarView.class, "Send");
 
-        public static final GroupSlot<LocationBarView<?, ?>, MenuItem> PROPERTIES_GROUP =
+        public static final GroupSlot<LocationBarView<?>, MenuItem> PROPERTIES_GROUP =
                 new GroupSlot<>(LocationBarView.class, "Properties");
 
-        public static final GroupSlot<LocationBarView<?, ?>, MenuItem> CLIPBOARD_GROUP =
+        public static final GroupSlot<LocationBarView<?>, MenuItem> CLIPBOARD_GROUP =
                 new GroupSlot<>(LocationBarView.class, "Clipboard");
 
         private SegmentMenu() {

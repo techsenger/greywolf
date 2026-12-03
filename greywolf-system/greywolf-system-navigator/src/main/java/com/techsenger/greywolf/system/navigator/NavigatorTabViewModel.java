@@ -18,7 +18,7 @@ package com.techsenger.greywolf.system.navigator;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.panels.Placement;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.ui.view.DirectoryListenerPort;
 import com.techsenger.greywolf.system.navigator.location.LocationMode;
 import com.techsenger.greywolf.system.navigator.location.LocationTabParams;
@@ -49,7 +49,7 @@ public final class NavigatorTabViewModel extends AbstractHostTabViewModel<Naviga
         return first.isPanel() == second.isPanel();
     }
 
-    private final GreyWolfFile initialDirectory;
+    private final StorageFile initialDirectory;
 
     private final ReadOnlyObjectWrapper<@Nullable Placement> placement = new ReadOnlyObjectWrapper<>();
 
@@ -74,7 +74,7 @@ public final class NavigatorTabViewModel extends AbstractHostTabViewModel<Naviga
     }
 
     @Override
-    public boolean receive(GreyWolfFile file) {
+    public boolean receive(StorageFile file) {
         if (file.isParentEntry() || !(file.isDirectory() || file.isDirectoryLink())) {
             return false;
         }
@@ -83,7 +83,7 @@ public final class NavigatorTabViewModel extends AbstractHostTabViewModel<Naviga
     }
 
     @Override
-    public void onDirectoryContentChanged(GreyWolfFile directory) {
+    public void onDirectoryContentChanged(StorageFile directory) {
         getComposerAccess().getAreaPort().onContentChanged(directory);
     }
 
@@ -91,7 +91,7 @@ public final class NavigatorTabViewModel extends AbstractHostTabViewModel<Naviga
      * Returns the directory the area should navigate to once composed. Read once, by the composer, while
      * composing this tab's area.
      */
-    GreyWolfFile getInitialDirectory() {
+    StorageFile getInitialDirectory() {
         return initialDirectory;
     }
 

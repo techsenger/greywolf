@@ -17,10 +17,10 @@
 package com.techsenger.greywolf.shared.directory;
 
 import com.techsenger.greywolf.core.GreyWolfSettings;
-import com.techsenger.greywolf.storage.base.GreyWolfStorage;
-import com.techsenger.greywolf.storage.base.GreyWolfStorageProvider;
 import com.techsenger.shellfx.base.registry.ItemRegistry;
 import com.techsenger.shellfx.core.area.AreaParams;
+import com.techsenger.shellfx.storage.base.FileStorage;
+import com.techsenger.shellfx.storage.base.StorageProvider;
 
 /**
  *
@@ -28,9 +28,9 @@ import com.techsenger.shellfx.core.area.AreaParams;
  */
 public class DirectoryTreeParams extends AreaParams {
 
-    private final GreyWolfStorageProvider storageProvider;
+    private final StorageProvider storageProvider;
 
-    private final ItemRegistry<GreyWolfStorage> storageRegistry;
+    private final ItemRegistry<FileStorage> storageRegistry;
 
     private final GreyWolfSettings settings;
 
@@ -41,19 +41,19 @@ public class DirectoryTreeParams extends AreaParams {
      * @param storageRegistry tells when the storages change, so the tree asks the provider again
      * @param settings the settings
      */
-    public DirectoryTreeParams(GreyWolfStorageProvider storageProvider,
-            ItemRegistry<GreyWolfStorage> storageRegistry, GreyWolfSettings settings) {
+    public DirectoryTreeParams(StorageProvider storageProvider, ItemRegistry<FileStorage> storageRegistry,
+            GreyWolfSettings settings) {
         super(null);
         this.storageProvider = storageProvider;
         this.storageRegistry = storageRegistry;
         this.settings = settings;
     }
 
-    public GreyWolfStorageProvider getStorageProvider() {
+    public StorageProvider getStorageProvider() {
         return storageProvider;
     }
 
-    public ItemRegistry<GreyWolfStorage> getStorageRegistry() {
+    public ItemRegistry<FileStorage> getStorageRegistry() {
         return storageRegistry;
     }
 

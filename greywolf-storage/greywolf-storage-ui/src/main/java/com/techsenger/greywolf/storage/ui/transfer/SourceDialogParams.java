@@ -17,8 +17,8 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.base.GreyWolfStorageProvider;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.StorageProvider;
 import com.techsenger.shellfx.core.config.ConfigManager;
 import com.techsenger.shellfx.core.settings.ShellSettings;
 import java.util.List;
@@ -32,11 +32,11 @@ import java.util.Objects;
  */
 public final class SourceDialogParams extends TransferDialogParams {
 
-    private final GreyWolfFile initialTarget;
+    private final StorageFile initialTarget;
 
-    private final GreyWolfStorageProvider storageProvider;
+    private final StorageProvider storageProvider;
 
-    private final @Nullable GreyWolfFile currentFile;
+    private final @Nullable StorageFile currentFile;
 
     /**
      * Creates params.
@@ -48,23 +48,23 @@ public final class SourceDialogParams extends TransferDialogParams {
      *     {@code null} when a single source may not be given a new name while it is transferred.
      */
     public SourceDialogParams(SourceDialogConfig config, ShellSettings settings, ConfigManager configManager,
-            TransferOperationType operationType, List<GreyWolfFile> sourceFiles, GreyWolfFile initialTarget,
-            GreyWolfStorageProvider storageProvider, @Nullable GreyWolfFile currentFile) {
+            TransferOperationType operationType, List<StorageFile> sourceFiles, StorageFile initialTarget,
+            StorageProvider storageProvider, @Nullable StorageFile currentFile) {
         super(config, settings, configManager, operationType, sourceFiles);
         this.initialTarget = initialTarget;
         this.storageProvider = storageProvider;
         this.currentFile = currentFile;
     }
 
-    public GreyWolfFile getInitialTarget() {
+    public StorageFile getInitialTarget() {
         return initialTarget;
     }
 
-    public GreyWolfStorageProvider getStorageProvider() {
+    public StorageProvider getStorageProvider() {
         return storageProvider;
     }
 
-    public @Nullable GreyWolfFile getCurrentFile() {
+    public @Nullable StorageFile getCurrentFile() {
         return currentFile;
     }
 

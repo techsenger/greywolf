@@ -20,7 +20,7 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolfSettings;
 import com.techsenger.greywolf.core.panels.PanelTabDockView;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.ui.delete.DefaultDeleteComposer;
 import com.techsenger.greywolf.storage.ui.delete.DeleteOperation;
 import com.techsenger.greywolf.storage.ui.name.NameDialogParams;
@@ -161,13 +161,13 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         }
 
         @Override
-        public CopyOperation createCopyOperation(TransferDialogParams params, @Nullable GreyWolfFile targetDirectory) {
+        public CopyOperation createCopyOperation(TransferDialogParams params, @Nullable StorageFile targetDirectory) {
             var composer = new DefaultTransferComposer(getTab().getComposer(), getStylesheetRegistry());
             return new CopyOperation(composer, params, targetDirectory);
         }
 
         @Override
-        public MoveOperation createMoveOperation(TransferDialogParams params, @Nullable GreyWolfFile targetDirectory) {
+        public MoveOperation createMoveOperation(TransferDialogParams params, @Nullable StorageFile targetDirectory) {
             var composer = new DefaultTransferComposer(getTab().getComposer(), getStylesheetRegistry());
             return new MoveOperation(composer, params, targetDirectory);
         }
@@ -226,11 +226,11 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         }
     }
 
-    private final class FileListCell extends ColumnListCell<GreyWolfFile> {
+    private final class FileListCell extends ColumnListCell<StorageFile> {
 
         private final FontIconView iconView = new FontIconView();
 
-        private final FileCellUpdater<GreyWolfFile> updater = new FileCellUpdater<>(file ->
+        private final FileCellUpdater updater = new FileCellUpdater(file ->
                 DecorationCellUtils.updateDecoration(this, iconView, decorator.getDecoration(file)));
 
         private FileListCell() {
@@ -242,7 +242,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         }
 
         @Override
-        protected void updateItem(GreyWolfFile item, boolean empty) {
+        protected void updateItem(StorageFile item, boolean empty) {
             super.updateItem(item, empty);
             if (item == null || empty) {
                 updater.unobserve();
@@ -258,11 +258,11 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         }
     }
 
-    private final class FileTileCell extends TileCell<GreyWolfFile> {
+    private final class FileTileCell extends TileCell<StorageFile> {
 
         private final FontIconView iconView = new FontIconView();
 
-        private final FileCellUpdater<GreyWolfFile> updater = new FileCellUpdater<>(file ->
+        private final FileCellUpdater updater = new FileCellUpdater(file ->
                 DecorationCellUtils.updateDecoration(this, iconView, decorator.getDecoration(file)));
 
         private FileTileCell() {
@@ -274,7 +274,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         }
 
         @Override
-        protected void updateItem(GreyWolfFile item, boolean empty) {
+        protected void updateItem(StorageFile item, boolean empty) {
             super.updateItem(item, empty);
             if (item == null || empty) {
                 updater.unobserve();
@@ -290,7 +290,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         }
     }
 
-    private final class FileTableRow extends TableRow<GreyWolfFile> {
+    private final class FileTableRow extends TableRow<StorageFile> {
 
         private FileTableRow() {
             setOnMouseClicked(e -> {
@@ -301,19 +301,19 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         }
     }
 
-    private final FileDecorator<GreyWolfFile> decorator;
+    private final FileDecorator decorator;
 
     private final StackPane node = new StackPane();
 
     private final VBox contentBox = new VBox();
 
-    private final TableView<GreyWolfFile> tableView = new TableView<>();
+    private final TableView<StorageFile> tableView = new TableView<>();
 
-    private final TableColumnManager<GreyWolfFile> columnManager = new TableColumnManager<>(tableView);
+    private final TableColumnManager<StorageFile> columnManager = new TableColumnManager<>(tableView);
 
-    private final ColumnListView<GreyWolfFile> listView = new ColumnListView<>();
+    private final ColumnListView<StorageFile> listView = new ColumnListView<>();
 
-    private final ColumnTileView<GreyWolfFile> tileView = new ColumnTileView<>();
+    private final ColumnTileView<StorageFile> tileView = new ColumnTileView<>();
 
     private final VBox fileBox = new VBox();
 
@@ -351,11 +351,11 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
     }
 
     public NavigatorAreaView(NavigatorAreaViewModel viewModel, NavigatorTabView tab,
-            FileIconResolver<? super GreyWolfFile> iconResolver,
-            FileStyleResolver<? super GreyWolfFile> styleResolver) {
+            FileIconResolver iconResolver,
+            FileStyleResolver styleResolver) {
         super(viewModel);
         getComposer().setTab(tab);
-        this.decorator = new FileDecorator<>(iconResolver, styleResolver, viewModel::getDecorationType,
+        this.decorator = new FileDecorator(iconResolver, styleResolver, viewModel::getDecorationType,
                 () -> viewModel.getSettings().getAppearance().getTheme());
     }
 
@@ -404,8 +404,8 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
             // bottom layer: column comparators (user-defined column rules)
             // middle layer: TableView aggregate comparator (built from sortOrder)
             // top layer: sorting execution hook (applies comparator to items)
-            Comparator<GreyWolfFile> base = tv.getComparator();
-            Comparator<GreyWolfFile> decorated = Comparators.directoryFirst(base);
+            Comparator<StorageFile> base = tv.getComparator();
+            Comparator<StorageFile> decorated = Comparators.directoryFirst(base);
             FXCollections.sort(tv.getItems(), decorated);
             return true;
         });
@@ -520,7 +520,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         super.bind();
         var viewModel = getViewModel();
         viewModel.fileComparatorWrapper().bind(Bindings.createObjectBinding(
-                () -> Comparators.<GreyWolfFile>directoryFirst(tableView.getComparator()),
+                () -> Comparators.directoryFirst(tableView.getComparator()),
                 tableView.comparatorProperty()));
         fileInfoLabel.textProperty().bind(viewModel.fileInfoProperty());
         fileInfoLabel.getTooltip().textProperty().bind(viewModel.fileInfoProperty());
@@ -534,7 +534,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
     protected void addListeners() {
         super.addListeners();
         var viewModel = getViewModel();
-        viewModel.getFiles().addListener((ListChangeListener<GreyWolfFile>) change -> {
+        viewModel.getFiles().addListener((ListChangeListener<StorageFile>) change -> {
             while (change.next()) {
                 decorator.reset(change.getRemoved());
             }
@@ -587,19 +587,19 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         tileView.addEventFilter(ScrollEvent.SCROLL, createShiftScrollHandler(tileView));
     }
 
-    TableView<GreyWolfFile> getTableView() {
+    TableView<StorageFile> getTableView() {
         return tableView;
     }
 
-    TableColumnManager<GreyWolfFile> getColumnManager() {
+    TableColumnManager<StorageFile> getColumnManager() {
         return columnManager;
     }
 
-    ColumnListView<GreyWolfFile> getListView() {
+    ColumnListView<StorageFile> getListView() {
         return listView;
     }
 
-    ColumnTileView<GreyWolfFile> getTileView() {
+    ColumnTileView<StorageFile> getTileView() {
         return tileView;
     }
 
@@ -669,7 +669,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
     private EventHandler<ContextMenuEvent> createContextMenuHandler() {
         return e -> {
             var viewModel = getViewModel();
-            GreyWolfFile file;
+            StorageFile file;
             if (e.isKeyboardTrigger()) {
                 file = viewModel.getFile();
             } else {
@@ -686,7 +686,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
      * Selects {@code file} in {@code control} the way a click does, leaving the scroll position alone: the entry is
      * already visible, since it was clicked.
      */
-    private void selectEntry(Object control, GreyWolfFile file) {
+    private void selectEntry(Object control, StorageFile file) {
         if (control == tableView) {
             tableView.getSelectionModel().select(file);
         } else if (control == listView) {
@@ -700,11 +700,11 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
      * Returns the entry shown by the cell that {@code target} belongs to, or {@code null} if it is not in a cell
      * or the cell is empty.
      */
-    private @Nullable GreyWolfFile findEntry(Object target) {
+    private @Nullable StorageFile findEntry(Object target) {
         var node = target instanceof Node n ? n : null;
         while (node != null) {
             if (node instanceof IndexedCell<?> cell && !(cell instanceof TableCell<?, ?>)) {
-                return !cell.isEmpty() && cell.getItem() instanceof GreyWolfFile file ? file : null;
+                return !cell.isEmpty() && cell.getItem() instanceof StorageFile file ? file : null;
             }
             node = node.getParent();
         }
@@ -930,7 +930,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         ColumnViewUtils.scrollTo(this.tileView, itemIndex, ScrollPosition.CENTER);
     }
 
-    private TableRow<GreyWolfFile> createFileRow() {
+    private TableRow<StorageFile> createFileRow() {
         var row = new FileTableRow();
         row.addEventFilter(MouseEvent.MOUSE_PRESSED, createCellMarkHandler(row));
         return row;
@@ -941,7 +941,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         VBox.setVgrow(node, Priority.ALWAYS);
     }
 
-    private void applyFiles(List<GreyWolfFile> files) {
+    private void applyFiles(List<StorageFile> files) {
         this.tableView.getItems().setAll(files);
         this.tableView.scrollTo(0);
         if (getViewModel().getViewModeType() == ViewModeType.LIST) {
@@ -951,7 +951,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         }
     }
 
-    private void applyFile(@Nullable GreyWolfFile file) {
+    private void applyFile(@Nullable StorageFile file) {
         if (file == null) {
             this.tableView.getSelectionModel().clearSelection();
             this.listView.getSelectionModel().clearSelection();
@@ -1036,7 +1036,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
                 }
             }
             sortedInfos.sort(Comparator.comparingInt(TableColumnInfoAdapter::getSortIndex));
-            var sortOrder = new ArrayList<TableColumn<GreyWolfFile, ?>>();
+            var sortOrder = new ArrayList<TableColumn<StorageFile, ?>>();
             for (var info : sortedInfos) {
                 sortOrder.add(columnsByName.get(info.getName()));
             }
@@ -1044,7 +1044,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
                 tableView.getSortOrder().setAll(sortOrder);
             }
             FXCollections.sort(tableView.getColumns(),
-                    Comparator.comparingInt((TableColumn<GreyWolfFile, ?> column) -> indexesByColumn.get(column)));
+                    Comparator.comparingInt((TableColumn<StorageFile, ?> column) -> indexesByColumn.get(column)));
             if (structureChanged) {
                 updateColumnResizePolicy();
             }
@@ -1063,7 +1063,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
      * current view mode that exist in its virtual flow are walked. The other files are decorated by the cells when
      * they come into view.
      */
-    private void updateDecorations(List<GreyWolfFile> files, boolean styleOnly) {
+    private void updateDecorations(List<StorageFile> files, boolean styleOnly) {
         if (styleOnly) {
             decorator.resetStyle(files);
         } else {
@@ -1086,7 +1086,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
      * Makes the style of the file outdated and resolves it again at once; the cell that shows the file is subscribed
      * to its decoration, so the flow is not walked.
      */
-    private void updateDecoration(GreyWolfFile file) {
+    private void updateDecoration(StorageFile file) {
         decorator.resetStyle(List.of(file));
         decorator.decorate(file);
     }

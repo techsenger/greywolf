@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.storage.ui.properties;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
@@ -30,7 +30,7 @@ import java.util.function.Consumer;
  */
 public final class FilePropertiesDialogViewModel<C extends WindowComposer> extends AbstractDialogViewModel<C> {
 
-    private final GreyWolfFile file;
+    private final StorageFile file;
 
     public FilePropertiesDialogViewModel(FilePropertiesDialogParams params) {
         super(params);
@@ -47,7 +47,7 @@ public final class FilePropertiesDialogViewModel<C extends WindowComposer> exten
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
-    public GreyWolfFile getFile() {
+    public StorageFile getFile() {
         return file;
     }
 

@@ -18,9 +18,9 @@ package com.techsenger.greywolf.system.navigator.location;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolfSettings;
-import com.techsenger.greywolf.core.registries.FileStorageRegistry;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeParams;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.ui.view.DirectoryListenerPort;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
@@ -45,7 +45,7 @@ public final class LocationTabViewModel extends AbstractTabViewModel<LocationTab
 
     private final ObjectProperty<LocationMode> mode = new SimpleObjectProperty<>();
 
-    private final ObjectProperty<@Nullable GreyWolfFile> directory = new SimpleObjectProperty<>();
+    private final ObjectProperty<@Nullable StorageFile> directory = new SimpleObjectProperty<>();
 
     public LocationTabViewModel(LocationTabParams params) {
         super(params);
@@ -80,22 +80,22 @@ public final class LocationTabViewModel extends AbstractTabViewModel<LocationTab
     }
 
     @Override
-    public @Nullable GreyWolfFile getDirectory() {
+    public @Nullable StorageFile getDirectory() {
         return directory.get();
     }
 
     @Override
-    public void setDirectory(GreyWolfFile directory) {
+    public void setDirectory(StorageFile directory) {
         this.directory.set(directory);
     }
 
     @Override
-    public ObjectProperty<@Nullable GreyWolfFile> directoryProperty() {
+    public ObjectProperty<@Nullable StorageFile> directoryProperty() {
         return directory;
     }
 
     @Override
-    public void onDirectoryContentChanged(GreyWolfFile directory) {
+    public void onDirectoryContentChanged(StorageFile directory) {
         getComposer().getAreaPort().onContentChanged(directory);
     }
 

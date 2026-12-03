@@ -17,10 +17,10 @@
 package com.techsenger.greywolf.shared.location;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.shellfx.core.popup.AbstractPopupView;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.material.icon.FontIconView;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.storage.ui.style.DefaultStorageIconResolver;
 import com.techsenger.shellfx.storage.ui.style.DefaultStorageStyleResolver;
 import com.techsenger.shellfx.storage.ui.style.StorageDecorator;
@@ -37,13 +37,11 @@ import javafx.stage.Window;
  * The popup that lists folders and lets the user pick one.
  *
  * @param <VM> the view model type
- * @param <T> the type of files
  * @author Pavel Castornii
  */
-public class FolderPopupView<VM extends FolderPopupViewModel<?, T>, T extends GreyWolfFile>
-        extends AbstractPopupView<VM> {
+public class FolderPopupView<VM extends FolderPopupViewModel<?>> extends AbstractPopupView<VM> {
 
-    private final ListView<T> listView = new ListView<>();
+    private final ListView<StorageFile> listView = new ListView<>();
 
     private final StorageDecorator storageDecorator;
 
@@ -65,7 +63,7 @@ public class FolderPopupView<VM extends FolderPopupViewModel<?, T>, T extends Gr
         listView.getStylesheets().add(css);
         listView.setCellFactory(lv -> new ListCell<>() {
             @Override
-            protected void updateItem(T item, boolean empty) {
+            protected void updateItem(StorageFile item, boolean empty) {
                 super.updateItem(item, empty);
                 if (empty || item == null) {
                     setText(null);
@@ -108,11 +106,11 @@ public class FolderPopupView<VM extends FolderPopupViewModel<?, T>, T extends Gr
         });
     }
 
-    private FontIconView createStorageIconView(T root) {
+    private FontIconView createStorageIconView(StorageFile root) {
         return new FontIconView(storageDecorator.decorate(root.getStorage()).icon());
     }
 
-    private void updateFile(@Nullable T file) {
+    private void updateFile(@Nullable StorageFile file) {
         if (file == null) {
             listView.getSelectionModel().clearSelection();
         } else {

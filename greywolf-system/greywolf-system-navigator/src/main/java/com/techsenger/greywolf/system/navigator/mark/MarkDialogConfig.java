@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.system.navigator.mark;
 
-import com.techsenger.greywolf.storage.base.FileType;
+import com.techsenger.shellfx.storage.base.FileType;
 import com.techsenger.shellfx.core.dialog.DialogConfig;
 import com.techsenger.shellfx.storage.base.FileEntryType;
 import java.io.Serial;

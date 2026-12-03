@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.storage.base.delete;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 
 /**
  * A single entry that could not be deleted.
@@ -26,6 +26,6 @@ import com.techsenger.greywolf.storage.base.GreyWolfFile;
  * @param message an already human-readable description of {@code cause}, suitable for display as-is.
  * @author Pavel Castornii
  */
-public record FailedDeletion(GreyWolfFile file, Exception cause, String message) {
+public record FailedDeletion(StorageFile file, Exception cause, String message) {
 
 }

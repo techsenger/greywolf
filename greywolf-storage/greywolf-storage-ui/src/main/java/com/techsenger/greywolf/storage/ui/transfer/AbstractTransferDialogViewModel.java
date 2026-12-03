@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.annotations.Unmodifiable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
@@ -49,7 +49,7 @@ public abstract class AbstractTransferDialogViewModel<C extends TransferDialogCo
 
     private final TransferOperationType operationType;
 
-    private final List<GreyWolfFile> sourceFiles;
+    private final List<StorageFile> sourceFiles;
 
     private final StringProperty mask = new SimpleStringProperty();
 
@@ -93,7 +93,7 @@ public abstract class AbstractTransferDialogViewModel<C extends TransferDialogCo
     }
 
     @Override
-    public @Unmodifiable List<GreyWolfFile> getSourceFiles() {
+    public @Unmodifiable List<StorageFile> getSourceFiles() {
         return sourceFiles;
     }
 

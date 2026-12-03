@@ -97,15 +97,19 @@
         </dependency>
         <dependency>
             <groupId>com.techsenger.shellfx.storage</groupId>
+            <artifactId>shellfx-storage-recent</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.techsenger.shellfx.storage</groupId>
             <artifactId>shellfx-storage-ui</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.techsenger.shellfx.storage</groupId>
+            <artifactId>shellfx-storage-icons</artifactId>
         </dependency>
         <dependency>
             <groupId>com.techsenger.shellfx</groupId>
             <artifactId>shellfx-dialogs</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.techsenger.drivekit</groupId>
-            <artifactId>drivekit-core</artifactId>
         </dependency>
         <dependency>
             <groupId>com.techsenger.fontjars</groupId>

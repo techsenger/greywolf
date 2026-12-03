@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.mark;
 
 import com.techsenger.annotations.Unmodifiable;
-import com.techsenger.greywolf.storage.base.FileType;
+import com.techsenger.shellfx.storage.base.FileType;
 import com.techsenger.shellfx.core.dialog.DialogPort;
 import com.techsenger.shellfx.storage.base.FileEntryType;
 import java.util.List;

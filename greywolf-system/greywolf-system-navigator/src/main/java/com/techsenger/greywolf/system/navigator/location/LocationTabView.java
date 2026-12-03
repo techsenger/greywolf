@@ -23,7 +23,7 @@ import com.techsenger.greywolf.shared.directory.DirectoryTreeParams;
 import com.techsenger.greywolf.shared.directory.DirectoryTreePort;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeView;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeViewModel;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.core.ShellView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
 import com.techsenger.shellfx.core.tab.AbstractTabView;
@@ -129,7 +129,7 @@ public final class LocationTabView extends AbstractTabView<LocationTabViewModel>
          * Passes the directory chosen in a child area to the tab. Done here, not in the view model, because the
          * children are created and discarded dynamically as the mode changes, and the view model has no hook for it.
          */
-        private void forwardDirectory(ObservableValue<@Nullable GreyWolfFile> childDirectory) {
+        private void forwardDirectory(ObservableValue<@Nullable StorageFile> childDirectory) {
             childDirectory.addListener((ov, oldV, newV) -> {
                 if (newV != null) {
                     getViewModel().setDirectory(newV);

@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.system.navigator;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.core.tab.HostTabParams;
 import java.util.Objects;
 
@@ -27,14 +27,14 @@ import java.util.Objects;
  */
 public class NavigatorTabParams extends HostTabParams {
 
-    private final GreyWolfFile initialDirectory;
+    private final StorageFile initialDirectory;
 
-    public NavigatorTabParams(NavigatorTabConfig config, GreyWolfFile initialDirectory) {
+    public NavigatorTabParams(NavigatorTabConfig config, StorageFile initialDirectory) {
         super(config);
         this.initialDirectory = initialDirectory;
     }
 
-    public GreyWolfFile getInitialDirectory() {
+    public StorageFile getInitialDirectory() {
         return initialDirectory;
     }
 

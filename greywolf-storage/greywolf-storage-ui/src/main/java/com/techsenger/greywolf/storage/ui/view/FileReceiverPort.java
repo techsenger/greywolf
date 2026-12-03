@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.storage.ui.view;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 
 /**
  * A component, usually a tab, that can take a file sent to it, such as a folder to open or to switch to: a file
@@ -33,5 +33,5 @@ public interface FileReceiverPort {
      * @return {@code true} if the file was accepted; {@code false} if the receiver cannot use it, in which case
      *     nothing has changed
      */
-    boolean receive(GreyWolfFile file);
+    boolean receive(StorageFile file);
 }

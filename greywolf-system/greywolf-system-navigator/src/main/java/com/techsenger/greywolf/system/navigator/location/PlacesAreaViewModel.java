@@ -20,13 +20,13 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.core.GreyWolfSettings;
-import com.techsenger.greywolf.core.registries.FileStorageRegistry;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.greywolf.system.navigator.style.NavigatorIcons;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.base.GreyWolfStorage;
-import com.techsenger.greywolf.storage.base.PersonalDirectories;
-import com.techsenger.greywolf.storage.base.PersonalDirectory;
-import com.techsenger.greywolf.storage.base.PersonalDirectoryType;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.FileStorage;
+import com.techsenger.shellfx.storage.base.PersonalDirectories;
+import com.techsenger.shellfx.storage.base.PersonalDirectory;
+import com.techsenger.shellfx.storage.base.PersonalDirectoryType;
 import com.techsenger.patternfx.mvvm.ChildComposer;
 import com.techsenger.shellfx.base.icon.FontIcon;
 import com.techsenger.shellfx.base.registry.ItemRegistryListener;
@@ -66,7 +66,7 @@ public final class PlacesAreaViewModel extends AbstractAreaViewModel<ChildCompos
     @LazyInit
     private FileStorageRegistry storageRegistry;
 
-    private final ObjectProperty<@Nullable GreyWolfFile> directory = new SimpleObjectProperty<>();
+    private final ObjectProperty<@Nullable StorageFile> directory = new SimpleObjectProperty<>();
 
     private final ObservableList<Place> modifiablePersonalPlaces = FXCollections.observableArrayList();
 
@@ -82,7 +82,7 @@ public final class PlacesAreaViewModel extends AbstractAreaViewModel<ChildCompos
      * Indexes the rows of {@link #personalPlaces} and {@link #storagePlaces} by directory, which also tells the group
      * and the position of the row. Indexed again whenever either list is replaced, which is rare.
      */
-    private final Map<GreyWolfFile, Place> placesByDirectory = new HashMap<>();
+    private final Map<StorageFile, Place> placesByDirectory = new HashMap<>();
 
     /**
      * The entry in {@link #personalPlaces}/{@link #storagePlaces} that {@link #directory} currently matches, or
@@ -94,7 +94,7 @@ public final class PlacesAreaViewModel extends AbstractAreaViewModel<ChildCompos
     /**
      * Brings the Storages rows up to date whenever the registry reports that its storages have changed.
      */
-    private final ItemRegistryListener<GreyWolfStorage> storageListener =
+    private final ItemRegistryListener<FileStorage> storageListener =
             (added, removed) -> UiExecutor.execute(this::refreshStoragePlaces);
 
     private final ReadOnlyObjectWrapper<Theme> theme = new ReadOnlyObjectWrapper<>();
@@ -108,17 +108,17 @@ public final class PlacesAreaViewModel extends AbstractAreaViewModel<ChildCompos
     }
 
     @Override
-    public @Nullable GreyWolfFile getDirectory() {
+    public @Nullable StorageFile getDirectory() {
         return directory.get();
     }
 
     @Override
-    public void setDirectory(GreyWolfFile directory) {
+    public void setDirectory(StorageFile directory) {
         this.directory.set(directory);
     }
 
     @Override
-    public ObjectProperty<@Nullable GreyWolfFile> directoryProperty() {
+    public ObjectProperty<@Nullable StorageFile> directoryProperty() {
         return directory;
     }
 

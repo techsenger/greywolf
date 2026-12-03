@@ -22,7 +22,7 @@ import com.techsenger.greywolf.core.clipboard.ClipboardFiles;
 import com.techsenger.greywolf.core.clipboard.ClipboardOperation;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
 import com.techsenger.greywolf.shared.internal.ContainerUtils;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.ui.transfer.CopyOperation;
 import com.techsenger.greywolf.storage.ui.transfer.DefaultTransferComposer;
 import com.techsenger.greywolf.storage.ui.transfer.MoveOperation;
@@ -44,9 +44,9 @@ public class PasteIntoFolderItemHandler extends AbstractGreyWolfHandler<ActionEv
 
     private final ParentView<?> view;
 
-    private final Supplier<@Nullable GreyWolfFile> folderSupplier;
+    private final Supplier<@Nullable StorageFile> folderSupplier;
 
-    private final Consumer<GreyWolfFile> onContentChanged;
+    private final Consumer<StorageFile> onContentChanged;
 
     /**
      * Creates a handler.
@@ -57,7 +57,7 @@ public class PasteIntoFolderItemHandler extends AbstractGreyWolfHandler<ActionEv
      * @param onContentChanged called with the folder when the paste has changed its content
      */
     public PasteIntoFolderItemHandler(GreyWolf greyWolf, ParentView<?> view,
-            Supplier<@Nullable GreyWolfFile> folderSupplier, Consumer<GreyWolfFile> onContentChanged) {
+            Supplier<@Nullable StorageFile> folderSupplier, Consumer<StorageFile> onContentChanged) {
         super(greyWolf);
         this.view = view;
         this.folderSupplier = folderSupplier;

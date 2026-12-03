@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.storage.ui.transfer;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 
 /**
  * Provides full access to the client API of the dialog of a transfer started from the target side.
@@ -28,5 +28,5 @@ public interface TargetDialogPort extends TransferDialogPort {
     /**
      * The directory the source files are in; all of them are in one directory.
      */
-    GreyWolfFile getSourceDirectory();
+    StorageFile getSourceDirectory();
 }

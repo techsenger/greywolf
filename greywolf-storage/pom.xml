@@ -20,8 +20,6 @@
 
     <modules>
         <module>greywolf-storage-base</module>
-        <module>greywolf-storage-system</module>
-        <module>greywolf-storage-recent</module>
         <module>greywolf-storage-ui</module>
     </modules>
 </project>

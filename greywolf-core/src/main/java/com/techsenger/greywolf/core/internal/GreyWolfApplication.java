@@ -37,6 +37,7 @@ import com.techsenger.shellfx.core.window.AbstractWindowView;
 import com.techsenger.shellfx.icons.Fonts;
 import com.techsenger.shellfx.icons.IconStylesheetFactory;
 import com.techsenger.shellfx.material.icon.FontIconView;
+import com.techsenger.shellfx.storage.icons.StorageIconStylesheetFactory;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
@@ -107,6 +108,7 @@ public class GreyWolfApplication extends Application {
         stylesheetRegistry.register(AbstractWindowView.createDefaultStylesheets());
         stylesheetRegistry.register(IconStylesheetFactory.forDefaultFont(defaultIconFont));
         stylesheetRegistry.register(IconStylesheetFactory.forAllModules());
+        stylesheetRegistry.register(StorageIconStylesheetFactory.forAllModules());
 
         // greyWolf is the context of the shellfx
         greyWolf.setHostServices(getHostServices());

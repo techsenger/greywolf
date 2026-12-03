@@ -20,7 +20,7 @@ import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.utils.ComponentUtils;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -32,7 +32,7 @@ import java.util.function.Supplier;
  */
 public class SendItemHandler extends AbstractAreaItemHandler {
 
-    private final Function<NavigatorAreaPort, @Nullable GreyWolfFile> fileSelector;
+    private final Function<NavigatorAreaPort, @Nullable StorageFile> fileSelector;
 
     /**
      * Creates a handler.
@@ -43,7 +43,7 @@ public class SendItemHandler extends AbstractAreaItemHandler {
      *     folder of the area
      */
     public SendItemHandler(GreyWolf greyWolf, Supplier<@Nullable NavigatorAreaPort> areaSupplier,
-            Function<NavigatorAreaPort, @Nullable GreyWolfFile> fileSelector) {
+            Function<NavigatorAreaPort, @Nullable StorageFile> fileSelector) {
         super(greyWolf, areaSupplier);
         this.fileSelector = fileSelector;
     }

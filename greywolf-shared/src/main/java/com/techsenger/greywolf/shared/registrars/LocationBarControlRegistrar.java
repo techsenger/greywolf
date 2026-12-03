@@ -52,7 +52,7 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
                 new MenuItem("P_roperties")) {
 
             @Override
-            public void initialize(LocationBarView<?, ?> view) {
+            public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
                 var port = view.getViewModel();
                 getControl().setOnAction(new FilePropertiesItemHandler(getGreyWolf(), view, port::getActionFile));
@@ -63,7 +63,7 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
                 new MenuItem("Paste into _Folder", new FontIconView(StorageUiIcons.PASTE))) {
 
             @Override
-            public void initialize(LocationBarView<?, ?> view) {
+            public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
                 var port = view.getViewModel();
                 getControl().disableProperty().bind(ClipboardFiles.presentIn(getGreyWolf().getClipboard()).not());
@@ -72,7 +72,7 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
             }
 
             @Override
-            public void deinitialize(LocationBarView<?, ?> view) {
+            public void deinitialize(LocationBarView<?> view) {
                 super.deinitialize(view);
                 getControl().disableProperty().unbind();
             }

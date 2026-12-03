@@ -18,8 +18,8 @@ package com.techsenger.greywolf.core;
 
 import com.techsenger.greywolf.core.clipboard.GreyWolfClipboard;
 import com.techsenger.greywolf.core.plugin.PluginManager;
-import com.techsenger.greywolf.core.registries.FileStorageRegistry;
 import com.techsenger.shellfx.core.ShellContextAccess;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.toolkit.core.version.Version;
 import com.techsenger.weaverbird.core.api.Framework;
 

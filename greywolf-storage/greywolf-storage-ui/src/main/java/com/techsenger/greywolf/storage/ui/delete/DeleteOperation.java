@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.storage.ui.delete;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.base.delete.DeleteListener;
 import com.techsenger.greywolf.storage.base.delete.DeletePlan;
 import com.techsenger.greywolf.storage.base.delete.DeleteProgress;
@@ -209,7 +209,7 @@ public final class DeleteOperation {
 
     private final Deleter deleter = new Deleter();
 
-    private @Nullable List<? extends GreyWolfFile> sources;
+    private @Nullable List<? extends StorageFile> sources;
 
     private @Nullable Runnable onFinished;
 
@@ -222,7 +222,7 @@ public final class DeleteOperation {
         this.dialogs = new OperationDialogs(composer, configManager, settings);
     }
 
-    public void setSources(List<? extends GreyWolfFile> sources) {
+    public void setSources(List<? extends StorageFile> sources) {
         this.sources = sources;
     }
 
@@ -252,8 +252,8 @@ public final class DeleteOperation {
         phase = Phase.FINISHED;
     }
 
-    private String createConfirmationMessage(List<? extends GreyWolfFile> files) {
-        var hasFolder = files.stream().anyMatch(GreyWolfFile::isDirectory);
+    private String createConfirmationMessage(List<? extends StorageFile> files) {
+        var hasFolder = files.stream().anyMatch(StorageFile::isDirectory);
         if (files.size() == 1) {
             var name = files.get(0).getName();
             return hasFolder ? "Delete '" + name + "' and everything inside it?" : "Delete '" + name + "'?";

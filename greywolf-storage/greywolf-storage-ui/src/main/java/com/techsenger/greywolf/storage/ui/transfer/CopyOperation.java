@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.base.transfer.Copier;
 
 /**
@@ -60,7 +60,7 @@ import com.techsenger.greywolf.storage.base.transfer.Copier;
 public final class CopyOperation extends AbstractTransferOperation {
 
     public CopyOperation(TransferComposer composer, TransferDialogParams dialogParams,
-            @Nullable GreyWolfFile initialTarget) {
+            @Nullable StorageFile initialTarget) {
         super(composer, dialogParams, initialTarget, TransferOperationType.COPY,
                 new Copier());
     }

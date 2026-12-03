@@ -20,7 +20,7 @@ import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.core.panels.Placement;
 import com.techsenger.greywolf.system.navigator.mark.MarkOperationType;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.core.area.AreaPort;
 import com.techsenger.shellfx.material.RequestSetter;
 import com.techsenger.shellfx.material.table.TableColumnInfoAdapter;
@@ -60,7 +60,7 @@ public interface NavigatorAreaPort extends AreaPort {
     /**
      * Returns the directory currently listed by this area.
      */
-    GreyWolfFile getDirectory();
+    StorageFile getDirectory();
 
     /**
      * Navigates this area to {@code dir}, replacing whatever directory it currently lists; the location bar and
@@ -69,9 +69,9 @@ public interface NavigatorAreaPort extends AreaPort {
      * @param dir the directory to navigate to.
      */
     @RequestSetter
-    void setDirectory(GreyWolfFile dir);
+    void setDirectory(StorageFile dir);
 
-    ReadOnlyObjectProperty<GreyWolfFile> directoryProperty();
+    ReadOnlyObjectProperty<StorageFile> directoryProperty();
 
     /**
      * Returns the URIs of the directories this area has visited, oldest first, as a read-only view; the entry at
@@ -127,12 +127,12 @@ public interface NavigatorAreaPort extends AreaPort {
      * Returns the entries currently shown, including the synthetic parent (&quot;..&quot;) entry when one
      * applies. Reflects the last listing pushed by {@link #getDirectory}.
      */
-    @Unmodifiable ObservableList<GreyWolfFile> getFiles();
+    @Unmodifiable ObservableList<StorageFile> getFiles();
 
     /**
      * Returns the entry the user currently has focused/selected, or {@code null} if nothing is selected.
      */
-    @Nullable GreyWolfFile getFile();
+    @Nullable StorageFile getFile();
 
     /**
      * Selects {@code file}, or clears the selection when {@code file} is {@code null}.
@@ -140,9 +140,9 @@ public interface NavigatorAreaPort extends AreaPort {
      * @param file the entry to select, or {@code null} to clear the selection.
      */
     @RequestSetter
-    void setFile(@Nullable GreyWolfFile file);
+    void setFile(@Nullable StorageFile file);
 
-    ReadOnlyObjectProperty<@Nullable GreyWolfFile> fileProperty();
+    ReadOnlyObjectProperty<@Nullable StorageFile> fileProperty();
 
     /**
      * Returns what the context menu is open for: the selected file or an empty place of the area, or
@@ -228,16 +228,16 @@ public interface NavigatorAreaPort extends AreaPort {
     /**
      * Returns the comparator currently applied to {@link #getFiles()}.
      */
-    Comparator<GreyWolfFile> getFileComparator();
+    Comparator<StorageFile> getFileComparator();
 
-    ReadOnlyObjectProperty<Comparator<GreyWolfFile>> fileComparatorProperty();
+    ReadOnlyObjectProperty<Comparator<StorageFile>> fileComparatorProperty();
 
     /**
      * Returns the marked entries in {@link #getFiles()}, in their current display order, or a single-element
      * list containing {@link #getFile()} if nothing is marked &mdash; excluding the synthetic parent
      * (&quot;..&quot;) entry either way. Empty if there is nothing to copy.
      */
-    List<GreyWolfFile> getMarkedFilesInOrder();
+    List<StorageFile> getMarkedFilesInOrder();
 
     /**
      * Reloads this area's directory listing from storage and, if present in the new listing, selects
@@ -247,7 +247,7 @@ public interface NavigatorAreaPort extends AreaPort {
      * @param fileToSelect the entry to re-select if still present after the reload, or {@code null} to select the
      *     usual fallback.
      */
-    void refresh(@Nullable GreyWolfFile fileToSelect);
+    void refresh(@Nullable StorageFile fileToSelect);
 
     /**
      * Reloads this area's directory listing after {@code removed} has been taken out of it (deleted or moved
@@ -256,7 +256,7 @@ public interface NavigatorAreaPort extends AreaPort {
      *
      * @param removed the entries that are gone from the directory; may contain entries not shown in this area.
      */
-    void refreshAfterRemoval(List<? extends GreyWolfFile> removed);
+    void refreshAfterRemoval(List<? extends StorageFile> removed);
 
     /**
      * Reloads this area's directory listing if it shows {@code folder}, whose content was changed from outside this
@@ -264,7 +264,7 @@ public interface NavigatorAreaPort extends AreaPort {
      *
      * @param folder the folder whose content has changed
      */
-    void onContentChanged(GreyWolfFile folder);
+    void onContentChanged(StorageFile folder);
 
     /**
      * Moves this area one step back in its navigation history; does nothing if already at the oldest entry.
@@ -348,7 +348,7 @@ public interface NavigatorAreaPort extends AreaPort {
      *
      * @param file the file to show the info of
      */
-    void onFileProperties(GreyWolfFile file);
+    void onFileProperties(StorageFile file);
 
     /**
      * Opens the create-file dialog for this area's current directory.
@@ -385,7 +385,7 @@ public interface NavigatorAreaPort extends AreaPort {
      *
      * @param folder the folder to transfer into
      */
-    void onPasteIntoFolder(GreyWolfFile folder);
+    void onPasteIntoFolder(StorageFile folder);
 
     /**
      * Copies the marked entries in this area (or the selected entry, if none are marked) onto the other
@@ -422,14 +422,14 @@ public interface NavigatorAreaPort extends AreaPort {
      *
      * @param folder the folder to open.
      */
-    void onOpenIn(GreyWolfFile folder);
+    void onOpenIn(StorageFile folder);
 
     /**
      * Opens {@code folder} in a new navigator tab next to the tab of this area.
      *
      * @param folder the folder to open; a link to a folder is opened at the folder it points to.
      */
-    void onOpenInNewTab(GreyWolfFile folder);
+    void onOpenInNewTab(StorageFile folder);
 
     /**
      * Opens {@code file} with the platform's default application, e.g. after a double-click or Enter on a
@@ -437,7 +437,7 @@ public interface NavigatorAreaPort extends AreaPort {
      *
      * @param file the file to open.
      */
-    void onOpenFile(GreyWolfFile file);
+    void onOpenFile(StorageFile file);
 
     /**
      * Runs {@code file} as a program detached from GreyWolf, in the directory of the file. A failure to start it
@@ -445,5 +445,5 @@ public interface NavigatorAreaPort extends AreaPort {
      *
      * @param file the executable file to run.
      */
-    void onRunFile(GreyWolfFile file);
+    void onRunFile(StorageFile file);
 }

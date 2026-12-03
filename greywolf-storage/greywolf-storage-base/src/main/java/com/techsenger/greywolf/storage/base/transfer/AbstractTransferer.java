@@ -17,9 +17,9 @@
 package com.techsenger.greywolf.storage.base.transfer;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfStorage;
 import com.techsenger.greywolf.storage.base.operation.ErrorResolution;
 import com.techsenger.greywolf.storage.base.operation.RunControl;
+import com.techsenger.shellfx.storage.base.FileStorage;
 import com.techsenger.shellfx.storage.base.OperationType;
 import com.techsenger.shellfx.storage.base.UriUtils;
 import java.io.IOException;
@@ -34,7 +34,7 @@ import java.util.concurrent.CancellationException;
 
 /**
  * Executes a {@link TransferPlan} sequentially on a single virtual thread, reporting progress and asking for
- * conflict/error decisions through a {@link TransferListener}. Runs entirely against the {@link GreyWolfStorage}
+ * conflict/error decisions through a {@link TransferListener}. Runs entirely against the {@link FileStorage}
  * abstraction, so source and target may belong to different storages. What happens to a single task - copying it,
  * moving it - is left to the subclass.
  *
@@ -123,7 +123,7 @@ public abstract class AbstractTransferer {
      * @param listener receives progress.
      * @throws IOException if the task can't be transferred.
      */
-    protected abstract void transfer(TransferTask task, URI effectiveTarget, GreyWolfStorage targetStorage,
+    protected abstract void transfer(TransferTask task, URI effectiveTarget, FileStorage targetStorage,
             TransferPlan plan, TransferListener listener) throws IOException;
 
     /**
@@ -161,7 +161,8 @@ public abstract class AbstractTransferer {
      * @param targetUri the URI of the directory.
      * @throws IOException if the directory can't be created.
      */
-    protected final void createDirectoryIfNeeded(GreyWolfStorage targetStorage, URI targetUri) throws IOException {
+    protected final void createDirectoryIfNeeded(FileStorage targetStorage, URI targetUri)
+            throws IOException {
         try {
             targetStorage.createDirectory(targetUri, OperationType.SECONDARY);
         } catch (FileAlreadyExistsException ex) {
@@ -179,7 +180,7 @@ public abstract class AbstractTransferer {
      * @param listener receives progress.
      * @throws IOException if reading or writing fails.
      */
-    protected final void copyFile(TransferTask task, URI effectiveTarget, GreyWolfStorage targetStorage,
+    protected final void copyFile(TransferTask task, URI effectiveTarget, FileStorage targetStorage,
             TransferPlan plan, TransferListener listener) throws IOException {
         var sourceStorage = task.source().getStorage();
         var totalSize = task.source().getSize() == null ? 0L : task.source().getSize();
@@ -226,7 +227,7 @@ public abstract class AbstractTransferer {
      * @param targetUri the URI to look at.
      * @return {@code true} if an entry exists there.
      */
-    protected final boolean targetExists(GreyWolfStorage targetStorage, URI targetUri) {
+    protected final boolean targetExists(FileStorage targetStorage, URI targetUri) {
         try {
             targetStorage.getFile(targetUri, OperationType.SECONDARY);
             return true;
@@ -269,7 +270,7 @@ public abstract class AbstractTransferer {
         listener.onCompleted(filesCopied, filesSkipped, failures);
     }
 
-    private TaskOutcome processTask(TransferTask task, GreyWolfStorage targetStorage, TransferPlan plan,
+    private TaskOutcome processTask(TransferTask task, FileStorage targetStorage, TransferPlan plan,
             TransferListener listener, List<FailedOperation> failures) {
         if (isHandled(task, plan, listener)) {
             return TaskOutcome.CONTINUE;
@@ -322,7 +323,7 @@ public abstract class AbstractTransferer {
         }
     }
 
-    private @Nullable URI resolveConflict(TransferTask task, GreyWolfStorage targetStorage,
+    private @Nullable URI resolveConflict(TransferTask task, FileStorage targetStorage,
             TransferListener listener) {
         if (!targetExists(targetStorage, task.targetUri())) {
             return task.targetUri();
@@ -338,7 +339,7 @@ public abstract class AbstractTransferer {
     }
 
     private @Nullable URI applyResolution(ConflictResolution resolution, TransferTask task,
-            GreyWolfStorage targetStorage) {
+            FileStorage targetStorage) {
         return switch (resolution) {
             case OVERWRITE -> task.targetUri();
             case SKIP -> null;
@@ -351,7 +352,7 @@ public abstract class AbstractTransferer {
      * before the extension (or at the end, for a directory) until one doesn't already exist under the target's
      * parent directory - e.g. {@code boom.txt} becomes {@code boom (1).txt}, then {@code boom (2).txt}, and so on.
      */
-    private URI findAvailableTargetUri(TransferTask task, GreyWolfStorage targetStorage) {
+    private URI findAvailableTargetUri(TransferTask task, FileStorage targetStorage) {
         var isDirectory = task.source().isDirectory();
         // A task's target is always nested inside the target directory, so it can never be the storage root
         // itself - getParentUri() only returns null for the root.
@@ -390,7 +391,7 @@ public abstract class AbstractTransferer {
                 currentSpeed, averageSpeed));
     }
 
-    private void cleanupPartialFile(GreyWolfStorage targetStorage, URI targetUri, TransferTask task) {
+    private void cleanupPartialFile(FileStorage targetStorage, URI targetUri, TransferTask task) {
         if (task.source().isDirectory()) {
             return;
         }

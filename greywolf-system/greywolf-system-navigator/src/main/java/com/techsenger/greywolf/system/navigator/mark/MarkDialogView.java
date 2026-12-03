@@ -17,8 +17,8 @@
 package com.techsenger.greywolf.system.navigator.mark;
 
 import atlantafx.base.theme.Styles;
-import com.techsenger.greywolf.storage.base.FileType;
-import com.techsenger.greywolf.storage.ui.style.FileLabels;
+import com.techsenger.shellfx.storage.base.FileType;
+import com.techsenger.shellfx.storage.ui.style.FileLabels;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
 import com.techsenger.shellfx.core.dialog.AbstractDialogView;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;

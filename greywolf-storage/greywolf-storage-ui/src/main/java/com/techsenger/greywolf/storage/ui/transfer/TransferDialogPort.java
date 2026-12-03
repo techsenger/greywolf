@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.annotations.Unmodifiable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.core.dialog.DialogPort;
 import java.util.List;
 import javafx.beans.property.BooleanProperty;
@@ -35,7 +35,7 @@ import javafx.collections.ObservableList;
  */
 public interface TransferDialogPort extends DialogPort {
 
-    @Unmodifiable List<GreyWolfFile> getSourceFiles();
+    @Unmodifiable List<StorageFile> getSourceFiles();
 
     String getMask();
 

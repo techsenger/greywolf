@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.storage.ui.view;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 
 /**
  * A component that shows directories and wants to know that the content of a directory was changed by an operation
@@ -31,5 +31,5 @@ public interface DirectoryListenerPort {
      *
      * @param directory the directory whose content has changed
      */
-    void onDirectoryContentChanged(GreyWolfFile directory);
+    void onDirectoryContentChanged(StorageFile directory);
 }

@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.core.clipboard;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import java.util.List;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
@@ -41,9 +41,9 @@ public final class ClipboardFiles implements ClipboardContent {
 
     private final ClipboardOperation operation;
 
-    private final GreyWolfFile directory;
+    private final StorageFile directory;
 
-    private final List<GreyWolfFile> files;
+    private final List<StorageFile> files;
 
     /**
      * Creates the content.
@@ -52,7 +52,7 @@ public final class ClipboardFiles implements ClipboardContent {
      * @param directory the directory where the files are located
      * @param files the files to copy or move
      */
-    public ClipboardFiles(ClipboardOperation operation, GreyWolfFile directory, List<GreyWolfFile> files) {
+    public ClipboardFiles(ClipboardOperation operation, StorageFile directory, List<StorageFile> files) {
         this.operation = operation;
         this.directory = directory;
         this.files = files;
@@ -63,11 +63,11 @@ public final class ClipboardFiles implements ClipboardContent {
         return operation;
     }
 
-    public GreyWolfFile getDirectory() {
+    public StorageFile getDirectory() {
         return directory;
     }
 
-    public List<GreyWolfFile> getFiles() {
+    public List<StorageFile> getFiles() {
         return files;
     }
 }

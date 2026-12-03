@@ -31,12 +31,13 @@ module com.techsenger.greywolf.core {
     requires com.techsenger.shellfx.shared;
     requires com.techsenger.shellfx.layout;
     requires com.techsenger.shellfx.storage.base;
+    requires com.techsenger.shellfx.storage.recent;
     requires com.techsenger.shellfx.storage.ui;
+    requires com.techsenger.shellfx.storage.icons;
     requires com.techsenger.shellfx.icons;
     requires com.techsenger.shellfx.dialogs;
     requires com.techsenger.greywolf.storage.base;
     requires com.techsenger.greywolf.storage.ui;
-    requires com.techsenger.drivekit.core;
     requires com.techsenger.fontjars.inter;
     requires com.techsenger.fontjars.jetbrainsmono;
     requires atlantafx.base;
@@ -63,7 +64,4 @@ module com.techsenger.greywolf.core {
     provides com.techsenger.weaverbird.core.spi.module.ModuleActivator
             with com.techsenger.greywolf.core.internal.ModuleActivatorProvider;
 
-    uses com.techsenger.greywolf.storage.base.spi.SystemStorageService;
-    uses com.techsenger.greywolf.storage.base.spi.RecentStorageService;
-    uses com.techsenger.greywolf.storage.base.spi.CustomStorageService;
 }

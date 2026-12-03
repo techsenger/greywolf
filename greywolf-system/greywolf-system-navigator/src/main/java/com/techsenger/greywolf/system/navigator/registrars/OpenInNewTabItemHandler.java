@@ -19,7 +19,7 @@ package com.techsenger.greywolf.system.navigator.registrars;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -31,7 +31,7 @@ import java.util.function.Supplier;
  */
 public class OpenInNewTabItemHandler extends AbstractAreaItemHandler {
 
-    private final Function<NavigatorAreaPort, @Nullable GreyWolfFile> folderSelector;
+    private final Function<NavigatorAreaPort, @Nullable StorageFile> folderSelector;
 
     /**
      * Creates a handler.
@@ -41,7 +41,7 @@ public class OpenInNewTabItemHandler extends AbstractAreaItemHandler {
      * @param folderSelector tells the folder to open, or {@code null} for none, such as the selected file of the area
      */
     public OpenInNewTabItemHandler(GreyWolf greyWolf, Supplier<@Nullable NavigatorAreaPort> areaSupplier,
-            Function<NavigatorAreaPort, @Nullable GreyWolfFile> folderSelector) {
+            Function<NavigatorAreaPort, @Nullable StorageFile> folderSelector) {
         super(greyWolf, areaSupplier);
         this.folderSelector = folderSelector;
     }

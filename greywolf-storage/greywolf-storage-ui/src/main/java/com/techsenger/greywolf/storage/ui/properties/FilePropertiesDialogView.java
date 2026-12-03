@@ -17,14 +17,14 @@
 package com.techsenger.greywolf.storage.ui.properties;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.ui.style.FileLabels;
+import com.techsenger.shellfx.storage.ui.style.FileLabels;
 import com.techsenger.shellfx.core.dialog.AbstractDialogView;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.material.button.ResultButton;
 import com.techsenger.shellfx.material.style.Spacing;
 import com.techsenger.shellfx.material.textfield.CopyableTextField;
 import com.techsenger.shellfx.storage.base.FileStorageType;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.storage.ui.DateTimeUtils;
 import com.techsenger.toolkit.core.file.FileUtils;
 import javafx.scene.control.Label;
@@ -138,7 +138,7 @@ public final class FilePropertiesDialogView extends AbstractDialogView<FilePrope
         GridPane.setHgrow(field, Priority.ALWAYS);
     }
 
-    private void applyFile(GreyWolfFile file) {
+    private void applyFile(StorageFile file) {
         nameTextField.setText(file.isParentEntry() ? ".." : file.getName());
         uriTextField.setText(file.getUri().toString());
         if (file.getStorage().getType() == FileStorageType.NETWORK) {

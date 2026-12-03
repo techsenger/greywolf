@@ -21,7 +21,7 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.shared.slots.LocationBarSlots.SegmentMenu;
 import com.techsenger.greywolf.shared.style.SharedIcons;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
 import com.techsenger.shellfx.core.area.AbstractAreaView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
@@ -53,10 +53,9 @@ import javafx.stage.Window;
 /**
  *
  * @param <VM> the view model type
- * @param <T> the type of files
  * @author Pavel Castornii
  */
-public class LocationBarView<VM extends LocationBarViewModel<?, T>, T extends GreyWolfFile>
+public class LocationBarView<VM extends LocationBarViewModel<?>>
         extends AbstractAreaView<VM> implements ActionFileOwnerView<VM> {
 
     private static final PseudoClass EDIT_MODE = PseudoClass.getPseudoClass("edit-mode");
@@ -64,15 +63,15 @@ public class LocationBarView<VM extends LocationBarViewModel<?, T>, T extends Gr
     private static final double SPACING = 0;
 
     protected class Composer extends AbstractAreaView<VM>.Composer
-            implements LocationBarComposer<T> {
+            implements LocationBarComposer {
 
         @LazyInit
         private StylesheetRegistry stylesheetRegistry;
 
-        private @Nullable FolderPopupPort<T> folderPopup;
+        private @Nullable FolderPopupPort folderPopup;
 
         @Override
-        public @Nullable FolderPopupPort<T> openFolderPopup(FolderPopupParams<T> params) {
+        public @Nullable FolderPopupPort openFolderPopup(FolderPopupParams params) {
             if (folderPopup != null) {
                 folderPopup.closeSafely();
             }
@@ -81,7 +80,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?, T>, T extends Gr
                 return null;
             }
             var view = createFolderPopup(params, anchor.getScene().getWindow());
-            FolderPopupPort<T> port = view.getViewModel();
+            FolderPopupPort port = view.getViewModel();
             port.setOnClosed(() -> {
                 this.folderPopup = null;
                 if (arrowNodes.contains(anchor)) {
@@ -100,11 +99,11 @@ public class LocationBarView<VM extends LocationBarViewModel<?, T>, T extends Gr
         }
 
         @Override
-        public @Nullable FolderPopupPort<T> getFolderPopupPort() {
+        public @Nullable FolderPopupPort getFolderPopupPort() {
             return folderPopup;
         }
 
-        protected FolderPopupView<?, T> createFolderPopup(FolderPopupParams<T> params, Window owner) {
+        protected FolderPopupView<?> createFolderPopup(FolderPopupParams params, Window owner) {
             var viewModel = new FolderPopupViewModel<>(params);
             var view = new FolderPopupView<>(viewModel, stylesheetRegistry, owner);
             view.initialize();
@@ -118,7 +117,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?, T>, T extends Gr
 
     private final HBox root = new HBox();
 
-    private final List<T> segments = new ArrayList<>();
+    private final List<StorageFile> segments = new ArrayList<>();
 
     /** Parallel to the segments list: {@code segmentNodes.get(i)} is the button for {@code segments.get(i)}. */
     private final List<Node> segmentNodes = new ArrayList<>();
@@ -158,7 +157,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?, T>, T extends Gr
     private final StorageDecorator storageDecorator;
 
     @LazyInit
-    private Controls<LocationBarView<VM, T>, ContextMenu> contextMenuControls;
+    private Controls<LocationBarView<VM>, ContextMenu> contextMenuControls;
 
     /**
      * Creates the location bar.
@@ -240,7 +239,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?, T>, T extends Gr
                 applyShowStorageIcon(newV));
         viewModel.themeProperty().addListener((ov, oldV, newV) ->
                 applyShowStorageIcon(viewModel.isShowStorageIcon()));
-        viewModel.getPathFiles().addListener((ListChangeListener<T>) change ->
+        viewModel.getPathFiles().addListener((ListChangeListener<StorageFile>) change ->
                 applySegments(viewModel.getPathFiles()));
         ValueUtils.callAndAddListener(viewModel.editModeProperty(), (ov, oldV, newV) -> {
             if (newV) {
@@ -359,11 +358,11 @@ public class LocationBarView<VM extends LocationBarViewModel<?, T>, T extends Gr
         trailingRegion.setVisible(visible);
     }
 
-    private FontIconView createStorageIconView(T root) {
+    private FontIconView createStorageIconView(StorageFile root) {
         return new FontIconView(storageDecorator.decorate(root.getStorage()).icon());
     }
 
-    private Node createSegmentNode(T segment) {
+    private Node createSegmentNode(StorageFile segment) {
         var isStorage = segment.isRoot();
         var button = new Button(isStorage ? segment.getStorage().getName() : segment.getName());
         button.setMinWidth(Button.USE_PREF_SIZE);
@@ -388,7 +387,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?, T>, T extends Gr
         return button;
     }
 
-    private Node createArrowNode(T precedingSegment) {
+    private Node createArrowNode(StorageFile precedingSegment) {
         var button = new Button(null, new FontIconView(SharedIcons.MENU_RIGHT));
         button.getStyleClass().addAll("location-bar-arrow", StyleClasses.SQUARE, StyleClasses.SIZE_S,
                 Styles.FLAT);
@@ -410,7 +409,7 @@ public class LocationBarView<VM extends LocationBarViewModel<?, T>, T extends Gr
         }
     }
 
-    private void applySegments(List<T> newSegments) {
+    private void applySegments(List<StorageFile> newSegments) {
         segments.clear();
         segments.addAll(newSegments);
         rebuildNodes();

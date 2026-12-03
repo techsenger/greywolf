@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.annotations.Unmodifiable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.core.config.ConfigManager;
 import com.techsenger.shellfx.core.dialog.DialogParams;
 import com.techsenger.shellfx.core.settings.ShellSettings;
@@ -40,10 +40,10 @@ public class TransferDialogParams extends DialogParams {
 
     private final TransferOperationType operationType;
 
-    private final List<GreyWolfFile> sourceFiles;
+    private final List<StorageFile> sourceFiles;
 
     protected TransferDialogParams(TransferDialogConfig config, ShellSettings settings, ConfigManager configManager,
-            TransferOperationType operationType, List<GreyWolfFile> sourceFiles) {
+            TransferOperationType operationType, List<StorageFile> sourceFiles) {
         super(config, WindowType.NESTED, settings);
         this.configManager = configManager;
         this.operationType = operationType;
@@ -68,7 +68,7 @@ public class TransferDialogParams extends DialogParams {
     /**
      * The entries to transfer, in the order they should be transferred.
      */
-    public @Unmodifiable List<GreyWolfFile> getSourceFiles() {
+    public @Unmodifiable List<StorageFile> getSourceFiles() {
         return sourceFiles;
     }
 

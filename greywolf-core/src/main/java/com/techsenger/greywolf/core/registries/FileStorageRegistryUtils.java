@@ -16,8 +16,9 @@
 
 package com.techsenger.greywolf.core.registries;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.shellfx.storage.base.FileStorageUtils;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 
 /**
  * Helpers that answer common questions about the storages of a {@link FileStorageRegistry}.
@@ -32,7 +33,7 @@ public final class FileStorageRegistryUtils {
      *
      * @param registry the registry to take the storages from
      */
-    public static GreyWolfFile resolveInitialDirectory(FileStorageRegistry registry) {
+    public static StorageFile resolveInitialDirectory(FileStorageRegistry registry) {
         registry.refreshSystemStorages();
         var homeOpt = FileStorageUtils.getHome(registry.getSystemStorages());
         return homeOpt.isPresent() ? homeOpt.get()

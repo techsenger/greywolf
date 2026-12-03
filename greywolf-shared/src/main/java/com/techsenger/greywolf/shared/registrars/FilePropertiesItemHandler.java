@@ -20,7 +20,7 @@ import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
 import com.techsenger.greywolf.shared.internal.ContainerUtils;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogButtons;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogConfig;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogParams;
@@ -40,7 +40,7 @@ public class FilePropertiesItemHandler extends AbstractGreyWolfHandler<ActionEve
 
     private final ParentView<?> view;
 
-    private final Supplier<@Nullable GreyWolfFile> fileSupplier;
+    private final Supplier<@Nullable StorageFile> fileSupplier;
 
     /**
      * Creates a handler.
@@ -50,7 +50,7 @@ public class FilePropertiesItemHandler extends AbstractGreyWolfHandler<ActionEve
      * @param fileSupplier tells the file to show the properties of, or {@code null} for none
      */
     public FilePropertiesItemHandler(GreyWolf greyWolf, ParentView<?> view,
-            Supplier<@Nullable GreyWolfFile> fileSupplier) {
+            Supplier<@Nullable StorageFile> fileSupplier) {
         super(greyWolf);
         this.view = view;
         this.fileSupplier = fileSupplier;

@@ -24,6 +24,12 @@ import com.techsenger.greywolf.core.panels.PanelTabDockPort;
 import com.techsenger.greywolf.core.panels.PanelTabDockView;
 import com.techsenger.greywolf.core.panels.Placement;
 import com.techsenger.greywolf.core.panels.PlacementResolver;
+import com.techsenger.greywolf.shared.location.LocationBarParams;
+import com.techsenger.greywolf.shared.location.LocationBarPort;
+import com.techsenger.greywolf.shared.location.LocationBarView;
+import com.techsenger.greywolf.shared.location.LocationBarViewModel;
+import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
+import com.techsenger.greywolf.storage.ui.view.ActionFileTabView;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaParams;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
@@ -36,13 +42,6 @@ import com.techsenger.greywolf.system.navigator.toolbar.ToolBarParams;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarPort;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarView;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarViewModel;
-import com.techsenger.greywolf.shared.location.LocationBarParams;
-import com.techsenger.greywolf.shared.location.LocationBarPort;
-import com.techsenger.greywolf.shared.location.LocationBarView;
-import com.techsenger.greywolf.shared.location.LocationBarViewModel;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
-import com.techsenger.greywolf.storage.ui.view.ActionFileTabView;
 import com.techsenger.shellfx.core.area.AreaParams;
 import com.techsenger.shellfx.core.dialog.DialogView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
@@ -81,7 +80,7 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
         private ToolBarView toolBar;
 
         @LazyInit
-        private LocationBarView<?, GreyWolfFile> locationBar;
+        private LocationBarView<?> locationBar;
 
         @LazyInit
         private NavigatorAreaView area;
@@ -229,12 +228,12 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
             return (GreyWolfShellPort) super.getShellPort();
         }
 
-        public LocationBarView<?, GreyWolfFile> getLocationBar() {
+        public LocationBarView<?> getLocationBar() {
             return locationBar;
         }
 
         @Override
-        public LocationBarPort<GreyWolfFile> getLocationBarPort() {
+        public LocationBarPort getLocationBarPort() {
             return this.locationBar.getViewModel();
         }
 
@@ -268,11 +267,10 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
             return view;
         }
 
-        protected LocationBarView<?, GreyWolfFile> createLocationBar() {
+        protected LocationBarView<?> createLocationBar() {
             var context = getShell().getContext();
             var storageRegistry = context.getFileStorageRegistry();
-            var params = new LocationBarParams<GreyWolfFile>(() -> storageRegistry.getAllStorages(),
-                    context.getSettings());
+            var params = new LocationBarParams(() -> storageRegistry.getAllStorages(), context.getSettings());
             var viewModel = new LocationBarViewModel<>(params);
             var builder = new ControlBuilder(context.getSlotRegistry(), context.getControlRegistry());
             var view = new LocationBarView<>(viewModel, context.getStylesheetRegistry(), builder);

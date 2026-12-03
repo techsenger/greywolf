@@ -16,10 +16,10 @@
 
 package com.techsenger.greywolf.system.navigator.area;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.shellfx.core.area.AreaParams;
-import java.util.Objects;
 import com.techsenger.greywolf.system.navigator.NavigatorTabPort;
+import com.techsenger.shellfx.core.area.AreaParams;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import java.util.Objects;
 
 /**
  *
@@ -29,10 +29,9 @@ public class NavigatorAreaParams extends AreaParams {
 
     private final NavigatorTabPort tab;
 
-    private final GreyWolfFile directory;
+    private final StorageFile directory;
 
-    public NavigatorAreaParams(NavigatorAreaConfig config, NavigatorTabPort tab,
-            GreyWolfFile directory) {
+    public NavigatorAreaParams(NavigatorAreaConfig config, NavigatorTabPort tab, StorageFile directory) {
         super(config);
         this.tab = tab;
         this.directory = directory;
@@ -42,7 +41,7 @@ public class NavigatorAreaParams extends AreaParams {
         return tab;
     }
 
-    public GreyWolfFile getDirectory() {
+    public StorageFile getDirectory() {
         return directory;
     }
 

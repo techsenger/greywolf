@@ -112,16 +112,6 @@
             </dependency>
             <dependency>
                 <groupId>com.techsenger.greywolf.storage</groupId>
-                <artifactId>greywolf-storage-system</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.techsenger.greywolf.storage</groupId>
-                <artifactId>greywolf-storage-recent</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.techsenger.greywolf.storage</groupId>
                 <artifactId>greywolf-storage-ui</artifactId>
                 <version>${project.version}</version>
             </dependency>

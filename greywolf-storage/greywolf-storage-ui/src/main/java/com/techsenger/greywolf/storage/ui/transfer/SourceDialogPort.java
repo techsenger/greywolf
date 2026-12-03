@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.ObservableList;
@@ -32,7 +32,7 @@ public interface SourceDialogPort extends TransferDialogPort {
     /**
      * The directory currently shown on the target side, the default target of the transfer.
      */
-    GreyWolfFile getInitialTarget();
+    StorageFile getInitialTarget();
 
     String getTarget();
 
@@ -51,7 +51,7 @@ public interface SourceDialogPort extends TransferDialogPort {
      *
      * @return the target, or {@code null} until the dialog is confirmed
      */
-    @Nullable GreyWolfFile getResultTarget();
+    @Nullable StorageFile getResultTarget();
 
-    ReadOnlyObjectProperty<@Nullable GreyWolfFile> resultTargetProperty();
+    ReadOnlyObjectProperty<@Nullable StorageFile> resultTargetProperty();
 }

@@ -22,13 +22,14 @@ import com.techsenger.greywolf.core.GreyWolfShellView;
 import com.techsenger.greywolf.core.panels.DualPanelsTabView;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
 import com.techsenger.greywolf.core.slots.GreyWolfShellSlots;
-import com.techsenger.greywolf.storage.base.StorageCategory;
+import com.techsenger.shellfx.storage.base.StorageCategory;
 import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
 import com.techsenger.greywolf.storage.ui.view.ActionFileTabView;
 import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.tab.TabView;
 import com.techsenger.shellfx.material.icon.FontIconView;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.scene.control.MenuItem;
@@ -88,7 +89,7 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 var fileOwner = observeActionFileOwner(shell);
                 getControl().visibleProperty().bind(fileOwner
                         .flatMap(view -> view.getViewModel().actionFileProperty())
-                        .map(file -> file.isRunnable())
+                        .map(StorageFile::isRunnable)
                         .orElse(false));
                 getControl().setOnAction(new RunInTerminalItemHandler(getGreyWolf(), fileOwner::getValue));
             }

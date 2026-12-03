@@ -16,10 +16,10 @@
 
 package com.techsenger.greywolf.storage.ui.properties;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.shellfx.core.dialog.DialogParams;
 import com.techsenger.shellfx.core.settings.ShellSettings;
 import com.techsenger.shellfx.core.window.WindowType;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import java.util.Objects;
 
 /**
@@ -30,15 +30,14 @@ import java.util.Objects;
  */
 public class FilePropertiesDialogParams extends DialogParams {
 
-    private final GreyWolfFile file;
+    private final StorageFile file;
 
-    public FilePropertiesDialogParams(FilePropertiesDialogConfig config, ShellSettings settings,
-            GreyWolfFile file) {
+    public FilePropertiesDialogParams(FilePropertiesDialogConfig config, ShellSettings settings, StorageFile file) {
         super(config, WindowType.NESTED, settings);
         this.file = file;
     }
 
-    public GreyWolfFile getFile() {
+    public StorageFile getFile() {
         return file;
     }
 

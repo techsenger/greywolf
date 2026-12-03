@@ -17,12 +17,11 @@
 package com.techsenger.greywolf.system.navigator.area;
 
 import com.techsenger.greywolf.system.navigator.NavigatorFileColumns;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.ui.style.FileLabels;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.ui.style.FileLabels;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.material.table.NamedTableColumn;
 import com.techsenger.shellfx.material.table.TextFieldTableCell;
-import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.storage.ui.DecorationCellUtils;
 import com.techsenger.shellfx.storage.ui.FileCellUpdater;
 import com.techsenger.shellfx.storage.ui.FileColumnBuilder;
@@ -39,33 +38,33 @@ import javafx.scene.text.Font;
  *
  * @author Pavel Castornii
  */
-final class NavigatorColumnBuilder extends FileColumnBuilder<GreyWolfFile> {
+final class NavigatorColumnBuilder extends FileColumnBuilder {
 
     private static String getDisplayName(StorageFile file) {
-        if (file instanceof GreyWolfFile greyWolfFile && greyWolfFile.isParentEntry()) {
+        if (file.isParentEntry()) {
             return "..";
         }
         return file.getName();
     }
 
-    NavigatorColumnBuilder(Font font, FileDecorator<GreyWolfFile> decorator) {
+    NavigatorColumnBuilder(Font font, FileDecorator decorator) {
         super(font, decorator);
     }
 
     @Override
-    public NamedTableColumn<GreyWolfFile, GreyWolfFile> buildNameColumn() {
-        var nameColumn = new NamedTableColumn<GreyWolfFile, GreyWolfFile>(FileColumns.NAME, "Name");
-        nameColumn.setCellValueFactory(data -> new ReadOnlyObjectWrapper<GreyWolfFile>(data.getValue()));
-        var converter = new FileStringConverter<GreyWolfFile>();
-        nameColumn.setCellFactory(col -> new TextFieldTableCell<GreyWolfFile, GreyWolfFile>(converter) {
+    public NamedTableColumn<StorageFile, StorageFile> buildNameColumn() {
+        var nameColumn = new NamedTableColumn<StorageFile, StorageFile>(FileColumns.NAME, "Name");
+        nameColumn.setCellValueFactory(data -> new ReadOnlyObjectWrapper<StorageFile>(data.getValue()));
+        var converter = new FileStringConverter();
+        nameColumn.setCellFactory(col -> new TextFieldTableCell<StorageFile, StorageFile>(converter) {
 
             private final FontIconView iconView = new FontIconView();
 
-            private final FileCellUpdater<GreyWolfFile> updater = new FileCellUpdater<>(file ->
+            private final FileCellUpdater updater = new FileCellUpdater(file ->
                     DecorationCellUtils.updateDecoration(this, iconView, getDecorator().getDecoration(file)));
 
             @Override
-            public void updateItem(GreyWolfFile file, boolean empty) {
+            public void updateItem(StorageFile file, boolean empty) {
                 super.updateItem(file, empty);
                 if (file == null || empty) {
                     updater.unobserve();
@@ -98,18 +97,18 @@ final class NavigatorColumnBuilder extends FileColumnBuilder<GreyWolfFile> {
         return nameColumn;
     }
 
-    public NamedTableColumn<GreyWolfFile, GreyWolfFile> buildTypeColumn() {
-        var typeColumn = new NamedTableColumn<GreyWolfFile, GreyWolfFile>(NavigatorFileColumns.TYPE, "Type");
-        typeColumn.setCellValueFactory(data -> new ReadOnlyObjectWrapper<GreyWolfFile>(data.getValue()));
-        typeColumn.setCellFactory(callBack -> new TableCell<GreyWolfFile, GreyWolfFile>() {
+    public NamedTableColumn<StorageFile, StorageFile> buildTypeColumn() {
+        var typeColumn = new NamedTableColumn<StorageFile, StorageFile>(NavigatorFileColumns.TYPE, "Type");
+        typeColumn.setCellValueFactory(data -> new ReadOnlyObjectWrapper<StorageFile>(data.getValue()));
+        typeColumn.setCellFactory(callBack -> new TableCell<StorageFile, StorageFile>() {
 
-                private final FileCellUpdater<GreyWolfFile> updater = new FileCellUpdater<>(file -> {
+                private final FileCellUpdater updater = new FileCellUpdater(file -> {
                     DecorationCellUtils.updateDecoration(this, null, getDecorator().getDecoration(file));
                     setText(FileLabels.ofEntryOrFileType(file));
                 });
 
                 @Override
-                protected void updateItem(GreyWolfFile file, boolean empty) {
+                protected void updateItem(StorageFile file, boolean empty) {
                     super.updateItem(file, empty);
                     if (file == null || empty) {
                         updater.unobserve();
@@ -117,12 +116,12 @@ final class NavigatorColumnBuilder extends FileColumnBuilder<GreyWolfFile> {
                         setText(null);
                     } else {
                         getDecorator().decorate(file);
-                        updater.observe(file, getDecorator()::decorationValue, GreyWolfFile::typeProperty);
+                        updater.observe(file, getDecorator()::decorationValue, StorageFile::typeProperty);
                     }
                 }
             }
         );
-        typeColumn.setComparator(Comparator.comparing((GreyWolfFile f) -> FileLabels.ofEntryOrFileType(f),
+        typeColumn.setComparator(Comparator.comparing((StorageFile f) -> FileLabels.ofEntryOrFileType(f),
                 Comparator.nullsFirst(String.CASE_INSENSITIVE_ORDER)));
         typeColumn.setResizable(true);
         return typeColumn;

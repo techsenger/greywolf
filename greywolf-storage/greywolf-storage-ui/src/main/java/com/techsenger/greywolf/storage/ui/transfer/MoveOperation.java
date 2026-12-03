@@ -17,8 +17,8 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.greywolf.storage.base.transfer.Mover;
+import com.techsenger.shellfx.storage.base.StorageFile;
 
 /**
  * Moves the marked entries to a target; every source is removed once it has been transferred (see {@link Mover}).
@@ -73,7 +73,7 @@ import com.techsenger.greywolf.storage.base.transfer.Mover;
 public final class MoveOperation extends AbstractTransferOperation {
 
     public MoveOperation(TransferComposer composer, TransferDialogParams dialogParams,
-            @Nullable GreyWolfFile initialTarget) {
+            @Nullable StorageFile initialTarget) {
         super(composer, dialogParams, initialTarget, TransferOperationType.MOVE,
                 new Mover());
     }

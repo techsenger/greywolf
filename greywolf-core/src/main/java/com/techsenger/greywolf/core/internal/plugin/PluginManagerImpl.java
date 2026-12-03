@@ -21,7 +21,7 @@ import com.techsenger.greywolf.boot.core.FileConstants;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.plugin.Plugin;
 import com.techsenger.greywolf.core.plugin.PluginManager;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.storage.base.OperationType;
 import com.techsenger.weaverbird.core.api.component.ComponentConfig;
 import com.techsenger.weaverbird.core.api.component.ComponentDescriptor;
@@ -117,7 +117,7 @@ public class PluginManagerImpl implements PluginManager {
      * @throws ComponentException if the archive is not a valid plugin archive
      * @throws IOException if the archive cannot be read or the temporary file cannot be written
      */
-    void addPlugin(GreyWolfFile archive) throws ComponentException, IOException {
+    void addPlugin(StorageFile archive) throws ComponentException, IOException {
         var tempDirectory = greyWolf.getWeaverbird().getPathManager().getTempDirectory();
         Files.createDirectories(tempDirectory);
         var archivePath = Files.createTempFile(tempDirectory, "plugin-", ".zip");

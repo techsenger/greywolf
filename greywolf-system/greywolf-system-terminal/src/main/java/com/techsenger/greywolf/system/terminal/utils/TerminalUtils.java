@@ -17,8 +17,8 @@
 package com.techsenger.greywolf.system.terminal.utils;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.base.StorageCategory;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.StorageCategory;
 import java.nio.file.Path;
 
 /**
@@ -35,7 +35,7 @@ public final class TerminalUtils {
      * @param file the file to resolve
      * @return the path, or {@code null} if the file is not a directory or its storage is not a system one
      */
-    public static @Nullable String getDirectoryPath(GreyWolfFile file) {
+    public static @Nullable String getDirectoryPath(StorageFile file) {
         if (!file.isDirectory() || file.getStorage().getCategory() != StorageCategory.SYSTEM) {
             return null;
         }

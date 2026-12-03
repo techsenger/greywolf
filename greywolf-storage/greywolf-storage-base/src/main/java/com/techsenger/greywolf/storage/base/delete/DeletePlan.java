@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.storage.base.delete;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import java.util.List;
 
 /**
@@ -29,6 +29,6 @@ import java.util.List;
  * @param totalFolders the number of folder entries.
  * @author Pavel Castornii
  */
-public record DeletePlan(List<GreyWolfFile> entries, long totalBytes, int totalFiles, int totalFolders) {
+public record DeletePlan(List<StorageFile> entries, long totalBytes, int totalFiles, int totalFolders) {
 
 }

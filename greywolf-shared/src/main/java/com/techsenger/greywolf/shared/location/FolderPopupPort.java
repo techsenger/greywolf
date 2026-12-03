@@ -18,7 +18,7 @@ package com.techsenger.greywolf.shared.location;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.core.popup.PopupPort;
 import javafx.beans.property.ReadOnlyBooleanProperty;
 import javafx.beans.property.ReadOnlyObjectProperty;
@@ -27,21 +27,20 @@ import javafx.collections.ObservableList;
 /**
  * Provides full access to the client API of the popup that lists folders.
  *
- * @param <T> the type of files
  * @author Pavel Castornii
  */
-public interface FolderPopupPort<T extends GreyWolfFile> extends PopupPort {
+public interface FolderPopupPort extends PopupPort {
 
-    @Unmodifiable ObservableList<T> getFiles();
+    @Unmodifiable ObservableList<StorageFile> getFiles();
 
     /**
      * Returns the file the list currently has selected, or {@code null} if it has none.
      *
      * @return the current file
      */
-    @Nullable T getFile();
+    @Nullable StorageFile getFile();
 
-    ReadOnlyObjectProperty<@Nullable T> fileProperty();
+    ReadOnlyObjectProperty<@Nullable StorageFile> fileProperty();
 
     /**
      * Returns whether the user has submitted the current file with a click or Enter. It becomes {@code true} once,

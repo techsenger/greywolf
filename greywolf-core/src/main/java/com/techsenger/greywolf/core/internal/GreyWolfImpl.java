@@ -24,7 +24,8 @@ import com.techsenger.greywolf.core.clipboard.GreyWolfClipboard;
 import com.techsenger.greywolf.core.config.LayerConfigManager;
 import com.techsenger.greywolf.core.internal.plugin.PluginManagerImpl;
 import com.techsenger.greywolf.core.project.ProjectInfo;
-import com.techsenger.greywolf.core.registries.FileStorageRegistry;
+import com.techsenger.shellfx.storage.base.registries.DefaultFileStorageRegistry;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.shellfx.core.registries.ActionRegistry;
 import com.techsenger.shellfx.core.registries.BundleRegistry;
 import com.techsenger.shellfx.core.registries.ControlRegistry;
@@ -96,7 +97,7 @@ public class GreyWolfImpl implements GreyWolf {
 
     private final BundleRegistry bundleRegistry = new BundleRegistry();
 
-    private final FileStorageRegistry storageRegistry = new FileStorageRegistryImpl();
+    private final FileStorageRegistry storageRegistry = new DefaultFileStorageRegistry();
 
     private final GreyWolfClipboard clipboard = new GreyWolfClipboardImpl();
 

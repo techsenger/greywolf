@@ -17,8 +17,8 @@
 package com.techsenger.greywolf.storage.base.transfer;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.base.GreyWolfStorage;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.FileStorage;
 import com.techsenger.greywolf.storage.base.operation.AbstractScanner;
 import com.techsenger.greywolf.storage.base.operation.NameMask;
 import com.techsenger.greywolf.storage.base.operation.ScanListener;
@@ -32,7 +32,7 @@ import java.util.List;
 /**
  * Recursively builds a {@link TransferPlan} from a list of source entries and a target directory (where a single
  * source may get a new name), without touching
- * any data: lists directories via {@link GreyWolfStorage#getFiles(URI)}, sums up bytes/counts, and excludes
+ * any data: lists directories via {@link FileStorage#getFiles(URI)}, sums up bytes/counts, and excludes
  * symbolic links (recorded as {@link FailedOperation}s) instead of copying or following them.
  *
  * <p>Conflict detection is deliberately not done here: whether a target already exists is checked lazily as each
@@ -54,28 +54,28 @@ public final class TransferScanner extends AbstractScanner<TransferPlan> {
      *     excluded entirely, along with everything inside it.
      * @param listener receives scan progress and the resulting plan.
      */
-    public void scan(List<GreyWolfFile> sources, GreyWolfFile targetDirectory, GreyWolfStorage targetStorage,
+    public void scan(List<StorageFile> sources, StorageFile targetDirectory, FileStorage targetStorage,
             NameMask mask, ScanListener<TransferPlan> listener) {
         scan(sources, targetDirectory, null, targetStorage, mask, listener);
     }
 
     /**
-     * Same as {@link #scan(List, GreyWolfFile, GreyWolfStorage, NameMask, ScanListener)}, but the single source
+     * Same as {@link #scan(List, StorageFile, FileStorage, NameMask, ScanListener)}, but the single source
      * can get a new name in the target directory.
      *
      * @param targetName the name the source gets in {@code targetDirectory}, or {@code null} to keep its name;
      *     only allowed for exactly one source.
      */
-    public void scan(List<GreyWolfFile> sources, GreyWolfFile targetDirectory, @Nullable String targetName,
-            GreyWolfStorage targetStorage, NameMask mask, ScanListener<TransferPlan> listener) {
+    public void scan(List<StorageFile> sources, StorageFile targetDirectory, @Nullable String targetName,
+            FileStorage targetStorage, NameMask mask, ScanListener<TransferPlan> listener) {
         if (targetName != null && sources.size() != 1) {
             throw new IllegalArgumentException("A new name can be given to a single source only");
         }
         start(listener, () -> buildPlan(sources, targetDirectory, targetName, targetStorage, mask, listener));
     }
 
-    private @Nullable TransferPlan buildPlan(List<GreyWolfFile> sources, GreyWolfFile targetDirectory,
-            @Nullable String targetName, GreyWolfStorage targetStorage, NameMask mask,
+    private @Nullable TransferPlan buildPlan(List<StorageFile> sources, StorageFile targetDirectory,
+            @Nullable String targetName, FileStorage targetStorage, NameMask mask,
             ScanListener<TransferPlan> listener) throws IOException {
         for (var source : sources) {
             if (source.isDirectory() && isSelfOrAncestor(source.getUri(), targetDirectory.getUri())) {
@@ -102,7 +102,7 @@ public final class TransferScanner extends AbstractScanner<TransferPlan> {
         return new TransferPlan(tasks, targetStorage, getBytesFound(), getFilesFound(), getFoldersFound(), skipped);
     }
 
-    private void scanEntry(GreyWolfFile source, URI targetUri, NameMask mask, List<TransferTask> tasks,
+    private void scanEntry(StorageFile source, URI targetUri, NameMask mask, List<TransferTask> tasks,
             List<FailedOperation> skipped, ScanListener<TransferPlan> listener) throws IOException {
         if (checkpoint()) {
             return;

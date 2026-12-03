@@ -28,20 +28,20 @@ import com.techsenger.greywolf.system.navigator.actions.NavigatorActions.Name;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
 import com.techsenger.greywolf.system.navigator.area.ViewModeType;
-import com.techsenger.greywolf.system.navigator.mark.MarkOperationType;
 import com.techsenger.greywolf.system.navigator.location.LocationMode;
 import com.techsenger.greywolf.system.navigator.location.LocationTabPort;
 import com.techsenger.greywolf.system.navigator.location.LocationTabView;
+import com.techsenger.greywolf.system.navigator.mark.MarkOperationType;
 import com.techsenger.greywolf.system.navigator.slots.NavigatorShellSlots;
 import com.techsenger.greywolf.system.navigator.style.NavigatorIcons;
 import com.techsenger.greywolf.system.navigator.utils.AcceleratorUtils;
 import com.techsenger.greywolf.system.navigator.utils.ComponentUtils;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.registries.SimpleGroupProvider;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.material.menu.DynamicMenu;
 import com.techsenger.shellfx.material.table.TableColumnName;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.storage.ui.FileColumns;
 import java.util.Objects;
 import java.util.function.Predicate;
@@ -59,15 +59,15 @@ import javafx.scene.control.RadioMenuItem;
  */
 public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
 
-    private static boolean isFolder(GreyWolfFile file) {
+    private static boolean isFolder(StorageFile file) {
         return file.isDirectory() || file.isDirectoryLink();
     }
 
     /**
      * Returns {@code true} while the area of the focused tab has a selected entry the item can act on.
      */
-    private static ObservableValue<Boolean> fileMatches(
-            FocusedControlProvider<?> provider, Predicate<GreyWolfFile> applicable) {
+    private static ObservableValue<Boolean> fileMatches(FocusedControlProvider<?> provider,
+            Predicate<StorageFile> applicable) {
         return provider.observeArea()
                 .flatMap(area -> area.getViewModel().fileProperty())
                 .map(applicable::test)
@@ -77,8 +77,8 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
     /**
      * Returns {@code true} while the item must be disabled: the selected entry is not one the item can act on.
      */
-    private static ObservableValue<Boolean> disabledUnless(
-            FocusedControlProvider<?> provider, Predicate<GreyWolfFile> applicable) {
+    private static ObservableValue<Boolean> disabledUnless(FocusedControlProvider<?> provider,
+            Predicate<StorageFile> applicable) {
         return fileMatches(provider, applicable).map(matches -> !matches);
     }
 
@@ -146,7 +146,7 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
             @Override
             public void initialize(GreyWolfShellView v) {
                 super.initialize(v);
-                getControl().visibleProperty().bind(fileMatches(this, GreyWolfFile::isRunnable));
+                getControl().visibleProperty().bind(fileMatches(this, StorageFile::isRunnable));
                 getControl().setOnAction(new RunItemHandler(getGreyWolf(), ShellControlRegistrar.this::currentArea));
             }
         });

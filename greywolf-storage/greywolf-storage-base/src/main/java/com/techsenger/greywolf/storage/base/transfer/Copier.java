@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.storage.base.transfer;
 
-import com.techsenger.greywolf.storage.base.GreyWolfStorage;
+import com.techsenger.shellfx.storage.base.FileStorage;
 import java.io.IOException;
 import java.net.URI;
 
@@ -29,7 +29,7 @@ import java.net.URI;
 public final class Copier extends AbstractTransferer {
 
     @Override
-    protected void transfer(TransferTask task, URI effectiveTarget, GreyWolfStorage targetStorage,
+    protected void transfer(TransferTask task, URI effectiveTarget, FileStorage targetStorage,
             TransferPlan plan, TransferListener listener) throws IOException {
         if (task.source().isDirectory()) {
             createDirectoryIfNeeded(targetStorage, effectiveTarget);

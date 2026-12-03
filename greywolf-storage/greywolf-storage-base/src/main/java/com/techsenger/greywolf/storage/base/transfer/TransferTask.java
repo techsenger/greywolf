@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.storage.base.transfer;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import java.net.URI;
 
 /**
@@ -26,6 +26,6 @@ import java.net.URI;
  * @param targetUri the URI the entry should be copied to.
  * @author Pavel Castornii
  */
-public record TransferTask(GreyWolfFile source, URI targetUri) {
+public record TransferTask(StorageFile source, URI targetUri) {
 
 }

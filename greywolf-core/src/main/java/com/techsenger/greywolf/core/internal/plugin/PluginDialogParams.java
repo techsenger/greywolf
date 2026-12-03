@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.core.internal.plugin;
 
 import com.techsenger.greywolf.core.GreyWolfSettings;
-import com.techsenger.greywolf.core.registries.FileStorageRegistry;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.shellfx.core.config.ConfigManager;
 import com.techsenger.shellfx.core.dialog.DialogParams;
 import com.techsenger.shellfx.core.window.WindowType;

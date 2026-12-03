@@ -19,13 +19,13 @@ package com.techsenger.greywolf.shared.location;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.core.GreyWolfSettings;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerViewModel;
 import com.techsenger.shellfx.core.area.AbstractAreaViewModel;
 import com.techsenger.shellfx.core.settings.SettingsListener;
 import com.techsenger.shellfx.material.UiExecutor;
 import com.techsenger.shellfx.material.theme.Theme;
 import com.techsenger.shellfx.storage.base.OperationType;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.storage.base.StorageProvider;
 import java.io.IOException;
 import java.util.Comparator;
@@ -48,15 +48,14 @@ import org.slf4j.LoggerFactory;
 /**
  *
  * @param <C> the composer type
- * @param <T> the type of files
  * @author Pavel Castornii
  */
-public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends GreyWolfFile>
-        extends AbstractAreaViewModel<C> implements LocationBarPort<T>, ActionFileOwnerViewModel<C> {
+public class LocationBarViewModel<C extends LocationBarComposer>
+        extends AbstractAreaViewModel<C> implements LocationBarPort, ActionFileOwnerViewModel<C> {
 
     private static final Logger logger = LoggerFactory.getLogger(LocationBarViewModel.class);
 
-    private final StorageProvider<T> storageProvider;
+    private final StorageProvider storageProvider;
 
     private final GreyWolfSettings settings;
 
@@ -64,18 +63,18 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
 
     private final ReadOnlyObjectWrapper<Theme> theme = new ReadOnlyObjectWrapper<>();
 
-    private final ObservableList<T> modifiablePathFiles = FXCollections.observableArrayList();
+    private final ObservableList<StorageFile> modifiablePathFiles = FXCollections.observableArrayList();
 
-    private final ObservableList<T> pathFiles =
+    private final ObservableList<StorageFile> pathFiles =
             FXCollections.unmodifiableObservableList(modifiablePathFiles);
 
     private final BooleanProperty showStorageIcon = new SimpleBooleanProperty();
 
     private final ReadOnlyBooleanWrapper editMode = new ReadOnlyBooleanWrapper();
 
-    private final ObjectProperty<@Nullable T> directory = new SimpleObjectProperty<>();
+    private final ObjectProperty<@Nullable StorageFile> directory = new SimpleObjectProperty<>();
 
-    private final ReadOnlyObjectWrapper<@Nullable GreyWolfFile> actionFile = new ReadOnlyObjectWrapper<>();
+    private final ReadOnlyObjectWrapper<@Nullable StorageFile> actionFile = new ReadOnlyObjectWrapper<>();
 
     /**
      * The most recently requested popup anchor - an arrow's parent, or a clicked storage-root segment - used
@@ -83,16 +82,16 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
      * superseded by a newer click, so a stale result is discarded instead of overwriting a popup already open
      * for the newer one.
      */
-    private volatile @Nullable T requestedPopupAnchor;
+    private volatile @Nullable StorageFile requestedPopupAnchor;
 
-    public LocationBarViewModel(LocationBarParams<T> params) {
+    public LocationBarViewModel(LocationBarParams params) {
         super(params);
         this.storageProvider = params.getStorageProvider();
         this.settings = params.getSettings();
     }
 
     @Override
-    public @Unmodifiable ObservableList<T> getPathFiles() {
+    public @Unmodifiable ObservableList<StorageFile> getPathFiles() {
         return pathFiles;
     }
 
@@ -122,12 +121,12 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
     }
 
     @Override
-    public @Nullable T getDirectory() {
+    public @Nullable StorageFile getDirectory() {
         return directory.get();
     }
 
     @Override
-    public void setDirectory(T directory) {
+    public void setDirectory(StorageFile directory) {
         if (Objects.equals(this.directory.get(), directory)) {
             logger.debug("{} Skipped setDirectory: already current", getDescriptor().getLogPrefix());
             return;
@@ -138,8 +137,7 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
                 getDescriptor().getLogPrefix(), old, directory);
         Thread.startVirtualThread(() -> {
             try {
-                @SuppressWarnings("unchecked")
-                var path = (List<T>) directory.getStorage().getHierarchy(directory.getUri(), OperationType.SECONDARY);
+                var path = directory.getStorage().getHierarchy(directory.getUri(), OperationType.SECONDARY);
                 UiExecutor.execute(() -> {
                     if (!Objects.equals(this.directory.get(), directory)) {
                         logger.debug("{} Discarded stale setDirectory result for {}: current directory is now {}",
@@ -161,17 +159,17 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
     }
 
     @Override
-    public ObjectProperty<@Nullable T> directoryProperty() {
+    public ObjectProperty<@Nullable StorageFile> directoryProperty() {
         return directory;
     }
 
     @Override
-    public @Nullable GreyWolfFile getActionFile() {
+    public @Nullable StorageFile getActionFile() {
         return actionFile.get();
     }
 
     @Override
-    public ReadOnlyObjectProperty<@Nullable GreyWolfFile> actionFileProperty() {
+    public ReadOnlyObjectProperty<@Nullable StorageFile> actionFileProperty() {
         return actionFile.getReadOnlyProperty();
     }
 
@@ -207,7 +205,7 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
      *
      * @param segment the segment the menu is requested for
      */
-    protected void onContextRequested(T segment) {
+    protected void onContextRequested(StorageFile segment) {
         actionFile.set(segment);
     }
 
@@ -237,8 +235,7 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
             var storage = dir.getStorage();
             var uri = storage.getUri().resolve(path.startsWith("/") ? path.substring(1) : path);
             try {
-                @SuppressWarnings("unchecked")
-                var file = (T) storage.getFile(uri, OperationType.SECONDARY);
+                var file = storage.getFile(uri, OperationType.SECONDARY);
                 setDirectory(file);
             } catch (IOException ex) {
                 logger.error("{} Failed to navigate to entered path {}", getDescriptor().getLogPrefix(), path, ex);
@@ -261,7 +258,7 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
      *
      * @param segment the clicked segment
      */
-    protected void onSegmentClicked(T segment) {
+    protected void onSegmentClicked(StorageFile segment) {
         if (segment.isRoot()) {
             requestedPopupAnchor = segment;
             Thread.startVirtualThread(() -> {
@@ -284,7 +281,7 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
      *
      * @param hiddenSegments the hidden segments
      */
-    protected void onHiddenSegmentsClicked(List<T> hiddenSegments) {
+    protected void onHiddenSegmentsClicked(List<StorageFile> hiddenSegments) {
         openFolderPopup(hiddenSegments, null);
     }
 
@@ -294,14 +291,12 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
      *
      * @param parent the segment whose trailing arrow was clicked
      */
-    protected void onArrowClicked(T parent) {
+    protected void onArrowClicked(StorageFile parent) {
         requestedPopupAnchor = parent;
         Thread.startVirtualThread(() -> {
             try {
-                @SuppressWarnings("unchecked")
-                var directories = (List<T>) parent.getStorage().getDirectories(parent.getUri(),
-                        OperationType.SECONDARY);
-                directories.sort(Comparator.comparing(GreyWolfFile::getName, String.CASE_INSENSITIVE_ORDER));
+                var directories = parent.getStorage().getDirectories(parent.getUri(), OperationType.SECONDARY);
+                directories.sort(Comparator.comparing(StorageFile::getName, String.CASE_INSENSITIVE_ORDER));
                 UiExecutor.execute(() -> {
                     if (!Objects.equals(this.requestedPopupAnchor, parent)) {
                         return;
@@ -320,7 +315,7 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
     String getEditText() {
         return pathFiles.stream()
                 .skip(1)
-                .map(GreyWolfFile::getName)
+                .map(StorageFile::getName)
                 .collect(Collectors.joining("/", "/", ""));
     }
 
@@ -331,8 +326,8 @@ public class LocationBarViewModel<C extends LocationBarComposer<T>, T extends Gr
     /**
      * Opens the popup with the files. A file the user picks in it becomes the directory, even if it is a storage root.
      */
-    private void openFolderPopup(List<T> files, @Nullable T initialFile) {
-        var params = new FolderPopupParams<>(settings, files, initialFile, isShowStorageIcon());
+    private void openFolderPopup(List<StorageFile> files, @Nullable StorageFile initialFile) {
+        var params = new FolderPopupParams(settings, files, initialFile, isShowStorageIcon());
         var port = getComposer().openFolderPopup(params);
         if (port != null) {
             port.submittedProperty().addListener((ov, oldV, newV) -> {

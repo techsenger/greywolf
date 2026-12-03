@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.location;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.core.tab.TabPort;
 import javafx.beans.property.ObjectProperty;
 
@@ -46,7 +46,7 @@ public interface LocationTabPort extends TabPort {
      * Returns this tab's current directory, kept in sync with both external pushes and the user's own picks
      * in this tab's composed directory-tree/places halves.
      */
-    @Nullable GreyWolfFile getDirectory();
+    @Nullable StorageFile getDirectory();
 
     /**
      * Sets this tab's current directory, pushing it to whichever of the directory-tree/places halves are
@@ -54,7 +54,7 @@ public interface LocationTabPort extends TabPort {
      *
      * @param directory the area's current directory.
      */
-    void setDirectory(GreyWolfFile directory);
+    void setDirectory(StorageFile directory);
 
-    ObjectProperty<@Nullable GreyWolfFile> directoryProperty();
+    ObjectProperty<@Nullable StorageFile> directoryProperty();
 }

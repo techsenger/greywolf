@@ -20,6 +20,9 @@ import com.techsenger.annotations.Nullable;
 import com.techsenger.shellfx.storage.base.FileStorage;
 import com.techsenger.shellfx.storage.base.FileStorageUtils;
 import com.techsenger.shellfx.storage.base.OperationType;
+import com.techsenger.shellfx.storage.base.RecentStorage;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.StorageProvider;
 import com.techsenger.shellfx.storage.base.async.AsyncResult;
 import com.techsenger.shellfx.storage.base.async.AsyncTask;
 import com.techsenger.shellfx.storage.base.async.DefaultFileProvider;
@@ -38,9 +41,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * The file provider of GreyWolf. Besides what the default provider completes, it gives the regular files their type
- * by the name; a file whose name is not enough is left to {@link GreyWolfFileRefiner}, which reads the start of its
- * content.
+ * The file provider of GreyWolf. Besides what the default provider does, it lists the files of the recent storage.
  *
  * <p>The recent storage lists only what was recorded, so this provider checks every record against the storage that
  * holds the file and lists the result in the order of the records, in one phase. There are three cases:
@@ -53,7 +54,7 @@ import org.slf4j.LoggerFactory;
  *
  * @author Pavel Castornii
  */
-public class GreyWolfFileProvider extends DefaultFileProvider<GreyWolfFile> {
+public class GreyWolfFileProvider extends DefaultFileProvider {
 
     private static final Logger logger = LoggerFactory.getLogger(GreyWolfFileProvider.class);
 
@@ -64,13 +65,13 @@ public class GreyWolfFileProvider extends DefaultFileProvider<GreyWolfFile> {
      *
      * @param storageProvider tells the storages the targets of links and the recorded files may lie in
      */
-    public GreyWolfFileProvider(GreyWolfStorageProvider storageProvider) {
+    public GreyWolfFileProvider(StorageProvider storageProvider) {
         super(storageProvider);
     }
 
     @Override
-    public AsyncTask provideFilesAsync(FileStorage<GreyWolfFile> storage, URI uri, OperationType operationType,
-            Consumer<List<GreyWolfFile>> onProvided, Consumer<AsyncResult> onFinished) {
+    public AsyncTask provideFilesAsync(FileStorage storage, URI uri, OperationType operationType,
+            Consumer<List<StorageFile>> onProvided, Consumer<AsyncResult> onFinished) {
         if (!(storage instanceof RecentStorage recent)) {
             return super.provideFilesAsync(storage, uri, operationType, onProvided, onFinished);
         }
@@ -90,7 +91,7 @@ public class GreyWolfFileProvider extends DefaultFileProvider<GreyWolfFile> {
      * @return the real file, the entry itself if its storage is not available, or {@code null} if the file does not
      *     exist
      */
-    public @Nullable GreyWolfFile checkEntry(RecentStorage recent, GreyWolfFile entry) {
+    public @Nullable StorageFile checkEntry(RecentStorage recent, StorageFile entry) {
         var uri = entry.getUri();
         var storage = FileStorageUtils.findByUri(getStorageProvider().getStorages(), uri);
         if (storage.isEmpty()) {
@@ -108,26 +109,23 @@ public class GreyWolfFileProvider extends DefaultFileProvider<GreyWolfFile> {
     }
 
     @Override
-    protected void prepare(FileStorage<GreyWolfFile> storage, GreyWolfFile file) throws IOException {
+    protected void prepare(FileStorage storage, StorageFile file) throws IOException {
         // the files of the recent storage come from other storages, and it is the storage of the file that decides
         super.prepare(file.getStorage(), file);
-        if (file.isFile()) {
-            FileTypeResolver.apply(file, FileTypeResolver.resolveByName(file.getName()));
-        }
     }
 
     /**
      * Checks all the entries at once, so a slow storage delays the others no longer than the timeout.
      */
-    private List<GreyWolfFile> checkEntries(RecentStorage recent, List<GreyWolfFile> entries) {
+    private List<StorageFile> checkEntries(RecentStorage recent, List<StorageFile> entries) {
         var executor = Executors.newVirtualThreadPerTaskExecutor();
         try {
-            var futures = new ArrayList<Future<GreyWolfFile>>(entries.size());
+            var futures = new ArrayList<Future<StorageFile>>(entries.size());
             for (var entry : entries) {
                 futures.add(executor.submit(() -> checkEntry(recent, entry)));
             }
             var deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(RECENT_TIMEOUT_SECONDS);
-            var result = new ArrayList<GreyWolfFile>(entries.size());
+            var result = new ArrayList<StorageFile>(entries.size());
             for (var i = 0; i < entries.size(); i++) {
                 var file = awaitEntry(futures.get(i), entries.get(i), deadline);
                 if (file != null) {
@@ -144,7 +142,7 @@ public class GreyWolfFileProvider extends DefaultFileProvider<GreyWolfFile> {
      * Returns the file to list for the entry, or {@code null} if the file no longer exists. An entry that does not
      * answer by the deadline is treated as one whose storage is not available.
      */
-    private @Nullable GreyWolfFile awaitEntry(Future<GreyWolfFile> future, GreyWolfFile entry, long deadline) {
+    private @Nullable StorageFile awaitEntry(Future<StorageFile> future, StorageFile entry, long deadline) {
         try {
             return future.get(Math.max(0, deadline - System.nanoTime()), TimeUnit.NANOSECONDS);
         } catch (TimeoutException ex) {

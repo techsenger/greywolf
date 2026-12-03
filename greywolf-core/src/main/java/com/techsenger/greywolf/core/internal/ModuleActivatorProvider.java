@@ -17,7 +17,10 @@
 package com.techsenger.greywolf.core.internal;
 
 import com.techsenger.greywolf.core.config.AbstractConfigModuleActivator;
+import com.techsenger.shellfx.storage.recent.RecentStorageProvider;
 import com.techsenger.weaverbird.core.spi.module.ModuleContext;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import javafx.application.Platform;
 
 /**
@@ -25,6 +28,8 @@ import javafx.application.Platform;
  * @author Pavel Castornii
  */
 public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
+
+    private static final String RECENT_FILE_NAME = "recent-storage.xml";
 
     @Override
     public void activate(ModuleContext context) throws Exception {
@@ -34,6 +39,10 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
         GreyWolfImpl.create(context.getFramework(), context.getComponent().getDescriptor());
         // The config store of the core is added to the config manager of the GreyWolf like the stores of plugins
         super.activate(context);
+        var recentFile = resolveRecentFile(context);
+        if (Files.exists(recentFile)) {
+            RecentStorageProvider.getInstance().restore(recentFile);
+        }
         // JavaFX Application.launch() blocks the calling thread until the application exits.
         // To prevent blocking the activator, we start it in a separate not daemon thread.
         var thread = new Thread(() -> {
@@ -46,7 +55,15 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
     @Override
     public void deactivate(ModuleContext mc) throws Exception {
         super.deactivate(mc);
+        var recentFile = resolveRecentFile(mc);
+        Files.createDirectories(recentFile.getParent());
+        RecentStorageProvider.getInstance().save(recentFile);
         Platform.exit();
     }
 
+    private Path resolveRecentFile(ModuleContext context) {
+        var dataPath = context.getFramework().getPathManager().getPathResolver()
+                .resolveDataDirectory(context.getComponent().getDescriptor().getConfig());
+        return dataPath.resolve(RECENT_FILE_NAME);
+    }
 }

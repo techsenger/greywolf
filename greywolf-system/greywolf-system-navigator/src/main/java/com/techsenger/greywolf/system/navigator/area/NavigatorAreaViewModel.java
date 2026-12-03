@@ -24,7 +24,7 @@ import com.techsenger.greywolf.core.clipboard.ClipboardOperation;
 import com.techsenger.greywolf.core.clipboard.GreyWolfClipboard;
 import com.techsenger.greywolf.core.panels.PanelTabDockPort;
 import com.techsenger.greywolf.core.panels.Placement;
-import com.techsenger.greywolf.core.registries.FileStorageRegistry;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.greywolf.system.navigator.NavigatorTabConfig;
 import com.techsenger.greywolf.system.navigator.NavigatorTabParams;
 import com.techsenger.greywolf.system.navigator.NavigatorTabPort;
@@ -33,13 +33,13 @@ import com.techsenger.greywolf.system.navigator.mark.MarkDialogButtons;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogConfig;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
 import com.techsenger.greywolf.system.navigator.mark.MarkOperationType;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.base.GreyWolfFileOperations;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.FileOperations;
 import com.techsenger.greywolf.storage.base.GreyWolfFileProvider;
-import com.techsenger.greywolf.storage.base.GreyWolfFileRefiner;
-import com.techsenger.greywolf.storage.base.GreyWolfStorage;
-import com.techsenger.greywolf.storage.base.DefaultGreyWolfFile;
-import com.techsenger.greywolf.storage.base.StorageCategory;
+import com.techsenger.shellfx.storage.base.async.DefaultFileRefiner;
+import com.techsenger.shellfx.storage.base.FileStorage;
+import com.techsenger.shellfx.storage.base.DefaultStorageFile;
+import com.techsenger.shellfx.storage.base.StorageCategory;
 import com.techsenger.greywolf.storage.ui.name.NameDialogConfig;
 import com.techsenger.greywolf.storage.ui.name.NameDialogParams;
 import com.techsenger.greywolf.storage.ui.name.NameDialogType;
@@ -133,7 +133,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     @FunctionalInterface
     private interface EntryCreator {
 
-        GreyWolfFile create(GreyWolfStorage storage, URI uri, String name) throws IOException;
+        StorageFile create(FileStorage storage, URI uri, String name) throws IOException;
     }
 
     private static final Logger logger = LoggerFactory.getLogger(NavigatorAreaViewModel.class);
@@ -181,14 +181,14 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * @return the entry to select, or {@code null} if neither {@code previousDirectory} nor a parent entry is
      *     available.
      */
-    private static @Nullable GreyWolfFile findFileToSelect(List<GreyWolfFile> files,
-            @Nullable GreyWolfFile previousDirectory) {
+    private static @Nullable StorageFile findFileToSelect(List<StorageFile> files,
+            @Nullable StorageFile previousDirectory) {
         var found = findFile(files, previousDirectory);
         if (found != null) {
             return found;
         }
         return files.stream()
-                .filter(GreyWolfFile::isParentEntry)
+                .filter(StorageFile::isParentEntry)
                 .findFirst()
                 .orElse(null);
     }
@@ -196,8 +196,8 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     /**
      * Returns the entry of {@code files} that is equal to {@code file}, or {@code null} if there is none.
      */
-    private static @Nullable GreyWolfFile findFile(List<GreyWolfFile> files,
-            @Nullable GreyWolfFile file) {
+    private static @Nullable StorageFile findFile(List<StorageFile> files,
+            @Nullable StorageFile file) {
         if (file == null) {
             return null;
         }
@@ -246,23 +246,23 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     private boolean notifyingConfigListeners;
 
-    private final ReadOnlyObjectWrapper<Comparator<GreyWolfFile>> fileComparator =
+    private final ReadOnlyObjectWrapper<Comparator<StorageFile>> fileComparator =
             new ReadOnlyObjectWrapper<>(Comparators.directoryFirst(null));
 
     private final ObservableSource<Void> updateViewModeSource = new SimpleObservableSource<>();
 
     // DIRECTORY/FILES ////////////////////////////////////////
 
-    private final ReadOnlyObjectWrapper<GreyWolfFile> directory = new ReadOnlyObjectWrapper<>();
+    private final ReadOnlyObjectWrapper<StorageFile> directory = new ReadOnlyObjectWrapper<>();
 
-    private final ObservableList<GreyWolfFile> modifiableFiles = FXCollections.observableArrayList();
+    private final ObservableList<StorageFile> modifiableFiles = FXCollections.observableArrayList();
 
-    private final ObservableList<GreyWolfFile> files =
+    private final ObservableList<StorageFile> files =
             FXCollections.unmodifiableObservableList(modifiableFiles);
 
-    private final ReadOnlyObjectWrapper<@Nullable GreyWolfFile> file = new ReadOnlyObjectWrapper<>();
+    private final ReadOnlyObjectWrapper<@Nullable StorageFile> file = new ReadOnlyObjectWrapper<>();
 
-    private final ObservableSource<@Nullable GreyWolfFile> fileSource = new SimpleObservableSource<>();
+    private final ObservableSource<@Nullable StorageFile> fileSource = new SimpleObservableSource<>();
 
     private final ReadOnlyObjectWrapper<ContextTarget> contextTarget = new ReadOnlyObjectWrapper<>(ContextTarget.NONE);
 
@@ -276,9 +276,9 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     private final ReadOnlyBooleanWrapper waiting = new ReadOnlyBooleanWrapper();
 
-    private final FileProvider<GreyWolfFile> fileProvider;
+    private final FileProvider fileProvider;
 
-    private final FileRefiner<GreyWolfFile> fileRefiner;
+    private final FileRefiner fileRefiner;
 
     /**
      * The operations of the provider that are running for the directory this area is opening or has opened, which a
@@ -290,10 +290,10 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * The files that are shown provisionally, as the second phase is still to refine them. The files are compared by
      * identity, as the refinement of a file can change what it is equal to.
      */
-    private final Set<GreyWolfFile> pending =
+    private final Set<StorageFile> pending =
             Collections.synchronizedSet(Collections.newSetFromMap(new IdentityHashMap<>()));
 
-    private final Queue<FileRefinement<GreyWolfFile>> refinements = new ConcurrentLinkedQueue<>();
+    private final Queue<FileRefinement> refinements = new ConcurrentLinkedQueue<>();
 
     private final AtomicBoolean refinementsScheduled = new AtomicBoolean();
 
@@ -301,19 +301,19 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * Tells the view that the icon and the style of the files are outdated, which happens when the second loading
      * phase refines them. The view decorates the files again from scratch.
      */
-    private final ObservableSource<List<GreyWolfFile>> decorateSource = new SimpleObservableSource<>();
+    private final ObservableSource<List<StorageFile>> decorateSource = new SimpleObservableSource<>();
 
     /**
      * Tells the view that only the style of one file is outdated, which marking a single file changes. The view
      * resolves the style of the file at once, without walking the files it shows.
      */
-    private final ObservableSource<GreyWolfFile> restyleFileSource = new SimpleObservableSource<>();
+    private final ObservableSource<StorageFile> restyleFileSource = new SimpleObservableSource<>();
 
     /**
      * Tells the view that only the style of the files is outdated, as a theme or a mark changes nothing else. The
      * view keeps their icons and resolves just the styles again.
      */
-    private final ObservableSource<List<GreyWolfFile>> restyleFilesSource = new SimpleObservableSource<>();
+    private final ObservableSource<List<StorageFile>> restyleFilesSource = new SimpleObservableSource<>();
 
     // INFO & STATISTICS ////////////////////////////////////////
 
@@ -375,7 +375,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         storageRegistry = context.getFileStorageRegistry();
         settings = context.getSettings();
         fileProvider = new GreyWolfFileProvider(storageRegistry::getAllStorages);
-        fileRefiner = new GreyWolfFileRefiner(storageRegistry::getAllStorages);
+        fileRefiner = new DefaultFileRefiner(storageRegistry::getAllStorages);
         this.configManager = context.getConfigManager();
         clipboard = context.getClipboard();
         this.params = params;
@@ -383,50 +383,50 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     @Override
-    public GreyWolfFile getDirectory() {
+    public StorageFile getDirectory() {
         return directory.get();
     }
 
     @Override
     @RequestSetter
-    public void setDirectory(GreyWolfFile dir) {
+    public void setDirectory(StorageFile dir) {
         Objects.requireNonNull(dir, "Directory can't be null");
         navigateTo(dir);
     }
 
     @Override
-    public ReadOnlyObjectProperty<GreyWolfFile> directoryProperty() {
+    public ReadOnlyObjectProperty<StorageFile> directoryProperty() {
         return directory.getReadOnlyProperty();
     }
 
     @Override
-    public @Unmodifiable ObservableList<GreyWolfFile> getFiles() {
+    public @Unmodifiable ObservableList<StorageFile> getFiles() {
         return files;
     }
 
     @Override
-    public @Nullable GreyWolfFile getFile() {
+    public @Nullable StorageFile getFile() {
         return file.get();
     }
 
     @Override
     @RequestSetter
-    public void setFile(@Nullable GreyWolfFile file) {
+    public void setFile(@Nullable StorageFile file) {
         fileSource.next(file);
     }
 
     @Override
-    public ReadOnlyObjectProperty<@Nullable GreyWolfFile> fileProperty() {
+    public ReadOnlyObjectProperty<@Nullable StorageFile> fileProperty() {
         return file.getReadOnlyProperty();
     }
 
     @Override
-    public @Nullable GreyWolfFile getActionFile() {
+    public @Nullable StorageFile getActionFile() {
         return file.get();
     }
 
     @Override
-    public ReadOnlyObjectProperty<@Nullable GreyWolfFile> actionFileProperty() {
+    public ReadOnlyObjectProperty<@Nullable StorageFile> actionFileProperty() {
         return file.getReadOnlyProperty();
     }
 
@@ -580,12 +580,12 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     @Override
-    public Comparator<GreyWolfFile> getFileComparator() {
+    public Comparator<StorageFile> getFileComparator() {
         return fileComparator.get();
     }
 
     @Override
-    public ReadOnlyObjectProperty<Comparator<GreyWolfFile>> fileComparatorProperty() {
+    public ReadOnlyObjectProperty<Comparator<StorageFile>> fileComparatorProperty() {
         return fileComparator.getReadOnlyProperty();
     }
 
@@ -740,7 +740,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     @Override
-    public void onPasteIntoFolder(GreyWolfFile folder) {
+    public void onPasteIntoFolder(StorageFile folder) {
         if (!(clipboard.getContent() instanceof ClipboardFiles content)) {
             showWarning("Clipboard is empty.");
             return;
@@ -807,7 +807,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     @Override
-    public void onFileProperties(GreyWolfFile file) {
+    public void onFileProperties(StorageFile file) {
         var config = configManager.getOrCreateConfig(FilePropertiesDialogConfig.class, FilePropertiesDialogConfig::new);
         var params = new FilePropertiesDialogParams(config, settings, file);
         var dialog = getComposer().openFilePropertiesDialog(params);
@@ -821,15 +821,15 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     @Override
-    public void refresh(@Nullable GreyWolfFile fileToSelect) {
+    public void refresh(@Nullable StorageFile fileToSelect) {
         navigateAsync(getDirectory().getUri(), this::getDirectory, fileToSelect, null, null);
     }
 
     @Override
-    public void refreshAfterRemoval(List<? extends GreyWolfFile> removed) {
-        var removedUris = removed.stream().map(GreyWolfFile::getUri).collect(Collectors.toSet());
+    public void refreshAfterRemoval(List<? extends StorageFile> removed) {
+        var removedUris = removed.stream().map(StorageFile::getUri).collect(Collectors.toSet());
         var selected = getFile();
-        GreyWolfFile fileToSelect = selected;
+        StorageFile fileToSelect = selected;
         if (selected != null && removedUris.contains(selected.getUri())) {
             fileToSelect = null;
             var index = files.indexOf(selected);
@@ -848,7 +848,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     @Override
-    public void onContentChanged(GreyWolfFile folder) {
+    public void onContentChanged(StorageFile folder) {
         if (folder.getUri().equals(getDirectory().getUri())) {
             refresh(getFile());
         }
@@ -914,8 +914,8 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * (&quot;..&quot;) entry either way. Empty if there is nothing to copy.
      */
     @Override
-    public List<GreyWolfFile> getMarkedFilesInOrder() {
-        var marked = new ArrayList<GreyWolfFile>();
+    public List<StorageFile> getMarkedFilesInOrder() {
+        var marked = new ArrayList<StorageFile>();
         for (var file : this.files) {
             if (file.isMarked()) {
                 marked.add(file);
@@ -947,7 +947,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     @Override
-    public void onOpenIn(GreyWolfFile folder) {
+    public void onOpenIn(StorageFile folder) {
         Objects.requireNonNull(folder, "Folder can't be null");
         var link = folder.getLink();
         if (link == null) {
@@ -968,7 +968,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     @Override
-    public void onOpenInNewTab(GreyWolfFile folder) {
+    public void onOpenInNewTab(StorageFile folder) {
         Objects.requireNonNull(folder, "Folder can't be null");
         var link = folder.getLink();
         var target = link == null ? null : link.getTarget();
@@ -977,15 +977,15 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     @Override
-    public void onOpenFile(GreyWolfFile file) {
+    public void onOpenFile(StorageFile file) {
         Objects.requireNonNull(file, "File can't be null");
         var context = tab.getComposerAccess().getShellPort().getContextAccess();
         context.getHostServices().showDocument(file.getUri().toString());
-        file.getStorage().notifyOperation(file.getUri(), GreyWolfFileOperations.READ, OperationType.PRIMARY);
+        file.getStorage().notifyOperation(file.getUri(), FileOperations.READ, OperationType.PRIMARY);
     }
 
     @Override
-    public void onRunFile(GreyWolfFile file) {
+    public void onRunFile(StorageFile file) {
         Objects.requireNonNull(file, "File can't be null");
         var path = Path.of(file.getUri());
         var directory = path.getParent();
@@ -1003,7 +1003,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
                 .redirectError(ProcessBuilder.Redirect.DISCARD);
         try {
             builder.start().getOutputStream().close();
-            file.getStorage().notifyOperation(file.getUri(), GreyWolfFileOperations.READ, OperationType.PRIMARY);
+            file.getStorage().notifyOperation(file.getUri(), FileOperations.READ, OperationType.PRIMARY);
         } catch (IOException ex) {
             showError("Couldn't run '" + file.getName() + "': " + StorageErrors.describe(ex) + ".");
         }
@@ -1144,7 +1144,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         var oldTo = freshAnchor ? -1 : Math.max(anchor, getFileIndex());
         var newFrom = Math.min(anchor, newIndex);
         var newTo = Math.max(anchor, newIndex);
-        var toggled = new ArrayList<GreyWolfFile>();
+        var toggled = new ArrayList<StorageFile>();
         for (var i = newFrom; i <= newTo; i++) {
             if (i < oldFrom || i > oldTo) {
                 toggled.add(this.files.get(i));
@@ -1179,7 +1179,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * Framework contract: written directly by the view to report the actually-selected entry. Direct
      * invocation by user code results in undefined behavior.
      */
-    ReadOnlyObjectWrapper<@Nullable GreyWolfFile> fileWrapper() {
+    ReadOnlyObjectWrapper<@Nullable StorageFile> fileWrapper() {
         return file;
     }
 
@@ -1188,7 +1188,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * table/list/tiles controls is currently active. Direct invocation by user code results in undefined
      * behavior.
      */
-    ObservableSource<@Nullable GreyWolfFile> fileSource() {
+    ObservableSource<@Nullable StorageFile> fileSource() {
         return fileSource;
     }
 
@@ -1213,22 +1213,22 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         return updateViewModeSource;
     }
 
-    ObservableSource<List<GreyWolfFile>> decorateSource() {
+    ObservableSource<List<StorageFile>> decorateSource() {
         return decorateSource;
     }
 
-    ObservableSource<GreyWolfFile> restyleFileSource() {
+    ObservableSource<StorageFile> restyleFileSource() {
         return restyleFileSource;
     }
 
-    ObservableSource<List<GreyWolfFile>> restyleFilesSource() {
+    ObservableSource<List<StorageFile>> restyleFilesSource() {
         return restyleFilesSource;
     }
 
     /**
      * Tells how the view has to decorate the file at the moment it is about to be shown.
      */
-    FileDecorationType getDecorationType(GreyWolfFile file) {
+    FileDecorationType getDecorationType(StorageFile file) {
         return pending.contains(file) ? FileDecorationType.TEMP : FileDecorationType.FINAL;
     }
 
@@ -1236,7 +1236,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * Framework contract: written directly by the view to report the comparator of the files that its table
      * currently sorts by. Direct invocation by user code results in undefined behavior.
      */
-    ReadOnlyObjectWrapper<Comparator<GreyWolfFile>> fileComparatorWrapper() {
+    ReadOnlyObjectWrapper<Comparator<StorageFile>> fileComparatorWrapper() {
         return fileComparator;
     }
 
@@ -1246,7 +1246,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * Used for every "fresh" navigation (opening a folder, going up, the initial directory) &mdash; unlike
      * {@link #goToHistory}, which replays an already-recorded entry and must not record it again.
      */
-    private void navigateTo(GreyWolfFile dir) {
+    private void navigateTo(StorageFile dir) {
         navigateAsync(dir, () -> {
             pushHistory(dir);
             pushToLocationBar(dir);
@@ -1256,7 +1256,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     /**
      * Replays history entry at {@code index} through
-     * {@link #navigateAsync(URI, Callable, GreyWolfFile, Runnable, Runnable)}: unlike the common case, the target
+     * {@link #navigateAsync(URI, Callable, StorageFile, Runnable, Runnable)}: unlike the common case, the target
      * directory isn't known yet, so its resolver looks it up from the stored URI via {@link #storageRegistry}
      * instead of just returning an already-known directory entry. Never records a new entry via
      * {@link #pushHistory}, since this replays one that is already recorded; if the entry can't be read,
@@ -1274,13 +1274,13 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     /**
      * Attempts to navigate this area to the already-known {@code dir}; a thin entry point over
-     * {@link #navigateAsync(URI, Callable, GreyWolfFile, Runnable, Runnable)} for the common case where the target
+     * {@link #navigateAsync(URI, Callable, StorageFile, Runnable, Runnable)} for the common case where the target
      * doesn't need resolving first (opening a listed folder, going up, a location bar/tree selection, the
      * initial directory, ...) &mdash; unlike {@link #goToHistory}, which only has a URI to start from. Passes
      * this area's current directory as the entry to try to re-select afterwards, e.g. the synthetic parent
      * (&quot;..&quot;) entry when moving into one of its children.
      */
-    private void navigateAsync(GreyWolfFile dir, @Nullable Runnable onCommitted) {
+    private void navigateAsync(StorageFile dir, @Nullable Runnable onCommitted) {
         if (Objects.equals(getDirectory(), dir)) {
             return;
         }
@@ -1294,16 +1294,16 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * when given, lets each caller layer its own bookkeeping on top of a successful navigation, and
      * {@code onFailed} on a failed one.
      */
-    private void navigateAsync(URI uri, Callable<GreyWolfFile> dirResolver,
-            @Nullable GreyWolfFile fileToSelectHint, @Nullable Runnable onCommitted,
+    private void navigateAsync(URI uri, Callable<StorageFile> dirResolver,
+            @Nullable StorageFile fileToSelectHint, @Nullable Runnable onCommitted,
             @Nullable Runnable onFailed) {
         var comparator = this.fileComparator.get();
         var requestId = ++navigationRequestId;
         cancelTasks();
         waiting.set(true);
         Thread.startVirtualThread(() -> {
-            GreyWolfFile dir;
-            GreyWolfFile parent;
+            StorageFile dir;
+            StorageFile parent;
             try {
                 dir = dirResolver.call();
                 parent = dir.getStorage().getParent(dir, OperationType.SECONDARY);
@@ -1313,9 +1313,9 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
                 return;
             }
             var task = fileProvider.provideFilesAsync(dir.getStorage(), dir.getUri(), OperationType.PRIMARY, loaded -> {
-                var areaFiles = new ArrayList<GreyWolfFile>(loaded.size() + 1);
+                var areaFiles = new ArrayList<StorageFile>(loaded.size() + 1);
                 if (parent != null) {
-                    DefaultGreyWolfFile.cast(parent).setParentEntry(true);
+                    DefaultStorageFile.cast(parent).setParentEntry(true);
                     areaFiles.add(parent);
                 }
                 areaFiles.addAll(loaded);
@@ -1360,11 +1360,11 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * Pushes an already-read {@code finalFiles} listing to this area as {@code dir}, provided no newer
      * navigation (tracked via {@code requestId} against {@link #navigationRequestId}) has started since the
      * caller began reading &mdash; called from a background thread once the read behind
-     * {@link #navigateAsync(URI, Callable, GreyWolfFile, Runnable, Runnable)} succeeds, so it hops onto the UI thread
+     * {@link #navigateAsync(URI, Callable, StorageFile, Runnable, Runnable)} succeeds, so it hops onto the UI thread
      * itself.
      */
-    private void commitNavigation(GreyWolfFile dir, List<GreyWolfFile> finalFiles,
-            @Nullable GreyWolfFile fileToSelectHint, int requestId, @Nullable Runnable onCommitted) {
+    private void commitNavigation(StorageFile dir, List<StorageFile> finalFiles,
+            @Nullable StorageFile fileToSelectHint, int requestId, @Nullable Runnable onCommitted) {
         var fileToSelect = findFileToSelect(finalFiles, fileToSelectHint);
         UiExecutor.execute(() -> {
             if (requestId != navigationRequestId) {
@@ -1397,7 +1397,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     private void applyRefinements() {
         refinementsScheduled.set(false);
-        var refinedFiles = new ArrayList<GreyWolfFile>();
+        var refinedFiles = new ArrayList<StorageFile>();
         var refinement = refinements.poll();
         while (refinement != null) {
             var file = refinement.getFile();
@@ -1415,7 +1415,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * a manager's history does), then appends {@code dir}'s URI and advances {@link #historyIndex} to it,
      * trimming the oldest entry once {@link #MAX_HISTORY_SIZE} would otherwise be exceeded.
      */
-    private void pushHistory(GreyWolfFile dir) {
+    private void pushHistory(StorageFile dir) {
         var uri = dir.getUri();
         var index = historyIndex.get();
         if (index >= 0 && index < historyUris.size() && historyUris.get(index).equals(uri)) {
@@ -1628,18 +1628,18 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         }
     }
 
-    private void pushToLocationBar(GreyWolfFile dir) {
+    private void pushToLocationBar(StorageFile dir) {
         tab.getComposerAccess().getLocationBarPort().setDirectory(dir);
     }
 
-    private void pushToLocationTab(GreyWolfFile dir) {
+    private void pushToLocationTab(StorageFile dir) {
         var port = tab.getComposerAccess().getLocationTabPort();
         if (port != null) {
             port.setDirectory(dir);
         }
     }
 
-    private void setFiles(List<GreyWolfFile> newFiles) {
+    private void setFiles(List<StorageFile> newFiles) {
         onMarkRangeFinished();
         this.modifiableFiles.setAll(newFiles);
         updateCounts();
@@ -1666,8 +1666,8 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * marking one file or all of them is a single event for the view. The parent ("..") entry can never be marked and
      * is left untouched.
      */
-    private void markFiles(List<GreyWolfFile> files, Predicate<GreyWolfFile> target) {
-        var changed = new ArrayList<GreyWolfFile>();
+    private void markFiles(List<StorageFile> files, Predicate<StorageFile> target) {
+        var changed = new ArrayList<StorageFile>();
         var delta = 0;
         for (var file : files) {
             var fileDelta = applyMark(file, target.test(file));
@@ -1687,7 +1687,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      *
      * @return {@code 1} if the file became marked, {@code -1} if unmarked, {@code 0} if nothing changed.
      */
-    private int applyMark(GreyWolfFile file, boolean marked) {
+    private int applyMark(StorageFile file, boolean marked) {
         if (file.isParentEntry() || file.isMarked() == marked) {
             return 0;
         }
@@ -1773,7 +1773,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         var storage = getDirectory().getStorage();
         var uri = UriUtils.resolvePath(getDirectory().getUri(), name, directory);
         Thread.startVirtualThread(() -> {
-            GreyWolfFile createdFile = null;
+            StorageFile createdFile = null;
             Exception failure = null;
             try {
                 createdFile = creator.create(storage, uri, name);
@@ -1796,7 +1796,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         });
     }
 
-    private void renameFile(GreyWolfFile file, TextsDialogPort dialog) {
+    private void renameFile(StorageFile file, TextsDialogPort dialog) {
         var newName = dialog.getText().trim();
         if (newName.isEmpty()) {
             showWarning("Name is not specified.");
@@ -1815,7 +1815,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         var oldUri = file.getUri();
         var newUri = UriUtils.resolvePath(getDirectory().getUri(), newName, file.isDirectory());
         Thread.startVirtualThread(() -> {
-            GreyWolfFile renamedFile = null;
+            StorageFile renamedFile = null;
             Exception failure = null;
             try {
                 storage.renameFile(oldUri, newName, OperationType.PRIMARY);
@@ -1880,7 +1880,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * The other panel's currently shown directory, falling back to this area's own directory if this tab is
      * standalone (no sibling panel at all) or the other panel has no navigator tab open.
      */
-    private GreyWolfFile resolveOtherPanelDirectory() {
+    private StorageFile resolveOtherPanelDirectory() {
         var other = resolveOtherPanelAreaPort();
         return other == null ? getDirectory() : other.getDirectory();
     }
@@ -1893,7 +1893,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      *
      * @return {@code true} if the other panel was refreshed.
      */
-    private boolean refreshOtherPanelIfShowing(GreyWolfFile directory, List<? extends GreyWolfFile> removed) {
+    private boolean refreshOtherPanelIfShowing(StorageFile directory, List<? extends StorageFile> removed) {
         var other = resolveOtherPanelAreaPort();
         if (other != null && Objects.equals(other.getDirectory().getUri(), directory.getUri())) {
             other.refreshAfterRemoval(removed);
@@ -1907,13 +1907,11 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * clipboard under {@code operation}; does nothing if there is nothing marked or selected.
      */
     private void placeInClipboard(ClipboardOperation operation) {
-        var sources = getMarkedFilesInOrder();
-        if (sources.isEmpty()) {
+        var files = getMarkedFilesInOrder();
+        if (files.isEmpty()) {
             showWarning("Nothing is marked or selected.");
             return;
         }
-        @SuppressWarnings("unchecked")
-        var files = (List<GreyWolfFile>) (List<?>) sources;
         clipboard.setContent(new ClipboardFiles(operation, getDirectory(), files));
         onUnmarkAll();
     }
@@ -1923,14 +1921,12 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * user change the target.
      */
     private void transferToOtherPanel(TransferOperationType type) {
-        var sources = getMarkedFilesInOrder();
-        if (sources.isEmpty()) {
+        var files = getMarkedFilesInOrder();
+        if (files.isEmpty()) {
             showWarning("Nothing is marked or selected to " + (type == TransferOperationType.MOVE ? "move" : "copy")
                     + ".");
             return;
         }
-        @SuppressWarnings("unchecked")
-        var files = (List<GreyWolfFile>) (List<?>) sources;
         var move = type == TransferOperationType.MOVE;
         var config = configManager.getOrCreateConfig(SourceDialogConfig.class,
                 SourceDialogConfig::new);

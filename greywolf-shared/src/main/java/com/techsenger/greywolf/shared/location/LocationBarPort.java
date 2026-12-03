@@ -18,7 +18,7 @@ package com.techsenger.greywolf.shared.location;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.core.area.AreaPort;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ObjectProperty;
@@ -29,12 +29,11 @@ import javafx.collections.ObservableList;
 /**
  * Provides full access to the component's client API.
  *
- * @param <T> the type of files
  * @author Pavel Castornii
  */
-public interface LocationBarPort<T extends GreyWolfFile> extends AreaPort {
+public interface LocationBarPort extends AreaPort {
 
-    @Unmodifiable ObservableList<T> getPathFiles();
+    @Unmodifiable ObservableList<StorageFile> getPathFiles();
 
     boolean isShowStorageIcon();
 
@@ -53,17 +52,17 @@ public interface LocationBarPort<T extends GreyWolfFile> extends AreaPort {
 
     ReadOnlyBooleanProperty editModeProperty();
 
-    @Nullable T getDirectory();
+    @Nullable StorageFile getDirectory();
 
-    void setDirectory(T directory);
+    void setDirectory(StorageFile directory);
 
-    ObjectProperty<@Nullable T> directoryProperty();
+    ObjectProperty<@Nullable StorageFile> directoryProperty();
 
     /**
      * Returns the folder of the segment the context menu was last requested for, so the handlers of the items of that
      * menu know what to act on.
      */
-    @Nullable GreyWolfFile getActionFile();
+    @Nullable StorageFile getActionFile();
 
-    ReadOnlyObjectProperty<@Nullable GreyWolfFile> actionFileProperty();
+    ReadOnlyObjectProperty<@Nullable StorageFile> actionFileProperty();
 }

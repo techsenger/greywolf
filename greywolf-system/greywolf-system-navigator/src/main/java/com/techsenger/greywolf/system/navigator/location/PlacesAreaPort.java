@@ -18,7 +18,7 @@ package com.techsenger.greywolf.system.navigator.location;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.core.area.AreaPort;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyObjectProperty;
@@ -33,16 +33,16 @@ public interface PlacesAreaPort extends AreaPort {
     /**
      * Returns this area's current directory, even when it isn't one of the Personal/Storages entries below it.
      */
-    @Nullable GreyWolfFile getDirectory();
+    @Nullable StorageFile getDirectory();
 
     /**
      * Sets this area's current directory, highlighting it below if it matches a Personal/Storages entry.
      *
      * @param directory the directory to highlight.
      */
-    void setDirectory(GreyWolfFile directory);
+    void setDirectory(StorageFile directory);
 
-    ObjectProperty<@Nullable GreyWolfFile> directoryProperty();
+    ObjectProperty<@Nullable StorageFile> directoryProperty();
 
     /**
      * Returns the entry in {@link #getPersonalPlaces()}/{@link #getStoragePlaces()} that

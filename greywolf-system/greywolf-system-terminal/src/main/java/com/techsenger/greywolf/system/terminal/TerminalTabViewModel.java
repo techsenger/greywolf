@@ -18,7 +18,7 @@ package com.techsenger.greywolf.system.terminal;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.panels.Placement;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.greywolf.system.terminal.utils.TerminalUtils;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
@@ -49,7 +49,7 @@ public final class TerminalTabViewModel extends AbstractTabViewModel<TerminalTab
     }
 
     @Override
-    public boolean receive(GreyWolfFile file) {
+    public boolean receive(StorageFile file) {
         var directory = TerminalUtils.getDirectoryPath(file);
         if (directory == null) {
             return false;

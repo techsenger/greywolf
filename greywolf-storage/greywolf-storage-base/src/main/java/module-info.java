@@ -24,16 +24,11 @@ module com.techsenger.greywolf.storage.base {
     requires com.techsenger.shellfx.material;
     requires com.techsenger.shellfx.storage.base;
     requires com.techsenger.shellfx.storage.ui;
-    requires org.apache.tika.core;
-    requires org.yaml.snakeyaml;
-    requires dev.dirs;
     requires javafx.graphics;
     requires javafx.controls;
 
     exports com.techsenger.greywolf.storage.base;
     exports com.techsenger.greywolf.storage.base.delete;
     exports com.techsenger.greywolf.storage.base.operation;
-    exports com.techsenger.greywolf.storage.base.spi;
-    exports com.techsenger.greywolf.storage.base.style;
     exports com.techsenger.greywolf.storage.base.transfer;
 }

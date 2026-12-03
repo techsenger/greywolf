@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.area;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import java.util.Comparator;
 
 /**
@@ -36,9 +36,9 @@ final class Comparators {
      * @return a comparator that enforces parent-entry-first and directory-first ordering on top of
      *     {@code aggregateComparator}.
      */
-    static <T extends GreyWolfFile> Comparator<T> directoryFirst(
-            @Nullable Comparator<? super T> aggregateComparator) {
-        Comparator<T> directories = com.techsenger.shellfx.storage.base.Comparators.directoryFirst(aggregateComparator);
+    static Comparator<StorageFile> directoryFirst(@Nullable Comparator<? super StorageFile> aggregateComparator) {
+        Comparator<StorageFile> directories =
+                com.techsenger.shellfx.storage.base.Comparators.directoryFirst(aggregateComparator);
         return (a, b) -> {
             boolean aParent = a.isParentEntry();
             boolean bParent = b.isParentEntry();

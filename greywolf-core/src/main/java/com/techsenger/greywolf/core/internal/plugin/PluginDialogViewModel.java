@@ -20,10 +20,10 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.core.plugin.Plugin;
-import com.techsenger.greywolf.core.registries.FileStorageRegistry;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.greywolf.core.style.CoreIcons;
 import com.techsenger.greywolf.storage.base.GreyWolfFileProvider;
-import com.techsenger.greywolf.storage.base.GreyWolfFileRefiner;
+import com.techsenger.shellfx.storage.base.async.DefaultFileRefiner;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.config.ConfigManager;
@@ -558,10 +558,10 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
     private void openArchiveChooser() {
         var chooserConfig = configManager.getOrCreateConfig(FileChooserDialogConfig.class,
                 FileChooserDialogConfig::new);
-        var params = new FileChooserDialogParams<>(chooserConfig, getWindowType(), getSettings(),
+        var params = new FileChooserDialogParams(chooserConfig, getWindowType(), getSettings(),
                 FileChooserType.OPEN, this.fileStorageRegistry::getAllStorages);
         params.setFileProvider(new GreyWolfFileProvider(this.fileStorageRegistry::getAllStorages));
-        params.setFileRefiner(new GreyWolfFileRefiner(this.fileStorageRegistry::getAllStorages));
+        params.setFileRefiner(new DefaultFileRefiner(this.fileStorageRegistry::getAllStorages));
         params.setTwoPhaseSortPolicy(TwoPhaseSortPolicy.AFTER_EACH_PHASE);
         params.setInitialDirectory(archiveDirectory);
         var fileChooser = getComposer().openFileChooser(params);

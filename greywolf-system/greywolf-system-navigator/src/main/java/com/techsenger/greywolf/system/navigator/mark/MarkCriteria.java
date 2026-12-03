@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.system.navigator.mark;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.base.FileType;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.FileType;
 import com.techsenger.greywolf.storage.base.operation.NameMask;
 import com.techsenger.shellfx.storage.base.FileEntryType;
 import java.util.Map;
@@ -93,7 +93,7 @@ public final class MarkCriteria {
      *
      * @param file the entry to test.
      */
-    public boolean matches(GreyWolfFile file) {
+    public boolean matches(StorageFile file) {
         if (file.isParentEntry()) {
             return false;
         }

@@ -19,11 +19,9 @@ package com.techsenger.greywolf.shared.directory;
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.shared.slots.DirectoryTreeSlots.NodeMenu;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.base.GreyWolfStorage;
-import com.techsenger.greywolf.storage.base.StorageCategory;
-import com.techsenger.greywolf.storage.ui.style.GreyWolfFileIconResolver;
-import com.techsenger.greywolf.storage.ui.style.GreyWolfFileStyleResolver;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.FileStorage;
+import com.techsenger.shellfx.storage.base.StorageCategory;
 import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
 import com.techsenger.shellfx.core.area.AbstractAreaView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
@@ -32,10 +30,14 @@ import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.material.style.StyleClasses;
 import com.techsenger.shellfx.storage.ui.DecorationCellUtils;
 import com.techsenger.shellfx.storage.ui.FileCellUpdater;
+import com.techsenger.shellfx.storage.ui.style.DefaultFileIconResolver;
+import com.techsenger.shellfx.storage.ui.style.DefaultFileStyleResolver;
 import com.techsenger.shellfx.storage.ui.style.DefaultStorageIconResolver;
 import com.techsenger.shellfx.storage.ui.style.DefaultStorageStyleResolver;
 import com.techsenger.shellfx.storage.ui.style.FileDecorationType;
 import com.techsenger.shellfx.storage.ui.style.FileDecorator;
+import com.techsenger.shellfx.storage.ui.style.FileStyleDefaults;
+import com.techsenger.shellfx.storage.ui.style.FileStyleScheme;
 import com.techsenger.shellfx.storage.ui.style.StorageDecorator;
 import com.techsenger.toolkit.fx.utils.ScrollPosition;
 import com.techsenger.toolkit.fx.utils.TreeViewUtils;
@@ -67,25 +69,25 @@ import org.slf4j.LoggerFactory;
 public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends AbstractAreaView<VM>
         implements ActionFileOwnerView<VM> {
 
-    private static final class FileCell extends TreeCell<GreyWolfFile> {
+    private static final class FileCell extends TreeCell<StorageFile> {
 
         private final FontIconView iconView = new FontIconView();
 
-        private final FileDecorator<GreyWolfFile> fileDecorator;
+        private final FileDecorator fileDecorator;
 
         private final StorageDecorator storageDecorator;
 
-        private final FileCellUpdater<GreyWolfFile> updater;
+        private final FileCellUpdater updater;
 
-        FileCell(FileDecorator<GreyWolfFile> fileDecorator, StorageDecorator storageDecorator) {
+        FileCell(FileDecorator fileDecorator, StorageDecorator storageDecorator) {
             this.fileDecorator = fileDecorator;
             this.storageDecorator = storageDecorator;
-            this.updater = new FileCellUpdater<>(file -> DecorationCellUtils.updateDecoration(
+            this.updater = new FileCellUpdater(file -> DecorationCellUtils.updateDecoration(
                     this, iconView, fileDecorator.getDecoration(file)));
         }
 
         @Override
-        protected void updateItem(@Nullable GreyWolfFile item, boolean empty) {
+        protected void updateItem(@Nullable StorageFile item, boolean empty) {
             super.updateItem(item, empty);
             if (empty || item == null) {
                 updater.unobserve();
@@ -114,9 +116,9 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
      *
      * @return the removed files, for logging
      */
-    private static List<GreyWolfFile> removeSubtreeFromIndex(TreeItem<GreyWolfFile> item,
-            Map<GreyWolfFile, TreeItem<GreyWolfFile>> index) {
-        var removed = new ArrayList<GreyWolfFile>();
+    private static List<StorageFile> removeSubtreeFromIndex(TreeItem<StorageFile> item,
+            Map<StorageFile, TreeItem<StorageFile>> index) {
+        var removed = new ArrayList<StorageFile>();
         for (var child : item.getChildren()) {
             var value = child.getValue();
             if (value != null) {
@@ -130,17 +132,17 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
 
     private final VBox node = new VBox();
 
-    private final TreeView<GreyWolfFile> treeView = new TreeView<>();
+    private final TreeView<StorageFile> treeView = new TreeView<>();
 
-    private final TreeItem<GreyWolfFile> root = new TreeItem<>();
+    private final TreeItem<StorageFile> root = new TreeItem<>();
 
     /**
      * Maps each file to its TreeItem for O(1) lookup, since the view model references tree nodes only by
-     * GreyWolfFile and never by TreeItem.
+     * StorageFile and never by TreeItem.
      */
-    private final Map<GreyWolfFile, TreeItem<GreyWolfFile>> index = new HashMap<>();
+    private final Map<StorageFile, TreeItem<StorageFile>> index = new HashMap<>();
 
-    private final FileDecorator<GreyWolfFile> fileDecorator;
+    private final FileDecorator fileDecorator;
 
     private final StorageDecorator storageDecorator;
 
@@ -158,7 +160,8 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
     public DirectoryTreeView(VM viewModel, ControlBuilder controlBuilder) {
         super(viewModel);
         this.controlBuilder = controlBuilder;
-        this.fileDecorator = new FileDecorator<>(new GreyWolfFileIconResolver(), new GreyWolfFileStyleResolver(),
+        this.fileDecorator = new FileDecorator(new DefaultFileIconResolver(),
+                new DefaultFileStyleResolver<FileStyleScheme>(FileStyleDefaults::getScheme),
                 file -> FileDecorationType.FINAL, viewModel::getTheme);
         this.storageDecorator = new StorageDecorator(new DefaultStorageIconResolver(),
                 new DefaultStorageStyleResolver(), viewModel::getTheme);
@@ -198,13 +201,13 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
     protected void addListeners() {
         super.addListeners();
         var viewModel = getViewModel();
-        viewModel.getStorages().addListener((ListChangeListener<GreyWolfStorage>) change -> {
+        viewModel.getStorages().addListener((ListChangeListener<FileStorage>) change -> {
             while (change.next()) {
                 removeStorages(change.getRemoved());
                 addStorages(change.getFrom(), change.getAddedSubList());
             }
         });
-        viewModel.getChildrenByDirectory().addListener((MapChangeListener<GreyWolfFile, List<GreyWolfFile>>)
+        viewModel.getChildrenByDirectory().addListener((MapChangeListener<StorageFile, List<StorageFile>>)
                 change -> {
                     if (change.wasAdded()) {
                         applyChildren(change.getKey(), change.getValueAdded());
@@ -224,7 +227,7 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
         // A filter, so the node the menu is asked for is known before the menu is shown; where there is no node
         // there is nothing to act on, so the menu is not shown.
         treeView.addEventFilter(ContextMenuEvent.CONTEXT_MENU_REQUESTED, e -> {
-            GreyWolfFile file = null;
+            StorageFile file = null;
             if (e.isKeyboardTrigger()) {
                 var selectedItem = treeView.getSelectionModel().getSelectedItem();
                 file = selectedItem == null ? null : selectedItem.getValue();
@@ -255,7 +258,7 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
         });
     }
 
-    private @Nullable GreyWolfFile findFile(Object target) {
+    private @Nullable StorageFile findFile(Object target) {
         var node = target instanceof Node targetNode ? targetNode : null;
         while (node != null && !(node instanceof TreeCell)) {
             if (node.getStyleClass().contains("tree-disclosure-node")) {
@@ -263,10 +266,10 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
             }
             node = node.getParent();
         }
-        return node instanceof TreeCell<?> cell && cell.getItem() instanceof GreyWolfFile file ? file : null;
+        return node instanceof TreeCell<?> cell && cell.getItem() instanceof StorageFile file ? file : null;
     }
 
-    private TreeItem<GreyWolfFile> createItem(GreyWolfFile file, boolean expandable) {
+    private TreeItem<StorageFile> createItem(StorageFile file, boolean expandable) {
         var item = new TreeItem<>(file);
         if (expandable) {
             // dummy child (value == null) only to make the disclosure arrow appear before real data is loaded
@@ -280,12 +283,12 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
         return item;
     }
 
-    private boolean isDummy(TreeItem<GreyWolfFile> item) {
+    private boolean isDummy(TreeItem<StorageFile> item) {
         return item.getChildren().size() == 1 && item.getChildren().get(0).getValue() == null;
     }
 
-    private void addStorages(int position, List<? extends GreyWolfStorage> storages) {
-        var items = new ArrayList<TreeItem<GreyWolfFile>>(storages.size());
+    private void addStorages(int position, List<? extends FileStorage> storages) {
+        var items = new ArrayList<TreeItem<StorageFile>>(storages.size());
         for (var storage : storages) {
             var dir = storage.getRoot();
             // a storage root is assumed to be expandable, except the recent one: it is a flat list of files that
@@ -297,7 +300,7 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
         root.getChildren().addAll(Math.min(position, root.getChildren().size()), items);
     }
 
-    private void removeStorages(List<? extends GreyWolfStorage> storages) {
+    private void removeStorages(List<? extends FileStorage> storages) {
         for (var storage : storages) {
             var item = index.remove(storage.getRoot());
             if (item != null) {
@@ -307,7 +310,7 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
         }
     }
 
-    private void applyChildren(GreyWolfFile parent, List<GreyWolfFile> children) {
+    private void applyChildren(StorageFile parent, List<StorageFile> children) {
         var item = index.get(parent);
         if (item == null) {
             // node might have been removed from the tree in the meantime
@@ -327,7 +330,7 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
         // if children is empty, no dummy is re-added, so the disclosure arrow disappears on its own
     }
 
-    private void applyExpandPath(List<GreyWolfFile> path) {
+    private void applyExpandPath(List<StorageFile> path) {
         for (var file : path) {
             var item = index.get(file);
             if (item != null) {
@@ -336,7 +339,7 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
         }
     }
 
-    private void applyDirectory(GreyWolfFile directory) {
+    private void applyDirectory(StorageFile directory) {
         var item = index.get(directory);
         if (item != null) {
             treeView.getSelectionModel().select(item);

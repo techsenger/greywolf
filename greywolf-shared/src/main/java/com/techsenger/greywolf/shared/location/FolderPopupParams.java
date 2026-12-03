@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.shared.location;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.core.popup.PopupParams;
 import com.techsenger.shellfx.core.settings.ShellSettings;
 import com.techsenger.shellfx.core.window.WindowType;
@@ -26,14 +26,13 @@ import java.util.List;
 /**
  * The parameters of the popup that lists folders.
  *
- * @param <T> the type of files
  * @author Pavel Castornii
  */
-public class FolderPopupParams<T extends GreyWolfFile> extends PopupParams {
+public class FolderPopupParams extends PopupParams {
 
-    private final List<T> files;
+    private final List<StorageFile> files;
 
-    private final @Nullable T file;
+    private final @Nullable StorageFile file;
 
     private final boolean showStorageIcon;
 
@@ -45,18 +44,19 @@ public class FolderPopupParams<T extends GreyWolfFile> extends PopupParams {
      * @param file the file selected when the popup opens, or {@code null} for none
      * @param showStorageIcon whether a storage root is listed with its icon
      */
-    public FolderPopupParams(ShellSettings settings, List<T> files, @Nullable T file, boolean showStorageIcon) {
+    public FolderPopupParams(ShellSettings settings, List<StorageFile> files, @Nullable StorageFile file,
+            boolean showStorageIcon) {
         super(null, WindowType.TOP_LEVEL, settings);
         this.files = List.copyOf(files);
         this.file = file;
         this.showStorageIcon = showStorageIcon;
     }
 
-    public List<T> getFiles() {
+    public List<StorageFile> getFiles() {
         return files;
     }
 
-    public @Nullable T getFile() {
+    public @Nullable StorageFile getFile() {
         return file;
     }
 

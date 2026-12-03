@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.storage.ui.transfer;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.shellfx.material.button.ResultButtonName;
+import com.techsenger.shellfx.storage.base.StorageFile;
 
 /**
  * View model of the dialog of a transfer started from the target side. The target is the directory given in the
@@ -26,10 +26,10 @@ import com.techsenger.shellfx.material.button.ResultButtonName;
  * @param <C> the composer type.
  * @author Pavel Castornii
  */
-public final class TargetDialogViewModel<C extends TransferDialogComposer>
-        extends AbstractTransferDialogViewModel<C> implements TargetDialogPort {
+public final class TargetDialogViewModel<C extends TransferDialogComposer> extends AbstractTransferDialogViewModel<C>
+        implements TargetDialogPort {
 
-    private final GreyWolfFile sourceDirectory;
+    private final StorageFile sourceDirectory;
 
     public TargetDialogViewModel(TargetDialogParams params) {
         super(params);
@@ -37,7 +37,7 @@ public final class TargetDialogViewModel<C extends TransferDialogComposer>
     }
 
     @Override
-    public GreyWolfFile getSourceDirectory() {
+    public StorageFile getSourceDirectory() {
         return sourceDirectory;
     }
 

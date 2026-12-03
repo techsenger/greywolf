@@ -52,11 +52,13 @@ the rest of the machine for it on your own.
 
 Maven multi-module reactor, root `pom.xml`, Java 25, JPMS (every module has a `module-info.java`):
 
-- `greywolf-storage` — storage modules: `greywolf-storage-base` (storage abstraction: `GreyWolfStorage`, `GreyWolfFile`,
-  `FileType`, file icons, and the engines of the file operations in `operation`/`transfer`/`delete`: copy, move, delete,
-  scanning; no views or slots), `greywolf-storage-ui` (views, slots, styles of files, and the dialogs of the file
-  operations: transfer, delete, rename, properties), `greywolf-storage-system` and `greywolf-storage-recent` (the
-  storages themselves).
+- `greywolf-storage` — storage modules: `greywolf-storage-base` (what GreyWolf adds to the file storage of ShellFX
+  (`FileStorage`, `StorageFile`, `FileType`, `StorageCategory`): the type resolver, file icons, and the engines of the
+  file operations in `operation`/`transfer`/`delete`: copy, move, delete, scanning; no views or slots; its tests run
+  the engines over the system storages of ShellFX), `greywolf-storage-ui` (views, slots, styles of files, and the
+  dialogs of the file operations: transfer, delete, rename, properties). The system and recent storages are
+  contributed by `shellfx-storage-system` and `shellfx-storage-recent` themselves, so GreyWolf has no modules for
+  them; `greywolf-core` only restores and saves the data of the recent storage in its activator.
 - `greywolf-shared` — components shared across tools/panels: directory tree tab (`shared/directory`),
   location bar/breadcrumb (`shared/location`). It declares the context menus of a location bar segment and of a
   directory tree node (`shared/slots`: `LocationBarSlots`, `DirectoryTreeSlots`) and registers them with its own

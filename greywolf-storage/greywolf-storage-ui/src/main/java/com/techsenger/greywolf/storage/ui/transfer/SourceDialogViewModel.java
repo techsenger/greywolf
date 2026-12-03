@@ -17,16 +17,16 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.base.GreyWolfStorage;
-import com.techsenger.greywolf.storage.base.GreyWolfStorageProvider;
-import com.techsenger.greywolf.storage.base.FormatException;
 import com.techsenger.shellfx.core.config.ConfigUtils;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogType;
 import com.techsenger.shellfx.material.UiExecutor;
 import com.techsenger.shellfx.material.button.ResultButtonName;
+import com.techsenger.shellfx.storage.base.FileStorage;
+import com.techsenger.shellfx.storage.base.FormatException;
 import com.techsenger.shellfx.storage.base.OperationType;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.StorageProvider;
 import com.techsenger.shellfx.storage.base.UriUtils;
 import java.net.URI;
 import java.nio.file.NoSuchFileException;
@@ -55,14 +55,15 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
     /**
      * The outcome of resolving the entered target: the target, or the reason it couldn't be resolved.
      */
-    private record Resolution(@Nullable GreyWolfFile target, @Nullable String warning) {
+    private record Resolution(@Nullable StorageFile target, @Nullable String warning) {
+
     }
 
-    private final GreyWolfStorageProvider storageProvider;
+    private final StorageProvider storageProvider;
 
-    private final @Nullable GreyWolfFile currentFile;
+    private final @Nullable StorageFile currentFile;
 
-    private final GreyWolfFile initialTarget;
+    private final StorageFile initialTarget;
 
     /**
      * The live text currently shown in the target field, exactly as typed. Arbitrary in-progress keystrokes are
@@ -80,7 +81,7 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
      */
     private final ObservableList<String> targets = FXCollections.observableArrayList();
 
-    private final ReadOnlyObjectWrapper<@Nullable GreyWolfFile> resultTarget = new ReadOnlyObjectWrapper<>();
+    private final ReadOnlyObjectWrapper<@Nullable StorageFile> resultTarget = new ReadOnlyObjectWrapper<>();
 
     private boolean resolving;
 
@@ -94,7 +95,7 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
     }
 
     @Override
-    public GreyWolfFile getInitialTarget() {
+    public StorageFile getInitialTarget() {
         return initialTarget;
     }
 
@@ -119,12 +120,12 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
     }
 
     @Override
-    public @Nullable GreyWolfFile getResultTarget() {
+    public @Nullable StorageFile getResultTarget() {
         return resultTarget.get();
     }
 
     @Override
-    public ReadOnlyObjectProperty<@Nullable GreyWolfFile> resultTargetProperty() {
+    public ReadOnlyObjectProperty<@Nullable StorageFile> resultTargetProperty() {
         return resultTarget.getReadOnlyProperty();
     }
 
@@ -176,8 +177,8 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
      * likely match, so it gets a dedicated first attempt instead of landing wherever it does in the pool of
      * {@link #storageProvider}.
      */
-    private List<GreyWolfStorage> candidateStorages() {
-        var candidates = new ArrayList<GreyWolfStorage>();
+    private List<FileStorage> candidateStorages() {
+        var candidates = new ArrayList<FileStorage>();
         var candidate = getInitialTarget().getStorage();
         candidates.add(candidate);
         for (var storage : storageProvider.getStorages()) {
@@ -194,8 +195,8 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
      * to. An existing folder is the target itself; a text that doesn't exist is a new name, see
      * {@link #resolveNewFile}. Blocks on the storage, so it must not run on the UI thread.
      */
-    private Resolution resolveTarget(String text, List<GreyWolfStorage> candidates) {
-        GreyWolfStorage targetStorage = null;
+    private Resolution resolveTarget(String text, List<FileStorage> candidates) {
+        FileStorage targetStorage = null;
         URI targetUri = null;
         for (var storage : candidates) {
             try {
@@ -212,7 +213,7 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
         if (targetStorage == null || targetUri == null) {
             return new Resolution(null, "Couldn't resolve target '" + text + "'.");
         }
-        GreyWolfFile resolved;
+        StorageFile resolved;
         try {
             resolved = targetStorage.getFile(targetUri, OperationType.SECONDARY);
         } catch (NoSuchFileException ex) {
@@ -232,7 +233,7 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
      * type of the current file. A path that ends with a separator can only denote a folder. Blocks on the storage,
      * so it must not run on the UI thread.
      */
-    private Resolution resolveNewFile(GreyWolfStorage storage, URI uri, String text) {
+    private Resolution resolveNewFile(FileStorage storage, URI uri, String text) {
         var parentUri = UriUtils.getParentUri(storage.getUri(), uri);
         if (currentFile == null || parentUri == null || uri.getPath().endsWith("/")) {
             return new Resolution(null, "'" + text + "' does not exist.");
@@ -241,7 +242,7 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
             return new Resolution(null,
                     "'" + text + "' does not exist. A new name can be given to a single object only.");
         }
-        GreyWolfFile parent;
+        StorageFile parent;
         try {
             parent = storage.getFile(parentUri, OperationType.SECONDARY);
         } catch (Exception ex) {

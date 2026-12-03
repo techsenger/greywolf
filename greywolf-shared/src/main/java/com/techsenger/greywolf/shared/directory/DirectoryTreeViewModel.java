@@ -20,12 +20,12 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.core.GreyWolfSettings;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.base.GreyWolfFileProvider;
-import com.techsenger.greywolf.storage.base.GreyWolfFileRefiner;
-import com.techsenger.greywolf.storage.base.GreyWolfStorage;
-import com.techsenger.greywolf.storage.base.GreyWolfStorageProvider;
-import com.techsenger.greywolf.storage.base.StorageCategory;
+import com.techsenger.shellfx.storage.base.async.DefaultFileRefiner;
+import com.techsenger.shellfx.storage.base.FileStorage;
+import com.techsenger.shellfx.storage.base.StorageProvider;
+import com.techsenger.shellfx.storage.base.StorageCategory;
 import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerViewModel;
 import com.techsenger.patternfx.mvvm.ChildComposer;
 import com.techsenger.shellfx.base.registry.ItemRegistry;
@@ -104,17 +104,17 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
     private @Nullable DirectoryTreeParams params;
 
     @LazyInit
-    private GreyWolfStorageProvider storageProvider;
+    private StorageProvider storageProvider;
 
     @LazyInit
     private GreyWolfFileProvider fileProvider;
 
     @LazyInit
-    private GreyWolfFileRefiner fileRefiner;
+    private DefaultFileRefiner fileRefiner;
 
-    private @Nullable ItemRegistry<GreyWolfStorage> storageRegistry;
+    private @Nullable ItemRegistry<FileStorage> storageRegistry;
 
-    private final ItemRegistryListener<GreyWolfStorage> storageChangesListener =
+    private final ItemRegistryListener<FileStorage> storageChangesListener =
             (added, removed) -> UiExecutor.execute(this::updateStorages);
 
     private final GreyWolfSettings settings;
@@ -130,38 +130,38 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
      * request, never as the tree's actual current state. See {@link #directory} for that.
      */
     @LazyInit
-    private volatile GreyWolfFile requestedDirectory;
+    private volatile StorageFile requestedDirectory;
 
     /**
      * The directory the tree has navigated to right now - set when the user opens a node, and when
      * {@link #expandTo} genuinely resolves a requested one, after which the View selects it. Unlike
      * {@link #requestedDirectory}, which may reference a directory the tree never manages to show.
      */
-    private final ReadOnlyObjectWrapper<@Nullable GreyWolfFile> directory = new ReadOnlyObjectWrapper<>();
+    private final ReadOnlyObjectWrapper<@Nullable StorageFile> directory = new ReadOnlyObjectWrapper<>();
 
-    private final ObservableSource<GreyWolfFile> directorySource = new SimpleObservableSource<>();
+    private final ObservableSource<StorageFile> directorySource = new SimpleObservableSource<>();
 
-    private final ReadOnlyObjectWrapper<@Nullable GreyWolfFile> actionFile = new ReadOnlyObjectWrapper<>();
+    private final ReadOnlyObjectWrapper<@Nullable StorageFile> actionFile = new ReadOnlyObjectWrapper<>();
 
-    private final ObservableList<GreyWolfStorage> modifiableStorages = FXCollections.observableArrayList();
+    private final ObservableList<FileStorage> modifiableStorages = FXCollections.observableArrayList();
 
-    private final ObservableList<GreyWolfStorage> storages =
+    private final ObservableList<FileStorage> storages =
             FXCollections.unmodifiableObservableList(modifiableStorages);
 
-    private final ObservableMap<GreyWolfFile, @Unmodifiable List<GreyWolfFile>> modifiableChildrenByDirectory =
+    private final ObservableMap<StorageFile, @Unmodifiable List<StorageFile>> modifiableChildrenByDirectory =
             FXCollections.observableHashMap();
 
-    private final ObservableMap<GreyWolfFile, @Unmodifiable List<GreyWolfFile>> childrenByDirectory =
+    private final ObservableMap<StorageFile, @Unmodifiable List<StorageFile>> childrenByDirectory =
             FXCollections.unmodifiableObservableMap(modifiableChildrenByDirectory);
 
-    private final ObservableSource<List<GreyWolfFile>> expandPathSource = new SimpleObservableSource<>();
+    private final ObservableSource<List<StorageFile>> expandPathSource = new SimpleObservableSource<>();
 
     /**
      * Tracks directories already fetched and pushed to the view, so tabs sharing this tree don't re-fetch
      * loaded nodes or lose expanded subtree state when switching. Concurrent, since expansions can run on
      * different virtual threads simultaneously.
      */
-    private final Set<GreyWolfFile> loadedDirectories = ConcurrentHashMap.newKeySet();
+    private final Set<StorageFile> loadedDirectories = ConcurrentHashMap.newKeySet();
 
     private boolean loadingTabTree = false;
 
@@ -173,7 +173,7 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
 
     @Override
     @RequestSetter
-    public void setDirectory(GreyWolfFile directory) {
+    public void setDirectory(StorageFile directory) {
         if (Objects.equals(this.requestedDirectory, directory)) {
             logger.debug("{} Skipped setDirectory: already current", getDescriptor().getLogPrefix());
             return;
@@ -186,37 +186,37 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
     }
 
     @Override
-    public @Nullable GreyWolfFile getDirectory() {
+    public @Nullable StorageFile getDirectory() {
         return directory.get();
     }
 
     @Override
-    public ReadOnlyObjectProperty<@Nullable GreyWolfFile> directoryProperty() {
+    public ReadOnlyObjectProperty<@Nullable StorageFile> directoryProperty() {
         return directory.getReadOnlyProperty();
     }
 
     @Override
-    public @Nullable GreyWolfFile getActionFile() {
+    public @Nullable StorageFile getActionFile() {
         return actionFile.get();
     }
 
     @Override
-    public ReadOnlyObjectProperty<@Nullable GreyWolfFile> actionFileProperty() {
+    public ReadOnlyObjectProperty<@Nullable StorageFile> actionFileProperty() {
         return actionFile.getReadOnlyProperty();
     }
 
     @Override
-    public @Unmodifiable ObservableList<GreyWolfStorage> getStorages() {
+    public @Unmodifiable ObservableList<FileStorage> getStorages() {
         return storages;
     }
 
     @Override
-    public @Unmodifiable ObservableMap<GreyWolfFile, @Unmodifiable List<GreyWolfFile>> getChildrenByDirectory() {
+    public @Unmodifiable ObservableMap<StorageFile, @Unmodifiable List<StorageFile>> getChildrenByDirectory() {
         return childrenByDirectory;
     }
 
     @Override
-    public void onDirectoryRefresh(GreyWolfFile dir) {
+    public void onDirectoryRefresh(StorageFile dir) {
         var sizeBefore = loadedDirectories.size();
         loadedDirectories.remove(dir);
         removeLoadedDescendants(dir);
@@ -252,7 +252,7 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
         var params = Objects.requireNonNull(this.params);
         this.storageProvider = params.getStorageProvider();
         this.fileProvider = new GreyWolfFileProvider(storageProvider);
-        this.fileRefiner = new GreyWolfFileRefiner(storageProvider);
+        this.fileRefiner = new DefaultFileRefiner(storageProvider);
         setStorages(storageProvider.getStorages());
         this.storageRegistry = params.getStorageRegistry();
         this.storageRegistry.addListener(storageChangesListener);
@@ -277,11 +277,11 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
         return theme.getReadOnlyProperty();
     }
 
-    protected ObservableList<GreyWolfStorage> getModifiableStorages() {
+    protected ObservableList<FileStorage> getModifiableStorages() {
         return modifiableStorages;
     }
 
-    protected void setStorages(List<? extends GreyWolfStorage> storages) {
+    protected void setStorages(List<? extends FileStorage> storages) {
         this.modifiableStorages.setAll(storages);
     }
 
@@ -291,7 +291,7 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
      *
      * @param dir the folder of the node
      */
-    protected void onNodeOpened(GreyWolfFile dir) {
+    protected void onNodeOpened(StorageFile dir) {
         directory.set(dir);
     }
 
@@ -300,11 +300,11 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
      *
      * @param node the folder of the node the menu is requested for
      */
-    protected void onContextRequested(GreyWolfFile node) {
+    protected void onContextRequested(StorageFile node) {
         actionFile.set(node);
     }
 
-    protected void onNodeExpanded(GreyWolfFile dir) {
+    protected void onNodeExpanded(StorageFile dir) {
         if (loadingTabTree || !loadedDirectories.add(dir)) {
             return;
         }
@@ -319,11 +319,11 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
         });
     }
 
-    protected void expandTo(GreyWolfFile dir) {
+    protected void expandTo(StorageFile dir) {
         Thread.startVirtualThread(() -> {
-            List<GreyWolfFile> path;
+            List<StorageFile> path;
             try {
-                var hierarchy = new CompletableFuture<List<GreyWolfFile>>();
+                var hierarchy = new CompletableFuture<List<StorageFile>>();
                 fileProvider.provideHierarchyAsync(dir.getStorage(), dir.getUri(), OperationType.SECONDARY,
                         hierarchy::complete, finishing(hierarchy));
                 path = await(hierarchy);
@@ -332,10 +332,10 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
                         dir.getUri(), ex);
                 return;
             }
-            List<@Nullable List<GreyWolfFile>> directories = new ArrayList<>();
+            List<@Nullable List<StorageFile>> directories = new ArrayList<>();
             // Ancestors newly marked as loaded by this call, so a discarded (stale) result can roll them back
             // instead of leaving loadedDirectories claiming a directory whose children never reached the view.
-            var addedByThisCall = new ArrayList<GreyWolfFile>();
+            var addedByThisCall = new ArrayList<StorageFile>();
             for (var ancestor : path) {
                 if (loadedDirectories.add(ancestor)) {
                     addedByThisCall.add(ancestor);
@@ -362,7 +362,7 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
                     return;
                 }
                 loadingTabTree = true;
-                var prefix = new ArrayList<GreyWolfFile>();
+                var prefix = new ArrayList<StorageFile>();
                 for (var i = 0; i < directories.size(); i++) {
                     var ancestor = path.get(i);
                     prefix.add(ancestor);
@@ -381,11 +381,11 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
         });
     }
 
-    ObservableSource<GreyWolfFile> directorySource() {
+    ObservableSource<StorageFile> directorySource() {
         return directorySource;
     }
 
-    ObservableSource<List<GreyWolfFile>> expandPathSource() {
+    ObservableSource<List<StorageFile>> expandPathSource() {
         return expandPathSource;
     }
 
@@ -395,20 +395,20 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
      * to the second phase are refined by the file refiner, so the node is shown when its links are known. The recent
      * storage has none, since the files it lists are shown in the branches of their own storages.
      */
-    private @Unmodifiable List<GreyWolfFile> getDirectories(GreyWolfFile dir) throws IOException {
+    private @Unmodifiable List<StorageFile> getDirectories(StorageFile dir) throws IOException {
         if (dir.getStorage().getCategory() == StorageCategory.RECENT) {
             return List.of();
         }
         var link = dir.getLink();
         var target = link == null ? null : link.getTarget();
         var listed = dir.isDirectoryLink() && target != null ? target : dir;
-        var listing = new CompletableFuture<List<GreyWolfFile>>();
+        var listing = new CompletableFuture<List<StorageFile>>();
         fileProvider.provideFilesAsync(listed.getStorage(), listed.getUri(), OperationType.SECONDARY, listing::complete,
                 finishing(listing));
         var files = await(listing);
         var unresolved = files.stream().filter(LinkUtils::isUnresolved).toList();
         if (!unresolved.isEmpty()) {
-            var refinements = new ConcurrentLinkedQueue<FileRefinement<GreyWolfFile>>();
+            var refinements = new ConcurrentLinkedQueue<FileRefinement>();
             var refining = new CompletableFuture<Void>();
             fileRefiner.refineFilesAsync(unresolved, refinements::add, finishing(refining));
             await(refining);
@@ -417,7 +417,7 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
         }
         var directories = new ArrayList<>(files);
         directories.removeIf(file -> !file.isDirectory() && !file.isDirectoryLink());
-        directories.sort(Comparator.comparing(GreyWolfFile::getName, String.CASE_INSENSITIVE_ORDER));
+        directories.sort(Comparator.comparing(StorageFile::getName, String.CASE_INSENSITIVE_ORDER));
         return Collections.unmodifiableList(directories);
     }
 
@@ -443,7 +443,7 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
      * later reload of unchanged content still fires a change instead of being silently dropped as a no-op
      * equal {@code put}.
      */
-    private void removeLoadedDescendants(GreyWolfFile dir) {
+    private void removeLoadedDescendants(StorageFile dir) {
         var prefix = dir.getUri().toString();
         loadedDirectories.removeIf(node -> node.getUri().toString().startsWith(prefix));
         modifiableChildrenByDirectory.keySet().removeIf(node -> node.getUri().toString().startsWith(prefix));

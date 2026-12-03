@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.location;
 
 import com.techsenger.greywolf.core.GreyWolfSettings;
-import com.techsenger.greywolf.core.registries.FileStorageRegistry;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.shellfx.core.tab.TabParams;
 
 /**

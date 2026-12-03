@@ -17,7 +17,6 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.greywolf.storage.base.operation.ErrorResolution;
 import com.techsenger.greywolf.storage.base.operation.NameMask;
 import com.techsenger.greywolf.storage.base.operation.ScanListener;
@@ -42,6 +41,7 @@ import com.techsenger.shellfx.dialogs.progress.ProgressDialogPort;
 import com.techsenger.shellfx.material.UiExecutor;
 import com.techsenger.shellfx.material.button.ResultButtonName;
 import com.techsenger.shellfx.storage.base.OperationType;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.toolkit.core.file.FileUtils;
 import java.io.IOException;
 import java.util.List;
@@ -204,7 +204,7 @@ public abstract class AbstractTransferOperation {
 
     private final TransferDialogParams dialogParams;
 
-    private final @Nullable GreyWolfFile initialTarget;
+    private final @Nullable StorageFile initialTarget;
 
     private final ConfigManager configManager;
 
@@ -218,9 +218,9 @@ public abstract class AbstractTransferOperation {
 
     private final AbstractTransferer transferer;
 
-    private @Nullable Consumer<GreyWolfFile> onFinished;
+    private @Nullable Consumer<StorageFile> onFinished;
 
-    private @Nullable GreyWolfFile targetDirectory;
+    private @Nullable StorageFile targetDirectory;
 
     private Phase phase = Phase.NOT_STARTED;
 
@@ -231,8 +231,7 @@ public abstract class AbstractTransferOperation {
      *     side, so the dialog doesn't ask for it; {@code null} when the dialog asks for the target.
      */
     protected AbstractTransferOperation(TransferComposer composer, TransferDialogParams dialogParams,
-            @Nullable GreyWolfFile initialTarget, TransferOperationType operationType,
-            AbstractTransferer transferer) {
+            @Nullable StorageFile initialTarget, TransferOperationType operationType, AbstractTransferer transferer) {
         if (dialogParams instanceof TargetDialogParams && initialTarget == null) {
             throw new IllegalArgumentException("A transfer started from the target side needs its target directory");
         }
@@ -248,7 +247,7 @@ public abstract class AbstractTransferOperation {
         this.dialogs = new OperationDialogs(composer, configManager, dialogParams.getSettings());
     }
 
-    public void setOnFinished(Consumer<GreyWolfFile> onFinished) {
+    public void setOnFinished(Consumer<StorageFile> onFinished) {
         this.onFinished = onFinished;
     }
 
@@ -316,7 +315,7 @@ public abstract class AbstractTransferOperation {
      * once the scan show delay has passed and scanning is still running; a scan that finishes before then never
      * shows anything.
      */
-    private void openScanDialog(GreyWolfFile targetDirectory, @Nullable String targetName,
+    private void openScanDialog(StorageFile targetDirectory, @Nullable String targetName,
             TransferDialogPort configDialog) {
         var targetStorage = targetDirectory.getStorage();
         var mask = new NameMask(configDialog.getMask(), configDialog.isCaseSensitiveSelected(),

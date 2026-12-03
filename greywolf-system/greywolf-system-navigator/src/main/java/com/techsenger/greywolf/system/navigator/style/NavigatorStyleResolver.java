@@ -16,22 +16,31 @@
 
 package com.techsenger.greywolf.system.navigator.style;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.ui.style.GreyWolfFileStyleResolver;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.material.theme.Theme;
+import com.techsenger.shellfx.storage.ui.style.DefaultFileStyleResolver;
 import com.techsenger.shellfx.storage.ui.style.FileDecorationType;
+import com.techsenger.shellfx.storage.ui.style.FileStyleDefaults;
+import com.techsenger.shellfx.storage.ui.style.FileStyleScheme;
 import com.techsenger.shellfx.storage.ui.style.IconTextStyle;
 
 /**
  * Styles the files shown by the navigator: going up is an action, not a file, so the parent entry is shown with
- * plain text and no colors, and any other file is styled the way GreyWolf styles it.
+ * plain text and no colors, and any other file is styled with the default scheme of the theme.
  *
  * @author Pavel Castornii
  */
-public final class NavigatorStyleResolver extends GreyWolfFileStyleResolver {
+public final class NavigatorStyleResolver extends DefaultFileStyleResolver<FileStyleScheme> {
+
+    /**
+     * Creates a resolver that styles the files with the default scheme of the theme they are shown in.
+     */
+    public NavigatorStyleResolver() {
+        super(FileStyleDefaults::getScheme);
+    }
 
     @Override
-    public IconTextStyle resolve(GreyWolfFile file, FileDecorationType type, Theme theme) {
+    public IconTextStyle resolve(StorageFile file, FileDecorationType type, Theme theme) {
         return file.isParentEntry() ? new IconTextStyle(null, null) : super.resolve(file, type, theme);
     }
 }

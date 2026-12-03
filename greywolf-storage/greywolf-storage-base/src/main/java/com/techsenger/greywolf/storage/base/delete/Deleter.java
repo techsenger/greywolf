@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.storage.base.delete;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.base.operation.ErrorResolution;
 import com.techsenger.greywolf.storage.base.operation.RunControl;
 import com.techsenger.shellfx.storage.base.OperationType;
@@ -116,7 +116,7 @@ public final class Deleter {
         listener.onCompleted(deleted, skipped, failures);
     }
 
-    private EntryOutcome processEntry(GreyWolfFile entry, DeletePlan plan, DeleteListener listener,
+    private EntryOutcome processEntry(StorageFile entry, DeletePlan plan, DeleteListener listener,
             List<FailedDeletion> failures) {
         while (true) {
             runControl.awaitIfPaused();
@@ -160,7 +160,7 @@ public final class Deleter {
      * Deletes a single entry; an entry that is already gone counts as deleted, since that is the state the user
      * asked for.
      */
-    private void deleteEntry(GreyWolfFile entry) throws IOException {
+    private void deleteEntry(StorageFile entry) throws IOException {
         var storage = entry.getStorage();
         try {
             storage.delete(entry.getUri(), OperationType.PRIMARY);
@@ -169,7 +169,7 @@ public final class Deleter {
         }
     }
 
-    private void maybeEmitProgress(GreyWolfFile entry, DeletePlan plan, DeleteListener listener) {
+    private void maybeEmitProgress(StorageFile entry, DeletePlan plan, DeleteListener listener) {
         var now = System.currentTimeMillis();
         if (now - lastProgressEmit < PROGRESS_INTERVAL_MILLIS) {
             return;
@@ -178,7 +178,7 @@ public final class Deleter {
         emitProgress(entry, plan, listener);
     }
 
-    private void emitProgress(GreyWolfFile entry, DeletePlan plan, DeleteListener listener) {
+    private void emitProgress(StorageFile entry, DeletePlan plan, DeleteListener listener) {
         var elapsed = System.currentTimeMillis() - startTime;
         var itemsPerSecond = elapsed <= 0 ? 0.0 : itemsDone * 1000.0 / elapsed;
         var totalItems = plan.entries().size();

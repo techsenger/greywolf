@@ -16,21 +16,21 @@
 
 package com.techsenger.greywolf.system.navigator.style;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.ui.style.GreyWolfFileIconResolver;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.base.icon.FontIcon;
+import com.techsenger.shellfx.storage.ui.style.DefaultFileIconResolver;
 import com.techsenger.shellfx.storage.ui.style.FileDecorationType;
 
 /**
  * Gives the files shown by the navigator their icons: going up is an action, not a folder to enter, so the parent
- * entry gets the icon of the Up button, and any other file gets the icon GreyWolf gives it.
+ * entry gets the icon of the Up button, and any other file gets its default icon.
  *
  * @author Pavel Castornii
  */
-public final class NavigatorIconResolver extends GreyWolfFileIconResolver {
+public final class NavigatorIconResolver extends DefaultFileIconResolver {
 
     @Override
-    public FontIcon<?> resolve(GreyWolfFile file, FileDecorationType type) {
+    public FontIcon<?> resolve(StorageFile file, FileDecorationType type) {
         return file.isParentEntry() ? NavigatorIcons.UP : super.resolve(file, type);
     }
 }

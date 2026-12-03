@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.mark;
 
 import com.techsenger.annotations.Unmodifiable;
-import com.techsenger.greywolf.storage.base.FileType;
+import com.techsenger.shellfx.storage.base.FileType;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.config.ConfigUtils;

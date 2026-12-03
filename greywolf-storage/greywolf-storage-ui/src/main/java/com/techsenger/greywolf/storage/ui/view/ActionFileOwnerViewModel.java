@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.storage.ui.view;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.patternfx.mvvm.Composer;
 import com.techsenger.patternfx.mvvm.ParentViewModel;
 import javafx.beans.property.ReadOnlyObjectProperty;
@@ -35,7 +35,7 @@ public interface ActionFileOwnerViewModel<C extends Composer> extends ParentView
      * Returns the single file that the actions of other plugins and modules are performed on, or {@code null} if
      * there is none. It is not necessarily the selected file of the component.
      */
-    @Nullable GreyWolfFile getActionFile();
+    @Nullable StorageFile getActionFile();
 
-    ReadOnlyObjectProperty<@Nullable GreyWolfFile> actionFileProperty();
+    ReadOnlyObjectProperty<@Nullable StorageFile> actionFileProperty();
 }

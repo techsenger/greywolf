@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.storage.base.delete;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.base.operation.AbstractScanner;
 import com.techsenger.greywolf.storage.base.operation.ScanListener;
 import com.techsenger.shellfx.storage.base.OperationType;
@@ -42,13 +42,13 @@ public final class DeleteScanner extends AbstractScanner<DeletePlan> {
      * @param sources the entries to delete, in the order they should be deleted.
      * @param listener receives scan progress and the resulting plan.
      */
-    public void scan(List<? extends GreyWolfFile> sources, ScanListener<DeletePlan> listener) {
+    public void scan(List<? extends StorageFile> sources, ScanListener<DeletePlan> listener) {
         start(listener, () -> buildPlan(sources, listener));
     }
 
-    private @Nullable DeletePlan buildPlan(List<? extends GreyWolfFile> sources, ScanListener<DeletePlan> listener)
+    private @Nullable DeletePlan buildPlan(List<? extends StorageFile> sources, ScanListener<DeletePlan> listener)
             throws IOException {
-        var entries = new ArrayList<GreyWolfFile>();
+        var entries = new ArrayList<StorageFile>();
         for (var source : sources) {
             scanEntry(source, entries, listener);
             if (isCancelled()) {
@@ -58,7 +58,7 @@ public final class DeleteScanner extends AbstractScanner<DeletePlan> {
         return new DeletePlan(entries, getBytesFound(), getFilesFound(), getFoldersFound());
     }
 
-    private void scanEntry(GreyWolfFile entry, List<GreyWolfFile> entries, ScanListener<DeletePlan> listener)
+    private void scanEntry(StorageFile entry, List<StorageFile> entries, ScanListener<DeletePlan> listener)
             throws IOException {
         if (checkpoint()) {
             return;

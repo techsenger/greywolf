@@ -20,7 +20,7 @@ import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolfSettings;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogPort;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.ui.delete.DeleteOperation;
 import com.techsenger.greywolf.storage.ui.name.NameDialogParams;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogParams;
@@ -85,7 +85,7 @@ public interface NavigatorAreaComposer extends ChildComposer {
      *     {@code null} when the dialog asks for it.
      * @return the not-yet-started operation.
      */
-    CopyOperation createCopyOperation(TransferDialogParams params, @Nullable GreyWolfFile targetDirectory);
+    CopyOperation createCopyOperation(TransferDialogParams params, @Nullable StorageFile targetDirectory);
 
     /**
      * Creates a move run without starting it - the view model must feed it the other inputs, then call
@@ -96,7 +96,7 @@ public interface NavigatorAreaComposer extends ChildComposer {
      *     {@code null} when the dialog asks for it.
      * @return the not-yet-started operation.
      */
-    MoveOperation createMoveOperation(TransferDialogParams params, @Nullable GreyWolfFile targetDirectory);
+    MoveOperation createMoveOperation(TransferDialogParams params, @Nullable StorageFile targetDirectory);
 
     /**
      * Creates a delete run, without starting it - the view model must feed it the marked sources, then call

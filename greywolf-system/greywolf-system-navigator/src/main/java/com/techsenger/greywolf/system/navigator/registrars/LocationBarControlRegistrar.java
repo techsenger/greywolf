@@ -39,8 +39,8 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
      * so the items are told apart by the class of the view.
      */
     @SuppressWarnings("unchecked")
-    private static final Class<LocationBarView<?, ?>> VIEW_CLASS =
-            (Class<LocationBarView<?, ?>>) (Class<?>) LocationBarView.class;
+    private static final Class<LocationBarView<?>> VIEW_CLASS =
+            (Class<LocationBarView<?>>) (Class<?>) LocationBarView.class;
 
     public LocationBarControlRegistrar(GreyWolf greyWolf) {
         super(greyWolf);
@@ -52,7 +52,7 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
                 new MenuItem("_Open")) {
 
             @Override
-            public void initialize(LocationBarView<?, ?> view) {
+            public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
                 var port = view.getViewModel();
                 getControl().setOnAction(new OpenInItemHandler(getGreyWolf(),
@@ -64,7 +64,7 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
                 new MenuItem("Open in New _Tab")) {
 
             @Override
-            public void initialize(LocationBarView<?, ?> view) {
+            public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
                 var port = view.getViewModel();
                 getControl().setOnAction(new OpenInNewTabItemHandler(getGreyWolf(),
@@ -76,7 +76,7 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
                 new MenuItem("Send _to Other Panel")) {
 
             @Override
-            public void initialize(LocationBarView<?, ?> view) {
+            public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
                 var port = view.getViewModel();
                 getControl().setOnAction(new SendItemHandler(getGreyWolf(),

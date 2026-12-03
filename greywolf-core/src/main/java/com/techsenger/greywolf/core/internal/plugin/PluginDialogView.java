@@ -19,9 +19,6 @@ package com.techsenger.greywolf.core.internal.plugin;
 import atlantafx.base.theme.Styles;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.style.CoreIcons;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.ui.style.GreyWolfFileIconResolver;
-import com.techsenger.greywolf.storage.ui.style.GreyWolfFileStyleResolver;
 import com.techsenger.shellfx.core.dialog.AbstractDialogView;
 import com.techsenger.shellfx.core.dialog.DialogView;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
@@ -42,8 +39,6 @@ import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogParams;
 import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogPort;
 import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogView;
 import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogViewModel;
-import com.techsenger.shellfx.storage.ui.style.DefaultStorageIconResolver;
-import com.techsenger.shellfx.storage.ui.style.DefaultStorageStyleResolver;
 import com.techsenger.toolkit.fx.Spacer;
 import com.techsenger.toolkit.fx.value.ValueUtils;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -97,11 +92,9 @@ public final class PluginDialogView extends AbstractDialogView<PluginDialogViewM
         }
 
         @Override
-        public FileChooserDialogPort<GreyWolfFile> openFileChooser(FileChooserDialogParams<GreyWolfFile> params) {
+        public FileChooserDialogPort openFileChooser(FileChooserDialogParams params) {
             var viewModel = new FileChooserDialogViewModel<>(params);
-            var view = new FileChooserDialogView<>(viewModel, getStylesheetRegistry(),
-                    new GreyWolfFileIconResolver(), new GreyWolfFileStyleResolver(),
-                    new DefaultStorageIconResolver(), new DefaultStorageStyleResolver());
+            var view = new FileChooserDialogView<>(viewModel, getStylesheetRegistry());
             view.initialize();
             initDialogStage(view);
             return viewModel;

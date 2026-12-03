@@ -16,7 +16,6 @@
 
 package com.techsenger.greywolf.core.internal.plugin;
 
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
 import com.techsenger.shellfx.core.window.WindowComposer;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogPort;
@@ -35,5 +34,5 @@ public interface PluginDialogComposer extends WindowComposer {
 
     ProgressDialogPort openProgressDialog(ProgressDialogParams params);
 
-    FileChooserDialogPort<GreyWolfFile> openFileChooser(FileChooserDialogParams<GreyWolfFile> params);
+    FileChooserDialogPort openFileChooser(FileChooserDialogParams params);
 }

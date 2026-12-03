@@ -18,8 +18,8 @@ package com.techsenger.greywolf.shared.directory;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
-import com.techsenger.greywolf.storage.base.GreyWolfFile;
-import com.techsenger.greywolf.storage.base.GreyWolfStorage;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.FileStorage;
 import com.techsenger.shellfx.core.area.AreaPort;
 import com.techsenger.shellfx.material.RequestSetter;
 import java.util.List;
@@ -34,29 +34,29 @@ import javafx.collections.ObservableMap;
  */
 public interface DirectoryTreePort extends AreaPort {
 
-    @Nullable GreyWolfFile getDirectory();
+    @Nullable StorageFile getDirectory();
 
     @RequestSetter
-    void setDirectory(GreyWolfFile directory);
+    void setDirectory(StorageFile directory);
 
-    ReadOnlyObjectProperty<@Nullable GreyWolfFile> directoryProperty();
+    ReadOnlyObjectProperty<@Nullable StorageFile> directoryProperty();
 
-    @Unmodifiable ObservableList<GreyWolfStorage> getStorages();
+    @Unmodifiable ObservableList<FileStorage> getStorages();
 
-    @Unmodifiable ObservableMap<GreyWolfFile, @Unmodifiable List<GreyWolfFile>> getChildrenByDirectory();
+    @Unmodifiable ObservableMap<StorageFile, @Unmodifiable List<StorageFile>> getChildrenByDirectory();
 
     /**
      * Returns the folder of the node the context menu was last requested for, so the handlers of the items of that
      * menu know what to act on.
      */
-    @Nullable GreyWolfFile getActionFile();
+    @Nullable StorageFile getActionFile();
 
-    ReadOnlyObjectProperty<@Nullable GreyWolfFile> actionFileProperty();
+    ReadOnlyObjectProperty<@Nullable StorageFile> actionFileProperty();
 
     /**
      * Reloads the subfolders of the folder shown in the tree.
      *
      * @param directory the folder to refresh
      */
-    void onDirectoryRefresh(GreyWolfFile directory);
+    void onDirectoryRefresh(StorageFile directory);
 }
