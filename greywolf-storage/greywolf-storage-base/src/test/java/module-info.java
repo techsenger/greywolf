@@ -20,12 +20,8 @@ open module com.techsenger.greywolf.storage.base {
     requires com.techsenger.toolkit.core;
     requires com.techsenger.shellfx.base;
     requires com.techsenger.shellfx.icons;
-    requires com.techsenger.shellfx.material;
     requires com.techsenger.shellfx.storage.base;
     requires com.techsenger.shellfx.storage.system;
-    requires com.techsenger.shellfx.storage.ui;
-    requires javafx.graphics;
-    requires javafx.controls;
 
     requires org.junit.jupiter.api;
     requires org.junit.jupiter.params;

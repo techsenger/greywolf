@@ -56,12 +56,15 @@ Maven multi-module reactor, root `pom.xml`, Java 25, JPMS (every module has a `m
   (`FileStorage`, `StorageFile`, `FileType`, `StorageCategory`): the type resolver, file icons, and the engines of the
   file operations in `operation`/`transfer`/`delete`: copy, move, delete, scanning; no views or slots; its tests run
   the engines over the system storages of ShellFX), `greywolf-storage-ui` (views, slots, styles of files, and the
-  dialogs of the file operations: transfer, delete, rename, properties). The system and recent storages are
+  dialogs of the file operations: transfer, delete, rename, properties). The location bar/breadcrumb (`location`, its
+  segment context menu declared in `slots/LocationBarSlots`), the places area (`place`), the action file owner
+  (`view/ActionFileOwnerView`) and the file and directory chooser dialogs (`chooser`) come from `shellfx-storage-ui`;
+  `ActionFileOwnerSlots` stays in `greywolf-storage-ui`. The system and recent storages are
   contributed by `shellfx-storage-system` and `shellfx-storage-recent` themselves, so GreyWolf has no modules for
   them; `greywolf-core` only restores and saves the data of the recent storage in its activator.
-- `greywolf-shared` — components shared across tools/panels: directory tree tab (`shared/directory`),
-  location bar/breadcrumb (`shared/location`). It declares the context menus of a location bar segment and of a
-  directory tree node (`shared/slots`: `LocationBarSlots`, `DirectoryTreeSlots`) and registers them with its own
+- `greywolf-shared` — components shared across tools/panels: directory tree tab (`shared/directory`). It declares
+  the context menu of a directory tree node (`shared/slots`: `DirectoryTreeSlots`) and registers it, together with
+  the context menu of a location bar segment (`LocationBarSlots` of `shellfx-storage-ui`), with its own
   closed `shared/registrars` through its `ModuleActivatorProvider` (active in the core component, listed after
   `greywolf-core`); plugins fill the groups, and the handlers read the folder the menu was requested for from
   `LocationBarPort#getActionFile` / `DirectoryTreePort#getActionFile`. The items that need no navigator - properties and paste
@@ -420,7 +423,12 @@ Component classes follow: `[UniqueName][Role][Element]`, e.g. `AlertDialogView`,
 examples: `View`, `ViewModel`, `Params`, `Port`, `History`.
 
 `Composer` methods split into two categories — keep this distinction when adding new component types:
-- Lifecycle-managing: `open*`/`close*` (create+add / remove+destroy) and `show*`/`hide*`.
+- Lifecycle-managing: `open*`/`close*` (create+add / remove+destroy) and `show*`/`hide*`. The two pairs differ by
+  what they manage. `open*`/`close*` manage instances, of which a parent may have several (windows, tabs, dialogs,
+  popups): `open*` returns the port of the new instance, `close*` takes the instance to remove. `show*`/`hide*`
+  manage the single child that has a fixed place in its parent and is either present or not (a location bar, a
+  report): `show*` returns nothing, the child is reached through a getter of the composer, and `hide*` takes no
+  argument.
 - Structural-only (no lifecycle): `add*`/`remove*`/`replace*`.
 
 | Component | Create + Add | Remove + Destroy | Add Only | Remove Only |
