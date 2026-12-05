@@ -20,40 +20,39 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.core.GreyWolfSettings;
-import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.base.GreyWolfFileProvider;
-import com.techsenger.shellfx.storage.base.async.DefaultFileRefiner;
-import com.techsenger.shellfx.storage.base.FileStorage;
-import com.techsenger.shellfx.storage.base.StorageProvider;
-import com.techsenger.shellfx.storage.base.StorageCategory;
-import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerViewModel;
 import com.techsenger.patternfx.mvvm.ChildComposer;
 import com.techsenger.shellfx.base.registry.ItemRegistry;
 import com.techsenger.shellfx.base.registry.ItemRegistryListener;
 import com.techsenger.shellfx.core.area.AbstractAreaViewModel;
 import com.techsenger.shellfx.core.settings.SettingsListener;
+import com.techsenger.shellfx.material.theme.Theme;
 import com.techsenger.shellfx.material.RequestSetter;
 import com.techsenger.shellfx.material.UiExecutor;
-import com.techsenger.shellfx.material.theme.Theme;
-import com.techsenger.shellfx.storage.base.OperationType;
 import com.techsenger.shellfx.storage.base.async.AsyncResult;
 import com.techsenger.shellfx.storage.base.async.AsyncStatus;
+import com.techsenger.shellfx.storage.base.async.DefaultFileRefiner;
 import com.techsenger.shellfx.storage.base.async.FileRefinement;
 import com.techsenger.shellfx.storage.base.async.LinkUtils;
+import com.techsenger.shellfx.storage.base.FileStorage;
+import com.techsenger.shellfx.storage.base.OperationType;
+import com.techsenger.shellfx.storage.base.StorageCategory;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.StorageProvider;
 import com.techsenger.toolkit.fx.value.ObservableSource;
 import com.techsenger.toolkit.fx.value.SimpleObservableSource;
 import java.io.IOException;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.ExecutionException;
+import java.util.function.Consumer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentLinkedQueue;
-import java.util.concurrent.ExecutionException;
-import java.util.function.Consumer;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
@@ -67,7 +66,7 @@ import org.slf4j.LoggerFactory;
  * @author Pavel Castornii
  */
 public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAreaViewModel<C>
-        implements DirectoryTreePort, ActionFileOwnerViewModel<C> {
+        implements DirectoryTreePort {
 
     private static final Logger logger = LoggerFactory.getLogger(DirectoryTreeViewModel.class);
 

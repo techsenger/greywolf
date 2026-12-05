@@ -55,7 +55,7 @@ public final class NavigatorTabViewModel extends AbstractHostTabViewModel<Naviga
 
     public NavigatorTabViewModel(NavigatorTabParams params) {
         super(params);
-        this.initialDirectory = params.getInitialDirectory();
+        this.initialDirectory = params.getDirectory();
     }
 
     @Override

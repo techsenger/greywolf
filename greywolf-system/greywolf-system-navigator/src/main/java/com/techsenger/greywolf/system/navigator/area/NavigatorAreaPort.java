@@ -20,16 +20,17 @@ import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.core.panels.Placement;
 import com.techsenger.greywolf.system.navigator.mark.MarkOperationType;
-import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.core.area.AreaPort;
 import com.techsenger.shellfx.material.RequestSetter;
 import com.techsenger.shellfx.material.table.TableColumnInfoAdapter;
 import com.techsenger.shellfx.material.table.TableColumnName;
+import com.techsenger.shellfx.shared.navigation.ReadOnlyNavigationHistory;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.ui.view.ActionFileOwnerPort;
 import java.net.URI;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyBooleanProperty;
 import javafx.beans.property.ReadOnlyIntegerProperty;
@@ -42,7 +43,7 @@ import javafx.collections.ObservableList;
  *
  * @author Pavel Castornii
  */
-public interface NavigatorAreaPort extends AreaPort {
+public interface NavigatorAreaPort extends AreaPort, ActionFileOwnerPort {
 
     @Nullable Placement getPlacement();
 
@@ -74,35 +75,19 @@ public interface NavigatorAreaPort extends AreaPort {
     ReadOnlyObjectProperty<StorageFile> directoryProperty();
 
     /**
-     * Returns the URIs of the directories this area has visited, oldest first, as a read-only view; the entry at
-     * {@link #getHistoryIndex()} is the directory currently shown.
+     * Returns the URIs of the directories this area has visited, as a history that can only be read; its current
+     * entry is the directory currently shown.
      */
-    @Unmodifiable ObservableList<URI> getHistoryUris();
+    ReadOnlyNavigationHistory<URI> getHistory();
 
     /**
-     * Returns the position of the currently shown directory within {@link #getHistoryUris()}, or {@code -1}
-     * before this area has navigated anywhere.
-     */
-    int getHistoryIndex();
-
-    /**
-     * Navigates this area to the history entry at {@code index}. The index is only confirmed once the directory
-     * has been read; if reading it fails, it goes back to the previous value and an error is shown.
+     * Navigates this area to the history entry at {@code index}. The index changes only once the directory has
+     * been read; if reading it fails, it stays as it was and an error is shown.
      *
      * @param index the position in the history to navigate to; an out-of-range value is ignored.
      */
     @RequestSetter
     void setHistoryIndex(int index);
-
-    IntegerProperty historyIndexProperty();
-
-    boolean isBackAvailable();
-
-    ReadOnlyBooleanProperty backAvailableProperty();
-
-    boolean isForwardAvailable();
-
-    ReadOnlyBooleanProperty forwardAvailableProperty();
 
     boolean isUpAvailable();
 

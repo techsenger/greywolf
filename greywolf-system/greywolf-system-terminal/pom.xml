@@ -92,6 +92,10 @@
             <artifactId>shellfx-storage-base</artifactId>
         </dependency>
         <dependency>
+            <groupId>com.techsenger.shellfx.storage</groupId>
+            <artifactId>shellfx-storage-ui</artifactId>
+        </dependency>
+        <dependency>
             <groupId>com.techsenger.greywolf</groupId>
             <artifactId>greywolf-shared</artifactId>
         </dependency>

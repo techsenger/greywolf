@@ -33,6 +33,7 @@ module com.techsenger.greywolf.system.terminal {
     requires com.techsenger.shellfx.shared;
     requires com.techsenger.shellfx.layout;
     requires com.techsenger.shellfx.storage.base;
+    requires com.techsenger.shellfx.storage.ui;
     requires com.techsenger.greywolf.shared;
     requires com.techsenger.greywolf.core;
     requires com.techsenger.greywolf.storage.base;

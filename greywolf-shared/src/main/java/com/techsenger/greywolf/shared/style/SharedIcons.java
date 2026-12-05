@@ -39,12 +39,6 @@ public final class SharedIcons {
 
     public static final FontIcon<?> FIND = new PlainFontIcon(0xF0349);
 
-    public static final FontIcon<?> MENU_RIGHT = new PlainFontIcon(0xF035F);
-
-    public static final FontIcon<?> MENU_DOWN = new PlainFontIcon(0xF035D);
-
-    public static final FontIcon<?> HORIZONTAL_DOTS = new PlainFontIcon(0xF01D8);
-
     public static final FontIcon<?> FOLDER = new PlainFontIcon(0xF024B);
 
     private SharedIcons() {

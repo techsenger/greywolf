@@ -89,7 +89,7 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
         super(params);
         this.storageProvider = params.getStorageProvider();
         this.currentFile = params.getCurrentFile();
-        this.initialTarget = params.getInitialTarget();
+        this.initialTarget = params.getTarget();
         var storage = initialTarget.getStorage();
         setTarget(storage.getLocationConverter().toLocation(initialTarget.getUri()));
     }

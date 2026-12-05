@@ -17,7 +17,6 @@
 package com.techsenger.greywolf.system.navigator.style;
 
 import com.techsenger.shellfx.base.icon.FontIcon;
-import com.techsenger.shellfx.icons.Fonts;
 import com.techsenger.shellfx.material.icon.PlainFontIcon;
 
 /**
@@ -43,21 +42,6 @@ public final class NavigatorIcons {
     public static final FontIcon<?> FILE = new PlainFontIcon(0xF0224);
 
     public static final FontIcon<?> COLUMNS = new PlainFontIcon(0xF1487);
-
-    public static final FontIcon<?> HOME = new PlainFontIcon(0xF02DC);
-
-    public static final FontIcon<?> DESKTOP =
-            new PlainFontIcon(0xE00A, Fonts.TECHSENGER_ICONS_MDI.getFamily());
-
-    public static final FontIcon<?> DOWNLOADS = new PlainFontIcon(0xF01DA);
-
-    public static final FontIcon<?> DOCUMENTS = new PlainFontIcon(0xF09AA);
-
-    public static final FontIcon<?> MUSIC = new PlainFontIcon(0xF075A);
-
-    public static final FontIcon<?> PICTURES = new PlainFontIcon(0xF0100);
-
-    public static final FontIcon<?> VIDEOS = new PlainFontIcon(0xF0567);
 
     private NavigatorIcons() {
         // empty

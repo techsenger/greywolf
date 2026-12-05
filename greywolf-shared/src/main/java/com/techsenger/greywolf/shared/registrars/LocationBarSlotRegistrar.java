@@ -18,8 +18,8 @@ package com.techsenger.greywolf.shared.registrars;
 
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfSlotRegistrar;
-import com.techsenger.greywolf.shared.slots.LocationBarSlots.SegmentMenu;
 import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
+import com.techsenger.shellfx.storage.ui.slots.LocationBarSlots.SegmentMenu;
 
 /**
  * Puts the groups of the context menu of a segment of the location bar into place: open, send, properties and

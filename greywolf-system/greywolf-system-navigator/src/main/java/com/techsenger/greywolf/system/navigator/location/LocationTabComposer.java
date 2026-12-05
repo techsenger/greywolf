@@ -17,10 +17,12 @@
 package com.techsenger.greywolf.system.navigator.location;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeParams;
 import com.techsenger.greywolf.shared.directory.DirectoryTreePort;
+import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.shellfx.core.tab.TabComposer;
+import com.techsenger.shellfx.storage.ui.place.PlacesAreaParams;
+import com.techsenger.shellfx.storage.ui.place.PlacesAreaPort;
 
 /**
  * Scene-graph-side operations this tab's view model can invoke on its composed child areas.

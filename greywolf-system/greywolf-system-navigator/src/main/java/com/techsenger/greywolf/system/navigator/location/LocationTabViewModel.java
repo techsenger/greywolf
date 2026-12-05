@@ -18,13 +18,14 @@ package com.techsenger.greywolf.system.navigator.location;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolfSettings;
-import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeParams;
-import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.ui.view.DirectoryListenerPort;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.tab.AbstractTabViewModel;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
+import com.techsenger.shellfx.storage.ui.place.PlacesAreaParams;
 import java.util.Objects;
 import java.util.function.Consumer;
 import javafx.beans.property.ObjectProperty;

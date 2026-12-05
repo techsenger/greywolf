@@ -24,22 +24,7 @@ import com.techsenger.greywolf.core.clipboard.ClipboardOperation;
 import com.techsenger.greywolf.core.clipboard.GreyWolfClipboard;
 import com.techsenger.greywolf.core.panels.PanelTabDockPort;
 import com.techsenger.greywolf.core.panels.Placement;
-import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
-import com.techsenger.greywolf.system.navigator.NavigatorTabConfig;
-import com.techsenger.greywolf.system.navigator.NavigatorTabParams;
-import com.techsenger.greywolf.system.navigator.NavigatorTabPort;
-import com.techsenger.greywolf.system.navigator.mark.MarkCriteria;
-import com.techsenger.greywolf.system.navigator.mark.MarkDialogButtons;
-import com.techsenger.greywolf.system.navigator.mark.MarkDialogConfig;
-import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
-import com.techsenger.greywolf.system.navigator.mark.MarkOperationType;
-import com.techsenger.shellfx.storage.base.StorageFile;
-import com.techsenger.shellfx.storage.base.FileOperations;
 import com.techsenger.greywolf.storage.base.GreyWolfFileProvider;
-import com.techsenger.shellfx.storage.base.async.DefaultFileRefiner;
-import com.techsenger.shellfx.storage.base.FileStorage;
-import com.techsenger.shellfx.storage.base.DefaultStorageFile;
-import com.techsenger.shellfx.storage.base.StorageCategory;
 import com.techsenger.greywolf.storage.ui.name.NameDialogConfig;
 import com.techsenger.greywolf.storage.ui.name.NameDialogParams;
 import com.techsenger.greywolf.storage.ui.name.NameDialogType;
@@ -51,7 +36,14 @@ import com.techsenger.greywolf.storage.ui.transfer.SourceDialogParams;
 import com.techsenger.greywolf.storage.ui.transfer.TargetDialogConfig;
 import com.techsenger.greywolf.storage.ui.transfer.TargetDialogParams;
 import com.techsenger.greywolf.storage.ui.transfer.TransferOperationType;
-import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerViewModel;
+import com.techsenger.greywolf.system.navigator.NavigatorTabConfig;
+import com.techsenger.greywolf.system.navigator.NavigatorTabParams;
+import com.techsenger.greywolf.system.navigator.NavigatorTabPort;
+import com.techsenger.greywolf.system.navigator.mark.MarkCriteria;
+import com.techsenger.greywolf.system.navigator.mark.MarkDialogButtons;
+import com.techsenger.greywolf.system.navigator.mark.MarkDialogConfig;
+import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
+import com.techsenger.greywolf.system.navigator.mark.MarkOperationType;
 import com.techsenger.shellfx.core.area.AbstractAreaViewModel;
 import com.techsenger.shellfx.core.config.ConfigListener;
 import com.techsenger.shellfx.core.config.ConfigManager;
@@ -68,13 +60,22 @@ import com.techsenger.shellfx.material.table.TableColumnInfoAdapter;
 import com.techsenger.shellfx.material.table.TableColumnName;
 import com.techsenger.shellfx.material.table.TableConfig;
 import com.techsenger.shellfx.material.theme.Theme;
+import com.techsenger.shellfx.shared.navigation.NavigationHistory;
+import com.techsenger.shellfx.shared.navigation.ReadOnlyNavigationHistory;
+import com.techsenger.shellfx.storage.base.DefaultStorageFile;
+import com.techsenger.shellfx.storage.base.FileOperations;
+import com.techsenger.shellfx.storage.base.FileStorage;
 import com.techsenger.shellfx.storage.base.OperationType;
+import com.techsenger.shellfx.storage.base.StorageCategory;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.storage.base.UriUtils;
 import com.techsenger.shellfx.storage.base.async.AsyncStatus;
 import com.techsenger.shellfx.storage.base.async.AsyncTask;
+import com.techsenger.shellfx.storage.base.async.DefaultFileRefiner;
 import com.techsenger.shellfx.storage.base.async.FileProvider;
 import com.techsenger.shellfx.storage.base.async.FileRefinement;
 import com.techsenger.shellfx.storage.base.async.FileRefiner;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.shellfx.storage.ui.StorageErrors;
 import com.techsenger.shellfx.storage.ui.style.FileDecorationType;
 import com.techsenger.toolkit.fx.value.ObservableSource;
@@ -103,7 +104,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyBooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
@@ -113,10 +113,8 @@ import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringProperty;
 import javafx.beans.property.ReadOnlyStringWrapper;
-import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
-import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.scene.control.IndexRange;
 import javafx.scene.control.TableColumn;
@@ -128,7 +126,7 @@ import org.slf4j.LoggerFactory;
  * @author Pavel Castornii
  */
 public final class NavigatorAreaViewModel extends AbstractAreaViewModel<NavigatorAreaComposer>
-        implements NavigatorAreaPort, ActionFileOwnerViewModel<NavigatorAreaComposer> {
+        implements NavigatorAreaPort {
 
     @FunctionalInterface
     private interface EntryCreator {
@@ -137,12 +135,6 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     private static final Logger logger = LoggerFactory.getLogger(NavigatorAreaViewModel.class);
-
-    /**
-     * Caps how many directories {@link #historyUris} keeps: the oldest entry is dropped once a new one would
-     * exceed it, the same way a manager's history eventually forgets its oldest pages.
-     */
-    private static final int MAX_HISTORY_SIZE = 100;
 
     /**
      * Passed to the config listeners when the state of a panel changed, so the other areas
@@ -328,30 +320,11 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     // HISTORY //////////////////////////////////////////////////
 
     /**
-     * URIs of the directories visited by this area, oldest first; resolved back into a directory entry on
-     * demand via {@link #storageRegistry} rather than kept as live file references, since the storage a URI
-     * belongs to may be unregistered (e.g. a custom/remote storage disconnecting) between the visit and a
-     * later Back/Forward.
+     * URIs of the directories visited by this area; resolved back into a directory entry on demand via
+     * {@link #storageRegistry} rather than kept as live file references, since the storage a URI belongs to may be
+     * unregistered (e.g. a custom/remote storage disconnecting) between the visit and a later Back/Forward.
      */
-    private final ObservableList<URI> modifiableHistoryUris = FXCollections.observableArrayList();
-
-    private final ObservableList<URI> historyUris = FXCollections.unmodifiableObservableList(modifiableHistoryUris);
-
-    /**
-     * Position of the currently shown directory within {@link #historyUris}, or {@code -1} before this area
-     * has navigated anywhere.
-     */
-    private final IntegerProperty historyIndex = new SimpleIntegerProperty(-1);
-
-    private final ReadOnlyBooleanWrapper backAvailable = new ReadOnlyBooleanWrapper();
-
-    private final ReadOnlyBooleanWrapper forwardAvailable = new ReadOnlyBooleanWrapper();
-
-    /**
-     * Set while this area itself moves {@link #historyIndex}, so that the move is not mistaken for a request of a
-     * client to navigate to that entry.
-     */
-    private boolean updatingHistoryIndex;
+    private final NavigationHistory<URI> history = new NavigationHistory<>();
 
     // OTHERS ///////////////////////////////////////////////////
 
@@ -590,44 +563,22 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     @Override
-    public @Unmodifiable ObservableList<URI> getHistoryUris() {
-        return historyUris;
-    }
-
-    @Override
-    public int getHistoryIndex() {
-        return historyIndex.get();
+    public ReadOnlyNavigationHistory<URI> getHistory() {
+        return history;
     }
 
     @Override
     @RequestSetter
     public void setHistoryIndex(int index) {
-        historyIndex.set(index);
-    }
-
-    @Override
-    public IntegerProperty historyIndexProperty() {
-        return historyIndex;
-    }
-
-    @Override
-    public boolean isBackAvailable() {
-        return backAvailable.get();
-    }
-
-    @Override
-    public ReadOnlyBooleanProperty backAvailableProperty() {
-        return backAvailable.getReadOnlyProperty();
-    }
-
-    @Override
-    public boolean isForwardAvailable() {
-        return forwardAvailable.get();
-    }
-
-    @Override
-    public ReadOnlyBooleanProperty forwardAvailableProperty() {
-        return forwardAvailable.getReadOnlyProperty();
+        if (index == history.getIndex()) {
+            return;
+        }
+        if (history.getEntry(index) == null) {
+            logger.warn("{} Ignored history index {} out of range 0..{}", getDescriptor().getLogPrefix(), index,
+                    history.getEntries().size() - 1);
+            return;
+        }
+        goToHistory(index);
     }
 
     @Override
@@ -855,31 +806,31 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     /**
-     * Moves this area one step back in {@link #historyUris}; does nothing if already at the oldest entry.
+     * Moves this area one step back in {@link #history}; does nothing if already at the oldest entry.
      * Requests focus back onto the active file listing control regardless, since this is also reachable from
      * the Back toolbar button, which would otherwise keep it after the click.
      */
     @Override
     public void onBack() {
         requestFocus();
-        if (historyIndex.get() <= 0) {
+        if (!history.isBackAvailable()) {
             return;
         }
-        setHistoryIndex(historyIndex.get() - 1);
+        goToHistory(history.getIndex() - 1);
     }
 
     /**
-     * Moves this area one step forward in {@link #historyUris}; does nothing if already at the newest entry.
+     * Moves this area one step forward in {@link #history}; does nothing if already at the newest entry.
      * Requests focus back onto the active file listing control regardless, since this is also reachable from
      * the Forward toolbar button, which would otherwise keep it after the click.
      */
     @Override
     public void onForward() {
         requestFocus();
-        if (historyIndex.get() < 0 || historyIndex.get() >= historyUris.size() - 1) {
+        if (!history.isForwardAvailable()) {
             return;
         }
-        setHistoryIndex(historyIndex.get() + 1);
+        goToHistory(history.getIndex() + 1);
     }
 
     /**
@@ -961,7 +912,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
                 .orElseThrow(() -> new NoSuchFileException(targetUri.toString()))
                 .getFile(targetUri, OperationType.SECONDARY), getDirectory(), () -> {
             var dir = getDirectory();
-            pushHistory(dir);
+            history.push(dir.getUri());
             pushToLocationBar(dir);
             pushToLocationTab(dir);
         }, null);
@@ -1055,20 +1006,6 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
             }
         });
         updateColumnCount();
-        historyIndex.addListener((ov, oldV, newV) -> {
-            updateHistoryAvailability();
-            if (updatingHistoryIndex) {
-                return;
-            }
-            if (newV.intValue() < 0 || newV.intValue() >= historyUris.size()) {
-                logger.warn("{} Ignored history index {} out of range 0..{}", getDescriptor().getLogPrefix(), newV,
-                        historyUris.size() - 1);
-                setHistoryIndexSilently(oldV.intValue());
-                return;
-            }
-            goToHistory(oldV.intValue(), newV.intValue());
-        });
-        modifiableHistoryUris.addListener((ListChangeListener<URI>) change -> updateHistoryAvailability());
         placement.addListener((ov, oldV, newV) -> applyPlacement(newV));
         var dir = Objects.requireNonNull(this.params).getDirectory();
         this.params = null;
@@ -1241,14 +1178,14 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     /**
-     * Navigates this area to {@code dir}: records it in {@link #historyUris} and pushes it to the sibling
+     * Navigates this area to {@code dir}: records it in {@link #history} and pushes it to the sibling
      * LocationBar/location tab, once {@link #navigateAsync} confirms {@code dir} can actually be read.
      * Used for every "fresh" navigation (opening a folder, going up, the initial directory) &mdash; unlike
      * {@link #goToHistory}, which replays an already-recorded entry and must not record it again.
      */
     private void navigateTo(StorageFile dir) {
         navigateAsync(dir, () -> {
-            pushHistory(dir);
+            history.push(dir.getUri());
             pushToLocationBar(dir);
             pushToLocationTab(dir);
         });
@@ -1258,18 +1195,19 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * Replays history entry at {@code index} through
      * {@link #navigateAsync(URI, Callable, StorageFile, Runnable, Runnable)}: unlike the common case, the target
      * directory isn't known yet, so its resolver looks it up from the stored URI via {@link #storageRegistry}
-     * instead of just returning an already-known directory entry. Never records a new entry via
-     * {@link #pushHistory}, since this replays one that is already recorded; if the entry can't be read,
-     * {@link #historyIndex} goes back to {@code previousIndex}.
+     * instead of just returning an already-known directory entry. Never records a new entry in
+     * {@link #history}, since this replays one that is already recorded; the position in {@link #history}
+     * moves to {@code index} only once the entry has been read.
      */
-    private void goToHistory(int previousIndex, int index) {
-        var uri = historyUris.get(index);
+    private void goToHistory(int index) {
+        var uri = Objects.requireNonNull(history.getEntry(index));
         navigateAsync(uri, () -> storageRegistry.getStorage(uri)
                 .orElseThrow(() -> new NoSuchFileException(uri.toString()))
                 .getFile(uri, OperationType.SECONDARY), getDirectory(), () -> {
+            history.setIndex(index);
             pushToLocationBar(getDirectory());
             pushToLocationTab(getDirectory());
-        }, () -> setHistoryIndexSilently(previousIndex));
+        }, null);
     }
 
     /**
@@ -1407,42 +1345,6 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
             refinement = refinements.poll();
         }
         decorateSource.next(refinedFiles);
-    }
-
-    /**
-     * Records {@code dir} as the newest history entry: drops whatever entries were ahead of
-     * {@link #historyIndex} (a fresh navigation from a Back'd-to entry replaces the old "future", the same way
-     * a manager's history does), then appends {@code dir}'s URI and advances {@link #historyIndex} to it,
-     * trimming the oldest entry once {@link #MAX_HISTORY_SIZE} would otherwise be exceeded.
-     */
-    private void pushHistory(StorageFile dir) {
-        var uri = dir.getUri();
-        var index = historyIndex.get();
-        if (index >= 0 && index < historyUris.size() && historyUris.get(index).equals(uri)) {
-            return;
-        }
-        modifiableHistoryUris.remove(index + 1, modifiableHistoryUris.size());
-        modifiableHistoryUris.add(uri);
-        var newIndex = index + 1;
-        if (historyUris.size() > MAX_HISTORY_SIZE) {
-            modifiableHistoryUris.remove(0);
-            newIndex--;
-        }
-        setHistoryIndexSilently(newIndex);
-    }
-
-    private void setHistoryIndexSilently(int index) {
-        updatingHistoryIndex = true;
-        try {
-            historyIndex.set(index);
-        } finally {
-            updatingHistoryIndex = false;
-        }
-    }
-
-    private void updateHistoryAvailability() {
-        backAvailable.set(historyIndex.get() > 0);
-        forwardAvailable.set(historyIndex.get() < historyUris.size() - 1);
     }
 
     private void applyPlacement(@Nullable Placement placement) {

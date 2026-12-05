@@ -27,15 +27,15 @@ import java.util.Objects;
  */
 public class NavigatorTabParams extends HostTabParams {
 
-    private final StorageFile initialDirectory;
+    private final StorageFile directory;
 
-    public NavigatorTabParams(NavigatorTabConfig config, StorageFile initialDirectory) {
+    public NavigatorTabParams(NavigatorTabConfig config, StorageFile directory) {
         super(config);
-        this.initialDirectory = initialDirectory;
+        this.directory = directory;
     }
 
-    public StorageFile getInitialDirectory() {
-        return initialDirectory;
+    public StorageFile getDirectory() {
+        return directory;
     }
 
     @Override
@@ -47,6 +47,6 @@ public class NavigatorTabParams extends HostTabParams {
     public void validate() {
         super.validate();
         Objects.requireNonNull(getConfig());
-        Objects.requireNonNull(initialDirectory);
+        Objects.requireNonNull(directory);
     }
 }

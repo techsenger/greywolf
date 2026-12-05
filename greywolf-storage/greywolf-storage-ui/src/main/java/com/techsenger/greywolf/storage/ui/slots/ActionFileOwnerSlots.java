@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.storage.ui.slots;
 
-import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
 import com.techsenger.shellfx.material.slot.GroupSlot;
+import com.techsenger.shellfx.storage.ui.view.ActionFileOwnerView;
 import javafx.scene.control.MenuItem;
 
 /**

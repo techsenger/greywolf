@@ -32,7 +32,7 @@ import java.util.Objects;
  */
 public final class SourceDialogParams extends TransferDialogParams {
 
-    private final StorageFile initialTarget;
+    private final StorageFile target;
 
     private final StorageProvider storageProvider;
 
@@ -41,23 +41,23 @@ public final class SourceDialogParams extends TransferDialogParams {
     /**
      * Creates params.
      *
-     * @param initialTarget the directory currently shown on the target side, the default target of the transfer.
+     * @param target the directory currently shown on the target side, the default target of the transfer.
      * @param storageProvider tells every storage the entered target may belong to, each time they are needed; the
      *     storage of the target directory is tried first.
      * @param currentFile the file currently selected on the source side, whose entry type a renamed target gets;
      *     {@code null} when a single source may not be given a new name while it is transferred.
      */
     public SourceDialogParams(SourceDialogConfig config, ShellSettings settings, ConfigManager configManager,
-            TransferOperationType operationType, List<StorageFile> sourceFiles, StorageFile initialTarget,
+            TransferOperationType operationType, List<StorageFile> sourceFiles, StorageFile target,
             StorageProvider storageProvider, @Nullable StorageFile currentFile) {
         super(config, settings, configManager, operationType, sourceFiles);
-        this.initialTarget = initialTarget;
+        this.target = target;
         this.storageProvider = storageProvider;
         this.currentFile = currentFile;
     }
 
-    public StorageFile getInitialTarget() {
-        return initialTarget;
+    public StorageFile getTarget() {
+        return target;
     }
 
     public StorageProvider getStorageProvider() {
@@ -76,7 +76,7 @@ public final class SourceDialogParams extends TransferDialogParams {
     @Override
     public void validate() {
         super.validate();
-        Objects.requireNonNull(initialTarget, "Initial target can't be null");
+        Objects.requireNonNull(target, "Target can't be null");
         Objects.requireNonNull(storageProvider, "Storage provider can't be null");
     }
 }

@@ -149,12 +149,12 @@ public class ToolBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
 
     private void registerBackButton() {
         register(ToolBarSlots.NAVIGATION_GROUP, 100, () -> new ButtonProvider(NavigatorIcons.BACK,
-                "Back", area -> area.backAvailableProperty().not(), NavigatorAreaPort::onBack, false));
+                "Back", area -> area.getHistory().backAvailableProperty().not(), NavigatorAreaPort::onBack, false));
     }
 
     private void registerForwardButton() {
         register(ToolBarSlots.NAVIGATION_GROUP, 200, () -> new ButtonProvider(NavigatorIcons.FORWARD,
-                "Forward", area -> area.forwardAvailableProperty().not(), NavigatorAreaPort::onForward,
+                "Forward", area -> area.getHistory().forwardAvailableProperty().not(), NavigatorAreaPort::onForward,
                 false));
     }
 

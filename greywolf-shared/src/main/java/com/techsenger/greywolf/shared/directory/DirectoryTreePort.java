@@ -22,6 +22,7 @@ import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.storage.base.FileStorage;
 import com.techsenger.shellfx.core.area.AreaPort;
 import com.techsenger.shellfx.material.RequestSetter;
+import com.techsenger.shellfx.storage.ui.view.ActionFileOwnerPort;
 import java.util.List;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.collections.ObservableList;
@@ -32,7 +33,7 @@ import javafx.collections.ObservableMap;
  *
  * @author Pavel Castornii
  */
-public interface DirectoryTreePort extends AreaPort {
+public interface DirectoryTreePort extends AreaPort, ActionFileOwnerPort {
 
     @Nullable StorageFile getDirectory();
 
@@ -44,14 +45,6 @@ public interface DirectoryTreePort extends AreaPort {
     @Unmodifiable ObservableList<FileStorage> getStorages();
 
     @Unmodifiable ObservableMap<StorageFile, @Unmodifiable List<StorageFile>> getChildrenByDirectory();
-
-    /**
-     * Returns the folder of the node the context menu was last requested for, so the handlers of the items of that
-     * menu know what to act on.
-     */
-    @Nullable StorageFile getActionFile();
-
-    ReadOnlyObjectProperty<@Nullable StorageFile> actionFileProperty();
 
     /**
      * Reloads the subfolders of the folder shown in the tree.

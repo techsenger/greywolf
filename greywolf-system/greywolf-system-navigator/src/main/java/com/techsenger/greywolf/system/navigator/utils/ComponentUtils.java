@@ -21,14 +21,14 @@ import com.techsenger.greywolf.core.GreyWolfShellView;
 import com.techsenger.greywolf.core.panels.DualPanelsTabView;
 import com.techsenger.greywolf.core.panels.Panel;
 import com.techsenger.greywolf.core.panels.Placement;
+import com.techsenger.greywolf.storage.ui.view.FileReceiverPort;
 import com.techsenger.greywolf.system.navigator.NavigatorTabView;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
 import com.techsenger.greywolf.system.navigator.location.LocationTabView;
-import com.techsenger.greywolf.storage.ui.view.FileReceiverPort;
-import com.techsenger.greywolf.storage.ui.view.ActionFileOwnerView;
 import com.techsenger.patternfx.mvvm.ChildView;
 import com.techsenger.shellfx.core.tab.TabView;
+import com.techsenger.shellfx.storage.ui.view.ActionFileOwnerView;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ObservableValue;
 

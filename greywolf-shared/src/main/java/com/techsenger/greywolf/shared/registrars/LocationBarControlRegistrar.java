@@ -19,13 +19,13 @@ package com.techsenger.greywolf.shared.registrars;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.clipboard.ClipboardFiles;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
-import com.techsenger.greywolf.shared.location.LocationBarView;
-import com.techsenger.greywolf.shared.slots.LocationBarSlots.SegmentMenu;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.registries.SimpleGroupProvider;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.material.menu.DynamicContextMenu;
+import com.techsenger.shellfx.storage.ui.location.LocationBarView;
+import com.techsenger.shellfx.storage.ui.slots.LocationBarSlots.SegmentMenu;
 import javafx.scene.control.MenuItem;
 
 /**

@@ -19,14 +19,14 @@ package com.techsenger.greywolf.system.navigator;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolfShellPort;
 import com.techsenger.greywolf.core.panels.Placement;
+import com.techsenger.greywolf.storage.ui.view.FileReceiverPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.location.LocationMode;
 import com.techsenger.greywolf.system.navigator.location.LocationTabParams;
 import com.techsenger.greywolf.system.navigator.location.LocationTabPort;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarPort;
-import com.techsenger.greywolf.shared.location.LocationBarPort;
-import com.techsenger.greywolf.storage.ui.view.FileReceiverPort;
 import com.techsenger.shellfx.core.tab.HostTabPort;
+import com.techsenger.shellfx.storage.ui.location.LocationBarPort;
 import javafx.beans.property.ReadOnlyObjectProperty;
 
 /**

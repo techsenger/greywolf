@@ -20,10 +20,8 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.core.plugin.Plugin;
-import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.greywolf.core.style.CoreIcons;
 import com.techsenger.greywolf.storage.base.GreyWolfFileProvider;
-import com.techsenger.shellfx.storage.base.async.DefaultFileRefiner;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.config.ConfigManager;
@@ -37,11 +35,14 @@ import com.techsenger.shellfx.dialogs.progress.ProgressDialogParams;
 import com.techsenger.shellfx.dialogs.progress.ProgressDialogPort;
 import com.techsenger.shellfx.material.RequestSetter;
 import com.techsenger.shellfx.material.UiExecutor;
-import com.techsenger.shellfx.storage.base.UriUtils;
+import com.techsenger.shellfx.storage.base.async.DefaultFileRefiner;
 import com.techsenger.shellfx.storage.base.async.TwoPhaseSortPolicy;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
+import com.techsenger.shellfx.storage.base.UriUtils;
+import com.techsenger.shellfx.storage.ui.chooser.ChooserDialogButtons;
+import com.techsenger.shellfx.storage.ui.chooser.ChooserDialogConfig;
 import com.techsenger.shellfx.storage.ui.chooser.ExtensionFilter;
 import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogButtons;
-import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogConfig;
 import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogParams;
 import com.techsenger.shellfx.storage.ui.chooser.FileChooserType;
 import com.techsenger.toolkit.fx.value.ObservableSource;
@@ -51,11 +52,11 @@ import com.techsenger.weaverbird.core.api.component.UnknownComponentException;
 import com.techsenger.weaverbird.core.api.module.ArtifactEventListener;
 import com.techsenger.weaverbird.core.api.module.ModuleArtifact;
 import java.net.URI;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.Consumer;
 import javafx.application.HostServices;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanProperty;
@@ -556,22 +557,24 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
     }
 
     private void openArchiveChooser() {
-        var chooserConfig = configManager.getOrCreateConfig(FileChooserDialogConfig.class,
-                FileChooserDialogConfig::new);
+        var chooserConfig = configManager.getOrCreateConfig(ChooserDialogConfig.class, ChooserDialogConfig::new);
         var params = new FileChooserDialogParams(chooserConfig, getWindowType(), getSettings(),
-                FileChooserType.OPEN, this.fileStorageRegistry::getAllStorages);
+                FileChooserType.OPEN, this.fileStorageRegistry);
         params.setFileProvider(new GreyWolfFileProvider(this.fileStorageRegistry::getAllStorages));
         params.setFileRefiner(new DefaultFileRefiner(this.fileStorageRegistry::getAllStorages));
         params.setTwoPhaseSortPolicy(TwoPhaseSortPolicy.AFTER_EACH_PHASE);
-        params.setInitialDirectory(archiveDirectory);
+        params.setDirectory(archiveDirectory);
         var fileChooser = getComposer().openFileChooser(params);
         var archiveFilter = new ExtensionFilter("Plugin archives", false, "*.zip");
         fileChooser.setExtensionFilters(List.of(archiveFilter, new ExtensionFilter("All files", false, "*.*")));
         fileChooser.setExtensionFilter(archiveFilter);
         fileChooser.setOnResult((name) -> {
-            if (name.equals(FileChooserDialogButtons.OK)) {
+            if (name.equals(FileChooserDialogButtons.OPEN)) {
                 var f = fileChooser.getResult();
                 fileChooser.closeSafely();
+                if (f == null) {
+                    return;
+                }
                 Thread.startVirtualThread(() -> {
                     try {
                         this.pluginManager.addPlugin(f);
@@ -594,7 +597,7 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
                         });
                     }
                 });
-            } else if (name.equals(FileChooserDialogButtons.CANCEL)) {
+            } else if (name.equals(ChooserDialogButtons.CANCEL)) {
                 fileChooser.closeSafely();
             }
         });

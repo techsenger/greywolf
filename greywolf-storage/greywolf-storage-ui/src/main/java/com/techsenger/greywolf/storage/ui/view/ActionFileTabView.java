@@ -18,6 +18,7 @@ package com.techsenger.greywolf.storage.ui.view;
 
 import com.techsenger.shellfx.core.tab.TabView;
 import com.techsenger.shellfx.core.tab.TabViewModel;
+import com.techsenger.shellfx.storage.ui.view.ActionFileOwnerView;
 
 /**
  * A tab that holds an action file owner, so the actions of other plugins and modules, such as the items of the main
