@@ -1321,6 +1321,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
             if (onCommitted != null) {
                 onCommitted.run();
             }
+            pushLeafDirectoryToLocationBar();
             // the refinements are queued as they come, and one UI task applies all that are queued by
             // then, so a directory of many files doesn't schedule a task for each file
             var refinable = finalFiles.stream().filter(pending::contains).toList();
@@ -1532,6 +1533,10 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     private void pushToLocationBar(StorageFile dir) {
         tab.getComposerAccess().getLocationBarPort().setDirectory(dir);
+    }
+
+    private void pushLeafDirectoryToLocationBar() {
+        tab.getComposerAccess().getLocationBarPort().setLeafDirectory(getFolderCount() == 0);
     }
 
     private void pushToLocationTab(StorageFile dir) {
