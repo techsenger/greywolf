@@ -71,6 +71,7 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
 
         registerToolsMenu();
         registerPluginsItem();
+        registerBookmarksItem();
         registerSettingsItem();
 
         registerDevToolsMenu();
@@ -128,8 +129,16 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 new PluginsItemHandler(getGreyWolf())));
     }
 
+    private void registerBookmarksItem() {
+        register(GreyWolfShellSlots.ToolsMenu.SETTINGS_GROUP, 100, () -> {
+            var provider = new ItemProvider("_Bookmarks...", null, new BookmarksItemHandler(getGreyWolf()));
+            provider.getControl().setDisable(getGreyWolf().getFileStorageRegistry().getBookmarkStorage().isEmpty());
+            return provider;
+        });
+    }
+
     private void registerSettingsItem() {
-        register(GreyWolfShellSlots.ToolsMenu.SETTINGS_GROUP, 100, () -> new ItemProvider("_Settings", null,
+        register(GreyWolfShellSlots.ToolsMenu.SETTINGS_GROUP, 200, () -> new ItemProvider("_Settings", null,
                 new ExitItemHandler(getGreyWolf())));
     }
 

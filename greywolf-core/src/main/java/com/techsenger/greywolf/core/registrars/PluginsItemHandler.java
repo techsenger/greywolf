@@ -74,7 +74,7 @@ public class PluginsItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
                 greyWolf.getFileStorageRegistry(), greyWolf.getSettings(), greyWolf.getConfigManager(),
                 greyWolf.getHostServices());
         var viewModel = new PluginDialogViewModel(params);
-        var view = new PluginDialogView(viewModel, greyWolf.getStylesheetRegistry());
+        var view = new PluginDialogView(viewModel, greyWolf);
         view.initialize();
         view.getWindow().initOwner(greyWolf.getShell().getWindow());
         view.getWindow().initModality(Modality.APPLICATION_MODAL);

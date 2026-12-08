@@ -49,10 +49,6 @@ import com.techsenger.shellfx.layout.dockhost.TabDockComposer;
 import com.techsenger.shellfx.layout.dockhost.TabDockPort;
 import com.techsenger.shellfx.layout.dockhost.TabDockView;
 import com.techsenger.shellfx.layout.dockhost.TabDockViewModel;
-import com.techsenger.shellfx.storage.ui.location.LocationBarParams;
-import com.techsenger.shellfx.storage.ui.location.LocationBarPort;
-import com.techsenger.shellfx.storage.ui.location.LocationBarView;
-import com.techsenger.shellfx.storage.ui.location.LocationBarViewModel;
 import com.techsenger.shellfx.storage.ui.view.ActionFileOwnerView;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -80,9 +76,6 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
         private ToolBarView toolBar;
 
         @LazyInit
-        private LocationBarView<?> locationBar;
-
-        @LazyInit
         private NavigatorAreaView area;
 
         private @Nullable DockHostView<?> layout;
@@ -97,19 +90,6 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
         @Override
         public void compose() {
             super.compose();
-
-            this.locationBar = createLocationBar();
-            this.locationBar.getViewModel().setShowStorageIcon(false);
-            // the path is shown without waiting for the first directory to be read; it is set before the listener
-            // below, as the area, which opens the directory itself, needs no notice about it and doesn't exist yet
-            this.locationBar.getViewModel().setDirectory(getViewModel().getInitialDirectory());
-            this.locationBar.getViewModel().directoryProperty().addListener((ov, oldV, newV) -> {
-                if (newV != null) {
-                    area.getViewModel().setDirectory(newV);
-                }
-            });
-            getModifiableChildren().add(locationBar);
-            getContentBox().getChildren().add(0, this.locationBar.getNode());
 
             this.area = createArea();
 
@@ -228,15 +208,6 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
             return (GreyWolfShellPort) super.getShellPort();
         }
 
-        public LocationBarView<?> getLocationBar() {
-            return locationBar;
-        }
-
-        @Override
-        public LocationBarPort getLocationBarPort() {
-            return this.locationBar.getViewModel();
-        }
-
         @Override
         public void addDialog(DialogView<?> dialog) {
             // Routed to the owning PanelManagerTab's dialog container when embedded, so an embedded file
@@ -258,22 +229,12 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
         }
 
         protected ToolBarView createToolBar(NavigatorAreaPort areaPort) {
-            var params = new ToolBarParams();
+            var context = getShell().getContext();
+            var params = new ToolBarParams(context.getFileStorageRegistry(), context.getSettings(),
+                    getViewModel().getInitialDirectory());
             var viewModel = new ToolBarViewModel(params);
-            var context = getShell().getContext();
             var builder = new ControlBuilder(context.getSlotRegistry(), context.getControlRegistry());
-            var view = new ToolBarView(viewModel, builder, areaPort);
-            view.initialize();
-            return view;
-        }
-
-        protected LocationBarView<?> createLocationBar() {
-            var context = getShell().getContext();
-            var storageRegistry = context.getFileStorageRegistry();
-            var params = new LocationBarParams(() -> storageRegistry.getAllStorages(), context.getSettings());
-            var viewModel = new LocationBarViewModel<>(params);
-            var builder = new ControlBuilder(context.getSlotRegistry(), context.getControlRegistry());
-            var view = new LocationBarView<>(viewModel, context.getStylesheetRegistry(), builder);
+            var view = new ToolBarView(viewModel, builder, context.getStylesheetRegistry(), areaPort, this);
             view.initialize();
             return view;
         }

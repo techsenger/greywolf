@@ -17,19 +17,17 @@
 package com.techsenger.greywolf.system.terminal.toolbar;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.panels.Placement;
+import com.techsenger.greywolf.core.panels.PanelToolBarPort;
 import com.techsenger.greywolf.system.terminal.TerminalTabPort;
 import com.techsenger.greywolf.system.terminal.area.TerminalAreaPort;
 import com.techsenger.patternfx.core.ChildPort;
-import com.techsenger.shellfx.core.area.AreaPort;
-import javafx.beans.property.ObjectProperty;
 
 /**
  * Provides full access to the component's client API.
  *
  * @author Pavel Castornii
  */
-public interface ToolBarPort extends AreaPort {
+public interface ToolBarPort extends PanelToolBarPort {
 
     interface ComposerAccess extends ChildPort.ComposerAccess {
 
@@ -41,18 +39,6 @@ public interface ToolBarPort extends AreaPort {
          */
         TerminalAreaPort getAreaPort();
     }
-
-    @Nullable Placement getPlacement();
-
-    /**
-     * Mirrors the owning tab's placement for styling purposes only &mdash; the tab, not this toolbar, is the
-     * single source of truth for it.
-     *
-     * @param placement the tab's current placement, or {@code null} while unattached.
-     */
-    void setPlacement(@Nullable Placement placement);
-
-    ObjectProperty<@Nullable Placement> placementProperty();
 
     @Override
     ComposerAccess getComposerAccess();

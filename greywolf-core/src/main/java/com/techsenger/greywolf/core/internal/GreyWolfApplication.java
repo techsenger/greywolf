@@ -38,6 +38,8 @@ import com.techsenger.shellfx.icons.Fonts;
 import com.techsenger.shellfx.icons.IconStylesheetFactory;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.storage.icons.StorageIconStylesheetFactory;
+import com.techsenger.shellfx.storage.ui.registrars.PlacesAreaControlRegistrar;
+import com.techsenger.shellfx.storage.ui.registrars.PlacesAreaSlotRegistrar;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
@@ -92,9 +94,11 @@ public class GreyWolfApplication extends Application {
                 new ShellSlotRegistrar(greyWolf),
                 new PanelSlotRegistrar(greyWolf),
                 new WorkspaceSlotRegistrar(greyWolf),
+                new PlacesAreaSlotRegistrar(greyWolf.getSlotRegistry()),
                 new ShellControlRegistrar(greyWolf),
                 new PanelControlRegistrar(greyWolf),
-                new WorkspaceControlRegistrar(greyWolf)))
+                new WorkspaceControlRegistrar(greyWolf),
+                new PlacesAreaControlRegistrar(greyWolf, greyWolf.getFileStorageRegistry())))
                 .registerAll();
         shell.getViewModel().onPluginsUpdated();
         shell.getViewModel().setVisible(true);

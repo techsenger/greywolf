@@ -18,6 +18,7 @@ package com.techsenger.greywolf.system.terminal.toolbar;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
+import com.techsenger.greywolf.core.panels.AbstractPanelToolBarView;
 import com.techsenger.greywolf.core.panels.Placement;
 import com.techsenger.greywolf.system.terminal.TerminalTabPort;
 import com.techsenger.greywolf.system.terminal.TerminalTabView;
@@ -27,8 +28,6 @@ import com.techsenger.shellfx.core.area.AbstractAreaView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
 import com.techsenger.shellfx.core.registries.Controls;
 import com.techsenger.shellfx.material.style.StyleClasses;
-import com.techsenger.toolkit.fx.value.ValueUtils;
-import javafx.scene.control.Button;
 import javafx.scene.control.ToolBar;
 import javafx.scene.layout.VBox;
 
@@ -36,7 +35,7 @@ import javafx.scene.layout.VBox;
  *
  * @author Pavel Castornii
  */
-public final class ToolBarView extends AbstractAreaView<ToolBarViewModel> {
+public final class ToolBarView extends AbstractPanelToolBarView<ToolBarViewModel> {
 
     public class Composer extends AbstractAreaView<ToolBarViewModel>.Composer implements ToolBarComposer {
 
@@ -71,9 +70,6 @@ public final class ToolBarView extends AbstractAreaView<ToolBarViewModel> {
     @LazyInit
     private Controls<ToolBarView, ToolBar> controls;
 
-    @LazyInit
-    private ToolBar toolBar;
-
     public ToolBarView(ToolBarViewModel viewModel, ControlBuilder controlBuilder, TerminalAreaPort areaPort) {
         super(viewModel);
         this.controlBuilder = controlBuilder;
@@ -103,9 +99,7 @@ public final class ToolBarView extends AbstractAreaView<ToolBarViewModel> {
     @Override
     protected void build() {
         super.build();
-        this.controls = controlBuilder.buildToolBar(this, ToolBarSlots.TOOL_BAR);
-        this.toolBar = controls.root();
-        this.box.getChildren().setAll(toolBar);
+        buildToolBar(getViewModel().getPlacement());
     }
 
     @Override
@@ -117,38 +111,28 @@ public final class ToolBarView extends AbstractAreaView<ToolBarViewModel> {
     @Override
     protected void addListeners() {
         super.addListeners();
-        ValueUtils.callAndAddListener(getViewModel().placementProperty(),
-                (ov, oldV, newV) -> updatePlacement(oldV, newV));
+        getViewModel().placementProperty().addListener((ov, oldV, newV) -> updatePlacement(newV));
     }
 
     /**
-     * Rebuilds the tool bar when the tab reaches the workspace and applies the style classes for the new placement.
-     * The placement goes from {@code null} to a panel and then to the workspace, or from {@code null} straight to
-     * the workspace, so the workspace is reached once. The rebuild is needed because the size of an icon is frozen
-     * into the icon when it is first resolved, so the icons of the old tool bar would keep their panel size after
-     * the buttons became larger. Ignores {@code null} (not attached), so a tab in transit is not rebuilt twice.
+     * Makes the tool bar small when the tab is added to a panel, and builds it again when the tab is moved to the
+     * workspace, as the size of an icon is frozen into it when it is first resolved. Ignores {@code null}.
      */
-    private void updatePlacement(@Nullable Placement oldPlacement, @Nullable Placement newPlacement) {
-        if (newPlacement == null || newPlacement == oldPlacement) {
-            return;
-        }
-        var workspace = newPlacement == Placement.WORKSPACE;
-        if (workspace) {
+    private void updatePlacement(@Nullable Placement placement) {
+        if (placement == Placement.WORKSPACE) {
             controls.deinitializeAll(this);
-            controls = controlBuilder.buildToolBar(this, ToolBarSlots.TOOL_BAR);
-            toolBar = controls.root();
-            box.getChildren().setAll(toolBar);
+            buildToolBar(placement);
+        } else if (placement != null) {
+            addSizeStyle(controls.root(), StyleClasses.SIZE_S);
         }
-        var sizeClass = workspace ? StyleClasses.SIZE_L : StyleClasses.SIZE_M;
-        toolBar.getItems().stream()
-                .filter(item -> item instanceof Button)
-                .forEach(item -> {
-                    if (!item.getStyleClass().contains(sizeClass)) {
-                        item.getStyleClass().add(sizeClass);
-                    }
-                });
-        if (workspace && !toolBar.getStyleClass().contains(StyleClasses.BLEND)) {
-            toolBar.getStyleClass().add(StyleClasses.BLEND);
+    }
+
+    private void buildToolBar(@Nullable Placement placement) {
+        this.controls = controlBuilder.buildToolBar(this, ToolBarSlots.TOOL_BAR);
+        var toolBar = controls.root();
+        if (placement != null && placement.isPanel()) {
+            addSizeStyle(toolBar, StyleClasses.SIZE_S);
         }
+        this.box.getChildren().setAll(toolBar);
     }
 }

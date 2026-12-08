@@ -19,9 +19,9 @@ package com.techsenger.greywolf.core.internal.plugin;
 import atlantafx.base.theme.Styles;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.style.CoreIcons;
+import com.techsenger.shellfx.core.ShellContext;
 import com.techsenger.shellfx.core.dialog.AbstractDialogView;
 import com.techsenger.shellfx.core.dialog.DialogView;
-import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.core.window.AbstractFrameWindowView;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogPort;
@@ -35,6 +35,7 @@ import com.techsenger.shellfx.material.button.ResultButton;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.material.style.Spacing;
 import com.techsenger.shellfx.material.style.StyleClasses;
+import com.techsenger.shellfx.shared.style.SharedIcons;
 import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogParams;
 import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogPort;
 import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogView;
@@ -94,7 +95,7 @@ public final class PluginDialogView extends AbstractDialogView<PluginDialogViewM
         @Override
         public FileChooserDialogPort openFileChooser(FileChooserDialogParams params) {
             var viewModel = new FileChooserDialogViewModel<>(params);
-            var view = new FileChooserDialogView<>(viewModel, getStylesheetRegistry());
+            var view = new FileChooserDialogView<>(viewModel, context);
             view.initialize();
             initDialogStage(view);
             return viewModel;
@@ -106,9 +107,9 @@ public final class PluginDialogView extends AbstractDialogView<PluginDialogViewM
         }
     }
 
-    private final Button addButton = new Button(null, new FontIconView(CoreIcons.ADD));
+    private final Button addButton = new Button(null, new FontIconView(SharedIcons.ADD));
 
-    private final Button removeButton = new Button(null, new FontIconView(CoreIcons.REMOVE));
+    private final Button removeButton = new Button(null, new FontIconView(SharedIcons.REMOVE));
 
     private final Button installButton = new Button(null, new FontIconView(CoreIcons.INSTALL));
 
@@ -172,8 +173,11 @@ public final class PluginDialogView extends AbstractDialogView<PluginDialogViewM
 
     private final CheckBox selectAllCheckBox = new CheckBox();
 
-    public PluginDialogView(PluginDialogViewModel viewModel, StylesheetRegistry stylesheetRegistry) {
-        super(viewModel, stylesheetRegistry);
+    private final ShellContext context;
+
+    public PluginDialogView(PluginDialogViewModel viewModel, ShellContext context) {
+        super(viewModel, context.getStylesheetRegistry());
+        this.context = context;
     }
 
     @Override

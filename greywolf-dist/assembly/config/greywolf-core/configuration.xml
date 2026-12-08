@@ -52,6 +52,7 @@
         <Module groupId="com.techsenger.shellfx.storage" artifactId="shellfx-storage-base" version="${bom.shellfx.version}"/>
         <Module groupId="com.techsenger.shellfx.storage" artifactId="shellfx-storage-system" version="${bom.shellfx.version}"/>
         <Module groupId="com.techsenger.shellfx.storage" artifactId="shellfx-storage-recent" version="${bom.shellfx.version}"/>
+        <Module groupId="com.techsenger.shellfx.storage" artifactId="shellfx-storage-bookmark" version="${bom.shellfx.version}"/>
         <Module groupId="com.techsenger.shellfx.storage" artifactId="shellfx-storage-ui" version="${bom.shellfx.version}"/>
         <Module groupId="com.techsenger.shellfx.storage" artifactId="shellfx-storage-icons" version="${bom.shellfx.version}"/>
 

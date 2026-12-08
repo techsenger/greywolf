@@ -21,7 +21,7 @@ import com.techsenger.greywolf.core.registrar.AbstractGreyWolfSlotRegistrar;
 import com.techsenger.greywolf.system.navigator.slots.ToolBarSlots;
 
 /**
- * Puts the groups of the Navigator tool bar into the tool bar slot.
+ * Puts the groups of the Navigator tool bars into their tool bar slots.
  *
  * @author Pavel Castornii
  */
@@ -33,10 +33,11 @@ public class ToolBarSlotRegistrar extends AbstractGreyWolfSlotRegistrar {
 
     @Override
     public void register() {
-        register(ToolBarSlots.TOOL_BAR, 100, ToolBarSlots.NAVIGATION_GROUP);
-        register(ToolBarSlots.TOOL_BAR, 200, ToolBarSlots.CLIPBOARD_GROUP);
-        register(ToolBarSlots.TOOL_BAR, 300, ToolBarSlots.BASE_GROUP);
-        register(ToolBarSlots.TOOL_BAR, 400, ToolBarSlots.PANELS_GROUP);
-        register(ToolBarSlots.TOOL_BAR, 500, ToolBarSlots.OTHER_GROUP);
+        register(ToolBarSlots.NAVIGATION_TOOL_BAR, 100, ToolBarSlots.NAVIGATION_GROUP);
+        register(ToolBarSlots.LOCATION_TOOL_BAR, 100, ToolBarSlots.LOCATION_GROUP);
+        register(ToolBarSlots.MAIN_TOOL_BAR, 100, ToolBarSlots.BASE_GROUP);
+        register(ToolBarSlots.MAIN_TOOL_BAR, 200, ToolBarSlots.CLIPBOARD_GROUP);
+        register(ToolBarSlots.MAIN_TOOL_BAR, 300, ToolBarSlots.PANELS_GROUP);
+        register(ToolBarSlots.MAIN_TOOL_BAR, 400, ToolBarSlots.OTHER_GROUP);
     }
 }

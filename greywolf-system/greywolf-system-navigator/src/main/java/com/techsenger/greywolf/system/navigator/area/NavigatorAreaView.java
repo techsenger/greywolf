@@ -355,7 +355,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
             FileStyleResolver styleResolver) {
         super(viewModel);
         getComposer().setTab(tab);
-        this.decorator = new FileDecorator(iconResolver, styleResolver, viewModel::getDecorationType,
+        this.decorator = new FileDecorator(iconResolver, styleResolver,
                 () -> viewModel.getSettings().getAppearance().getTheme());
     }
 

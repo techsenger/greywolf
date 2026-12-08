@@ -26,7 +26,6 @@ import com.techsenger.greywolf.system.navigator.location.LocationTabParams;
 import com.techsenger.greywolf.system.navigator.location.LocationTabPort;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarPort;
 import com.techsenger.shellfx.core.tab.HostTabPort;
-import com.techsenger.shellfx.storage.ui.location.LocationBarPort;
 import javafx.beans.property.ReadOnlyObjectProperty;
 
 /**
@@ -50,11 +49,6 @@ public interface NavigatorTabPort extends HostTabPort, FileReceiverPort {
          * Returns the port of this tab's composed toolbar.
          */
         ToolBarPort getToolBarPort();
-
-        /**
-         * Returns the port of this tab's composed location bar.
-         */
-        LocationBarPort getLocationBarPort();
 
         /**
          * Returns the port of this tab's composed area, which owns the file listing, selection, mode, and

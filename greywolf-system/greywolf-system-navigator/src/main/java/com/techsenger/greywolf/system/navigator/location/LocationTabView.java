@@ -123,8 +123,9 @@ public final class LocationTabView extends AbstractTabView<LocationTabViewModel>
         }
 
         protected PlacesAreaView createPlacesArea(PlacesAreaParams params) {
-            var viewModel = new PlacesAreaViewModel(params);
-            var view = new PlacesAreaView(viewModel);
+            var viewModel = new PlacesAreaViewModel<>(params);
+            var context = getShell().getContext();
+            var view = new PlacesAreaView(viewModel, context);
             view.initialize();
             return view;
         }

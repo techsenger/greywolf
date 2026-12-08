@@ -19,7 +19,6 @@ package com.techsenger.greywolf.system.navigator.style;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.material.theme.Theme;
 import com.techsenger.shellfx.storage.ui.style.DefaultFileStyleResolver;
-import com.techsenger.shellfx.storage.ui.style.FileDecorationType;
 import com.techsenger.shellfx.storage.ui.style.FileStyleDefaults;
 import com.techsenger.shellfx.storage.ui.style.FileStyleScheme;
 import com.techsenger.shellfx.storage.ui.style.IconTextStyle;
@@ -40,7 +39,7 @@ public final class NavigatorStyleResolver extends DefaultFileStyleResolver<FileS
     }
 
     @Override
-    public IconTextStyle resolve(StorageFile file, FileDecorationType type, Theme theme) {
-        return file.isParentEntry() ? new IconTextStyle(null, null) : super.resolve(file, type, theme);
+    public IconTextStyle resolve(StorageFile file, Theme theme) {
+        return file.isParentEntry() ? new IconTextStyle(null, null) : super.resolve(file, theme);
     }
 }

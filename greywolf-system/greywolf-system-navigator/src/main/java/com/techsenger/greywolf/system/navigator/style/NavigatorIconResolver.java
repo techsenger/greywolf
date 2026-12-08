@@ -19,7 +19,6 @@ package com.techsenger.greywolf.system.navigator.style;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.base.icon.FontIcon;
 import com.techsenger.shellfx.storage.ui.style.DefaultFileIconResolver;
-import com.techsenger.shellfx.storage.ui.style.FileDecorationType;
 
 /**
  * Gives the files shown by the navigator their icons: going up is an action, not a folder to enter, so the parent
@@ -30,7 +29,7 @@ import com.techsenger.shellfx.storage.ui.style.FileDecorationType;
 public final class NavigatorIconResolver extends DefaultFileIconResolver {
 
     @Override
-    public FontIcon<?> resolve(StorageFile file, FileDecorationType type) {
-        return file.isParentEntry() ? NavigatorIcons.UP : super.resolve(file, type);
+    public FontIcon<?> resolve(StorageFile file) {
+        return file.isParentEntry() ? NavigatorIcons.UP : super.resolve(file);
     }
 }

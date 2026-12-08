@@ -559,7 +559,7 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
     private void openArchiveChooser() {
         var chooserConfig = configManager.getOrCreateConfig(ChooserDialogConfig.class, ChooserDialogConfig::new);
         var params = new FileChooserDialogParams(chooserConfig, getWindowType(), getSettings(),
-                FileChooserType.OPEN, this.fileStorageRegistry);
+                this.fileStorageRegistry, this.configManager, FileChooserType.OPEN);
         params.setFileProvider(new GreyWolfFileProvider(this.fileStorageRegistry::getAllStorages));
         params.setFileRefiner(new DefaultFileRefiner(this.fileStorageRegistry::getAllStorages));
         params.setTwoPhaseSortPolicy(TwoPhaseSortPolicy.AFTER_EACH_PHASE);

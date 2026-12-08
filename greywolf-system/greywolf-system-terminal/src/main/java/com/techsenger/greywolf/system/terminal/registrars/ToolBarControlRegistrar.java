@@ -24,8 +24,8 @@ import com.techsenger.greywolf.shared.style.SharedIcons;
 import com.techsenger.greywolf.system.terminal.area.TerminalAreaPort;
 import com.techsenger.greywolf.system.terminal.area.TerminalCommand;
 import com.techsenger.greywolf.system.terminal.area.TerminalPaletteType;
-import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.greywolf.system.terminal.slots.ToolBarSlots;
+import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.greywolf.system.terminal.toolbar.ToolBarView;
 import com.techsenger.shellfx.base.icon.FontIcon;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
@@ -108,7 +108,11 @@ public class ToolBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
 
     @Override
     public void register() {
-        register(ToolBarSlots.TOOL_BAR, () -> new SimpleControlProvider<>(new ToolBar()));
+        register(ToolBarSlots.TOOL_BAR, () -> {
+            var toolBar = new ToolBar();
+            toolBar.getStyleClass().add(StyleClasses.BLEND);
+            return new SimpleControlProvider<>(toolBar);
+        });
         register(ToolBarSlots.DEFAULT_GROUP, SimpleGroupProvider::new);
 
         registerNewButton();

@@ -16,8 +16,9 @@
 
 package com.techsenger.greywolf.core.internal;
 
+import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.config.AbstractConfigModuleActivator;
-import com.techsenger.shellfx.storage.recent.RecentStorageProvider;
+import com.techsenger.shellfx.storage.base.PersistentStorage;
 import com.techsenger.weaverbird.core.spi.module.ModuleContext;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -31,6 +32,8 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
 
     private static final String RECENT_FILE_NAME = "recent-storage.xml";
 
+    private static final String BOOKMARK_FILE_NAME = "bookmark-storage.xml";
+
     @Override
     public void activate(ModuleContext context) throws Exception {
         // Fonts must be registered before the GreyWolf creates its settings, which look the font families up.
@@ -39,10 +42,10 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
         GreyWolfImpl.create(context.getFramework(), context.getComponent().getDescriptor());
         // The config store of the core is added to the config manager of the GreyWolf like the stores of plugins
         super.activate(context);
-        var recentFile = resolveRecentFile(context);
-        if (Files.exists(recentFile)) {
-            RecentStorageProvider.getInstance().restore(recentFile);
-        }
+        var storageRegistry = GreyWolfImpl.getInstance().getFileStorageRegistry();
+        var dataDirectory = resolveDataDirectory(context);
+        restoreStorage(storageRegistry.getRecentStorage().orElse(null), dataDirectory.resolve(RECENT_FILE_NAME));
+        restoreStorage(storageRegistry.getBookmarkStorage().orElse(null), dataDirectory.resolve(BOOKMARK_FILE_NAME));
         // JavaFX Application.launch() blocks the calling thread until the application exits.
         // To prevent blocking the activator, we start it in a separate not daemon thread.
         var thread = new Thread(() -> {
@@ -55,15 +58,23 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
     @Override
     public void deactivate(ModuleContext mc) throws Exception {
         super.deactivate(mc);
-        var recentFile = resolveRecentFile(mc);
-        Files.createDirectories(recentFile.getParent());
-        RecentStorageProvider.getInstance().save(recentFile);
+        var storageRegistry = GreyWolfImpl.getInstance().getFileStorageRegistry();
+        var dataDirectory = resolveDataDirectory(mc);
+        saveStorage(storageRegistry.getRecentStorage().orElse(null), dataDirectory.resolve(RECENT_FILE_NAME));
+        saveStorage(storageRegistry.getBookmarkStorage().orElse(null), dataDirectory.resolve(BOOKMARK_FILE_NAME));
         Platform.exit();
     }
 
-    private Path resolveRecentFile(ModuleContext context) {
-        var dataPath = context.getFramework().getPathManager().getPathResolver()
-                .resolveDataDirectory(context.getComponent().getDescriptor().getConfig());
-        return dataPath.resolve(RECENT_FILE_NAME);
+    private void restoreStorage(@Nullable PersistentStorage storage, Path file) throws Exception {
+        if (storage != null && Files.exists(file)) {
+            storage.restore(file);
+        }
+    }
+
+    private void saveStorage(@Nullable PersistentStorage storage, Path file) throws Exception {
+        if (storage != null) {
+            Files.createDirectories(file.getParent());
+            storage.save(file);
+        }
     }
 }

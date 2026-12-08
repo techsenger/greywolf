@@ -17,19 +17,18 @@
 package com.techsenger.greywolf.system.navigator.toolbar;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.panels.Placement;
+import com.techsenger.greywolf.core.panels.PanelToolBarPort;
 import com.techsenger.greywolf.system.navigator.NavigatorTabPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.patternfx.core.ChildPort;
-import com.techsenger.shellfx.core.area.AreaPort;
-import javafx.beans.property.ObjectProperty;
+import com.techsenger.shellfx.storage.ui.location.LocationBarPort;
 
 /**
  * Provides full access to the component's client API.
  *
  * @author Pavel Castornii
  */
-public interface ToolBarPort extends AreaPort {
+public interface ToolBarPort extends PanelToolBarPort {
 
     interface ComposerAccess extends ChildPort.ComposerAccess {
 
@@ -40,19 +39,13 @@ public interface ToolBarPort extends AreaPort {
          * Returns the area the tool bar works on. The controls of the tool bar derive their own state from it.
          */
         NavigatorAreaPort getAreaPort();
+
+        /**
+         * Returns the location bar the tool bar shows in its first row, which shows the directory of the area and
+         * lets the user go to another one.
+         */
+        LocationBarPort getLocationBarPort();
     }
-
-    @Nullable Placement getPlacement();
-
-    /**
-     * Mirrors the owning tab's placement for styling purposes only &mdash; the tab, not this toolbar, is the
-     * single source of truth for it.
-     *
-     * @param placement the tab's current placement, or {@code null} while unattached.
-     */
-    void setPlacement(@Nullable Placement placement);
-
-    ObjectProperty<@Nullable Placement> placementProperty();
 
     @Override
     ComposerAccess getComposerAccess();

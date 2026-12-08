@@ -28,15 +28,36 @@ import javafx.scene.control.Control;
  */
 public final class ToolBarSlots {
 
-    public static final ToolBarSlot<ToolBarView> TOOL_BAR = new ToolBarSlot<>(ToolBarView.class, "ToolBar");
+    /**
+     * The tool bar on the left of the location bar, with the buttons that move through the directories.
+     */
+    public static final ToolBarSlot<ToolBarView> NAVIGATION_TOOL_BAR =
+            new ToolBarSlot<>(ToolBarView.class, "NavigationToolBar");
+
+    /**
+     * The tool bar on the right of the location bar, with the actions on the current directory.
+     */
+    public static final ToolBarSlot<ToolBarView> LOCATION_TOOL_BAR =
+            new ToolBarSlot<>(ToolBarView.class, "LocationToolBar");
+
+    /**
+     * The tool bar of the second row, with the actions on the files.
+     */
+    public static final ToolBarSlot<ToolBarView> MAIN_TOOL_BAR = new ToolBarSlot<>(ToolBarView.class, "MainToolBar");
 
     public static final GroupSlot<ToolBarView, Control> NAVIGATION_GROUP =
             new GroupSlot<>(ToolBarView.class, "Navigation");
 
-    public static final GroupSlot<ToolBarView, Control> CLIPBOARD_GROUP =
-            new GroupSlot<>(ToolBarView.class, "Clipboard");
+    /**
+     * The actions on the current directory, shown right after the location bar, such as bookmarking it.
+     */
+    public static final GroupSlot<ToolBarView, Control> LOCATION_GROUP =
+            new GroupSlot<>(ToolBarView.class, "Location");
 
     public static final GroupSlot<ToolBarView, Control> BASE_GROUP = new GroupSlot<>(ToolBarView.class, "Base");
+
+    public static final GroupSlot<ToolBarView, Control> CLIPBOARD_GROUP =
+            new GroupSlot<>(ToolBarView.class, "Clipboard");
 
     public static final GroupSlot<ToolBarView, Control> PANELS_GROUP = new GroupSlot<>(ToolBarView.class, "Panels");
 

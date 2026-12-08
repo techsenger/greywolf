@@ -16,41 +16,44 @@
 
 package com.techsenger.greywolf.system.navigator.toolbar;
 
-import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.panels.Placement;
-import com.techsenger.shellfx.core.area.AbstractAreaViewModel;
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.property.SimpleObjectProperty;
+import com.techsenger.greywolf.core.panels.AbstractPanelToolBarViewModel;
+import com.techsenger.shellfx.core.settings.ShellSettings;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 
 /**
  *
  * @author Pavel Castornii
  */
-public final class ToolBarViewModel extends AbstractAreaViewModel<ToolBarComposer> implements ToolBarPort {
+public final class ToolBarViewModel extends AbstractPanelToolBarViewModel<ToolBarComposer> implements ToolBarPort {
 
-    private final ObjectProperty<@Nullable Placement> placement = new SimpleObjectProperty<>();
+    private final FileStorageRegistry storageRegistry;
+
+    private final ShellSettings settings;
+
+    private final StorageFile initialDirectory;
 
     public ToolBarViewModel(ToolBarParams params) {
         super(params);
-    }
-
-    @Override
-    public @Nullable Placement getPlacement() {
-        return placement.get();
-    }
-
-    @Override
-    public void setPlacement(@Nullable Placement placement) {
-        this.placement.set(placement);
-    }
-
-    @Override
-    public ObjectProperty<@Nullable Placement> placementProperty() {
-        return placement;
+        this.storageRegistry = params.getStorageRegistry();
+        this.settings = params.getSettings();
+        this.initialDirectory = params.getInitialDirectory();
     }
 
     @Override
     public ToolBarPort.ComposerAccess getComposerAccess() {
         return getComposer();
+    }
+
+    FileStorageRegistry getStorageRegistry() {
+        return storageRegistry;
+    }
+
+    ShellSettings getSettings() {
+        return settings;
+    }
+
+    StorageFile getInitialDirectory() {
+        return initialDirectory;
     }
 }

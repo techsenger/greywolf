@@ -30,6 +30,7 @@ import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.registries.SimpleGroupProvider;
 import com.techsenger.shellfx.material.OverlayUtils;
 import com.techsenger.shellfx.material.icon.FontIconView;
+import com.techsenger.shellfx.material.slot.ToolBarSlot;
 import com.techsenger.shellfx.material.style.StyleClasses;
 import com.techsenger.toolkit.fx.value.ValueUtils;
 import java.util.List;
@@ -118,8 +119,11 @@ public class ToolBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
 
     @Override
     public void register() {
-        register(ToolBarSlots.TOOL_BAR, () -> new SimpleControlProvider<>(new ToolBar()));
+        registerToolBar(ToolBarSlots.NAVIGATION_TOOL_BAR);
+        registerToolBar(ToolBarSlots.LOCATION_TOOL_BAR);
+        registerToolBar(ToolBarSlots.MAIN_TOOL_BAR);
         register(ToolBarSlots.NAVIGATION_GROUP, SimpleGroupProvider::new);
+        register(ToolBarSlots.LOCATION_GROUP, SimpleGroupProvider::new);
         register(ToolBarSlots.CLIPBOARD_GROUP, SimpleGroupProvider::new);
         register(ToolBarSlots.BASE_GROUP, SimpleGroupProvider::new);
         register(ToolBarSlots.PANELS_GROUP, SimpleGroupProvider::new);
@@ -129,6 +133,8 @@ public class ToolBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
         registerForwardButton();
         registerUpButton();
         registerRefreshButton();
+
+        registerBookmarkButton();
 
         registerCutButton();
         registerCopyButton();
@@ -145,6 +151,15 @@ public class ToolBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
         registerFilePropertiesButton();
         registerColumnCountIcon();
         registerColumnCountComboBox();
+    }
+
+    private void registerToolBar(ToolBarSlot<ToolBarView> slot) {
+        register(slot, () -> {
+            var toolBar = new ToolBar();
+            // the same background in a panel as in the workspace
+            toolBar.getStyleClass().add(StyleClasses.BLEND);
+            return new SimpleControlProvider<>(toolBar);
+        });
     }
 
     private void registerBackButton() {
@@ -166,6 +181,17 @@ public class ToolBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
     private void registerRefreshButton() {
         register(ToolBarSlots.NAVIGATION_GROUP, 400, () -> new ButtonProvider(NavigatorIcons.REFRESH,
                 "Refresh", null, NavigatorAreaPort::onRefresh, false));
+    }
+
+    /**
+     * Registers the bookmark button only if the application has a bookmark storage, which is found once, when the
+     * storage registry is created.
+     */
+    private void registerBookmarkButton() {
+        if (getGreyWolf().getFileStorageRegistry().getBookmarkStorage().isEmpty()) {
+            return;
+        }
+        register(ToolBarSlots.LOCATION_GROUP, 100, () -> new BookmarkButtonProvider(getGreyWolf()));
     }
 
     private void registerCutButton() {

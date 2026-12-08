@@ -31,7 +31,6 @@ import com.techsenger.shellfx.storage.ui.style.DefaultFileIconResolver;
 import com.techsenger.shellfx.storage.ui.style.DefaultFileStyleResolver;
 import com.techsenger.shellfx.storage.ui.style.DefaultStorageIconResolver;
 import com.techsenger.shellfx.storage.ui.style.DefaultStorageStyleResolver;
-import com.techsenger.shellfx.storage.ui.style.FileDecorationType;
 import com.techsenger.shellfx.storage.ui.style.FileDecorator;
 import com.techsenger.shellfx.storage.ui.style.FileStyleDefaults;
 import com.techsenger.shellfx.storage.ui.style.FileStyleScheme;
@@ -162,7 +161,7 @@ public class DirectoryTreeView<VM extends DirectoryTreeViewModel<?>> extends Abs
         this.controlBuilder = controlBuilder;
         this.fileDecorator = new FileDecorator(new DefaultFileIconResolver(),
                 new DefaultFileStyleResolver<FileStyleScheme>(FileStyleDefaults::getScheme),
-                file -> FileDecorationType.FINAL, viewModel::getTheme);
+                viewModel::getTheme);
         this.storageDecorator = new StorageDecorator(new DefaultStorageIconResolver(),
                 new DefaultStorageStyleResolver(), viewModel::getTheme);
     }

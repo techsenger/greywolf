@@ -17,6 +17,9 @@
 package com.techsenger.greywolf.system.navigator.toolbar;
 
 import com.techsenger.shellfx.core.area.AreaParams;
+import com.techsenger.shellfx.core.settings.ShellSettings;
+import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 
 /**
  *
@@ -24,7 +27,35 @@ import com.techsenger.shellfx.core.area.AreaParams;
  */
 public class ToolBarParams extends AreaParams {
 
-    public ToolBarParams() {
+    private final FileStorageRegistry storageRegistry;
+
+    private final ShellSettings settings;
+
+    private final StorageFile initialDirectory;
+
+    /**
+     * Creates params.
+     *
+     * @param storageRegistry the registry whose storages the location bar offers
+     * @param settings the settings of the shell
+     * @param initialDirectory the directory the location bar shows before the area has read it
+     */
+    public ToolBarParams(FileStorageRegistry storageRegistry, ShellSettings settings, StorageFile initialDirectory) {
         super(null);
+        this.storageRegistry = storageRegistry;
+        this.settings = settings;
+        this.initialDirectory = initialDirectory;
+    }
+
+    public FileStorageRegistry getStorageRegistry() {
+        return storageRegistry;
+    }
+
+    public ShellSettings getSettings() {
+        return settings;
+    }
+
+    public StorageFile getInitialDirectory() {
+        return initialDirectory;
     }
 }

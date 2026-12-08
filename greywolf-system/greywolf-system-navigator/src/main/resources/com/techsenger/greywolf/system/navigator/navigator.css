@@ -18,9 +18,9 @@
     Author     : Pavel Castornii
 */
 
-.location-bar {
-    -fx-border-width: 0 0 1px 0;
-    -fx-border-color: -color-border-default;
+/* the line under the tool bars is drawn only under the second row, so both rows look like one */
+.tool-bar-rows > .location-row > .tool-bar {
+    -fx-background-color: -color-bg-default;
 }
 
 .table-view.file-table .table-row-cell {

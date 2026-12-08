@@ -32,6 +32,7 @@ module com.techsenger.greywolf.core {
     requires com.techsenger.shellfx.layout;
     requires com.techsenger.shellfx.storage.base;
     requires com.techsenger.shellfx.storage.recent;
+    requires com.techsenger.shellfx.storage.bookmark;
     requires com.techsenger.shellfx.storage.ui;
     requires com.techsenger.shellfx.storage.icons;
     requires com.techsenger.shellfx.icons;

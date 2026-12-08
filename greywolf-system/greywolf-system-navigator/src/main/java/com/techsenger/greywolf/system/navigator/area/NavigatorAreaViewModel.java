@@ -64,7 +64,9 @@ import com.techsenger.shellfx.shared.navigation.NavigationHistory;
 import com.techsenger.shellfx.shared.navigation.ReadOnlyNavigationHistory;
 import com.techsenger.shellfx.storage.base.DefaultStorageFile;
 import com.techsenger.shellfx.storage.base.FileOperations;
+import com.techsenger.shellfx.storage.base.FileState;
 import com.techsenger.shellfx.storage.base.FileStorage;
+import com.techsenger.shellfx.storage.base.FileStorageUtils;
 import com.techsenger.shellfx.storage.base.OperationType;
 import com.techsenger.shellfx.storage.base.StorageCategory;
 import com.techsenger.shellfx.storage.base.StorageFile;
@@ -77,7 +79,7 @@ import com.techsenger.shellfx.storage.base.async.FileRefinement;
 import com.techsenger.shellfx.storage.base.async.FileRefiner;
 import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.shellfx.storage.ui.StorageErrors;
-import com.techsenger.shellfx.storage.ui.style.FileDecorationType;
+import com.techsenger.shellfx.storage.ui.location.LocationBarPort;
 import com.techsenger.toolkit.fx.value.ObservableSource;
 import com.techsenger.toolkit.fx.value.SimpleObservableSource;
 import java.io.IOException;
@@ -1163,13 +1165,6 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     /**
-     * Tells how the view has to decorate the file at the moment it is about to be shown.
-     */
-    FileDecorationType getDecorationType(StorageFile file) {
-        return pending.contains(file) ? FileDecorationType.TEMP : FileDecorationType.FINAL;
-    }
-
-    /**
      * Framework contract: written directly by the view to report the comparator of the files that its table
      * currently sorts by. Direct invocation by user code results in undefined behavior.
      */
@@ -1258,7 +1253,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
                 }
                 areaFiles.addAll(loaded);
                 areaFiles.sort(comparator);
-                areaFiles.stream().filter(fileRefiner::isRefinable).forEach(pending::add);
+                areaFiles.stream().filter(file -> file.getState() == FileState.PENDING).forEach(pending::add);
                 commitNavigation(dir, areaFiles, fileToSelectHint, requestId, onCommitted);
             }, result -> {
                 if (result.getStatus() == AsyncStatus.FAILED) {
@@ -1531,12 +1526,17 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         }
     }
 
+    private LocationBarPort getLocationBarPort() {
+        return tab.getComposerAccess().getToolBarPort().getComposerAccess().getLocationBarPort();
+    }
+
     private void pushToLocationBar(StorageFile dir) {
-        tab.getComposerAccess().getLocationBarPort().setDirectory(dir);
+        getLocationBarPort().setDirectory(dir);
     }
 
     private void pushLeafDirectoryToLocationBar() {
-        tab.getComposerAccess().getLocationBarPort().setLeafDirectory(getFolderCount() == 0);
+        var children = !files.isEmpty() && files.get(0).isParentEntry() ? files.subList(1, files.size()) : files;
+        getLocationBarPort().setLeafDirectory(FileStorageUtils.isLeaf(children));
     }
 
     private void pushToLocationTab(StorageFile dir) {

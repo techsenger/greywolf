@@ -21,6 +21,7 @@ import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.shellfx.core.FileStore;
 import com.techsenger.weaverbird.core.spi.module.ModuleActivator;
 import com.techsenger.weaverbird.core.spi.module.ModuleContext;
+import java.nio.file.Path;
 
 /**
  * Base class of the module activators of the Weaverbird components of GreyWolf, the core and the plugins. It gives
@@ -38,10 +39,8 @@ public abstract class AbstractConfigModuleActivator implements ModuleActivator {
 
     @Override
     public void activate(ModuleContext mc) throws Exception {
-        var dataPath = mc.getFramework().getPathManager().getPathResolver()
-                .resolveDataDirectory(mc.getComponent().getDescriptor().getConfig());
-        var file = new FileStore<LayerConfigData>(dataPath.resolve(getStoreFileName()), getClass().getClassLoader(),
-                LayerConfigData::new);
+        var file = new FileStore<LayerConfigData>(resolveDataDirectory(mc).resolve(getStoreFileName()),
+                getClass().getClassLoader(), LayerConfigData::new);
         var configManager = GreyWolf.getInstance(mc.getFramework().getContext()).getConfigManager();
         configPersistence = new LayerConfigPersistence(mc.getComponent().getLayer(), file, configManager);
         configPersistence.restore();
@@ -54,5 +53,16 @@ public abstract class AbstractConfigModuleActivator implements ModuleActivator {
 
     protected String getStoreFileName() {
         return STORE_FILE_NAME;
+    }
+
+    /**
+     * Returns the directory where the component of the module keeps its data, such as its config file. The directory
+     * may not exist yet, so a subclass that writes there creates it.
+     *
+     * @param mc the context of the module
+     */
+    protected Path resolveDataDirectory(ModuleContext mc) {
+        return mc.getFramework().getPathManager().getPathResolver()
+                .resolveDataDirectory(mc.getComponent().getDescriptor().getConfig());
     }
 }

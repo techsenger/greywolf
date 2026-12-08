@@ -18,6 +18,7 @@ package com.techsenger.greywolf.system.navigator.toolbar;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
+import com.techsenger.greywolf.core.panels.AbstractPanelToolBarView;
 import com.techsenger.greywolf.core.panels.Placement;
 import com.techsenger.greywolf.system.navigator.NavigatorTabPort;
 import com.techsenger.greywolf.system.navigator.NavigatorTabView;
@@ -26,22 +27,67 @@ import com.techsenger.greywolf.system.navigator.slots.ToolBarSlots;
 import com.techsenger.shellfx.core.area.AbstractAreaView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
 import com.techsenger.shellfx.core.registries.Controls;
+import com.techsenger.shellfx.core.registries.StylesheetRegistry;
+import com.techsenger.shellfx.core.window.WindowContainerView;
+import com.techsenger.shellfx.material.slot.Slot;
+import com.techsenger.shellfx.material.slot.ToolBarSlot;
 import com.techsenger.shellfx.material.style.StyleClasses;
-import com.techsenger.toolkit.fx.value.ValueUtils;
-import javafx.scene.control.Button;
+import com.techsenger.shellfx.storage.ui.location.LocationBarParams;
+import com.techsenger.shellfx.storage.ui.location.LocationBarPort;
+import com.techsenger.shellfx.storage.ui.location.LocationBarView;
+import com.techsenger.shellfx.storage.ui.location.LocationBarViewModel;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+import javafx.geometry.Pos;
 import javafx.scene.control.ToolBar;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 /**
+ * The tool bar of a navigator tab, in two rows. The first row is the navigation tool bar, then the location bar, which
+ * takes all the free width, then the location tool bar; the second row is the main tool bar. The panels group is
+ * left out while the tab is in the workspace.
  *
  * @author Pavel Castornii
  */
-public final class ToolBarView extends AbstractAreaView<ToolBarViewModel> {
+public final class ToolBarView extends AbstractPanelToolBarView<ToolBarViewModel> {
 
     public class Composer extends AbstractAreaView<ToolBarViewModel>.Composer implements ToolBarComposer {
 
         @LazyInit
         private NavigatorAreaPort area;
+
+        @LazyInit
+        private LocationBarView<?> locationBar;
+
+        @LazyInit
+        private WindowContainerView.Composer dialogContainer;
+
+        @Override
+        public void compose() {
+            super.compose();
+            var viewModel = getViewModel();
+            var storageRegistry = viewModel.getStorageRegistry();
+            this.locationBar = createLocationBar(new LocationBarParams(() -> storageRegistry.getAllStorages(),
+                    viewModel.getSettings()));
+            var barPort = getLocationBarPort();
+            barPort.setShowStorageIcon(false);
+            // the path is shown without waiting for the area to read the directory; it is set before the listener
+            // below, as the area opens the directory itself and needs no notice about it
+            barPort.setDirectory(viewModel.getInitialDirectory());
+            barPort.directoryProperty().addListener((ov, oldV, newV) -> {
+                if (newV != null) {
+                    area.setDirectory(newV);
+                }
+            });
+            getModifiableChildren().add(locationBar);
+            var node = locationBar.getNode();
+            HBox.setHgrow(node, Priority.ALWAYS);
+            centerBox.getChildren().setAll(node);
+            updateLocationBarSize(viewModel.getPlacement());
+        }
 
         @Override
         public @Nullable NavigatorTabView getParent() {
@@ -59,25 +105,54 @@ public final class ToolBarView extends AbstractAreaView<ToolBarViewModel> {
             return area;
         }
 
+        @Override
+        public LocationBarPort getLocationBarPort() {
+            return locationBar.getViewModel();
+        }
+
+        /**
+         * Returns the window container that the dialogs of the controls of this tool bar are added to, such as the
+         * navigator tab.
+         */
+        public WindowContainerView.Composer getDialogContainer() {
+            return dialogContainer;
+        }
+
+        protected LocationBarView<?> createLocationBar(LocationBarParams params) {
+            var viewModel = new LocationBarViewModel<>(params);
+            var view = new LocationBarView<>(viewModel, stylesheetRegistry, controlBuilder);
+            view.initialize();
+            return view;
+        }
+
         private void setAreaPort(NavigatorAreaPort area) {
             this.area = area;
+        }
+
+        private void setDialogContainer(WindowContainerView.Composer dialogContainer) {
+            this.dialogContainer = dialogContainer;
         }
     }
 
     private final ControlBuilder controlBuilder;
 
+    private final StylesheetRegistry stylesheetRegistry;
+
     private final VBox box = new VBox();
 
-    private Controls<ToolBarView, ToolBar> controls;
+    private final HBox locationRow = new HBox();
 
-    private ToolBar toolBar;
+    private final HBox centerBox = new HBox();
 
-    private boolean panelsGroupBuilt;
+    private final List<Controls<ToolBarView, ToolBar>> controls = new ArrayList<>();
 
-    public ToolBarView(ToolBarViewModel viewModel, ControlBuilder controlBuilder, NavigatorAreaPort areaPort) {
+    public ToolBarView(ToolBarViewModel viewModel, ControlBuilder controlBuilder, StylesheetRegistry stylesheetRegistry,
+            NavigatorAreaPort areaPort, WindowContainerView.Composer dialogContainer) {
         super(viewModel);
         this.controlBuilder = controlBuilder;
+        this.stylesheetRegistry = stylesheetRegistry;
         getComposer().setAreaPort(areaPort);
+        getComposer().setDialogContainer(dialogContainer);
     }
 
     @Override
@@ -103,72 +178,77 @@ public final class ToolBarView extends AbstractAreaView<ToolBarViewModel> {
     @Override
     protected void build() {
         super.build();
-        this.panelsGroupBuilt = isPanel(getViewModel().getPlacement());
-        this.controls = buildControls(panelsGroupBuilt);
-        this.toolBar = controls.root();
-        this.box.getChildren().setAll(toolBar);
+        box.getStyleClass().add("tool-bar-rows");
+        locationRow.getStyleClass().add("location-row");
+        locationRow.setAlignment(Pos.CENTER_LEFT);
+        // the place looks like a part of the tool bars of the row: the same padding and background, so the node is
+        // centered vertically as the buttons are, and keeps its own height instead of the height of the row
+        centerBox.getStyleClass().addAll("tool-bar", StyleClasses.BLEND);
+        centerBox.setAlignment(Pos.CENTER_LEFT);
+        centerBox.setFillHeight(false);
+        HBox.setHgrow(centerBox, Priority.ALWAYS);
+        buildToolBars(getViewModel().getPlacement());
     }
 
     @Override
     protected void unbuild() {
-        controls.deinitializeAll(this);
+        deinitializeToolBars();
         super.unbuild();
     }
 
     @Override
     protected void addListeners() {
         super.addListeners();
-        ValueUtils.callAndAddListener(getViewModel().placementProperty(),
-                (ov, oldV, newV) -> updatePlacement(oldV, newV));
+        getViewModel().placementProperty().addListener((ov, oldV, newV) -> updatePlacement(newV));
     }
 
-    private boolean isPanel(@Nullable Placement placement) {
-        return placement != null && placement.isPanel();
-    }
-
-    private Controls<ToolBarView, ToolBar> buildControls(boolean panelsGroup) {
-        return controlBuilder.buildToolBar(this, ToolBarSlots.TOOL_BAR,
-                slot -> panelsGroup || slot != ToolBarSlots.PANELS_GROUP);
+    private void buildToolBars(@Nullable Placement placement) {
+        // the panels group is left out only in the workspace, as a tab never moves back to a panel
+        var inWorkspace = placement == Placement.WORKSPACE;
+        var navigation = buildToolBar(ToolBarSlots.NAVIGATION_TOOL_BAR, slot -> true);
+        var location = buildToolBar(ToolBarSlots.LOCATION_TOOL_BAR, slot -> true);
+        locationRow.getChildren().setAll(navigation, centerBox, location);
+        var main = buildToolBar(ToolBarSlots.MAIN_TOOL_BAR,
+                slot -> !inWorkspace || slot != ToolBarSlots.PANELS_GROUP);
+        box.getChildren().setAll(locationRow, main);
+        if (placement != null && placement.isPanel()) {
+            addSizeStyles();
+        }
     }
 
     /**
-     * Rebuilds the tool bar when the panels group has to appear or disappear, so the tool bar of a tab dragged
-     * between a panel and the workspace gets the groups that fit its new place.
+     * Makes the tool bars small when the tab is added to a panel, and builds them again when the tab is moved to the
+     * workspace, as the size of an icon is frozen into it when it is first resolved. Ignores {@code null}.
      */
-    private void rebuildToolBar(boolean panelsGroup) {
-        controls.deinitializeAll(this);
-        controls = buildControls(panelsGroup);
-        toolBar = controls.root();
-        panelsGroupBuilt = panelsGroup;
-        box.getChildren().setAll(toolBar);
+    private void updatePlacement(@Nullable Placement placement) {
+        updateLocationBarSize(placement);
+        if (placement == Placement.WORKSPACE) {
+            deinitializeToolBars();
+            buildToolBars(placement);
+        } else if (placement != null) {
+            addSizeStyles();
+        }
     }
 
-    /**
-     * Rebuilds the tool bar when the panels group appears or disappears and applies the style classes for the
-     * new placement. The rebuild is also what keeps the icons at the right size: the size of an icon is frozen
-     * into the icon when it is first resolved, so the icons of the old tool bar would keep their panel size after
-     * the buttons became larger in the workspace. Ignores {@code null} (not attached), so a tab in transit is not
-     * rebuilt twice.
-     */
-    private void updatePlacement(@Nullable Placement oldPlacement, @Nullable Placement newPlacement) {
-        if (newPlacement == null || newPlacement == oldPlacement) {
-            return;
+    private void updateLocationBarSize(@Nullable Placement placement) {
+        if (placement != null) {
+            // the location bar is as tall as the buttons of the tool bars, which are small in a panel
+            getComposer().locationBar.setSize(placement.isPanel() ? StyleClasses.SIZE_S : StyleClasses.SIZE_M);
         }
-        var panel = isPanel(newPlacement);
-        if (panel != panelsGroupBuilt) {
-            rebuildToolBar(panel);
-        }
-        var workspace = newPlacement == Placement.WORKSPACE;
-        var sizeClass = workspace ? StyleClasses.SIZE_L : StyleClasses.SIZE_M;
-        toolBar.getItems().stream()
-                .filter(item -> item instanceof Button)
-                .forEach(item -> {
-                    if (!item.getStyleClass().contains(sizeClass)) {
-                        item.getStyleClass().add(sizeClass);
-                    }
-                });
-        if (workspace && !toolBar.getStyleClass().contains(StyleClasses.BLEND)) {
-            toolBar.getStyleClass().add(StyleClasses.BLEND);
-        }
+    }
+
+    private void addSizeStyles() {
+        controls.forEach(c -> addSizeStyle(c.root(), StyleClasses.SIZE_S));
+    }
+
+    private void deinitializeToolBars() {
+        controls.forEach(c -> c.deinitializeAll(this));
+        controls.clear();
+    }
+
+    private ToolBar buildToolBar(ToolBarSlot<ToolBarView> toolBarSlot, Predicate<? super Slot<?>> slotFilter) {
+        var built = controlBuilder.buildToolBar(this, toolBarSlot, slotFilter);
+        controls.add(built);
+        return built.root();
     }
 }

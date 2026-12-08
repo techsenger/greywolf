@@ -16,37 +16,17 @@
 
 package com.techsenger.greywolf.system.terminal.toolbar;
 
-import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.panels.Placement;
-import com.techsenger.shellfx.core.area.AbstractAreaViewModel;
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.property.SimpleObjectProperty;
+import com.techsenger.greywolf.core.panels.AbstractPanelToolBarViewModel;
 
 /**
  *
  * @author Pavel Castornii
  */
-public class ToolBarViewModel extends AbstractAreaViewModel<ToolBarComposer> implements ToolBarPort {
-
-    private final ObjectProperty<@Nullable Placement> placement = new SimpleObjectProperty<>();
+public class ToolBarViewModel extends AbstractPanelToolBarViewModel<ToolBarComposer>
+        implements ToolBarPort {
 
     public ToolBarViewModel(ToolBarParams params) {
         super(params);
-    }
-
-    @Override
-    public @Nullable Placement getPlacement() {
-        return placement.get();
-    }
-
-    @Override
-    public void setPlacement(@Nullable Placement placement) {
-        this.placement.set(placement);
-    }
-
-    @Override
-    public ObjectProperty<@Nullable Placement> placementProperty() {
-        return placement;
     }
 
     @Override
