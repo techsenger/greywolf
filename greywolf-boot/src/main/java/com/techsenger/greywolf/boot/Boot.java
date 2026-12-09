@@ -17,8 +17,7 @@
 package com.techsenger.greywolf.boot;
 
 import com.techsenger.greywolf.boot.core.FileConstants;
-import com.techsenger.toolkit.core.os.OperatingSystem;
-import com.techsenger.toolkit.core.os.OsUtils;
+import com.techsenger.toolkit.core.os.JfxUtils;
 import com.techsenger.weaverbird.core.api.ComponentManager;
 import com.techsenger.weaverbird.core.api.Framework;
 import com.techsenger.weaverbird.core.api.FrameworkFactory;
@@ -35,7 +34,6 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -151,13 +149,9 @@ public final class Boot {
         var compManager = framework.getComponentManager();
         this.coreConfig = compManager.readConfig(CORE_COMPONENT, ProjectInfo.getVersion());
         this.resolveRequired = !framework.getRegistry().isComponentResolved(CORE_COMPONENT, ProjectInfo.getVersion());
-        var os = OsUtils.getOs();
-        if (os != null) {
-            if (os == OperatingSystem.WINDOWS) {
-                compManager.getConfigInfo().put("javafx.classifier", "win");
-            } else {
-                compManager.getConfigInfo().put("javafx.classifier", os.toString().toLowerCase(Locale.ROOT));
-            }
+        var classifier = JfxUtils.resolveClassifier();
+        if (classifier != null) {
+            compManager.getConfigInfo().put("javafx.classifier", classifier);
         }
     }
 

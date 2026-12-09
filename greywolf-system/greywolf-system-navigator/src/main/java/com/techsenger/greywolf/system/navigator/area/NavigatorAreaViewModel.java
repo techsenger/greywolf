@@ -80,6 +80,7 @@ import com.techsenger.shellfx.storage.base.async.FileRefiner;
 import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.shellfx.storage.ui.StorageErrors;
 import com.techsenger.shellfx.storage.ui.location.LocationBarPort;
+import com.techsenger.toolkit.core.os.OsUtils;
 import com.techsenger.toolkit.fx.value.ObservableSource;
 import com.techsenger.toolkit.fx.value.SimpleObservableSource;
 import java.io.IOException;
@@ -946,7 +947,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
             return;
         }
         var command = new ArrayList<String>();
-        if (System.getProperty("os.name").toLowerCase(Locale.ROOT).startsWith("windows")) {
+        if (OsUtils.isWindows()) {
             command.addAll(List.of("cmd", "/c", "start", "", "/d", directory.toString(), path.toString()));
         } else {
             command.add(path.toString());
