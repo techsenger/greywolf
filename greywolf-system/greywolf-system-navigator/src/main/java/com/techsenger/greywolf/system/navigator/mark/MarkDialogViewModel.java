@@ -185,6 +185,11 @@ public final class MarkDialogViewModel<C extends WindowComposer> extends Abstrac
     }
 
     @Override
+    protected MarkDialogParams getParams() {
+        return (MarkDialogParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         setTitle(titleFor(operationType));

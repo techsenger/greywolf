@@ -42,6 +42,11 @@ public final class TargetDialogViewModel<C extends TransferDialogComposer> exten
     }
 
     @Override
+    protected TargetDialogParams getParams() {
+        return (TargetDialogParams) super.getParams();
+    }
+
+    @Override
     protected void confirm(ResultButtonName buttonName) {
         accept(buttonName);
     }

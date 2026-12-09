@@ -52,6 +52,11 @@ public final class FilePropertiesDialogViewModel<C extends WindowComposer> exten
     }
 
     @Override
+    protected FilePropertiesDialogParams getParams() {
+        return (FilePropertiesDialogParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         setTitle("File Properties");

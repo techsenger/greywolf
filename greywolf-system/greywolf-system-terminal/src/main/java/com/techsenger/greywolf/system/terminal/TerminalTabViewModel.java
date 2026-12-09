@@ -69,6 +69,11 @@ public final class TerminalTabViewModel extends AbstractTabViewModel<TerminalTab
     }
 
     @Override
+    protected TerminalTabParams getParams() {
+        return (TerminalTabParams) super.getParams();
+    }
+
+    @Override
     protected TerminalTabConfig getConfig() {
         return (TerminalTabConfig) super.getConfig();
     }

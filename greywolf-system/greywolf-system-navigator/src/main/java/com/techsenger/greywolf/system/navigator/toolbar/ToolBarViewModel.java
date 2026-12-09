@@ -31,18 +31,20 @@ public final class ToolBarViewModel extends AbstractPanelToolBarViewModel<ToolBa
 
     private final ShellSettings settings;
 
-    private final StorageFile initialDirectory;
-
     public ToolBarViewModel(ToolBarParams params) {
         super(params);
         this.storageRegistry = params.getStorageRegistry();
         this.settings = params.getSettings();
-        this.initialDirectory = params.getInitialDirectory();
     }
 
     @Override
     public ToolBarPort.ComposerAccess getComposerAccess() {
         return getComposer();
+    }
+
+    @Override
+    protected ToolBarParams getParams() {
+        return (ToolBarParams) super.getParams();
     }
 
     FileStorageRegistry getStorageRegistry() {
@@ -54,6 +56,6 @@ public final class ToolBarViewModel extends AbstractPanelToolBarViewModel<ToolBa
     }
 
     StorageFile getInitialDirectory() {
-        return initialDirectory;
+        return getParams().getInitialDirectory();
     }
 }

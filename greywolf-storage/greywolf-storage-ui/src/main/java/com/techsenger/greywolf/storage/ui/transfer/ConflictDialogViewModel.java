@@ -85,6 +85,11 @@ public final class ConflictDialogViewModel<C extends WindowComposer> extends Abs
     }
 
     @Override
+    protected ConflictDialogParams getParams() {
+        return (ConflictDialogParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         setTitle("File Already Exists");

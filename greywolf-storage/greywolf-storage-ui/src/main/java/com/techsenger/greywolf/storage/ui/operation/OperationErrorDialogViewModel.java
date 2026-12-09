@@ -81,6 +81,11 @@ public final class OperationErrorDialogViewModel<C extends WindowComposer> exten
     }
 
     @Override
+    protected OperationErrorDialogParams getParams() {
+        return (OperationErrorDialogParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         setTitle("Error");

@@ -208,6 +208,11 @@ public abstract class AbstractTransferDialogViewModel<C extends TransferDialogCo
     }
 
     @Override
+    protected TransferDialogParams getParams() {
+        return (TransferDialogParams) super.getParams();
+    }
+
+    @Override
     protected ShellSettings getSettings() {
         return (ShellSettings) super.getSettings();
     }

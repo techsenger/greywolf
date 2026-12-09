@@ -66,6 +66,11 @@ public final class AboutDialogViewModel<C extends WindowComposer> extends Abstra
     }
 
     @Override
+    protected AboutDialogParams getParams() {
+        return (AboutDialogParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         setTitle("About Techsenger GreyWolf");

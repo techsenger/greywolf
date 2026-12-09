@@ -59,6 +59,11 @@ public final class GreyWolfShellViewModel extends DefaultShellViewModel<GreyWolf
     }
 
     @Override
+    protected GreyWolfShellParams getParams() {
+        return (GreyWolfShellParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         setBlocked(true);

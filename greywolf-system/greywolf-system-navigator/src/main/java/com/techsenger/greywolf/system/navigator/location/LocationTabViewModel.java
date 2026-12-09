@@ -26,7 +26,6 @@ import com.techsenger.shellfx.core.tab.AbstractTabViewModel;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.shellfx.storage.ui.place.PlacesAreaParams;
-import java.util.Objects;
 import java.util.function.Consumer;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
@@ -38,8 +37,6 @@ import javafx.beans.property.SimpleObjectProperty;
 public final class LocationTabViewModel extends AbstractTabViewModel<LocationTabComposer>
         implements LocationTabPort, DirectoryListenerPort {
 
-    private @Nullable LocationTabParams params;
-
     private final FileStorageRegistry storageRegistry;
 
     private final GreyWolfSettings settings;
@@ -50,7 +47,6 @@ public final class LocationTabViewModel extends AbstractTabViewModel<LocationTab
 
     public LocationTabViewModel(LocationTabParams params) {
         super(params);
-        this.params = params;
         this.storageRegistry = params.getStorageRegistry();
         this.settings = params.getSettings();
     }
@@ -101,17 +97,20 @@ public final class LocationTabViewModel extends AbstractTabViewModel<LocationTab
     }
 
     @Override
+    protected LocationTabParams getParams() {
+        return (LocationTabParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
-        var params = Objects.requireNonNull(this.params);
         directory.addListener((ov, oldV, newV) -> pushDirectoryToChildren());
         mode.addListener((ov, oldV, newV) -> {
             setTitle(titleFor(newV));
             getComposer().updateMode(newV, createDirectoryTreeParams(newV), createPlacesAreaParams(newV));
             pushDirectoryToChildren();
         });
-        this.params = null;
-        setMode(params.getMode());
+        setMode(getParams().getMode());
     }
 
     private @Nullable DirectoryTreeParams createDirectoryTreeParams(LocationMode mode) {

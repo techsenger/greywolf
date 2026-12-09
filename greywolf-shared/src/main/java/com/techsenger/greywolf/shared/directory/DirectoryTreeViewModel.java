@@ -100,18 +100,13 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
         };
     }
 
-    private @Nullable DirectoryTreeParams params;
+    private final StorageProvider storageProvider;
 
-    @LazyInit
-    private StorageProvider storageProvider;
+    private final GreyWolfFileProvider fileProvider;
 
-    @LazyInit
-    private GreyWolfFileProvider fileProvider;
+    private final DefaultFileRefiner fileRefiner;
 
-    @LazyInit
-    private DefaultFileRefiner fileRefiner;
-
-    private @Nullable ItemRegistry<FileStorage> storageRegistry;
+    private final ItemRegistry<FileStorage> storageRegistry;
 
     private final ItemRegistryListener<FileStorage> storageChangesListener =
             (added, removed) -> UiExecutor.execute(this::updateStorages);
@@ -166,8 +161,11 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
 
     public DirectoryTreeViewModel(DirectoryTreeParams params) {
         super(params);
-        this.params = params;
         this.settings = params.getSettings();
+        this.storageProvider = params.getStorageProvider();
+        this.fileProvider = new GreyWolfFileProvider(storageProvider);
+        this.fileRefiner = new DefaultFileRefiner(storageProvider);
+        this.storageRegistry = params.getStorageRegistry();
     }
 
     @Override
@@ -234,6 +232,11 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
     }
 
     @Override
+    protected DirectoryTreeParams getParams() {
+        return (DirectoryTreeParams) super.getParams();
+    }
+
+    @Override
     protected void preInitialize() {
         super.preInitialize();
         applySettings();
@@ -248,23 +251,15 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        var params = Objects.requireNonNull(this.params);
-        this.storageProvider = params.getStorageProvider();
-        this.fileProvider = new GreyWolfFileProvider(storageProvider);
-        this.fileRefiner = new DefaultFileRefiner(storageProvider);
         setStorages(storageProvider.getStorages());
-        this.storageRegistry = params.getStorageRegistry();
         this.storageRegistry.addListener(storageChangesListener);
         this.settings.addListener(settingsListener);
-        this.params = null;
     }
 
     @Override
     protected void preDeinitialize() {
         super.preDeinitialize();
-        if (storageRegistry != null) {
-            storageRegistry.removeListener(storageChangesListener);
-        }
+        storageRegistry.removeListener(storageChangesListener);
         settings.removeListener(settingsListener);
     }
 

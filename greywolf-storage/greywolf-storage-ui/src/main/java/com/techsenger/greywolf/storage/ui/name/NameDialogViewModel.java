@@ -59,6 +59,11 @@ public final class NameDialogViewModel<C extends WindowComposer> extends TextsDi
     }
 
     @Override
+    protected NameDialogParams getParams() {
+        return (NameDialogParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         setTitle(switch (type) {

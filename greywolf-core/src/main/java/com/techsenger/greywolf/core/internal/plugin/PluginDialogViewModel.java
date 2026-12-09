@@ -271,6 +271,11 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
     }
 
     @Override
+    protected PluginDialogParams getParams() {
+        return (PluginDialogParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         setTitle("Plugins");

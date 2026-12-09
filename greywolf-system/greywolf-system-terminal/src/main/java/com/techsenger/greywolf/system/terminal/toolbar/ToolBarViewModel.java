@@ -33,4 +33,9 @@ public class ToolBarViewModel extends AbstractPanelToolBarViewModel<ToolBarCompo
     public ToolBarPort.ComposerAccess getComposerAccess() {
         return getComposer();
     }
+
+    @Override
+    protected ToolBarParams getParams() {
+        return (ToolBarParams) super.getParams();
+    }
 }

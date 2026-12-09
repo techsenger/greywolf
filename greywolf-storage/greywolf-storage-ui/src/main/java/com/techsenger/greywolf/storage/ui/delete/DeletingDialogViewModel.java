@@ -70,6 +70,11 @@ public final class DeletingDialogViewModel<C extends WindowComposer> extends Abs
     }
 
     @Override
+    protected DeletingDialogParams getParams() {
+        return (DeletingDialogParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         setTitle("Deleting Files");

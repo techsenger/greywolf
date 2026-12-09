@@ -49,13 +49,10 @@ public final class NavigatorTabViewModel extends AbstractHostTabViewModel<Naviga
         return first.isPanel() == second.isPanel();
     }
 
-    private final StorageFile initialDirectory;
-
     private final ReadOnlyObjectWrapper<@Nullable Placement> placement = new ReadOnlyObjectWrapper<>();
 
     public NavigatorTabViewModel(NavigatorTabParams params) {
         super(params);
-        this.initialDirectory = params.getDirectory();
     }
 
     @Override
@@ -87,12 +84,17 @@ public final class NavigatorTabViewModel extends AbstractHostTabViewModel<Naviga
         getComposerAccess().getAreaPort().onContentChanged(directory);
     }
 
+    @Override
+    protected NavigatorTabParams getParams() {
+        return (NavigatorTabParams) super.getParams();
+    }
+
     /**
      * Returns the directory the area should navigate to once composed. Read once, by the composer, while
      * composing this tab's area.
      */
     StorageFile getInitialDirectory() {
-        return initialDirectory;
+        return getParams().getDirectory();
     }
 
     /**

@@ -60,4 +60,9 @@ public final class PanelTabDockViewModel extends TabDockViewModel<PanelTabDockCo
     public ReadOnlyBooleanProperty activeProperty() {
         return active.getReadOnlyProperty();
     }
+
+    @Override
+    protected PanelTabDockParams getParams() {
+        return (PanelTabDockParams) super.getParams();
+    }
 }

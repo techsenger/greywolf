@@ -172,6 +172,11 @@ public class TerminalAreaViewModel extends AbstractAreaViewModel<TerminalAreaCom
     }
 
     @Override
+    protected TerminalAreaParams getParams() {
+        return (TerminalAreaParams) super.getParams();
+    }
+
+    @Override
     protected TerminalAreaConfig getConfig() {
         return (TerminalAreaConfig) super.getConfig();
     }

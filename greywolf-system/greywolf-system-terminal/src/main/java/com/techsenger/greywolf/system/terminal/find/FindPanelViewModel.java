@@ -44,6 +44,11 @@ public final class FindPanelViewModel extends AbstractFindPanelViewModel<ChildCo
     }
 
     @Override
+    protected FindPanelParams getParams() {
+        return (FindPanelParams) super.getParams();
+    }
+
+    @Override
     protected void loadStateFromConfig() {
         super.loadStateFromConfig();
         updateWholeWordAvailability();

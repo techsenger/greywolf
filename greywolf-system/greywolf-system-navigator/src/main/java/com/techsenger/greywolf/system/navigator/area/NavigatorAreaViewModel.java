@@ -333,8 +333,6 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     private final ObjectProperty<@Nullable Placement> placement = new SimpleObjectProperty<>();
 
-    private @Nullable NavigatorAreaParams params;
-
     private int markRangeAnchorIndex = -1;
 
     /**
@@ -354,7 +352,6 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         fileRefiner = new DefaultFileRefiner(storageRegistry::getAllStorages);
         this.configManager = context.getConfigManager();
         clipboard = context.getClipboard();
-        this.params = params;
         this.columnInfos = createColumnInfos(TableConfigUtils.createDefault());
     }
 
@@ -964,6 +961,11 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     @Override
+    protected NavigatorAreaParams getParams() {
+        return (NavigatorAreaParams) super.getParams();
+    }
+
+    @Override
     protected void loadStateFromConfig() {
         super.loadStateFromConfig();
         useViewModes(getConfig().getWorkspaceViewModes(), false);
@@ -1010,9 +1012,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         });
         updateColumnCount();
         placement.addListener((ov, oldV, newV) -> applyPlacement(newV));
-        var dir = Objects.requireNonNull(this.params).getDirectory();
-        this.params = null;
-        navigateTo(dir);
+        navigateTo(getParams().getDirectory());
     }
 
     GreyWolfSettings getSettings() {

@@ -77,6 +77,11 @@ public final class TransferringDialogViewModel<C extends WindowComposer> extends
     }
 
     @Override
+    protected TransferringDialogParams getParams() {
+        return (TransferringDialogParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         setTitle(operationType == TransferOperationType.MOVE ? "Moving Files" : "Copying Files");

@@ -54,6 +54,11 @@ public abstract class AbstractDetailsDialogViewModel<C extends WindowComposer> e
     }
 
     @Override
+    protected DetailsDialogParams getParams() {
+        return (DetailsDialogParams) super.getParams();
+    }
+
+    @Override
     protected void loadStateFromConfig() {
         super.loadStateFromConfig();
         setDetailsVisible(getConfig().isDetailsVisible());

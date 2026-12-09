@@ -49,6 +49,11 @@ public final class DualPanelsTabViewModel extends AbstractHostTabViewModel<DualP
     }
 
     @Override
+    protected DualPanelsTabParams getParams() {
+        return (DualPanelsTabParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         setTitle("Dual Panels");

@@ -63,8 +63,6 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
 
     private final @Nullable StorageFile currentFile;
 
-    private final StorageFile initialTarget;
-
     /**
      * The live text currently shown in the target field, exactly as typed. Arbitrary in-progress keystrokes are
      * not a storage-confirmed value; only {@code resolveTarget} may turn it into one.
@@ -89,14 +87,14 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
         super(params);
         this.storageProvider = params.getStorageProvider();
         this.currentFile = params.getCurrentFile();
-        this.initialTarget = params.getTarget();
+        var initialTarget = params.getTarget();
         var storage = initialTarget.getStorage();
         setTarget(storage.getLocationConverter().toLocation(initialTarget.getUri()));
     }
 
     @Override
     public StorageFile getInitialTarget() {
-        return initialTarget;
+        return getParams().getTarget();
     }
 
     @Override
@@ -127,6 +125,11 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
     @Override
     public ReadOnlyObjectProperty<@Nullable StorageFile> resultTargetProperty() {
         return resultTarget.getReadOnlyProperty();
+    }
+
+    @Override
+    protected SourceDialogParams getParams() {
+        return (SourceDialogParams) super.getParams();
     }
 
     @Override
