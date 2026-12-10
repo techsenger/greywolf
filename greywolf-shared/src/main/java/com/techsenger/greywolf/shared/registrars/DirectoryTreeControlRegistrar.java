@@ -19,7 +19,6 @@ package com.techsenger.greywolf.shared.registrars;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.clipboard.ClipboardFiles;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
-import com.techsenger.greywolf.shared.directory.DirectoryTreePort;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeView;
 import com.techsenger.greywolf.shared.slots.DirectoryTreeSlots.NodeMenu;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
@@ -70,8 +69,8 @@ public class DirectoryTreeControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(DirectoryTreeView<?> view) {
                 super.initialize(view);
-                DirectoryTreePort port = view.getViewModel();
-                getControl().setOnAction(new FilePropertiesItemHandler(getApp(), view, port::getActionFile));
+                var viewModel = view.getViewModel();
+                getControl().setOnAction(new FilePropertiesItemHandler(getApp(), view, viewModel::getActionFile));
             }
         });
 
@@ -81,10 +80,10 @@ public class DirectoryTreeControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(DirectoryTreeView<?> view) {
                 super.initialize(view);
-                DirectoryTreePort port = view.getViewModel();
+                var viewModel = view.getViewModel();
                 getControl().disableProperty().bind(ClipboardFiles.presentIn(getApp().getClipboard()).not());
-                getControl().setOnAction(new PasteIntoFolderItemHandler(getApp(), view, port::getActionFile,
-                        folder -> port.onDirectoryRefresh(folder)));
+                getControl().setOnAction(new PasteIntoFolderItemHandler(getApp(), view, viewModel::getActionFile,
+                        folder -> viewModel.onDirectoryRefresh(folder)));
             }
 
             @Override

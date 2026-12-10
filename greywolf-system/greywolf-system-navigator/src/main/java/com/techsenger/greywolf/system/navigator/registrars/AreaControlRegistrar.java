@@ -23,6 +23,7 @@ import com.techsenger.greywolf.system.navigator.actions.NavigatorActions.Name;
 import com.techsenger.greywolf.system.navigator.area.ContextTarget;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
+import com.techsenger.greywolf.system.navigator.area.NavigatorAreaViewModel;
 import com.techsenger.greywolf.system.navigator.slots.NavigatorAreaSlots;
 import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
@@ -56,11 +57,11 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
         @Override
         public void initialize(NavigatorAreaView view) {
             super.initialize(view);
-            NavigatorAreaPort areaPort = view.getViewModel();
+            var viewModel = view.getViewModel();
             var condition = Bindings.createBooleanBinding(() -> {
-                var file = areaPort.getFile();
-                return !(areaPort.getContextTarget() == ContextTarget.FILE && file != null && file.isParentEntry());
-            }, areaPort.contextTargetProperty(), areaPort.fileProperty());
+                var file = viewModel.getFile();
+                return !(viewModel.getContextTarget() == ContextTarget.FILE && file != null && file.isParentEntry());
+            }, viewModel.contextTargetProperty(), viewModel.fileProperty());
             notParentEntry = condition;
             getControl().addVisibleCondition(condition);
         }
@@ -75,27 +76,27 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
         }
     }
 
-    private static ObservableValue<Boolean> onFile(NavigatorAreaPort areaPort) {
-        return areaPort.contextTargetProperty().map(target -> target == ContextTarget.FILE);
+    private static ObservableValue<Boolean> onFile(NavigatorAreaViewModel viewModel) {
+        return viewModel.contextTargetProperty().map(target -> target == ContextTarget.FILE);
     }
 
-    private static ObservableValue<Boolean> onFolder(NavigatorAreaPort areaPort) {
+    private static ObservableValue<Boolean> onFolder(NavigatorAreaViewModel viewModel) {
         return Bindings.createBooleanBinding(() -> {
-            var file = areaPort.getFile();
-            return areaPort.getContextTarget() == ContextTarget.FILE && file != null
+            var file = viewModel.getFile();
+            return viewModel.getContextTarget() == ContextTarget.FILE && file != null
                     && (file.isDirectory() || file.isDirectoryLink());
-        }, areaPort.contextTargetProperty(), areaPort.fileProperty());
+        }, viewModel.contextTargetProperty(), viewModel.fileProperty());
     }
 
-    private static ObservableValue<Boolean> onRunnable(NavigatorAreaPort areaPort) {
+    private static ObservableValue<Boolean> onRunnable(NavigatorAreaViewModel viewModel) {
         return Bindings.createBooleanBinding(() -> {
-            var file = areaPort.getFile();
-            return areaPort.getContextTarget() == ContextTarget.FILE && file != null && file.isRunnable();
-        }, areaPort.contextTargetProperty(), areaPort.fileProperty());
+            var file = viewModel.getFile();
+            return viewModel.getContextTarget() == ContextTarget.FILE && file != null && file.isRunnable();
+        }, viewModel.contextTargetProperty(), viewModel.fileProperty());
     }
 
-    private static ObservableValue<Boolean> onEmptyPlace(NavigatorAreaPort areaPort) {
-        return areaPort.contextTargetProperty().map(target -> target == ContextTarget.SPACE);
+    private static ObservableValue<Boolean> onEmptyPlace(NavigatorAreaViewModel viewModel) {
+        return viewModel.contextTargetProperty().map(target -> target == ContextTarget.SPACE);
     }
 
     private final ActionRegistry actionRegistry;
@@ -134,9 +135,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onRunnable(areaPort));
-                getControl().setOnAction(new RunItemHandler(getApp(), () -> areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onRunnable(viewModel));
+                getControl().setOnAction(new RunItemHandler(getApp(), () -> viewModel));
             }
 
             @Override
@@ -154,9 +155,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onFolder(areaPort));
-                getControl().setOnAction(new OpenItemHandler(getApp(), () -> areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onFolder(viewModel));
+                getControl().setOnAction(new OpenItemHandler(getApp(), () -> viewModel));
             }
 
             @Override
@@ -172,10 +173,10 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onFolder(areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onFolder(viewModel));
                 getControl().setOnAction(new OpenInNewTabItemHandler(
-                        getApp(), () -> areaPort, NavigatorAreaPort::getFile));
+                        getApp(), () -> viewModel, NavigatorAreaPort::getFile));
             }
 
             @Override
@@ -191,9 +192,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onFile(areaPort));
-                getControl().setOnAction(new OpenInSystemItemHandler(getApp(), () -> areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onFile(viewModel));
+                getControl().setOnAction(new OpenInSystemItemHandler(getApp(), () -> viewModel));
             }
 
             @Override
@@ -212,9 +213,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onFile(areaPort));
-                getControl().setOnAction(new ClipboardCopyItemHandler(getApp(), () -> areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onFile(viewModel));
+                getControl().setOnAction(new ClipboardCopyItemHandler(getApp(), () -> viewModel));
             }
 
             @Override
@@ -231,9 +232,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onFile(areaPort));
-                getControl().setOnAction(new ClipboardCutItemHandler(getApp(), () -> areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onFile(viewModel));
+                getControl().setOnAction(new ClipboardCutItemHandler(getApp(), () -> viewModel));
             }
 
             @Override
@@ -250,11 +251,11 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onEmptyPlace(areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onEmptyPlace(viewModel));
                 getControl().disableProperty().bind(AreaConditions.pasteDisabled(getApp().getClipboard()));
                 getControl().setOnAction(new ClipboardPasteItemHandler(
-                        getApp(), () -> areaPort, NavigatorAreaPort::getDirectory));
+                        getApp(), () -> viewModel, NavigatorAreaPort::getDirectory));
             }
 
             @Override
@@ -272,11 +273,11 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onFolder(areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onFolder(viewModel));
                 getControl().disableProperty().bind(AreaConditions.pasteDisabled(getApp().getClipboard()));
                 getControl().setOnAction(new ClipboardPasteItemHandler(
-                        getApp(), () -> areaPort, NavigatorAreaPort::getFile));
+                        getApp(), () -> viewModel, NavigatorAreaPort::getFile));
             }
 
             @Override
@@ -295,9 +296,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onEmptyPlace(areaPort));
-                getControl().setOnAction(new CreateFolderItemHandler(getApp(), () -> areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onEmptyPlace(viewModel));
+                getControl().setOnAction(new CreateFolderItemHandler(getApp(), () -> viewModel));
             }
 
             @Override
@@ -313,9 +314,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onEmptyPlace(areaPort));
-                getControl().setOnAction(new CreateFileItemHandler(getApp(), () -> areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onEmptyPlace(viewModel));
+                getControl().setOnAction(new CreateFileItemHandler(getApp(), () -> viewModel));
             }
 
             @Override
@@ -333,9 +334,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onFile(areaPort));
-                getControl().setOnAction(new CopyItemHandler(getApp(), () -> areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onFile(viewModel));
+                getControl().setOnAction(new CopyItemHandler(getApp(), () -> viewModel));
             }
 
             @Override
@@ -351,9 +352,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onFile(areaPort));
-                getControl().setOnAction(new MoveItemHandler(getApp(), () -> areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onFile(viewModel));
+                getControl().setOnAction(new MoveItemHandler(getApp(), () -> viewModel));
             }
 
             @Override
@@ -369,10 +370,10 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onFile(areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onFile(viewModel));
                 getControl().setOnAction(new SendItemHandler(
-                        getApp(), () -> areaPort, NavigatorAreaPort::getFile));
+                        getApp(), () -> viewModel, NavigatorAreaPort::getFile));
             }
 
             @Override
@@ -388,11 +389,11 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
+                var viewModel = view.getViewModel();
                 // it is here only to carry the hotkey of the action, so it is never shown
                 getControl().setVisible(false);
                 getControl().setOnAction(new SendItemHandler(
-                        getApp(), () -> areaPort, NavigatorAreaPort::getDirectory));
+                        getApp(), () -> viewModel, NavigatorAreaPort::getDirectory));
             }
         });
     }
@@ -405,9 +406,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onFile(areaPort));
-                getControl().setOnAction(new RenameItemHandler(getApp(), () -> areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onFile(viewModel));
+                getControl().setOnAction(new RenameItemHandler(getApp(), () -> viewModel));
             }
 
             @Override
@@ -424,9 +425,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onFile(areaPort));
-                getControl().setOnAction(new DeleteItemHandler(getApp(), () -> areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onFile(viewModel));
+                getControl().setOnAction(new DeleteItemHandler(getApp(), () -> viewModel));
             }
 
             @Override
@@ -444,8 +445,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().setOnAction(new MarkItemHandler(getApp(), () -> areaPort, true));
+                var viewModel = view.getViewModel();
+                getControl().setOnAction(new MarkItemHandler(getApp(), () -> viewModel, true));
             }
         });
 
@@ -455,8 +456,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().setOnAction(new MarkItemHandler(getApp(), () -> areaPort, false));
+                var viewModel = view.getViewModel();
+                getControl().setOnAction(new MarkItemHandler(getApp(), () -> viewModel, false));
             }
         });
 
@@ -466,8 +467,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().setOnAction(new InvertMarkItemHandler(getApp(), () -> areaPort));
+                var viewModel = view.getViewModel();
+                getControl().setOnAction(new InvertMarkItemHandler(getApp(), () -> viewModel));
             }
         });
     }
@@ -480,9 +481,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                NavigatorAreaPort areaPort = view.getViewModel();
-                getControl().visibleProperty().bind(onFile(areaPort));
-                getControl().setOnAction(new PropertiesItemHandler(getApp(), () -> areaPort));
+                var viewModel = view.getViewModel();
+                getControl().visibleProperty().bind(onFile(viewModel));
+                getControl().setOnAction(new PropertiesItemHandler(getApp(), () -> viewModel));
             }
 
             @Override

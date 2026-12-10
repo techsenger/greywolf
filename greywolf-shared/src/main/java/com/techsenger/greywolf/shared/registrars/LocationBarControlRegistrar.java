@@ -24,7 +24,6 @@ import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.registries.SimpleGroupProvider;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.material.menu.DynamicContextMenu;
-import com.techsenger.shellfx.storage.ui.location.LocationBarPort;
 import com.techsenger.shellfx.storage.ui.location.LocationBarView;
 import com.techsenger.shellfx.storage.ui.slots.LocationBarSlots.SegmentMenu;
 import javafx.scene.control.MenuItem;
@@ -55,8 +54,8 @@ public class LocationBarControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
-                LocationBarPort port = view.getViewModel();
-                getControl().setOnAction(new FilePropertiesItemHandler(getApp(), view, port::getActionFile));
+                var viewModel = view.getViewModel();
+                getControl().setOnAction(new FilePropertiesItemHandler(getApp(), view, viewModel::getActionFile));
             }
         });
 
@@ -66,9 +65,9 @@ public class LocationBarControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
-                LocationBarPort port = view.getViewModel();
+                var viewModel = view.getViewModel();
                 getControl().disableProperty().bind(ClipboardFiles.presentIn(getApp().getClipboard()).not());
-                getControl().setOnAction(new PasteIntoFolderItemHandler(getApp(), view, port::getActionFile,
+                getControl().setOnAction(new PasteIntoFolderItemHandler(getApp(), view, viewModel::getActionFile,
                         folder -> { }));
             }
 
