@@ -18,6 +18,7 @@ package com.techsenger.greywolf.samples.plugin.registrars;
 
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
+import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
@@ -46,10 +47,11 @@ public class ShowFileItemHandler extends AbstractAppHandler<ActionEvent> {
     @Override
     public void handle(ActionEvent event) {
         var app = getApp();
-        var file = areaView.getViewModel().getFile();
+        NavigatorAreaPort areaPort = areaView.getViewModel();
+        var file = areaPort.getFile();
         var params = new AlertDialogParams(WindowType.NESTED, app.getSettings(), AlertDialogType.INFO);
-        var dialog = areaView.getComposer().openAlertDialog(params);
-        dialog.setMessage(file != null ? "Current file: " + file.getName() : "No file is selected");
-        dialog.setVisible(true);
+        var dialogPort = areaView.getComposer().openAlertDialog(params);
+        dialogPort.setMessage(file != null ? "Current file: " + file.getName() : "No file is selected");
+        dialogPort.setVisible(true);
     }
 }

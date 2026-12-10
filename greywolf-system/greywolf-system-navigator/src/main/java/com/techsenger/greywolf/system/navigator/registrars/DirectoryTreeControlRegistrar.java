@@ -19,6 +19,7 @@ package com.techsenger.greywolf.system.navigator.registrars;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.system.navigator.utils.ComponentUtils;
+import com.techsenger.greywolf.shared.directory.DirectoryTreePort;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeView;
 import com.techsenger.greywolf.shared.slots.DirectoryTreeSlots.NodeMenu;
 import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
@@ -54,7 +55,7 @@ public class DirectoryTreeControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(DirectoryTreeView<?> view) {
                 super.initialize(view);
-                var port = view.getViewModel();
+                DirectoryTreePort port = view.getViewModel();
                 getControl().setOnAction(new OpenInItemHandler(getApp(),
                         () -> ComponentUtils.getAreaPort(view), area -> port.getActionFile()));
             }
@@ -66,7 +67,7 @@ public class DirectoryTreeControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(DirectoryTreeView<?> view) {
                 super.initialize(view);
-                var port = view.getViewModel();
+                DirectoryTreePort port = view.getViewModel();
                 getControl().setOnAction(new OpenInNewTabItemHandler(getApp(),
                         () -> ComponentUtils.getAreaPort(view), area -> port.getActionFile()));
             }
@@ -78,7 +79,7 @@ public class DirectoryTreeControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(DirectoryTreeView<?> view) {
                 super.initialize(view);
-                var port = view.getViewModel();
+                DirectoryTreePort port = view.getViewModel();
                 getControl().setOnAction(new SendItemHandler(getApp(),
                         () -> ComponentUtils.getAreaPort(view), area -> port.getActionFile()));
             }

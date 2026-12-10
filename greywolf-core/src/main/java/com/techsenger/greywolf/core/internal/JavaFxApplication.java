@@ -19,6 +19,7 @@ package com.techsenger.greywolf.core.internal;
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.greywolf.core.AppShellConfig;
 import com.techsenger.greywolf.core.AppShellParams;
+import com.techsenger.greywolf.core.AppShellPort;
 import com.techsenger.greywolf.core.AppShellView;
 import com.techsenger.greywolf.core.AppCoreComponentFactory;
 import com.techsenger.greywolf.core.registrars.PanelControlRegistrar;
@@ -99,8 +100,9 @@ public class JavaFxApplication extends Application {
                 new WorkspaceControlRegistrar(app),
                 new PlacesAreaControlRegistrar(app, app.getFileStorageRegistry())))
                 .registerAll();
-        shell.getViewModel().onPluginsUpdated();
-        shell.getViewModel().setVisible(true);
+        AppShellPort shellPort = shell.getViewModel();
+        shellPort.onPluginsUpdated();
+        shellPort.setVisible(true);
     }
 
     private AppShellView createShell(Stage stage, GreyWolfAppImpl app) {
@@ -119,7 +121,8 @@ public class JavaFxApplication extends Application {
                 AppShellConfig::new);
         var params = new AppShellParams(config, app);
         var view = AppCoreComponentFactory.createShell(app, stage, params);
-        view.getViewModel().setTitle("Techsenger GreyWolf");
+        AppShellPort shellPort = view.getViewModel();
+        shellPort.setTitle("Techsenger GreyWolf");
         return view;
     }
 

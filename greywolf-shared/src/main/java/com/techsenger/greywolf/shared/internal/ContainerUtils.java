@@ -22,6 +22,7 @@ import com.techsenger.greywolf.storage.ui.view.DirectoryListenerPort;
 import com.techsenger.patternfx.mvvm.ChildView;
 import com.techsenger.patternfx.mvvm.ParentView;
 import com.techsenger.shellfx.core.window.WindowContainerView;
+import com.techsenger.shellfx.core.window.WindowPort;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.core.window.WindowView;
 
@@ -64,8 +65,11 @@ public final class ContainerUtils {
 
     private static @Nullable ParentView<?> getParent(ParentView<?> view) {
         // a top-level window has no parent in the component tree, and asking it for one throws
-        if (view instanceof WindowView<?> window && window.getViewModel().getWindowType() == WindowType.TOP_LEVEL) {
-            return null;
+        if (view instanceof WindowView<?> window) {
+            WindowPort windowPort = window.getViewModel();
+            if (windowPort.getWindowType() == WindowType.TOP_LEVEL) {
+                return null;
+            }
         }
         return view instanceof ChildView<?> child ? child.getComposer().getParent() : null;
     }

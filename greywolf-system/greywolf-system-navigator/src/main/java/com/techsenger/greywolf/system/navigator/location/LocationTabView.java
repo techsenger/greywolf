@@ -96,7 +96,8 @@ public final class LocationTabView extends AbstractTabView<LocationTabViewModel>
                 if (directoryTree == null) {
                     directoryTree = createDirectoryTree(Objects.requireNonNull(directoryTreeParams));
                     getModifiableChildren().add(directoryTree);
-                    forwardDirectory(directoryTree.getViewModel().directoryProperty());
+                    DirectoryTreePort directoryTreePort = directoryTree.getViewModel();
+                    forwardDirectory(directoryTreePort.directoryProperty());
                 }
             } else {
                 discardDirectoryTree();
@@ -105,7 +106,8 @@ public final class LocationTabView extends AbstractTabView<LocationTabViewModel>
                 if (placesArea == null) {
                     placesArea = createPlacesArea(Objects.requireNonNull(placesParams));
                     getModifiableChildren().add(placesArea);
-                    forwardDirectory(placesArea.getViewModel().directoryProperty());
+                    PlacesAreaPort placesAreaPort = placesArea.getViewModel();
+                    forwardDirectory(placesAreaPort.directoryProperty());
                 }
             } else {
                 discardPlacesArea();
@@ -140,7 +142,7 @@ public final class LocationTabView extends AbstractTabView<LocationTabViewModel>
             if (directoryTree == null) {
                 return;
             }
-            directoryTree.getViewModel().deinitialize();
+            directoryTree.deinitialize();
             getModifiableChildren().remove(directoryTree);
             this.directoryTree = null;
         }
@@ -149,7 +151,7 @@ public final class LocationTabView extends AbstractTabView<LocationTabViewModel>
             if (placesArea == null) {
                 return;
             }
-            placesArea.getViewModel().deinitialize();
+            placesArea.deinitialize();
             getModifiableChildren().remove(placesArea);
             this.placesArea = null;
         }

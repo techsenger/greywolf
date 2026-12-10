@@ -25,6 +25,7 @@ import com.techsenger.patternfx.mvvm.ParentView;
 import com.techsenger.shellfx.core.tab.AbstractHostTabView;
 import com.techsenger.shellfx.core.tab.TabPort;
 import com.techsenger.shellfx.core.tab.TabView;
+import com.techsenger.shellfx.core.window.WindowPort;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.core.window.WindowView;
 import com.techsenger.shellfx.layout.dockhost.DockHostParams;
@@ -80,8 +81,7 @@ public final class DualPanelsTabView extends AbstractHostTabView<DualPanelsTabVi
                         currentPanel.set(Panel.SECOND);
                         break;
                     }
-                    if (current instanceof WindowView<?> window
-                            && window.getViewModel().getWindowType() == WindowType.TOP_LEVEL) {
+                    if (isTopLevelWindow(current)) {
                         // A top-level window (e.g. a dialog opened directly on the shell, outside any panel)
                         // is never part of this tab's own composer tree, and its Composer#getParent() throws
                         // for exactly that reason - stop here instead of calling it.
@@ -235,8 +235,10 @@ public final class DualPanelsTabView extends AbstractHostTabView<DualPanelsTabVi
         }
 
         private void updateActivePanel(Panel panel) {
-            firstPanelTabDock.getViewModel().setActive(panel == Panel.FIRST);
-            secondPanelTabDock.getViewModel().setActive(panel == Panel.SECOND);
+            ActivatedPanelTabDockPort firstPanelPort = firstPanelTabDock.getViewModel();
+            firstPanelPort.setActive(panel == Panel.FIRST);
+            ActivatedPanelTabDockPort secondPanelPort = secondPanelTabDock.getViewModel();
+            secondPanelPort.setActive(panel == Panel.SECOND);
             updateAccelerators();
         }
 
@@ -248,6 +250,14 @@ public final class DualPanelsTabView extends AbstractHostTabView<DualPanelsTabVi
             if (getNode().isSelected()) {
                 getShell().updateAccelerators();
             }
+        }
+
+        private boolean isTopLevelWindow(ParentView<?> view) {
+            if (view instanceof WindowView<?> window) {
+                WindowPort windowPort = window.getViewModel();
+                return windowPort.getWindowType() == WindowType.TOP_LEVEL;
+            }
+            return false;
         }
     }
 

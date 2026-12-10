@@ -22,6 +22,7 @@ import com.techsenger.greywolf.core.workspace.WorkspaceView;
 import com.techsenger.patternfx.mvvm.ChildView;
 import com.techsenger.patternfx.mvvm.ParentView;
 import com.techsenger.shellfx.core.tab.TabContainerView;
+import com.techsenger.shellfx.core.window.WindowPort;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.core.window.WindowView;
 
@@ -50,10 +51,12 @@ public final class TabContainerUtils {
             if (current instanceof WorkspaceView workspace) {
                 return workspace;
             }
-            if (current instanceof WindowView<?> window
-                    && window.getViewModel().getWindowType() == WindowType.TOP_LEVEL) {
-                // the parent of a top-level window is not in the composer tree of the tab, and asking for it throws
-                return null;
+            if (current instanceof WindowView<?> window) {
+                WindowPort windowPort = window.getViewModel();
+                if (windowPort.getWindowType() == WindowType.TOP_LEVEL) {
+                    // the parent of a top-level window is not in the composer tree of the tab, and asking for it throws
+                    return null;
+                }
             }
             current = current instanceof ChildView<?> child ? child.getComposer().getParent() : null;
         }

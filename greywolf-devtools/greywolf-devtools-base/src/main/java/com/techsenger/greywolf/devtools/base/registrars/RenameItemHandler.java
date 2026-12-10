@@ -22,6 +22,7 @@ import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.name.NameDialogConfig;
 import com.techsenger.greywolf.storage.ui.name.NameDialogParams;
 import com.techsenger.greywolf.storage.ui.name.NameDialogType;
+import com.techsenger.shellfx.dialogs.text.TextsDialogPort;
 import javafx.event.ActionEvent;
 import javafx.scene.control.IndexRange;
 
@@ -44,10 +45,10 @@ public class RenameItemHandler extends AbstractAppHandler<ActionEvent> {
                 NameDialogConfig::new);
         var params = new NameDialogParams(config, app.getSettings(), NameDialogType.RENAME);
         var view = AppStorageComponentFactory.createNameDialog(app.getStylesheetRegistry(), params);
-        var viewModel = view.getViewModel();
         app.getShell().getComposer().addDialog(view);
-        viewModel.setText("report.txt");
-        viewModel.setSelection(new IndexRange(0, "report".length()));
-        viewModel.setVisible(true);
+        TextsDialogPort port = view.getViewModel();
+        port.setText("report.txt");
+        port.setSelection(new IndexRange(0, "report".length()));
+        port.setVisible(true);
     }
 }

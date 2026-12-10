@@ -21,6 +21,7 @@ import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.transfer.SourceDialogConfig;
 import com.techsenger.greywolf.storage.ui.transfer.SourceDialogParams;
+import com.techsenger.greywolf.storage.ui.transfer.SourceDialogPort;
 import com.techsenger.greywolf.storage.ui.transfer.TransferOperationType;
 import com.techsenger.shellfx.storage.base.FileEntryType;
 import com.techsenger.shellfx.storage.base.UriUtils;
@@ -55,6 +56,7 @@ public class SourceItemHandler extends AbstractAppHandler<ActionEvent> {
                 () -> app.getFileStorageRegistry().getAllStorages(), null);
         var view = AppStorageComponentFactory.createSourceDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
-        view.getViewModel().setVisible(true);
+        SourceDialogPort port = view.getViewModel();
+        port.setVisible(true);
     }
 }

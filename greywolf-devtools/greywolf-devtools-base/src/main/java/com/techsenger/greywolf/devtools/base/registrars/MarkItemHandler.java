@@ -21,6 +21,7 @@ import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.greywolf.system.navigator.AppNavigatorComponentFactory;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogConfig;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
+import com.techsenger.greywolf.system.navigator.mark.MarkDialogPort;
 import com.techsenger.greywolf.system.navigator.mark.MarkOperationType;
 import javafx.event.ActionEvent;
 
@@ -43,6 +44,7 @@ public class MarkItemHandler extends AbstractAppHandler<ActionEvent> {
         var params = new MarkDialogParams(config, app.getSettings(), MarkOperationType.MARK);
         var view = AppNavigatorComponentFactory.createMarkDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
-        view.getViewModel().setVisible(true);
+        MarkDialogPort port = view.getViewModel();
+        port.setVisible(true);
     }
 }

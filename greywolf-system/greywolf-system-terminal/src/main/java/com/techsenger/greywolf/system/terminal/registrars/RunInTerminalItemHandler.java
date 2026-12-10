@@ -24,6 +24,7 @@ import com.techsenger.greywolf.system.terminal.AppTerminalComponentFactory;
 import com.techsenger.greywolf.system.terminal.TerminalTabConfig;
 import com.techsenger.greywolf.system.terminal.TerminalTabParams;
 import com.techsenger.greywolf.system.terminal.TerminalTabView;
+import com.techsenger.shellfx.storage.ui.view.ActionFileOwnerPort;
 import com.techsenger.shellfx.storage.ui.view.ActionFileOwnerView;
 import java.nio.file.Path;
 import java.util.function.Supplier;
@@ -51,7 +52,8 @@ public class RunInTerminalItemHandler extends AbstractAppHandler<ActionEvent> {
         if (fileOwner == null) {
             return;
         }
-        var file = fileOwner.getViewModel().getActionFile();
+        ActionFileOwnerPort port = fileOwner.getViewModel();
+        var file = port.getActionFile();
         var container = TabContainerUtils.find(fileOwner);
         if (file == null || !file.isRunnable() || container == null) {
             return;

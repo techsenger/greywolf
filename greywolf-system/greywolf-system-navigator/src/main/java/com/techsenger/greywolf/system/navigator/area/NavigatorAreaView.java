@@ -19,7 +19,6 @@ package com.techsenger.greywolf.system.navigator.area;
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.AppSettings;
-import com.techsenger.greywolf.core.panels.PanelTabDockView;
 import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.delete.DefaultDeleteComposer;
 import com.techsenger.greywolf.storage.ui.delete.DeleteOperation;
@@ -33,6 +32,7 @@ import com.techsenger.greywolf.storage.ui.transfer.MoveOperation;
 import com.techsenger.greywolf.storage.ui.transfer.TransferDialogParams;
 import com.techsenger.greywolf.system.navigator.AppNavigatorComponentFactory;
 import com.techsenger.greywolf.system.navigator.NavigatorFileColumns;
+import com.techsenger.greywolf.system.navigator.NavigatorTabPort;
 import com.techsenger.greywolf.system.navigator.NavigatorTabView;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogPort;
@@ -370,9 +370,10 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
     @Override
     public List<MenuItem> getAcceleratorItems() {
         var tab = getComposer().getTab();
-        var panelActive = tab.getComposer().getParent() instanceof PanelTabDockView dock
-                && dock.getViewModel().isActive();
-        return tab.getViewModel().isSelected() && panelActive
+        NavigatorTabPort tabPort = tab.getViewModel();
+        var dockPort = tab.getComposer().getPanelTabDockPort();
+        var panelActive = dockPort != null && dockPort.isActive();
+        return tabPort.isSelected() && panelActive
                 ? ControlUtils.getMenuItems(contextMenuControls) : List.of();
     }
 

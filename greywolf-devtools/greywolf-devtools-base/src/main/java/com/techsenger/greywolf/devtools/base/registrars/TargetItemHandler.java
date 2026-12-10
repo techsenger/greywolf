@@ -21,6 +21,7 @@ import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.transfer.TargetDialogConfig;
 import com.techsenger.greywolf.storage.ui.transfer.TargetDialogParams;
+import com.techsenger.greywolf.storage.ui.transfer.TargetDialogPort;
 import com.techsenger.greywolf.storage.ui.transfer.TransferOperationType;
 import com.techsenger.shellfx.storage.base.FileEntryType;
 import com.techsenger.shellfx.storage.base.UriUtils;
@@ -53,6 +54,7 @@ public class TargetItemHandler extends AbstractAppHandler<ActionEvent> {
                 TransferOperationType.COPY, List.of(sourceFile), storage.getRoot());
         var view = AppStorageComponentFactory.createTargetDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
-        view.getViewModel().setVisible(true);
+        TargetDialogPort port = view.getViewModel();
+        port.setVisible(true);
     }
 }

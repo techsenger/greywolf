@@ -18,6 +18,7 @@ package com.techsenger.greywolf.core.internal.plugin;
 
 import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.boot.core.FileConstants;
+import com.techsenger.greywolf.core.AppShellPort;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.plugin.Plugin;
 import com.techsenger.greywolf.core.plugin.PluginManager;
@@ -105,7 +106,7 @@ public class PluginManagerImpl implements PluginManager {
                 });
             }
         } finally {
-            Platform.runLater(() -> app.getShell().getViewModel().onPluginsUpdated());
+            Platform.runLater(this::notifyPluginsUpdated);
         }
     }
 
@@ -166,7 +167,7 @@ public class PluginManagerImpl implements PluginManager {
                 }
             }
         } finally {
-            Platform.runLater(() -> app.getShell().getViewModel().onPluginsUpdated());
+            Platform.runLater(this::notifyPluginsUpdated);
         }
     }
 
@@ -220,5 +221,10 @@ public class PluginManagerImpl implements PluginManager {
                 .resolveDataDirectory(componentDescriptor.getConfig());
         var xmlFilePath = configDirPath.resolve(FileConstants.ACTIVATED_PLUGINS);
         return xmlFilePath;
+    }
+
+    private void notifyPluginsUpdated() {
+        AppShellPort shellPort = app.getShell().getViewModel();
+        shellPort.onPluginsUpdated();
     }
 }

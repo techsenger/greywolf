@@ -155,6 +155,11 @@ code for worked examples), a component is built from five files, illustrated by
   member from the concrete `XxxViewModel` onto its `Port`: only promote what is already `public` on the
   ViewModel, mirror its exact shape (readonly vs. writable, single value vs. `ObservableList`) as-is, then
   add `@Override` on the implementation — don't invent new visibility or reshape it while promoting.
+- **Another component is used through its view or its port, never its ViewModel.** Once a component is created
+  (by a factory or by hand), other code adds it through its view and then works with it through its port:
+  `XxxPort port = view.getViewModel();` — `getViewModel()` only to take the port, never to keep or call the
+  ViewModel itself. A ViewModel is touched only by its own component (its View and Composer) and by the code that
+  builds it by hand before `initialize()`.
 
 Construction order for a child component: `new XxxViewModel(params)` → `new XxxView(viewModel, ...)` →
 `view.initialize()`. Every module with components visible outside it (public views in exported packages) has a

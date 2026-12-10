@@ -44,16 +44,15 @@ public class OperationErrorItemHandler extends AbstractAppHandler<ActionEvent> {
                 OperationErrorDialogConfig::new);
         var params = new OperationErrorDialogParams(config, app.getSettings());
         var view = AppStorageComponentFactory.createOperationErrorDialog(app.getStylesheetRegistry(), params);
-        var viewModel = view.getViewModel();
         app.getShell().getComposer().addDialog(view);
-        OperationErrorDialogPort dialog = viewModel;
-        dialog.setMessage("Access denied while copying the file");
+        OperationErrorDialogPort port = view.getViewModel();
+        port.setMessage("Access denied while copying the file");
         var storage = app.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
         // Long enough to force the readonly path field to scroll past its start, verifying it lands on the end.
         var sourceUri = UriUtils.resolvePath(storage.getUri(),
                 "very/deeply/nested/example/directory/structure/for/testing/the/path/field/scrolling/to/its/"
                         + "very/end/example-file-with-a-rather-long-name.txt", false);
-        dialog.setFilePath(sourceUri.toString());
-        viewModel.setVisible(true);
+        port.setFilePath(sourceUri.toString());
+        port.setVisible(true);
     }
 }

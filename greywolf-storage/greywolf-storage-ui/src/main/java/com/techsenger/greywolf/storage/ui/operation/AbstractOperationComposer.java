@@ -45,10 +45,10 @@ public abstract class AbstractOperationComposer implements OperationComposer {
     @Override
     public DeferredDialog<ProgressDialogPort> createProgressDialog(ProgressDialogParams params) {
         var view = DialogsComponentFactory.createProgressDialog(stylesheetRegistry, params);
-        var viewModel = view.getViewModel();
-        return new DeferredDialog<>(viewModel, () -> {
+        ProgressDialogPort port = view.getViewModel();
+        return new DeferredDialog<>(port, () -> {
             getContainer().addDialog(view);
-            viewModel.setVisible(true);
+            port.setVisible(true);
         });
     }
 

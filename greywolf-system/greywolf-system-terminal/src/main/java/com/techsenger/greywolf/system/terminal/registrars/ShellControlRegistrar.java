@@ -29,6 +29,7 @@ import com.techsenger.shellfx.core.tab.TabView;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.storage.base.StorageCategory;
 import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.ui.view.ActionFileOwnerPort;
 import com.techsenger.shellfx.storage.ui.view.ActionFileOwnerView;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ObservableValue;
@@ -88,7 +89,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
                 super.initialize(shell);
                 var fileOwner = observeActionFileOwner(shell);
                 getControl().visibleProperty().bind(fileOwner
-                        .flatMap(view -> view.getViewModel().actionFileProperty())
+                        .<ActionFileOwnerPort>map(view -> view.getViewModel())
+                        .flatMap(ActionFileOwnerPort::actionFileProperty)
                         .map(StorageFile::isRunnable)
                         .orElse(false));
                 getControl().setOnAction(new RunInTerminalItemHandler(getApp(), fileOwner::getValue));
@@ -112,7 +114,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
                 super.initialize(shell);
                 var fileView = observeActionFileOwner(shell);
                 getControl().visibleProperty().bind(fileView
-                        .flatMap(view -> view.getViewModel().actionFileProperty())
+                        .<ActionFileOwnerPort>map(view -> view.getViewModel())
+                        .flatMap(ActionFileOwnerPort::actionFileProperty)
                         .map(file -> file.isDirectory() && file.getStorage().getCategory() == StorageCategory.SYSTEM)
                         .orElse(false));
                 getControl().setOnAction(new OpenInTerminalItemHandler(getApp(), fileView::getValue));

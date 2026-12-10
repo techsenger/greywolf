@@ -39,7 +39,8 @@ public final class PlacementResolver {
      */
     public static @Nullable Placement ofContainer(@Nullable TabContainerView<?> container) {
         if (container instanceof PanelTabDockView dock) {
-            return dock.getViewModel().getPanel() == Panel.FIRST ? Placement.FIRST_PANEL : Placement.SECOND_PANEL;
+            PanelTabDockPort dockPort = dock.getViewModel();
+            return dockPort.getPanel() == Panel.FIRST ? Placement.FIRST_PANEL : Placement.SECOND_PANEL;
         }
         return container == null ? null : Placement.WORKSPACE;
     }

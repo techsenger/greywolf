@@ -69,7 +69,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
     private static ObservableValue<Boolean> fileMatches(FocusedControlProvider<?> provider,
             Predicate<StorageFile> applicable) {
         return provider.observeArea()
-                .flatMap(area -> area.getViewModel().fileProperty())
+                .<NavigatorAreaPort>map(NavigatorAreaView::getViewModel)
+                .flatMap(NavigatorAreaPort::fileProperty)
                 .map(applicable::test)
                 .orElse(false);
     }
@@ -343,7 +344,7 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             protected ObservableValue<Boolean> observeSelected() {
                 return observeArea()
-                        .map(NavigatorAreaView::getViewModel)
+                        .<NavigatorAreaPort>map(NavigatorAreaView::getViewModel)
                         .flatMap(port -> Objects.requireNonNull(port.getColumnInfos().get(columnName))
                                 .visibleProperty())
                         .orElse(false);

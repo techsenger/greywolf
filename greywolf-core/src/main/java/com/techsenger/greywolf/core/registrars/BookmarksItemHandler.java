@@ -22,6 +22,7 @@ import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.storage.ui.StorageComponentFactory;
 import com.techsenger.shellfx.storage.ui.bookmark.BookmarksDialogConfig;
 import com.techsenger.shellfx.storage.ui.bookmark.BookmarksDialogParams;
+import com.techsenger.shellfx.storage.ui.bookmark.BookmarksDialogPort;
 import javafx.event.ActionEvent;
 import javafx.stage.Modality;
 
@@ -49,10 +50,10 @@ public class BookmarksItemHandler extends AbstractAppHandler<ActionEvent> {
         var params = new BookmarksDialogParams(config, WindowType.TOP_LEVEL, app.getSettings(), storageRegistry,
                 configManager);
         var view = StorageComponentFactory.createBookmarksDialog(app, params);
-        var viewModel = view.getViewModel();
         view.getWindow().initOwner(getShell().getWindow());
         view.getWindow().initModality(Modality.APPLICATION_MODAL);
-        viewModel.setOnResult(buttonName -> viewModel.closeSafely());
-        viewModel.setVisible(true);
+        BookmarksDialogPort port = view.getViewModel();
+        port.setOnResult(buttonName -> port.closeSafely());
+        port.setVisible(true);
     }
 }

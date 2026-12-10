@@ -24,6 +24,7 @@ import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.storage.base.StorageCategory;
 import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.ui.view.ActionFileOwnerPort;
 import com.techsenger.shellfx.storage.ui.view.ActionFileOwnerView;
 import javafx.scene.control.MenuItem;
 
@@ -47,7 +48,8 @@ public class ActionFileOwnerControlRegistrar extends AbstractAppControlRegistrar
             @Override
             public void initialize(ActionFileOwnerView<?> view) {
                 super.initialize(view);
-                var file = view.getViewModel().actionFileProperty();
+                ActionFileOwnerPort port = view.getViewModel();
+                var file = port.actionFileProperty();
                 getControl().visibleProperty().bind(file.map(StorageFile::isRunnable));
                 getControl().setOnAction(new RunInTerminalItemHandler(getApp(), () -> view));
             }
@@ -66,7 +68,8 @@ public class ActionFileOwnerControlRegistrar extends AbstractAppControlRegistrar
             @Override
             public void initialize(ActionFileOwnerView<?> view) {
                 super.initialize(view);
-                var file = view.getViewModel().actionFileProperty();
+                ActionFileOwnerPort port = view.getViewModel();
+                var file = port.actionFileProperty();
                 getControl().visibleProperty().bind(file.map(
                         f -> f.isDirectory() && f.getStorage().getCategory() == StorageCategory.SYSTEM));
                 getControl().setOnAction(new OpenInTerminalItemHandler(getApp(), () -> view));

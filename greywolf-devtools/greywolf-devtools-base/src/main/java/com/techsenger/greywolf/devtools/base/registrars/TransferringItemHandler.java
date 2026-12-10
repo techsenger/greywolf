@@ -46,9 +46,8 @@ public class TransferringItemHandler extends AbstractAppHandler<ActionEvent> {
                 TransferringDialogConfig::new);
         var params = new TransferringDialogParams(config, app.getSettings(), TransferOperationType.COPY);
         var view = AppStorageComponentFactory.createTransferringDialog(app.getStylesheetRegistry(), params);
-        var viewModel = view.getViewModel();
         app.getShell().getComposer().addDialog(view);
-        TransferringDialogPort dialog = viewModel;
+        TransferringDialogPort port = view.getViewModel();
         var storage = app.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
         var dummyUri = storage.getUri();
         // Long enough to force the From/To labels' leading-ellipsis truncation into view.
@@ -60,8 +59,8 @@ public class TransferringItemHandler extends AbstractAppHandler<ActionEvent> {
                         + "target-file-with-a-rather-long-name.txt", false);
         // Sized to a done/total pair landing in different units - "1023.4 KB / 1023.9 MB", 21 chars - so the
         // File Size/Total Size columns can be checked against their worst-case width in transfer-dialog.css.
-        dialog.setProgress(new TransferProgress(8, 10, 500_047_961L, 1_073_600_000L, sourceUri, targetUri,
+        port.setProgress(new TransferProgress(8, 10, 500_047_961L, 1_073_600_000L, sourceUri, targetUri,
                 100_047_961L, 1_073_600_000L, 12_500L, 30_000L, 1_048_576L, 917_504L));
-        viewModel.setVisible(true);
+        port.setVisible(true);
     }
 }

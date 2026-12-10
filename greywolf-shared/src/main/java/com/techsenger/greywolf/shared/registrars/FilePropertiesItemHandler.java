@@ -26,6 +26,7 @@ import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogButtons
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogConfig;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogParams;
 import com.techsenger.patternfx.mvvm.ParentView;
+import com.techsenger.shellfx.core.dialog.DialogPort;
 import java.util.function.Supplier;
 import javafx.event.ActionEvent;
 
@@ -68,12 +69,12 @@ public class FilePropertiesItemHandler extends AbstractAppHandler<ActionEvent> {
         var dialogView = AppStorageComponentFactory.createFilePropertiesDialog(getApp().getStylesheetRegistry(),
                 params);
         container.addDialog(dialogView);
-        var dialog = dialogView.getViewModel();
-        dialog.setOnResult((name) -> {
+        DialogPort port = dialogView.getViewModel();
+        port.setOnResult((name) -> {
             if (name == FilePropertiesDialogButtons.CLOSE) {
-                dialog.closeSafely();
+                port.closeSafely();
             }
         });
-        dialog.setVisible(true);
+        port.setVisible(true);
     }
 }

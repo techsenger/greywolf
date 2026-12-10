@@ -44,15 +44,14 @@ public class ConflictItemHandler extends AbstractAppHandler<ActionEvent> {
                 ConflictDialogConfig::new);
         var params = new ConflictDialogParams(config, app.getSettings());
         var view = AppStorageComponentFactory.createConflictDialog(app.getStylesheetRegistry(), params);
-        var viewModel = view.getViewModel();
         app.getShell().getComposer().addDialog(view);
-        ConflictDialogPort dialog = viewModel;
+        ConflictDialogPort port = view.getViewModel();
         var storage = app.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
         // Long enough to force the readonly path field to scroll past its start, verifying it lands on the end.
         var targetUri = UriUtils.resolvePath(storage.getUri(),
                 "very/deeply/nested/example/directory/structure/for/testing/the/path/field/scrolling/to/its/"
                         + "very/end/example-file-with-a-rather-long-name.txt", false);
-        dialog.setFilePath(targetUri.toString());
-        viewModel.setVisible(true);
+        port.setFilePath(targetUri.toString());
+        port.setVisible(true);
     }
 }

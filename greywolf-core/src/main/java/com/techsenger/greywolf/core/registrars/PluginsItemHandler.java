@@ -23,9 +23,11 @@ import com.techsenger.greywolf.core.internal.plugin.PluginDialogView;
 import com.techsenger.greywolf.core.internal.plugin.PluginDialogViewModel;
 import com.techsenger.greywolf.core.internal.plugin.PluginManagerImpl;
 import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
+import com.techsenger.shellfx.core.dialog.DialogPort;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.dialogs.DialogsComponentFactory;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
+import com.techsenger.shellfx.dialogs.alert.AlertDialogPort;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogType;
 import java.util.ArrayList;
 import java.util.List;
@@ -72,12 +74,12 @@ public class PluginsItemHandler extends AbstractAppHandler<ActionEvent> {
         var params = new PluginDialogParams(config, (PluginManagerImpl) app.getPluginManager(),
                 app.getFileStorageRegistry(), app.getSettings(), app.getConfigManager(),
                 app.getHostServices());
-        var viewModel = new PluginDialogViewModel(params);
-        var view = new PluginDialogView(viewModel, app);
+        var view = new PluginDialogView(new PluginDialogViewModel(params), app);
         view.initialize();
         view.getWindow().initOwner(app.getShell().getWindow());
         view.getWindow().initModality(Modality.APPLICATION_MODAL);
-        viewModel.setVisible(true);
+        DialogPort port = view.getViewModel();
+        port.setVisible(true);
     }
 
     private void showBlockedAlert(boolean hasTabs, List<String> windowTitles) {
@@ -91,10 +93,10 @@ public class PluginsItemHandler extends AbstractAppHandler<ActionEvent> {
         var app = getApp();
         var params = new AlertDialogParams(WindowType.TOP_LEVEL, app.getSettings(), AlertDialogType.WARNING);
         var view = DialogsComponentFactory.createAlertDialog(app.getStylesheetRegistry(), params);
-        var viewModel = view.getViewModel();
-        viewModel.setMessage("Please close " + String.join(" and ", parts) + " before opening the Plugins dialog.");
         view.getWindow().initOwner(getShell().getWindow());
         view.getWindow().initModality(Modality.APPLICATION_MODAL);
-        viewModel.setVisible(true);
+        AlertDialogPort port = view.getViewModel();
+        port.setMessage("Please close " + String.join(" and ", parts) + " before opening the Plugins dialog.");
+        port.setVisible(true);
     }
 }

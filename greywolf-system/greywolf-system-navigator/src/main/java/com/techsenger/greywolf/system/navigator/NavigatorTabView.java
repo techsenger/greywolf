@@ -341,7 +341,8 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
          */
         private void applyAccessoryChrome(TabDockView<?> dock) {
             var workspace = getViewModel().getPlacement() == Placement.WORKSPACE;
-            dock.getViewModel().setTabHeaderVisible(workspace);
+            TabDockPort dockPort = dock.getViewModel();
+            dockPort.setTabHeaderVisible(workspace);
         }
 
         private @Nullable PanelTabDockView getPanelTabDock() {

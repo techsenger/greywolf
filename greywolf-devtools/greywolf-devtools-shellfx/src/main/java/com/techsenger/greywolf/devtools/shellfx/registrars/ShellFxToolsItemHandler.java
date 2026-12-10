@@ -21,17 +21,20 @@ import com.techsenger.greywolf.core.AppShellView;
 import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.connectorfx.LocalConnector;
 import com.techsenger.shellfx.core.tab.TabView;
+import com.techsenger.shellfx.core.window.FrameWindowPort;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.devtools.DevToolsComponentFactory;
 import com.techsenger.shellfx.devtools.DevToolsHostType;
 import com.techsenger.shellfx.devtools.DevToolsTabDockConfig;
 import com.techsenger.shellfx.devtools.DevToolsTabDockParams;
+import com.techsenger.shellfx.devtools.DevToolsTabDockPort;
 import com.techsenger.shellfx.devtools.DevToolsTabDockView;
 import com.techsenger.shellfx.devtools.DevToolsWindowConfig;
 import com.techsenger.shellfx.devtools.DevToolsWindowParams;
 import com.techsenger.shellfx.devtools.DevToolsWindowView;
 import com.techsenger.shellfx.dialogs.DialogsComponentFactory;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
+import com.techsenger.shellfx.dialogs.alert.AlertDialogPort;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogType;
 import com.techsenger.shellfx.layout.dockhost.UtilityDockContainerView;
 import javafx.event.ActionEvent;
@@ -58,13 +61,15 @@ public class ShellFxToolsItemHandler extends AbstractAppHandler<ActionEvent> {
                 return;
             }
             var devTools = createDevToolsDock(shell);
-            devTools.getViewModel().setDraggable(true);
+            DevToolsTabDockPort port = devTools.getViewModel();
+            port.setDraggable(true);
             c.getComposer().addUtilityDock(devTools);
         } else {
             var devTools = createDevToolsWindow(shell);
-            devTools.getViewModel().setMaximizable(false);
+            FrameWindowPort port = devTools.getViewModel();
+            port.setMaximizable(false);
             devTools.getComposer().addTabDock();
-            devTools.getViewModel().setVisible(true);
+            port.setVisible(true);
         }
     }
 
@@ -82,11 +87,11 @@ public class ShellFxToolsItemHandler extends AbstractAppHandler<ActionEvent> {
         var app = getApp();
         var params = new AlertDialogParams(WindowType.TOP_LEVEL, app.getSettings(), AlertDialogType.INFO);
         var view = DialogsComponentFactory.createAlertDialog(app.getStylesheetRegistry(), params);
-        var viewModel = view.getViewModel();
-        viewModel.setMessage("DevTools are already open in this tab.");
         view.getWindow().initOwner(shell.getWindow());
         view.getWindow().initModality(Modality.APPLICATION_MODAL);
-        viewModel.setVisible(true);
+        AlertDialogPort port = view.getViewModel();
+        port.setMessage("DevTools are already open in this tab.");
+        port.setVisible(true);
     }
 
     private DevToolsTabDockView<?> createDevToolsDock(AppShellView shell) {

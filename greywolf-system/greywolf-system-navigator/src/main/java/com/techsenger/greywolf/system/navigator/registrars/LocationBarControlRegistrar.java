@@ -21,6 +21,7 @@ import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
 import com.techsenger.greywolf.system.navigator.utils.ComponentUtils;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
+import com.techsenger.shellfx.storage.ui.location.LocationBarPort;
 import com.techsenger.shellfx.storage.ui.location.LocationBarView;
 import com.techsenger.shellfx.storage.ui.slots.LocationBarSlots.SegmentMenu;
 import javafx.scene.control.MenuItem;
@@ -54,7 +55,7 @@ public class LocationBarControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
-                var port = view.getViewModel();
+                LocationBarPort port = view.getViewModel();
                 getControl().setOnAction(new OpenInItemHandler(getApp(),
                         () -> ComponentUtils.getAreaPort(view), area -> port.getActionFile()));
             }
@@ -66,7 +67,7 @@ public class LocationBarControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
-                var port = view.getViewModel();
+                LocationBarPort port = view.getViewModel();
                 getControl().setOnAction(new OpenInNewTabItemHandler(getApp(),
                         () -> ComponentUtils.getAreaPort(view), area -> port.getActionFile()));
             }
@@ -78,7 +79,7 @@ public class LocationBarControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
-                var port = view.getViewModel();
+                LocationBarPort port = view.getViewModel();
                 getControl().setOnAction(new SendItemHandler(getApp(),
                         () -> ComponentUtils.getAreaPort(view), area -> port.getActionFile()));
             }

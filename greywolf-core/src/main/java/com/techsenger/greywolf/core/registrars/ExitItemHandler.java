@@ -16,6 +16,7 @@
 
 package com.techsenger.greywolf.core.registrars;
 
+import com.techsenger.greywolf.core.AppShellPort;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import javafx.event.ActionEvent;
@@ -32,6 +33,7 @@ public class ExitItemHandler extends AbstractAppHandler<ActionEvent> {
 
     @Override
     public void handle(ActionEvent event) {
-        getShell().getViewModel().closeSafely();
+        AppShellPort shellPort = getShell().getViewModel();
+        shellPort.closeSafely();
     }
 }

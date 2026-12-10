@@ -22,6 +22,7 @@ import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.name.NameDialogConfig;
 import com.techsenger.greywolf.storage.ui.name.NameDialogParams;
 import com.techsenger.greywolf.storage.ui.name.NameDialogType;
+import com.techsenger.shellfx.dialogs.text.TextsDialogPort;
 import javafx.event.ActionEvent;
 
 /**
@@ -44,6 +45,7 @@ public class CreateFolderItemHandler extends AbstractAppHandler<ActionEvent> {
         var params = new NameDialogParams(config, app.getSettings(), NameDialogType.CREATE_FOLDER);
         var view = AppStorageComponentFactory.createNameDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
-        view.getViewModel().setVisible(true);
+        TextsDialogPort port = view.getViewModel();
+        port.setVisible(true);
     }
 }
