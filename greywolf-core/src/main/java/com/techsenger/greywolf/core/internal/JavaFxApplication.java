@@ -38,6 +38,8 @@ import com.techsenger.shellfx.icons.Fonts;
 import com.techsenger.shellfx.icons.IconStylesheetFactory;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.storage.icons.StorageIconStylesheetFactory;
+import com.techsenger.shellfx.storage.ui.registrars.ChooserDialogControlRegistrar;
+import com.techsenger.shellfx.storage.ui.registrars.ChooserDialogSlotRegistrar;
 import com.techsenger.shellfx.storage.ui.registrars.PlacesAreaControlRegistrar;
 import com.techsenger.shellfx.storage.ui.registrars.PlacesAreaSlotRegistrar;
 import java.util.Arrays;
@@ -95,10 +97,12 @@ public class JavaFxApplication extends Application {
                 new PanelSlotRegistrar(app),
                 new WorkspaceSlotRegistrar(app),
                 new PlacesAreaSlotRegistrar(app.getSlotRegistry()),
+                new ChooserDialogSlotRegistrar(app.getSlotRegistry()),
                 new ShellControlRegistrar(app),
                 new PanelControlRegistrar(app),
                 new WorkspaceControlRegistrar(app),
-                new PlacesAreaControlRegistrar(app, app.getFileStorageRegistry())))
+                new PlacesAreaControlRegistrar(app, app.getFileStorageRegistry()),
+                new ChooserDialogControlRegistrar(app.getControlRegistry(), app.getFileStorageRegistry())))
                 .registerAll();
         AppShellPort shellPort = shell.getViewModel();
         shellPort.onPluginsUpdated();
