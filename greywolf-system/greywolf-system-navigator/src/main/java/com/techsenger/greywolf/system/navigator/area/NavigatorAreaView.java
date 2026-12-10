@@ -20,24 +20,23 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolfSettings;
 import com.techsenger.greywolf.core.panels.PanelTabDockView;
+import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.delete.DefaultDeleteComposer;
 import com.techsenger.greywolf.storage.ui.delete.DeleteOperation;
 import com.techsenger.greywolf.storage.ui.name.NameDialogParams;
 import com.techsenger.greywolf.storage.ui.name.NameDialogView;
-import com.techsenger.greywolf.storage.ui.name.NameDialogViewModel;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogParams;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogView;
-import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogViewModel;
 import com.techsenger.greywolf.storage.ui.transfer.CopyOperation;
 import com.techsenger.greywolf.storage.ui.transfer.DefaultTransferComposer;
 import com.techsenger.greywolf.storage.ui.transfer.MoveOperation;
 import com.techsenger.greywolf.storage.ui.transfer.TransferDialogParams;
+import com.techsenger.greywolf.system.navigator.GwNavigatorComponentFactory;
 import com.techsenger.greywolf.system.navigator.NavigatorFileColumns;
 import com.techsenger.greywolf.system.navigator.NavigatorTabView;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogPort;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogView;
-import com.techsenger.greywolf.system.navigator.mark.MarkDialogViewModel;
 import com.techsenger.greywolf.system.navigator.slots.NavigatorAreaSlots;
 import com.techsenger.greywolf.system.navigator.style.NavigatorIconResolver;
 import com.techsenger.greywolf.system.navigator.style.NavigatorIcons;
@@ -51,10 +50,10 @@ import com.techsenger.shellfx.core.registries.ControlUtils;
 import com.techsenger.shellfx.core.registries.Controls;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.core.window.AcceleratorAware;
+import com.techsenger.shellfx.dialogs.DialogsComponentFactory;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogPort;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogView;
-import com.techsenger.shellfx.dialogs.alert.AlertDialogViewModel;
 import com.techsenger.shellfx.dialogs.text.TextsDialogPort;
 import com.techsenger.shellfx.material.column.ColumnListCell;
 import com.techsenger.shellfx.material.column.ColumnListView;
@@ -186,31 +185,19 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         }
 
         protected AlertDialogView<?> createAlertDialog(AlertDialogParams params) {
-            var viewModel = new AlertDialogViewModel<>(params);
-            var view = new AlertDialogView<>(viewModel, getStylesheetRegistry());
-            view.initialize();
-            return view;
+            return DialogsComponentFactory.createAlertDialog(getStylesheetRegistry(), params);
         }
 
         protected FilePropertiesDialogView createFilePropertiesDialog(FilePropertiesDialogParams params) {
-            var viewModel = new FilePropertiesDialogViewModel<>(params);
-            var dialogView = new FilePropertiesDialogView(viewModel, getStylesheetRegistry());
-            dialogView.initialize();
-            return dialogView;
+            return GwStorageComponentFactory.createFilePropertiesDialog(getStylesheetRegistry(), params);
         }
 
         protected MarkDialogView createMarkDialog(MarkDialogParams params) {
-            var viewModel = new MarkDialogViewModel<>(params);
-            var dialogView = new MarkDialogView(viewModel, getStylesheetRegistry());
-            dialogView.initialize();
-            return dialogView;
+            return GwNavigatorComponentFactory.createMarkDialog(getStylesheetRegistry(), params);
         }
 
         protected NameDialogView createNameDialog(NameDialogParams params) {
-            var viewModel = new NameDialogViewModel<>(params);
-            var dialogView = new NameDialogView(viewModel, getStylesheetRegistry());
-            dialogView.initialize();
-            return dialogView;
+            return GwStorageComponentFactory.createNameDialog(getStylesheetRegistry(), params);
         }
 
         private StylesheetRegistry getStylesheetRegistry() {

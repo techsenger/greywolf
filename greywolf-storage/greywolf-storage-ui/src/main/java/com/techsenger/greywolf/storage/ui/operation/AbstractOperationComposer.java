@@ -16,16 +16,14 @@
 
 package com.techsenger.greywolf.storage.ui.operation;
 
+import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.core.window.WindowContainerView;
+import com.techsenger.shellfx.dialogs.DialogsComponentFactory;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogPort;
-import com.techsenger.shellfx.dialogs.alert.AlertDialogView;
-import com.techsenger.shellfx.dialogs.alert.AlertDialogViewModel;
 import com.techsenger.shellfx.dialogs.progress.ProgressDialogParams;
 import com.techsenger.shellfx.dialogs.progress.ProgressDialogPort;
-import com.techsenger.shellfx.dialogs.progress.ProgressDialogView;
-import com.techsenger.shellfx.dialogs.progress.ProgressDialogViewModel;
 
 /**
  * Opens every dialog directly into the given container, never nested inside another dialog, so the dialogs
@@ -46,9 +44,8 @@ public abstract class AbstractOperationComposer implements OperationComposer {
 
     @Override
     public DeferredDialog<ProgressDialogPort> createProgressDialog(ProgressDialogParams params) {
-        var viewModel = new ProgressDialogViewModel<>(params);
-        var view = new ProgressDialogView<>(viewModel, stylesheetRegistry);
-        view.initialize();
+        var view = DialogsComponentFactory.createProgressDialog(stylesheetRegistry, params);
+        var viewModel = view.getViewModel();
         return new DeferredDialog<>(viewModel, () -> {
             getContainer().addDialog(view);
             viewModel.setVisible(true);
@@ -57,20 +54,16 @@ public abstract class AbstractOperationComposer implements OperationComposer {
 
     @Override
     public OperationErrorDialogPort openOperationErrorDialog(OperationErrorDialogParams params) {
-        var viewModel = new OperationErrorDialogViewModel<>(params);
-        var view = new OperationErrorDialogView(viewModel, stylesheetRegistry);
-        view.initialize();
+        var view = GwStorageComponentFactory.createOperationErrorDialog(stylesheetRegistry, params);
         getContainer().addDialog(view);
-        return viewModel;
+        return view.getViewModel();
     }
 
     @Override
     public AlertDialogPort openAlertDialog(AlertDialogParams params) {
-        var viewModel = new AlertDialogViewModel<>(params);
-        var view = new AlertDialogView<>(viewModel, stylesheetRegistry);
-        view.initialize();
+        var view = DialogsComponentFactory.createAlertDialog(stylesheetRegistry, params);
         getContainer().addDialog(view);
-        return viewModel;
+        return view.getViewModel();
     }
 
     protected WindowContainerView.Composer getContainer() {

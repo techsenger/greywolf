@@ -20,10 +20,10 @@ import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
 import com.techsenger.greywolf.core.utils.TabContainerUtils;
+import com.techsenger.greywolf.system.terminal.GwTerminalComponentFactory;
 import com.techsenger.greywolf.system.terminal.TerminalTabConfig;
 import com.techsenger.greywolf.system.terminal.TerminalTabParams;
 import com.techsenger.greywolf.system.terminal.TerminalTabView;
-import com.techsenger.greywolf.system.terminal.TerminalTabViewModel;
 import com.techsenger.shellfx.storage.ui.view.ActionFileOwnerView;
 import java.nio.file.Path;
 import java.util.function.Supplier;
@@ -64,9 +64,8 @@ public class RunInTerminalItemHandler extends AbstractGreyWolfHandler<ActionEven
         var shell = getShell();
         var config = shell.getContext().getConfigManager()
                 .getOrCreateConfig(TerminalTabConfig.class, TerminalTabConfig::new);
-        var viewModel = new TerminalTabViewModel(new TerminalTabParams(config, directory.toString()));
-        var view = new TerminalTabView(viewModel, shell, container);
-        view.initialize();
+        var params = new TerminalTabParams(config, directory.toString());
+        var view = GwTerminalComponentFactory.createTerminalTab(shell, container, params);
         container.getComposer().addTab(view);
         view.getComposer().getAreaPort().onRunFile(path.toString());
         view.requestFocus();

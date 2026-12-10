@@ -37,6 +37,7 @@ module com.techsenger.greywolf.shared {
     requires javafx.controls;
     requires javafx.base;
 
+    exports com.techsenger.greywolf.shared;
     exports com.techsenger.greywolf.shared.directory;
     exports com.techsenger.greywolf.shared.slots;
     exports com.techsenger.greywolf.shared.style;

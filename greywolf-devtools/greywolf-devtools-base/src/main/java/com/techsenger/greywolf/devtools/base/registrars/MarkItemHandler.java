@@ -18,10 +18,9 @@ package com.techsenger.greywolf.devtools.base.registrars;
 
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.system.navigator.GwNavigatorComponentFactory;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogConfig;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
-import com.techsenger.greywolf.system.navigator.mark.MarkDialogView;
-import com.techsenger.greywolf.system.navigator.mark.MarkDialogViewModel;
 import com.techsenger.greywolf.system.navigator.mark.MarkOperationType;
 import javafx.event.ActionEvent;
 
@@ -42,10 +41,8 @@ public class MarkItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
         var greyWolf = getGreyWolf();
         var config = greyWolf.getConfigManager().getOrCreateConfig(MarkDialogConfig.class, MarkDialogConfig::new);
         var params = new MarkDialogParams(config, greyWolf.getSettings(), MarkOperationType.MARK);
-        var viewModel = new MarkDialogViewModel<>(params);
-        var view = new MarkDialogView(viewModel, greyWolf.getStylesheetRegistry());
-        view.initialize();
+        var view = GwNavigatorComponentFactory.createMarkDialog(greyWolf.getStylesheetRegistry(), params);
         greyWolf.getShell().getComposer().addDialog(view);
-        viewModel.setVisible(true);
+        view.getViewModel().setVisible(true);
     }
 }

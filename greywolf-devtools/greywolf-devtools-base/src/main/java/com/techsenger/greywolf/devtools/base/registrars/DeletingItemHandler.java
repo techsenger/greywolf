@@ -19,11 +19,10 @@ package com.techsenger.greywolf.devtools.base.registrars;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
 import com.techsenger.greywolf.storage.base.delete.DeleteProgress;
+import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.delete.DeletingDialogConfig;
 import com.techsenger.greywolf.storage.ui.delete.DeletingDialogParams;
 import com.techsenger.greywolf.storage.ui.delete.DeletingDialogPort;
-import com.techsenger.greywolf.storage.ui.delete.DeletingDialogView;
-import com.techsenger.greywolf.storage.ui.delete.DeletingDialogViewModel;
 import com.techsenger.shellfx.storage.base.UriUtils;
 import javafx.event.ActionEvent;
 
@@ -45,11 +44,9 @@ public class DeletingItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
         var config = greyWolf.getConfigManager().getOrCreateConfig(DeletingDialogConfig.class,
                 DeletingDialogConfig::new);
         var params = new DeletingDialogParams(config, greyWolf.getSettings());
-        var viewModel = new DeletingDialogViewModel<>(params);
-        var view = new DeletingDialogView(viewModel, greyWolf.getStylesheetRegistry());
-        view.initialize();
+        var view = GwStorageComponentFactory.createDeletingDialog(greyWolf.getStylesheetRegistry(), params);
         greyWolf.getShell().getComposer().addDialog(view);
-        DeletingDialogPort dialog = viewModel;
+        DeletingDialogPort port = view.getViewModel();
         var storage = greyWolf.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
         // Long enough to force the path label's leading-ellipsis truncation into view.
         var currentUri = UriUtils.resolvePath(storage.getUri(),
@@ -57,8 +54,8 @@ public class DeletingItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
                         + "file-to-delete-with-a-rather-long-name.txt", false);
         // Sized to a done/total pair landing in different units - "1023.4 KB / 1023.9 MB", 21 chars - so the
         // Total Size column can be checked against its worst-case width in progress-dialog.css.
-        dialog.setProgress(new DeleteProgress(800, 1000, 1_047_961L, 1_073_600_000L, currentUri, 12_500L, 3_000L,
+        port.setProgress(new DeleteProgress(800, 1000, 1_047_961L, 1_073_600_000L, currentUri, 12_500L, 3_000L,
                 64.0));
-        viewModel.setVisible(true);
+        port.setVisible(true);
     }
 }

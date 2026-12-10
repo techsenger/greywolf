@@ -32,10 +32,10 @@ import com.techsenger.shellfx.core.window.WindowContainerView;
 import com.techsenger.shellfx.material.slot.Slot;
 import com.techsenger.shellfx.material.slot.ToolBarSlot;
 import com.techsenger.shellfx.material.style.StyleClasses;
+import com.techsenger.shellfx.storage.ui.StorageComponentFactory;
 import com.techsenger.shellfx.storage.ui.location.LocationBarParams;
 import com.techsenger.shellfx.storage.ui.location.LocationBarPort;
 import com.techsenger.shellfx.storage.ui.location.LocationBarView;
-import com.techsenger.shellfx.storage.ui.location.LocationBarViewModel;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -119,10 +119,7 @@ public final class ToolBarView extends AbstractPanelToolBarView<ToolBarViewModel
         }
 
         protected LocationBarView<?> createLocationBar(LocationBarParams params) {
-            var viewModel = new LocationBarViewModel<>(params);
-            var view = new LocationBarView<>(viewModel, stylesheetRegistry, controlBuilder);
-            view.initialize();
-            return view;
+            return StorageComponentFactory.createLocationBar(stylesheetRegistry, controlBuilder, params);
         }
 
         private void setAreaPort(NavigatorAreaPort area) {

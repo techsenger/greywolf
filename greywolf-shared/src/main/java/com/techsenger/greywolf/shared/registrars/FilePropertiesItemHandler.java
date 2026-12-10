@@ -21,11 +21,10 @@ import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
 import com.techsenger.greywolf.shared.internal.ContainerUtils;
 import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogButtons;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogConfig;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogParams;
-import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogView;
-import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogViewModel;
 import com.techsenger.patternfx.mvvm.ParentView;
 import java.util.function.Supplier;
 import javafx.event.ActionEvent;
@@ -66,9 +65,8 @@ public class FilePropertiesItemHandler extends AbstractGreyWolfHandler<ActionEve
         var config = getGreyWolf().getConfigManager().getOrCreateConfig(FilePropertiesDialogConfig.class,
                 FilePropertiesDialogConfig::new);
         var params = new FilePropertiesDialogParams(config, getGreyWolf().getSettings(), file);
-        var viewModel = new FilePropertiesDialogViewModel<>(params);
-        var dialogView = new FilePropertiesDialogView(viewModel, getGreyWolf().getStylesheetRegistry());
-        dialogView.initialize();
+        var dialogView = GwStorageComponentFactory.createFilePropertiesDialog(getGreyWolf().getStylesheetRegistry(),
+                params);
         container.addDialog(dialogView);
         var dialog = dialogView.getViewModel();
         dialog.setOnResult((name) -> {

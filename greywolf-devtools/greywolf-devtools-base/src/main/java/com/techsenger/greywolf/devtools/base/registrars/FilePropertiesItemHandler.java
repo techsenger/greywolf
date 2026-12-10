@@ -18,10 +18,9 @@ package com.techsenger.greywolf.devtools.base.registrars;
 
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogConfig;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogParams;
-import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogView;
-import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogViewModel;
 import com.techsenger.shellfx.storage.base.FileEntryType;
 import javafx.event.ActionEvent;
 
@@ -45,10 +44,8 @@ public class FilePropertiesItemHandler extends AbstractGreyWolfHandler<ActionEve
         var storage = greyWolf.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
         var file = storage.createVirtual(storage.getUri(), FileEntryType.FILE, "dummy-file.txt");
         var params = new FilePropertiesDialogParams(config, greyWolf.getSettings(), file);
-        var viewModel = new FilePropertiesDialogViewModel<>(params);
-        var view = new FilePropertiesDialogView(viewModel, greyWolf.getStylesheetRegistry());
-        view.initialize();
+        var view = GwStorageComponentFactory.createFilePropertiesDialog(greyWolf.getStylesheetRegistry(), params);
         greyWolf.getShell().getComposer().addDialog(view);
-        viewModel.setVisible(true);
+        view.getViewModel().setVisible(true);
     }
 }

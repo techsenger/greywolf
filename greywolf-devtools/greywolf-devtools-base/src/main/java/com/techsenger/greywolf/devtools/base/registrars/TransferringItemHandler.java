@@ -19,12 +19,11 @@ package com.techsenger.greywolf.devtools.base.registrars;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
 import com.techsenger.greywolf.storage.base.transfer.TransferProgress;
+import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.transfer.TransferOperationType;
 import com.techsenger.greywolf.storage.ui.transfer.TransferringDialogConfig;
 import com.techsenger.greywolf.storage.ui.transfer.TransferringDialogParams;
 import com.techsenger.greywolf.storage.ui.transfer.TransferringDialogPort;
-import com.techsenger.greywolf.storage.ui.transfer.TransferringDialogView;
-import com.techsenger.greywolf.storage.ui.transfer.TransferringDialogViewModel;
 import com.techsenger.shellfx.storage.base.UriUtils;
 import javafx.event.ActionEvent;
 
@@ -46,9 +45,8 @@ public class TransferringItemHandler extends AbstractGreyWolfHandler<ActionEvent
         var config = greyWolf.getConfigManager().getOrCreateConfig(TransferringDialogConfig.class,
                 TransferringDialogConfig::new);
         var params = new TransferringDialogParams(config, greyWolf.getSettings(), TransferOperationType.COPY);
-        var viewModel = new TransferringDialogViewModel<>(params);
-        var view = new TransferringDialogView(viewModel, greyWolf.getStylesheetRegistry());
-        view.initialize();
+        var view = GwStorageComponentFactory.createTransferringDialog(greyWolf.getStylesheetRegistry(), params);
+        var viewModel = view.getViewModel();
         greyWolf.getShell().getComposer().addDialog(view);
         TransferringDialogPort dialog = viewModel;
         var storage = greyWolf.getFileStorageRegistry().getPrimaryStorage().orElseThrow();

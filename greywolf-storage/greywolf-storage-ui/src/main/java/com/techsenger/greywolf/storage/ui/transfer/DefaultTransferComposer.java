@@ -16,6 +16,7 @@
 
 package com.techsenger.greywolf.storage.ui.transfer;
 
+import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.operation.AbstractOperationComposer;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.core.window.WindowContainerView;
@@ -33,37 +34,29 @@ public final class DefaultTransferComposer extends AbstractOperationComposer imp
 
     @Override
     public SourceDialogPort openSourceDialog(SourceDialogParams params) {
-        var viewModel = new SourceDialogViewModel<>(params);
-        var view = new SourceDialogView(viewModel, getStylesheetRegistry());
-        view.initialize();
+        var view = GwStorageComponentFactory.createSourceDialog(getStylesheetRegistry(), params);
         getContainer().addDialog(view);
-        return viewModel;
+        return view.getViewModel();
     }
 
     @Override
     public TargetDialogPort openTargetDialog(TargetDialogParams params) {
-        var viewModel = new TargetDialogViewModel<>(params);
-        var view = new TargetDialogView(viewModel, getStylesheetRegistry());
-        view.initialize();
+        var view = GwStorageComponentFactory.createTargetDialog(getStylesheetRegistry(), params);
         getContainer().addDialog(view);
-        return viewModel;
+        return view.getViewModel();
     }
 
     @Override
     public TransferringDialogPort openTransferringDialog(TransferringDialogParams params) {
-        var viewModel = new TransferringDialogViewModel<>(params);
-        var view = new TransferringDialogView(viewModel, getStylesheetRegistry());
-        view.initialize();
+        var view = GwStorageComponentFactory.createTransferringDialog(getStylesheetRegistry(), params);
         getContainer().addDialog(view);
-        return viewModel;
+        return view.getViewModel();
     }
 
     @Override
     public ConflictDialogPort openConflictDialog(ConflictDialogParams params) {
-        var viewModel = new ConflictDialogViewModel<>(params);
-        var view = new ConflictDialogView(viewModel, getStylesheetRegistry());
-        view.initialize();
+        var view = GwStorageComponentFactory.createConflictDialog(getStylesheetRegistry(), params);
         getContainer().addDialog(view);
-        return viewModel;
+        return view.getViewModel();
     }
 }

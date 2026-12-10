@@ -22,18 +22,16 @@ import com.techsenger.greywolf.core.panels.PlacementResolver;
 import com.techsenger.greywolf.system.terminal.area.TerminalAreaParams;
 import com.techsenger.greywolf.system.terminal.area.TerminalAreaPort;
 import com.techsenger.greywolf.system.terminal.area.TerminalAreaView;
-import com.techsenger.greywolf.system.terminal.area.TerminalAreaViewModel;
 import com.techsenger.greywolf.system.terminal.toolbar.ToolBarParams;
 import com.techsenger.greywolf.system.terminal.toolbar.ToolBarPort;
 import com.techsenger.greywolf.system.terminal.toolbar.ToolBarView;
-import com.techsenger.greywolf.system.terminal.toolbar.ToolBarViewModel;
 import com.techsenger.shellfx.core.ShellView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
 import com.techsenger.shellfx.core.tab.AbstractTabView;
 import com.techsenger.shellfx.core.tab.TabContainerView;
+import com.techsenger.shellfx.layout.LayoutComponentFactory;
 import com.techsenger.shellfx.layout.dockhost.DockHostParams;
 import com.techsenger.shellfx.layout.dockhost.DockHostView;
-import com.techsenger.shellfx.layout.dockhost.DockHostViewModel;
 import com.techsenger.shellfx.layout.dockhost.ModelNodeBuilder;
 import com.techsenger.shellfx.layout.dockhost.TabDockView;
 import com.techsenger.shellfx.layout.dockhost.UtilityDockContainerView;
@@ -122,37 +120,25 @@ public final class TerminalTabView extends AbstractTabView<TerminalTabViewModel>
 
         private ToolBarView createToolBar(TerminalAreaPort areaPort) {
             var params = new ToolBarParams();
-            var viewModel = new ToolBarViewModel(params);
             var context = getShell().getContext();
             var builder = new ControlBuilder(context.getSlotRegistry(), context.getControlRegistry());
-            var toolBarView = new ToolBarView(viewModel, builder, areaPort);
-            toolBarView.initialize();
-            return toolBarView;
+            return GwTerminalComponentFactory.createToolBar(builder, areaPort, params);
         }
 
         private DockHostView<?> createLayout() {
             var params = new DockHostParams(getViewModel().getConfig().getDockHost());
-            var viewModel = new DockHostViewModel<>(params);
-            var dockHostView = new DockHostView<>(viewModel);
-            dockHostView.initialize();
-            return dockHostView;
+            return LayoutComponentFactory.createDockHost(params);
         }
 
         private TerminalTabView createTerminal(String path) {
             var params = new TerminalTabParams(getViewModel().getConfig(), path);
-            var viewModel = new TerminalTabViewModel(params);
-            var terminalView = new TerminalTabView(viewModel, getShell(), tabContainer);
-            terminalView.initialize();
-            return terminalView;
+            return GwTerminalComponentFactory.createTerminalTab(getShell(), tabContainer, params);
         }
 
         private TerminalAreaView createArea() {
             var params = new TerminalAreaParams(getViewModel().getConfig().getArea(),
                     getShell().getContext().getSettings(), getViewModel(), getViewModel().getPath());
-            var viewModel = new TerminalAreaViewModel(params);
-            var areaView = new TerminalAreaView(viewModel);
-            areaView.initialize();
-            return areaView;
+            return GwTerminalComponentFactory.createTerminalArea(params);
         }
     }
 

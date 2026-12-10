@@ -19,10 +19,9 @@ package com.techsenger.greywolf.core.registrars;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
 import com.techsenger.shellfx.core.window.WindowType;
+import com.techsenger.shellfx.storage.ui.StorageComponentFactory;
 import com.techsenger.shellfx.storage.ui.bookmark.BookmarksDialogConfig;
 import com.techsenger.shellfx.storage.ui.bookmark.BookmarksDialogParams;
-import com.techsenger.shellfx.storage.ui.bookmark.BookmarksDialogView;
-import com.techsenger.shellfx.storage.ui.bookmark.BookmarksDialogViewModel;
 import javafx.event.ActionEvent;
 import javafx.stage.Modality;
 
@@ -49,9 +48,8 @@ public class BookmarksItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
         var config = configManager.getOrCreateConfig(BookmarksDialogConfig.class, BookmarksDialogConfig::new);
         var params = new BookmarksDialogParams(config, WindowType.TOP_LEVEL, greyWolf.getSettings(), storageRegistry,
                 configManager);
-        var viewModel = new BookmarksDialogViewModel<>(params);
-        var view = new BookmarksDialogView<>(viewModel, greyWolf);
-        view.initialize();
+        var view = StorageComponentFactory.createBookmarksDialog(greyWolf, params);
+        var viewModel = view.getViewModel();
         view.getWindow().initOwner(getShell().getWindow());
         view.getWindow().initModality(Modality.APPLICATION_MODAL);
         viewModel.setOnResult(buttonName -> viewModel.closeSafely());

@@ -33,6 +33,7 @@ module com.techsenger.greywolf.storage.ui {
     requires javafx.controls;
     requires atlantafx.base;
 
+    exports com.techsenger.greywolf.storage.ui;
     exports com.techsenger.greywolf.storage.ui.delete;
     exports com.techsenger.greywolf.storage.ui.name;
     exports com.techsenger.greywolf.storage.ui.operation;

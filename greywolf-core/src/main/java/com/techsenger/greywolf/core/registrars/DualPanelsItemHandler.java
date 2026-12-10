@@ -17,10 +17,10 @@
 package com.techsenger.greywolf.core.registrars;
 
 import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GwCoreComponentFactory;
 import com.techsenger.greywolf.core.panels.DualPanelsTabConfig;
 import com.techsenger.greywolf.core.panels.DualPanelsTabParams;
 import com.techsenger.greywolf.core.panels.DualPanelsTabView;
-import com.techsenger.greywolf.core.panels.DualPanelsTabViewModel;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
 import javafx.event.ActionEvent;
 
@@ -42,9 +42,7 @@ public class DualPanelsItemHandler extends AbstractGreyWolfHandler<ActionEvent> 
         var configManager = shell.getContext().getConfigManager();
         var config = configManager.getOrCreateConfig(DualPanelsTabConfig.class, DualPanelsTabConfig::new);
         var params = new DualPanelsTabParams(config);
-        var viewModel = new DualPanelsTabViewModel(params);
-        var view = new DualPanelsTabView(viewModel, shell);
-        view.initialize();
+        var view = GwCoreComponentFactory.createDualPanelsTab(shell, params);
         shell.getComposer().getWorkspace().getComposer().addTab(view);
     }
 }

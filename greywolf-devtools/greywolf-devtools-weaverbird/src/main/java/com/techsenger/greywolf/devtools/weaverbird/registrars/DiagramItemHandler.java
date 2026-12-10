@@ -18,10 +18,9 @@ package com.techsenger.greywolf.devtools.weaverbird.registrars;
 
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.weaverbird.gui.WbGuiComponentFactory;
 import com.techsenger.weaverbird.gui.diagram.DiagramTabConfig;
 import com.techsenger.weaverbird.gui.diagram.DiagramTabParams;
-import com.techsenger.weaverbird.gui.diagram.DiagramTabView;
-import com.techsenger.weaverbird.gui.diagram.DiagramTabViewModel;
 import com.techsenger.weaverbird.gui.settings.DiagramSettings;
 import javafx.event.ActionEvent;
 
@@ -46,9 +45,7 @@ public class DiagramItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
 
         var config = greyWolf.getConfigManager().getOrCreateConfig(DiagramTabConfig.class, DiagramTabConfig::new);
         var params = new DiagramTabParams(config, greyWolf.getWeaverbird(), null, null, settings);
-        var viewModel = new DiagramTabViewModel<>(params);
-        var view = new DiagramTabView<>(viewModel, shell);
-        view.initialize();
+        var view = WbGuiComponentFactory.createDiagramTab(shell, params);
         workspace.getComposer().addTab(view);
     }
 }

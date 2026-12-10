@@ -18,11 +18,10 @@ package com.techsenger.greywolf.devtools.base.registrars;
 
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.name.NameDialogConfig;
 import com.techsenger.greywolf.storage.ui.name.NameDialogParams;
 import com.techsenger.greywolf.storage.ui.name.NameDialogType;
-import com.techsenger.greywolf.storage.ui.name.NameDialogView;
-import com.techsenger.greywolf.storage.ui.name.NameDialogViewModel;
 import javafx.event.ActionEvent;
 import javafx.scene.control.IndexRange;
 
@@ -44,9 +43,8 @@ public class RenameItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
         var config = greyWolf.getConfigManager().getOrCreateConfig(NameDialogConfig.class,
                 NameDialogConfig::new);
         var params = new NameDialogParams(config, greyWolf.getSettings(), NameDialogType.RENAME);
-        var viewModel = new NameDialogViewModel<>(params);
-        var view = new NameDialogView(viewModel, greyWolf.getStylesheetRegistry());
-        view.initialize();
+        var view = GwStorageComponentFactory.createNameDialog(greyWolf.getStylesheetRegistry(), params);
+        var viewModel = view.getViewModel();
         greyWolf.getShell().getComposer().addDialog(view);
         viewModel.setText("report.txt");
         viewModel.setSelection(new IndexRange(0, "report".length()));

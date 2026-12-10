@@ -18,10 +18,10 @@ package com.techsenger.greywolf.system.navigator.location;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
+import com.techsenger.greywolf.shared.GwSharedComponentFactory;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeParams;
 import com.techsenger.greywolf.shared.directory.DirectoryTreePort;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeView;
-import com.techsenger.greywolf.shared.directory.DirectoryTreeViewModel;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.shellfx.core.ShellView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
@@ -30,10 +30,10 @@ import com.techsenger.shellfx.material.pane.CollapsibleSplitPane;
 import com.techsenger.shellfx.material.pane.SplitPaneItem;
 import com.techsenger.shellfx.material.style.Spacing;
 import com.techsenger.shellfx.storage.base.StorageFile;
+import com.techsenger.shellfx.storage.ui.StorageComponentFactory;
 import com.techsenger.shellfx.storage.ui.place.PlacesAreaParams;
 import com.techsenger.shellfx.storage.ui.place.PlacesAreaPort;
 import com.techsenger.shellfx.storage.ui.place.PlacesAreaView;
-import com.techsenger.shellfx.storage.ui.place.PlacesAreaViewModel;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
@@ -114,20 +114,14 @@ public final class LocationTabView extends AbstractTabView<LocationTabViewModel>
         }
 
         protected DirectoryTreeView<?> createDirectoryTree(DirectoryTreeParams params) {
-            var viewModel = new DirectoryTreeViewModel<>(params);
             var context = getShell().getContext();
             var builder = new ControlBuilder(context.getSlotRegistry(), context.getControlRegistry());
-            var view = new DirectoryTreeView<>(viewModel, builder);
-            view.initialize();
-            return view;
+            return GwSharedComponentFactory.createDirectoryTree(builder, params);
         }
 
         protected PlacesAreaView createPlacesArea(PlacesAreaParams params) {
-            var viewModel = new PlacesAreaViewModel<>(params);
             var context = getShell().getContext();
-            var view = new PlacesAreaView(viewModel, context);
-            view.initialize();
-            return view;
+            return StorageComponentFactory.createPlacesArea(context, params);
         }
 
         /**

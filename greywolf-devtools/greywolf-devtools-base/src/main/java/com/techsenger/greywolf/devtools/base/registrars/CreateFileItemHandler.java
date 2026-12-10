@@ -18,11 +18,10 @@ package com.techsenger.greywolf.devtools.base.registrars;
 
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.name.NameDialogConfig;
 import com.techsenger.greywolf.storage.ui.name.NameDialogParams;
 import com.techsenger.greywolf.storage.ui.name.NameDialogType;
-import com.techsenger.greywolf.storage.ui.name.NameDialogView;
-import com.techsenger.greywolf.storage.ui.name.NameDialogViewModel;
 import javafx.event.ActionEvent;
 
 /**
@@ -43,10 +42,8 @@ public class CreateFileItemHandler extends AbstractGreyWolfHandler<ActionEvent> 
         var config = greyWolf.getConfigManager().getOrCreateConfig(NameDialogConfig.class,
                 NameDialogConfig::new);
         var params = new NameDialogParams(config, greyWolf.getSettings(), NameDialogType.CREATE_FILE);
-        var viewModel = new NameDialogViewModel<>(params);
-        var view = new NameDialogView(viewModel, greyWolf.getStylesheetRegistry());
-        view.initialize();
+        var view = GwStorageComponentFactory.createNameDialog(greyWolf.getStylesheetRegistry(), params);
         greyWolf.getShell().getComposer().addDialog(view);
-        viewModel.setVisible(true);
+        view.getViewModel().setVisible(true);
     }
 }

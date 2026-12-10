@@ -19,10 +19,10 @@ package com.techsenger.greywolf.system.terminal.registrars;
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.panels.PanelTabDockView;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.system.terminal.GwTerminalComponentFactory;
 import com.techsenger.greywolf.system.terminal.TerminalTabConfig;
 import com.techsenger.greywolf.system.terminal.TerminalTabParams;
 import com.techsenger.greywolf.system.terminal.TerminalTabView;
-import com.techsenger.greywolf.system.terminal.TerminalTabViewModel;
 import javafx.event.ActionEvent;
 
 /**
@@ -46,9 +46,7 @@ public class NewTerminalItemHandler extends AbstractGreyWolfHandler<ActionEvent>
         var config = shell.getContext().getConfigManager()
                 .getOrCreateConfig(TerminalTabConfig.class, TerminalTabConfig::new);
         var params = new TerminalTabParams(config, System.getProperty("user.home"));
-        var viewModel = new TerminalTabViewModel(params);
-        var view = new TerminalTabView(viewModel, shell, panelTabDock);
-        view.initialize();
+        var view = GwTerminalComponentFactory.createTerminalTab(shell, panelTabDock, params);
         panelTabDock.getComposer().addTab(view);
         view.requestFocus();
     }

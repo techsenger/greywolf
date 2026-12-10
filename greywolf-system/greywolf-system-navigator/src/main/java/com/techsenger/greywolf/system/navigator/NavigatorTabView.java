@@ -28,7 +28,6 @@ import com.techsenger.greywolf.storage.ui.view.ActionFileTabView;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaParams;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
-import com.techsenger.greywolf.system.navigator.area.NavigatorAreaViewModel;
 import com.techsenger.greywolf.system.navigator.location.LocationTabParams;
 import com.techsenger.greywolf.system.navigator.location.LocationTabPort;
 import com.techsenger.greywolf.system.navigator.location.LocationTabView;
@@ -36,14 +35,13 @@ import com.techsenger.greywolf.system.navigator.location.LocationTabViewModel;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarParams;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarPort;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarView;
-import com.techsenger.greywolf.system.navigator.toolbar.ToolBarViewModel;
 import com.techsenger.shellfx.core.area.AreaParams;
 import com.techsenger.shellfx.core.dialog.DialogView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
 import com.techsenger.shellfx.core.tab.AbstractHostTabView;
+import com.techsenger.shellfx.layout.LayoutComponentFactory;
 import com.techsenger.shellfx.layout.dockhost.DockHostParams;
 import com.techsenger.shellfx.layout.dockhost.DockHostView;
-import com.techsenger.shellfx.layout.dockhost.DockHostViewModel;
 import com.techsenger.shellfx.layout.dockhost.ModelNodeBuilder;
 import com.techsenger.shellfx.layout.dockhost.TabDockComposer;
 import com.techsenger.shellfx.layout.dockhost.TabDockPort;
@@ -223,37 +221,27 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
         }
 
         protected NavigatorTabView createTab(NavigatorTabParams params) {
-            var view = new NavigatorTabView(new NavigatorTabViewModel(params), getShell());
-            view.initialize();
-            return view;
+            return GwNavigatorComponentFactory.createNavigatorTab(getShell(), params);
         }
 
         protected ToolBarView createToolBar(NavigatorAreaPort areaPort) {
             var context = getShell().getContext();
             var params = new ToolBarParams(context.getFileStorageRegistry(), context.getSettings(),
                     getViewModel().getInitialDirectory());
-            var viewModel = new ToolBarViewModel(params);
             var builder = new ControlBuilder(context.getSlotRegistry(), context.getControlRegistry());
-            var view = new ToolBarView(viewModel, builder, context.getStylesheetRegistry(), areaPort, this);
-            view.initialize();
-            return view;
+            return GwNavigatorComponentFactory.createToolBar(builder, context.getStylesheetRegistry(), areaPort, this,
+                    params);
         }
 
         protected DockHostView<?> createLayout() {
             var params = new DockHostParams(getViewModel().getConfig().getDockHost());
-            var viewModel = new DockHostViewModel<>(params);
-            var view = new DockHostView<>(viewModel);
-            view.initialize();
-            return view;
+            return LayoutComponentFactory.createDockHost(params);
         }
 
         protected NavigatorAreaView createArea() {
             var tab = getViewModel();
             var params = new NavigatorAreaParams(tab.getConfig().getArea(), tab, tab.getInitialDirectory());
-            var viewModel = new NavigatorAreaViewModel(params);
-            var view = new NavigatorAreaView(viewModel, NavigatorTabView.this);
-            view.initialize();
-            return view;
+            return GwNavigatorComponentFactory.createNavigatorArea(NavigatorTabView.this, params);
         }
 
         protected LocationTabView createLocationTab(LocationTabParams params) {

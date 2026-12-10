@@ -24,10 +24,9 @@ import com.techsenger.greywolf.core.internal.plugin.PluginDialogViewModel;
 import com.techsenger.greywolf.core.internal.plugin.PluginManagerImpl;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
 import com.techsenger.shellfx.core.window.WindowType;
+import com.techsenger.shellfx.dialogs.DialogsComponentFactory;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogType;
-import com.techsenger.shellfx.dialogs.alert.AlertDialogView;
-import com.techsenger.shellfx.dialogs.alert.AlertDialogViewModel;
 import java.util.ArrayList;
 import java.util.List;
 import javafx.event.ActionEvent;
@@ -91,9 +90,8 @@ public class PluginsItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
         }
         var greyWolf = getGreyWolf();
         var params = new AlertDialogParams(WindowType.TOP_LEVEL, greyWolf.getSettings(), AlertDialogType.WARNING);
-        var viewModel = new AlertDialogViewModel<>(params);
-        var view = new AlertDialogView<>(viewModel, greyWolf.getStylesheetRegistry());
-        view.initialize();
+        var view = DialogsComponentFactory.createAlertDialog(greyWolf.getStylesheetRegistry(), params);
+        var viewModel = view.getViewModel();
         viewModel.setMessage("Please close " + String.join(" and ", parts) + " before opening the Plugins dialog.");
         view.getWindow().initOwner(getShell().getWindow());
         view.getWindow().initModality(Modality.APPLICATION_MODAL);

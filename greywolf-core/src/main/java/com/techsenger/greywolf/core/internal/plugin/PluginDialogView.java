@@ -23,23 +23,19 @@ import com.techsenger.shellfx.core.ShellContext;
 import com.techsenger.shellfx.core.dialog.AbstractDialogView;
 import com.techsenger.shellfx.core.dialog.DialogView;
 import com.techsenger.shellfx.core.window.AbstractFrameWindowView;
+import com.techsenger.shellfx.dialogs.DialogsComponentFactory;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogPort;
-import com.techsenger.shellfx.dialogs.alert.AlertDialogView;
-import com.techsenger.shellfx.dialogs.alert.AlertDialogViewModel;
 import com.techsenger.shellfx.dialogs.progress.ProgressDialogParams;
 import com.techsenger.shellfx.dialogs.progress.ProgressDialogPort;
-import com.techsenger.shellfx.dialogs.progress.ProgressDialogView;
-import com.techsenger.shellfx.dialogs.progress.ProgressDialogViewModel;
 import com.techsenger.shellfx.material.button.ResultButton;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.material.style.Spacing;
 import com.techsenger.shellfx.material.style.StyleClasses;
 import com.techsenger.shellfx.shared.style.SharedIcons;
+import com.techsenger.shellfx.storage.ui.StorageComponentFactory;
 import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogParams;
 import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogPort;
-import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogView;
-import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogViewModel;
 import com.techsenger.toolkit.fx.Spacer;
 import com.techsenger.toolkit.fx.value.ValueUtils;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -76,29 +72,23 @@ public final class PluginDialogView extends AbstractDialogView<PluginDialogViewM
 
         @Override
         public AlertDialogPort openAlertDialog(AlertDialogParams params) {
-            var viewModel = new AlertDialogViewModel<>(params);
-            var view = new AlertDialogView<>(viewModel, getStylesheetRegistry());
-            view.initialize();
+            var view = DialogsComponentFactory.createAlertDialog(getStylesheetRegistry(), params);
             initDialogStage(view);
-            return viewModel;
+            return view.getViewModel();
         }
 
         @Override
         public ProgressDialogPort openProgressDialog(ProgressDialogParams params) {
-            var viewModel = new ProgressDialogViewModel<>(params);
-            var view = new ProgressDialogView<>(viewModel, getStylesheetRegistry());
-            view.initialize();
+            var view = DialogsComponentFactory.createProgressDialog(getStylesheetRegistry(), params);
             initDialogStage(view);
-            return viewModel;
+            return view.getViewModel();
         }
 
         @Override
         public FileChooserDialogPort openFileChooser(FileChooserDialogParams params) {
-            var viewModel = new FileChooserDialogViewModel<>(params);
-            var view = new FileChooserDialogView<>(viewModel, context);
-            view.initialize();
+            var view = StorageComponentFactory.createFileChooserDialog(context, params);
             initDialogStage(view);
-            return viewModel;
+            return view.getViewModel();
         }
 
         private void initDialogStage(DialogView<?> dialog) {

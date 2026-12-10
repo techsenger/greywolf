@@ -18,10 +18,9 @@ package com.techsenger.greywolf.devtools.base.registrars;
 
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.transfer.TargetDialogConfig;
 import com.techsenger.greywolf.storage.ui.transfer.TargetDialogParams;
-import com.techsenger.greywolf.storage.ui.transfer.TargetDialogView;
-import com.techsenger.greywolf.storage.ui.transfer.TargetDialogViewModel;
 import com.techsenger.greywolf.storage.ui.transfer.TransferOperationType;
 import com.techsenger.shellfx.storage.base.FileEntryType;
 import com.techsenger.shellfx.storage.base.UriUtils;
@@ -52,10 +51,8 @@ public class TargetItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
                 FileEntryType.FILE, "dummy-file.txt");
         var params = new TargetDialogParams(config, greyWolf.getSettings(), greyWolf.getConfigManager(),
                 TransferOperationType.COPY, List.of(sourceFile), storage.getRoot());
-        var viewModel = new TargetDialogViewModel<>(params);
-        var view = new TargetDialogView(viewModel, greyWolf.getStylesheetRegistry());
-        view.initialize();
+        var view = GwStorageComponentFactory.createTargetDialog(greyWolf.getStylesheetRegistry(), params);
         greyWolf.getShell().getComposer().addDialog(view);
-        viewModel.setVisible(true);
+        view.getViewModel().setVisible(true);
     }
 }

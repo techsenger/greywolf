@@ -18,11 +18,10 @@ package com.techsenger.greywolf.devtools.base.registrars;
 
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.transfer.ConflictDialogConfig;
 import com.techsenger.greywolf.storage.ui.transfer.ConflictDialogParams;
 import com.techsenger.greywolf.storage.ui.transfer.ConflictDialogPort;
-import com.techsenger.greywolf.storage.ui.transfer.ConflictDialogView;
-import com.techsenger.greywolf.storage.ui.transfer.ConflictDialogViewModel;
 import com.techsenger.shellfx.storage.base.UriUtils;
 import javafx.event.ActionEvent;
 
@@ -44,9 +43,8 @@ public class ConflictItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
         var config = greyWolf.getConfigManager().getOrCreateConfig(ConflictDialogConfig.class,
                 ConflictDialogConfig::new);
         var params = new ConflictDialogParams(config, greyWolf.getSettings());
-        var viewModel = new ConflictDialogViewModel<>(params);
-        var view = new ConflictDialogView(viewModel, greyWolf.getStylesheetRegistry());
-        view.initialize();
+        var view = GwStorageComponentFactory.createConflictDialog(greyWolf.getStylesheetRegistry(), params);
+        var viewModel = view.getViewModel();
         greyWolf.getShell().getComposer().addDialog(view);
         ConflictDialogPort dialog = viewModel;
         var storage = greyWolf.getFileStorageRegistry().getPrimaryStorage().orElseThrow();

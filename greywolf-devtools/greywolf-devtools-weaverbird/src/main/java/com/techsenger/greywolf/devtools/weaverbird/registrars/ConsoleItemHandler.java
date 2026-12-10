@@ -18,10 +18,9 @@ package com.techsenger.greywolf.devtools.weaverbird.registrars;
 
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.weaverbird.gui.WbGuiComponentFactory;
 import com.techsenger.weaverbird.gui.console.ConsoleTabConfig;
 import com.techsenger.weaverbird.gui.console.ConsoleTabParams;
-import com.techsenger.weaverbird.gui.console.ConsoleTabView;
-import com.techsenger.weaverbird.gui.console.ConsoleTabViewModel;
 import javafx.event.ActionEvent;
 
 /**
@@ -42,9 +41,7 @@ public class ConsoleItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
 
         var config = greyWolf.getConfigManager().getOrCreateConfig(ConsoleTabConfig.class, ConsoleTabConfig::new);
         var params = new ConsoleTabParams(config, greyWolf.getWeaverbird(), null, null);
-        var viewModel = new ConsoleTabViewModel<>(params);
-        var view = new ConsoleTabView<>(viewModel, shell);
-        view.initialize();
+        var view = WbGuiComponentFactory.createConsoleTab(shell, params);
         workspace.getComposer().addTab(view);
     }
 }

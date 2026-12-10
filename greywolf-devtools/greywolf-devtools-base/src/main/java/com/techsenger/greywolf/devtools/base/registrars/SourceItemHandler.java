@@ -18,10 +18,9 @@ package com.techsenger.greywolf.devtools.base.registrars;
 
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.transfer.SourceDialogConfig;
 import com.techsenger.greywolf.storage.ui.transfer.SourceDialogParams;
-import com.techsenger.greywolf.storage.ui.transfer.SourceDialogView;
-import com.techsenger.greywolf.storage.ui.transfer.SourceDialogViewModel;
 import com.techsenger.greywolf.storage.ui.transfer.TransferOperationType;
 import com.techsenger.shellfx.storage.base.FileEntryType;
 import com.techsenger.shellfx.storage.base.UriUtils;
@@ -54,10 +53,8 @@ public class SourceItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
         var params = new SourceDialogParams(config, greyWolf.getSettings(), greyWolf.getConfigManager(),
                 TransferOperationType.COPY, sourceFiles, storage.getRoot(),
                 () -> greyWolf.getFileStorageRegistry().getAllStorages(), null);
-        var viewModel = new SourceDialogViewModel<>(params);
-        var view = new SourceDialogView(viewModel, greyWolf.getStylesheetRegistry());
-        view.initialize();
+        var view = GwStorageComponentFactory.createSourceDialog(greyWolf.getStylesheetRegistry(), params);
         greyWolf.getShell().getComposer().addDialog(view);
-        viewModel.setVisible(true);
+        view.getViewModel().setVisible(true);
     }
 }

@@ -20,7 +20,7 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.greywolf.core.GreyWolfShellConfig;
 import com.techsenger.greywolf.core.GreyWolfShellParams;
 import com.techsenger.greywolf.core.GreyWolfShellView;
-import com.techsenger.greywolf.core.GreyWolfShellViewModel;
+import com.techsenger.greywolf.core.GwCoreComponentFactory;
 import com.techsenger.greywolf.core.registrars.PanelControlRegistrar;
 import com.techsenger.greywolf.core.registrars.PanelSlotRegistrar;
 import com.techsenger.greywolf.core.registrars.ShellControlRegistrar;
@@ -28,7 +28,6 @@ import com.techsenger.greywolf.core.registrars.ShellSlotRegistrar;
 import com.techsenger.greywolf.core.registrars.WorkspaceControlRegistrar;
 import com.techsenger.greywolf.core.registrars.WorkspaceSlotRegistrar;
 import com.techsenger.greywolf.core.workspace.WorkspaceView;
-import com.techsenger.greywolf.core.workspace.WorkspaceViewModel;
 import com.techsenger.fontjars.inter.Inter;
 import com.techsenger.fontjars.jetbrainsmono.JetBrainsMono;
 import com.techsenger.shellfx.base.registrar.RegistrarManager;
@@ -119,18 +118,13 @@ public class GreyWolfApplication extends Application {
         var config = greyWolf.getConfigManager().getOrCreateConfig(GreyWolfShellConfig.class,
                 GreyWolfShellConfig::new);
         var params = new GreyWolfShellParams(config, greyWolf);
-        var viewModel = new GreyWolfShellViewModel(params);
-        var view = new GreyWolfShellView(viewModel, greyWolf, stage);
-        view.initialize();
-        viewModel.setTitle("Techsenger GreyWolf");
+        var view = GwCoreComponentFactory.createShell(greyWolf, stage, params);
+        view.getViewModel().setTitle("Techsenger GreyWolf");
         return view;
     }
 
     private WorkspaceView createWorkspace() {
         var params = new AreaParams(null);
-        var viewModel = new WorkspaceViewModel(params);
-        var view = new WorkspaceView(viewModel, shell.getContext());
-        view.initialize();
-        return view;
+        return GwCoreComponentFactory.createWorkspace(shell.getContext(), params);
     }
 }

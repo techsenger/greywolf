@@ -18,11 +18,10 @@ package com.techsenger.greywolf.devtools.base.registrars;
 
 import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.operation.OperationErrorDialogConfig;
 import com.techsenger.greywolf.storage.ui.operation.OperationErrorDialogParams;
 import com.techsenger.greywolf.storage.ui.operation.OperationErrorDialogPort;
-import com.techsenger.greywolf.storage.ui.operation.OperationErrorDialogView;
-import com.techsenger.greywolf.storage.ui.operation.OperationErrorDialogViewModel;
 import com.techsenger.shellfx.storage.base.UriUtils;
 import javafx.event.ActionEvent;
 
@@ -44,9 +43,8 @@ public class OperationErrorItemHandler extends AbstractGreyWolfHandler<ActionEve
         var config = greyWolf.getConfigManager().getOrCreateConfig(OperationErrorDialogConfig.class,
                 OperationErrorDialogConfig::new);
         var params = new OperationErrorDialogParams(config, greyWolf.getSettings());
-        var viewModel = new OperationErrorDialogViewModel<>(params);
-        var view = new OperationErrorDialogView(viewModel, greyWolf.getStylesheetRegistry());
-        view.initialize();
+        var view = GwStorageComponentFactory.createOperationErrorDialog(greyWolf.getStylesheetRegistry(), params);
+        var viewModel = view.getViewModel();
         greyWolf.getShell().getComposer().addDialog(view);
         OperationErrorDialogPort dialog = viewModel;
         dialog.setMessage("Access denied while copying the file");

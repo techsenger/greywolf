@@ -20,10 +20,10 @@ import com.techsenger.greywolf.core.GreyWolf;
 import com.techsenger.greywolf.core.panels.PanelTabDockView;
 import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
 import com.techsenger.greywolf.core.registries.FileStorageRegistryUtils;
+import com.techsenger.greywolf.system.navigator.GwNavigatorComponentFactory;
 import com.techsenger.greywolf.system.navigator.NavigatorTabConfig;
 import com.techsenger.greywolf.system.navigator.NavigatorTabParams;
 import com.techsenger.greywolf.system.navigator.NavigatorTabView;
-import com.techsenger.greywolf.system.navigator.NavigatorTabViewModel;
 import javafx.event.ActionEvent;
 
 /**
@@ -50,9 +50,7 @@ public class PanelNavigatorItemHandler extends AbstractGreyWolfHandler<ActionEve
         var config = context.getConfigManager().getOrCreateConfig(NavigatorTabConfig.class,
                 NavigatorTabConfig::new);
         var params = new NavigatorTabParams(config, directory);
-        var viewModel = new NavigatorTabViewModel(params);
-        var view = new NavigatorTabView(viewModel, shell);
-        view.initialize();
+        var view = GwNavigatorComponentFactory.createNavigatorTab(shell, params);
         panelTabDock.getComposer().addTab(view);
         view.requestFocus();
     }
