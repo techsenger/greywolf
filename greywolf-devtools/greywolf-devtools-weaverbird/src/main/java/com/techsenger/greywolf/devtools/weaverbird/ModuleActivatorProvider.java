@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.devtools.weaverbird;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.config.AbstractConfigModuleActivator;
 import com.techsenger.greywolf.devtools.weaverbird.registrars.ShellControlRegistrar;
 import com.techsenger.shellfx.base.registry.Registration;
@@ -47,14 +47,14 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
         settings.setLayoutEngine(LayoutEngine.SMETANA);
         settings.setLimitSize(10000);
         settings.setLineType(LineType.ORTHO);
-        var greyWolf = GreyWolf.getInstance(mc.getFramework().getContext());
-        var greyWolfContext = greyWolf.getShell().getContext();
-        var appearance = greyWolfContext.getSettings().getAppearance();
+        var app = GreyWolfApp.getInstance(mc.getFramework().getContext());
+        var appContext = app.getShell().getContext();
+        var appearance = appContext.getSettings().getAppearance();
         settings.setLayerColor(ColorUtils.toColor(appearance.getTheme().getPalette().getAccent3Color()));
         settings.setModuleColor(ColorUtils.toColor(appearance.getTheme().getPalette().getDanger3Color()));
-        this.controlRegistrar = new ShellControlRegistrar(greyWolf, settings);
+        this.controlRegistrar = new ShellControlRegistrar(app, settings);
         this.controlRegistrar.register();
-        this.stylesheetRegistration = greyWolf.getStylesheetRegistry().register(WeaverbirdIconStylesheets.getAll());
+        this.stylesheetRegistration = app.getStylesheetRegistry().register(WeaverbirdIconStylesheets.getAll());
     }
 
     @Override

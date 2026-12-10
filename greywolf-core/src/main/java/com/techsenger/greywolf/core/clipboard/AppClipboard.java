@@ -14,18 +14,21 @@
  * limitations under the License.
  */
 
-package com.techsenger.greywolf.core;
+package com.techsenger.greywolf.core.clipboard;
 
-import com.techsenger.shellfx.core.ShellComposer;
+import com.techsenger.annotations.Nullable;
+import javafx.beans.property.ObjectProperty;
 
 /**
+ * Holds one content at a time, which setting a new one replaces.
  *
  * @author Pavel Castornii
  */
-public interface GreyWolfShellComposer extends ShellComposer, GreyWolfShellPort.ComposerAccess {
+public interface AppClipboard {
 
-    /**
-     * Opens the modal plugins dialog over the shell.
-     */
-    void openPluginsDialog();
+    @Nullable ClipboardContent getContent();
+
+    void setContent(@Nullable ClipboardContent content);
+
+    ObjectProperty<@Nullable ClipboardContent> contentProperty();
 }

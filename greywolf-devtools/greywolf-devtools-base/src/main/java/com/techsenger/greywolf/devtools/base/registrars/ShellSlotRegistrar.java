@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.devtools.base.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.slots.GreyWolfShellSlots;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfSlotRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.slots.AppShellSlots;
+import com.techsenger.greywolf.core.registrar.AbstractAppSlotRegistrar;
 import com.techsenger.greywolf.devtools.base.slots.BaseDevToolsShellSlots;
 import com.techsenger.greywolf.devtools.base.OptionalModules;
 import com.techsenger.greywolf.system.navigator.NavigatorTabView;
@@ -29,16 +29,16 @@ import com.techsenger.greywolf.system.navigator.NavigatorTabView;
  *
  * @author Pavel Castornii
  */
-public class ShellSlotRegistrar extends AbstractGreyWolfSlotRegistrar {
+public class ShellSlotRegistrar extends AbstractAppSlotRegistrar {
 
-    public ShellSlotRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ShellSlotRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void register() {
         if (OptionalModules.isPresent(() -> NavigatorTabView.class)) {
-            register(GreyWolfShellSlots.DevToolsMenu.BASE_GROUP, 100, BaseDevToolsShellSlots.NavigatorMenu.MENU);
+            register(AppShellSlots.DevToolsMenu.BASE_GROUP, 100, BaseDevToolsShellSlots.NavigatorMenu.MENU);
             register(BaseDevToolsShellSlots.NavigatorMenu.MENU, 100,
                     BaseDevToolsShellSlots.NavigatorMenu.BASE_GROUP);
         }

@@ -18,9 +18,9 @@ package com.techsenger.greywolf.system.navigator.area;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolfSettings;
+import com.techsenger.greywolf.core.AppSettings;
 import com.techsenger.greywolf.core.panels.PanelTabDockView;
-import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
+import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.delete.DefaultDeleteComposer;
 import com.techsenger.greywolf.storage.ui.delete.DeleteOperation;
 import com.techsenger.greywolf.storage.ui.name.NameDialogParams;
@@ -31,7 +31,7 @@ import com.techsenger.greywolf.storage.ui.transfer.CopyOperation;
 import com.techsenger.greywolf.storage.ui.transfer.DefaultTransferComposer;
 import com.techsenger.greywolf.storage.ui.transfer.MoveOperation;
 import com.techsenger.greywolf.storage.ui.transfer.TransferDialogParams;
-import com.techsenger.greywolf.system.navigator.GwNavigatorComponentFactory;
+import com.techsenger.greywolf.system.navigator.AppNavigatorComponentFactory;
 import com.techsenger.greywolf.system.navigator.NavigatorFileColumns;
 import com.techsenger.greywolf.system.navigator.NavigatorTabView;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
@@ -172,7 +172,7 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         }
 
         @Override
-        public DeleteOperation createDeleteOperation(ConfigManager configManager, GreyWolfSettings settings) {
+        public DeleteOperation createDeleteOperation(ConfigManager configManager, AppSettings settings) {
             var composer = new DefaultDeleteComposer(getTab().getComposer(), getStylesheetRegistry());
             return new DeleteOperation(composer, configManager, settings);
         }
@@ -189,15 +189,15 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         }
 
         protected FilePropertiesDialogView createFilePropertiesDialog(FilePropertiesDialogParams params) {
-            return GwStorageComponentFactory.createFilePropertiesDialog(getStylesheetRegistry(), params);
+            return AppStorageComponentFactory.createFilePropertiesDialog(getStylesheetRegistry(), params);
         }
 
         protected MarkDialogView createMarkDialog(MarkDialogParams params) {
-            return GwNavigatorComponentFactory.createMarkDialog(getStylesheetRegistry(), params);
+            return AppNavigatorComponentFactory.createMarkDialog(getStylesheetRegistry(), params);
         }
 
         protected NameDialogView createNameDialog(NameDialogParams params) {
-            return GwStorageComponentFactory.createNameDialog(getStylesheetRegistry(), params);
+            return AppStorageComponentFactory.createNameDialog(getStylesheetRegistry(), params);
         }
 
         private StylesheetRegistry getStylesheetRegistry() {

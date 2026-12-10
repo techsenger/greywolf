@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.devtools.shellfx;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.config.AbstractConfigModuleActivator;
 import com.techsenger.greywolf.devtools.shellfx.registrars.ShellControlRegistrar;
 import com.techsenger.weaverbird.core.spi.module.ModuleContext;
@@ -34,8 +34,8 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator  {
     @Override
     public void activate(ModuleContext mc) throws Exception {
         super.activate(mc);
-        var greyWolf = GreyWolf.getInstance(mc.getFramework().getContext());
-        this.controlRegistrar = new ShellControlRegistrar(greyWolf);
+        var app = GreyWolfApp.getInstance(mc.getFramework().getContext());
+        this.controlRegistrar = new ShellControlRegistrar(app);
         this.controlRegistrar.register();
     }
 

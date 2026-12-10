@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.system.navigator.location;
 
-import com.techsenger.greywolf.core.GreyWolfSettings;
+import com.techsenger.greywolf.core.AppSettings;
 import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.shellfx.core.tab.TabParams;
 
@@ -30,9 +30,9 @@ public class LocationTabParams extends TabParams {
 
     private final FileStorageRegistry storageRegistry;
 
-    private final GreyWolfSettings settings;
+    private final AppSettings settings;
 
-    public LocationTabParams(LocationMode mode, FileStorageRegistry storageRegistry, GreyWolfSettings settings) {
+    public LocationTabParams(LocationMode mode, FileStorageRegistry storageRegistry, AppSettings settings) {
         super(null);
         this.mode = mode;
         this.storageRegistry = storageRegistry;
@@ -47,7 +47,7 @@ public class LocationTabParams extends TabParams {
         return storageRegistry;
     }
 
-    public GreyWolfSettings getSettings() {
+    public AppSettings getSettings() {
         return settings;
     }
 }

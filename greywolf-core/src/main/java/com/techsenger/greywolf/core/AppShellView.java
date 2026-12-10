@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.core;
 
 import com.techsenger.greywolf.core.registrars.PluginsItemHandler;
-import com.techsenger.greywolf.core.slots.GreyWolfShellSlots;
+import com.techsenger.greywolf.core.slots.AppShellSlots;
 import com.techsenger.greywolf.core.workspace.WorkspacePort;
 import com.techsenger.greywolf.core.workspace.WorkspaceView;
 import com.techsenger.patternfx.core.AbstractDepthFirstIterator;
@@ -37,12 +37,12 @@ import javafx.stage.Stage;
  *
  * @author Pavel Castornii
  */
-public final class GreyWolfShellView extends DefaultShellView<GreyWolfShellViewModel> implements AcceleratorAware {
+public final class AppShellView extends DefaultShellView<AppShellViewModel> implements AcceleratorAware {
 
-    public class Composer extends DefaultShellView<GreyWolfShellViewModel>.Composer
-            implements GreyWolfShellComposer {
+    public class Composer extends DefaultShellView<AppShellViewModel>.Composer
+            implements AppShellComposer {
 
-        private final GreyWolfShellView view = GreyWolfShellView.this;
+        private final AppShellView view = AppShellView.this;
 
         private final ChangeListener<Object> selectedTabListener = (ov, oldV, newV) -> view.updateAccelerators();
 
@@ -74,20 +74,20 @@ public final class GreyWolfShellView extends DefaultShellView<GreyWolfShellViewM
 
         @Override
         public void openPluginsDialog() {
-            new PluginsItemHandler((GreyWolf) getContext()).openDialog();
+            new PluginsItemHandler((GreyWolfApp) getContext()).openDialog();
         }
     }
 
     private final AcceleratorManager acceleratorManager =
             new AcceleratorManager(() -> getWindow().getScene(), this::createAcceleratorIterator);
 
-    public GreyWolfShellView(GreyWolfShellViewModel viewModel, GreyWolfShellContext context, Stage stage) {
-        super(viewModel, context, stage, GreyWolfShellSlots.MAIN_MENU);
+    public AppShellView(AppShellViewModel viewModel, AppShellContext context, Stage stage) {
+        super(viewModel, context, stage, AppShellSlots.MAIN_MENU);
     }
 
     @Override
-    public GreyWolfShellContext getContext() {
-        return (GreyWolfShellContext) super.getContext();
+    public AppShellContext getContext() {
+        return (AppShellContext) super.getContext();
     }
 
     @Override
@@ -118,7 +118,7 @@ public final class GreyWolfShellView extends DefaultShellView<GreyWolfShellViewM
 
     @Override
     protected Composer createComposer() {
-        return new GreyWolfShellView.Composer();
+        return new AppShellView.Composer();
     }
 
     @Override
@@ -151,7 +151,7 @@ public final class GreyWolfShellView extends DefaultShellView<GreyWolfShellViewM
             @Override
             @SuppressWarnings("unchecked")
             protected List<ParentView<?>> getChildren(ParentView<?> parent) {
-                if (parent == GreyWolfShellView.this) {
+                if (parent == AppShellView.this) {
                     return workspace == null ? List.of() : List.<ParentView<?>>of(workspace);
                 }
                 if (parent == workspace) {

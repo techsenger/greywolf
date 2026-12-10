@@ -13,9 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.techsenger.greywolf.system.navigator;
 
-import com.techsenger.greywolf.core.GreyWolfShellView;
+import com.techsenger.greywolf.core.AppShellView;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaParams;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
@@ -38,7 +39,7 @@ import com.techsenger.shellfx.storage.ui.style.FileStyleResolver;
  *
  * @author Pavel Castornii
  */
-public final class GwNavigatorComponentFactory {
+public final class AppNavigatorComponentFactory {
 
     /**
      * Creates the tab of the navigator, the tool for browsing and managing the files of the storages.
@@ -47,7 +48,7 @@ public final class GwNavigatorComponentFactory {
      * @param params the params of the tab
      * @return the initialized view
      */
-    public static NavigatorTabView createNavigatorTab(GreyWolfShellView shell, NavigatorTabParams params) {
+    public static NavigatorTabView createNavigatorTab(AppShellView shell, NavigatorTabParams params) {
         var viewModel = new NavigatorTabViewModel(params);
         var view = new NavigatorTabView(viewModel, shell);
         view.initialize();
@@ -119,7 +120,7 @@ public final class GwNavigatorComponentFactory {
         return view;
     }
 
-    private GwNavigatorComponentFactory() {
+    private AppNavigatorComponentFactory() {
         // empty
     }
 }

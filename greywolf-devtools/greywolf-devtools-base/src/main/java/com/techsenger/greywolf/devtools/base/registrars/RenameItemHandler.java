@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.devtools.base.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
-import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
+import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.name.NameDialogConfig;
 import com.techsenger.greywolf.storage.ui.name.NameDialogParams;
 import com.techsenger.greywolf.storage.ui.name.NameDialogType;
@@ -31,21 +31,21 @@ import javafx.scene.control.IndexRange;
  *
  * @author Pavel Castornii
  */
-public class RenameItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class RenameItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public RenameItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public RenameItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var greyWolf = getGreyWolf();
-        var config = greyWolf.getConfigManager().getOrCreateConfig(NameDialogConfig.class,
+        var app = getApp();
+        var config = app.getConfigManager().getOrCreateConfig(NameDialogConfig.class,
                 NameDialogConfig::new);
-        var params = new NameDialogParams(config, greyWolf.getSettings(), NameDialogType.RENAME);
-        var view = GwStorageComponentFactory.createNameDialog(greyWolf.getStylesheetRegistry(), params);
+        var params = new NameDialogParams(config, app.getSettings(), NameDialogType.RENAME);
+        var view = AppStorageComponentFactory.createNameDialog(app.getStylesheetRegistry(), params);
         var viewModel = view.getViewModel();
-        greyWolf.getShell().getComposer().addDialog(view);
+        app.getShell().getComposer().addDialog(view);
         viewModel.setText("report.txt");
         viewModel.setSelection(new IndexRange(0, "report".length()));
         viewModel.setVisible(true);

@@ -16,18 +16,18 @@
 
 package com.techsenger.greywolf.core.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import javafx.event.ActionEvent;
 
 /**
  *
  * @author Pavel Castornii
  */
-public class ExitItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class ExitItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public ExitItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ExitItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override

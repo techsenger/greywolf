@@ -37,19 +37,19 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
     @Override
     public void activate(ModuleContext context) throws Exception {
         // Fonts must be registered before the GreyWolf creates its settings, which look the font families up.
-        GreyWolfApplication.loadFonts();
+        JavaFxApplication.loadFonts();
         // Activators activated after this one can access the GreyWolf instance
-        GreyWolfImpl.create(context.getFramework(), context.getComponent().getDescriptor());
+        GreyWolfAppImpl.create(context.getFramework(), context.getComponent().getDescriptor());
         // The config store of the core is added to the config manager of the GreyWolf like the stores of plugins
         super.activate(context);
-        var storageRegistry = GreyWolfImpl.getInstance().getFileStorageRegistry();
+        var storageRegistry = GreyWolfAppImpl.getInstance().getFileStorageRegistry();
         var dataDirectory = resolveDataDirectory(context);
         restoreStorage(storageRegistry.getRecentStorage().orElse(null), dataDirectory.resolve(RECENT_FILE_NAME));
         restoreStorage(storageRegistry.getBookmarkStorage().orElse(null), dataDirectory.resolve(BOOKMARK_FILE_NAME));
         // JavaFX Application.launch() blocks the calling thread until the application exits.
         // To prevent blocking the activator, we start it in a separate not daemon thread.
         var thread = new Thread(() -> {
-            GreyWolfImpl.launch();
+            GreyWolfAppImpl.launch();
             context.getFramework().shutdown();
         });
         thread.start();
@@ -58,7 +58,7 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
     @Override
     public void deactivate(ModuleContext mc) throws Exception {
         super.deactivate(mc);
-        var storageRegistry = GreyWolfImpl.getInstance().getFileStorageRegistry();
+        var storageRegistry = GreyWolfAppImpl.getInstance().getFileStorageRegistry();
         var dataDirectory = resolveDataDirectory(mc);
         saveStorage(storageRegistry.getRecentStorage().orElse(null), dataDirectory.resolve(RECENT_FILE_NAME));
         saveStorage(storageRegistry.getBookmarkStorage().orElse(null), dataDirectory.resolve(BOOKMARK_FILE_NAME));

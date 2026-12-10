@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.core.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfSlotRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppSlotRegistrar;
 import com.techsenger.greywolf.core.slots.WorkspaceSlots;
 
 /**
@@ -26,10 +26,10 @@ import com.techsenger.greywolf.core.slots.WorkspaceSlots;
  *
  * @author Pavel Castornii
  */
-public class WorkspaceSlotRegistrar extends AbstractGreyWolfSlotRegistrar {
+public class WorkspaceSlotRegistrar extends AbstractAppSlotRegistrar {
 
-    public WorkspaceSlotRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public WorkspaceSlotRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override

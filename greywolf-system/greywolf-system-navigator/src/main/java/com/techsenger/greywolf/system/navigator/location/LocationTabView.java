@@ -18,7 +18,7 @@ package com.techsenger.greywolf.system.navigator.location;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.shared.GwSharedComponentFactory;
+import com.techsenger.greywolf.shared.AppSharedComponentFactory;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeParams;
 import com.techsenger.greywolf.shared.directory.DirectoryTreePort;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeView;
@@ -116,7 +116,7 @@ public final class LocationTabView extends AbstractTabView<LocationTabViewModel>
         protected DirectoryTreeView<?> createDirectoryTree(DirectoryTreeParams params) {
             var context = getShell().getContext();
             var builder = new ControlBuilder(context.getSlotRegistry(), context.getControlRegistry());
-            return GwSharedComponentFactory.createDirectoryTree(builder, params);
+            return AppSharedComponentFactory.createDirectoryTree(builder, params);
         }
 
         protected PlacesAreaView createPlacesArea(PlacesAreaParams params) {

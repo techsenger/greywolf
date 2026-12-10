@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.mark.MarkOperationType;
 import java.util.function.Supplier;
@@ -31,9 +31,9 @@ public class MarkDialogItemHandler extends AbstractAreaItemHandler {
 
     private final MarkOperationType operationType;
 
-    public MarkDialogItemHandler(GreyWolf greyWolf, Supplier<@Nullable NavigatorAreaPort> areaSupplier,
+    public MarkDialogItemHandler(GreyWolfApp app, Supplier<@Nullable NavigatorAreaPort> areaSupplier,
             MarkOperationType operationType) {
-        super(greyWolf, areaSupplier);
+        super(app, areaSupplier);
         this.operationType = operationType;
     }
 

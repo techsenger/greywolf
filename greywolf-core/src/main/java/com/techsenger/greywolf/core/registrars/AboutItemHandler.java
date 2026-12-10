@@ -16,12 +16,12 @@
 
 package com.techsenger.greywolf.core.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.internal.about.AboutDialogConfig;
 import com.techsenger.greywolf.core.internal.about.AboutDialogParams;
 import com.techsenger.greywolf.core.internal.about.AboutDialogView;
 import com.techsenger.greywolf.core.internal.about.AboutDialogViewModel;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import javafx.event.ActionEvent;
 import javafx.stage.Modality;
 
@@ -30,20 +30,20 @@ import javafx.stage.Modality;
  *
  * @author Pavel Castornii
  */
-public class AboutItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class AboutItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public AboutItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public AboutItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var greyWolf = getGreyWolf();
-        var config = greyWolf.getConfigManager().getOrCreateConfig(AboutDialogConfig.class,
+        var app = getApp();
+        var config = app.getConfigManager().getOrCreateConfig(AboutDialogConfig.class,
                 AboutDialogConfig::new);
-        var params = new AboutDialogParams(config, greyWolf.getSettings(), greyWolf.getHostServices());
+        var params = new AboutDialogParams(config, app.getSettings(), app.getHostServices());
         var viewModel = new AboutDialogViewModel<>(params);
-        var view = new AboutDialogView(viewModel, greyWolf.getStylesheetRegistry());
+        var view = new AboutDialogView(viewModel, app.getStylesheetRegistry());
         view.initialize();
         view.getWindow().initOwner(getShell().getWindow());
         view.getWindow().initModality(Modality.APPLICATION_MODAL);

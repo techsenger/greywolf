@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.shared.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfSlotRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppSlotRegistrar;
 import com.techsenger.greywolf.shared.slots.DirectoryTreeSlots.NodeMenu;
 import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
 
@@ -27,10 +27,10 @@ import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
  *
  * @author Pavel Castornii
  */
-public class DirectoryTreeSlotRegistrar extends AbstractGreyWolfSlotRegistrar {
+public class DirectoryTreeSlotRegistrar extends AbstractAppSlotRegistrar {
 
-    public DirectoryTreeSlotRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public DirectoryTreeSlotRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override

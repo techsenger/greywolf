@@ -17,10 +17,10 @@
 package com.techsenger.greywolf.core.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.GreyWolfShellView;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
-import com.techsenger.greywolf.core.slots.GreyWolfShellSlots;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.AppShellView;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
+import com.techsenger.greywolf.core.slots.AppShellSlots;
 import com.techsenger.greywolf.core.style.CoreIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.registries.SimpleGroupProvider;
@@ -40,12 +40,12 @@ import javafx.scene.input.KeyCombination;
  *
  * @author Pavel Castornii
  */
-public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     /**
      * Provides a menu item with an optional accelerator and an action.
      */
-    private static final class ItemProvider extends SimpleControlProvider<GreyWolfShellView, MenuItem> {
+    private static final class ItemProvider extends SimpleControlProvider<AppShellView, MenuItem> {
 
         ItemProvider(String text, @Nullable KeyCombination accelerator, EventHandler<ActionEvent> handler) {
             super(new MenuItem(text));
@@ -54,8 +54,8 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
         }
     }
 
-    public ShellControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ShellControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -81,80 +81,80 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
     }
 
     private void registerMainMenu() {
-        register(GreyWolfShellSlots.MAIN_MENU, () -> new SimpleControlProvider<>(new MenuBar()));
+        register(AppShellSlots.MAIN_MENU, () -> new SimpleControlProvider<>(new MenuBar()));
     }
 
     private void registerFileMenu() {
-        register(GreyWolfShellSlots.FileMenu.MENU, () -> new SimpleControlProvider<>(new DynamicMenu("_File")));
-        register(GreyWolfShellSlots.FileMenu.NEW_GROUP, SimpleGroupProvider::new);
-        register(GreyWolfShellSlots.FileMenu.RUN_GROUP, SimpleGroupProvider::new);
-        register(GreyWolfShellSlots.FileMenu.OPEN_GROUP, SimpleGroupProvider::new);
-        register(GreyWolfShellSlots.FileMenu.LIFECYCLE_GROUP, SimpleGroupProvider::new);
+        register(AppShellSlots.FileMenu.MENU, () -> new SimpleControlProvider<>(new DynamicMenu("_File")));
+        register(AppShellSlots.FileMenu.NEW_GROUP, SimpleGroupProvider::new);
+        register(AppShellSlots.FileMenu.RUN_GROUP, SimpleGroupProvider::new);
+        register(AppShellSlots.FileMenu.OPEN_GROUP, SimpleGroupProvider::new);
+        register(AppShellSlots.FileMenu.LIFECYCLE_GROUP, SimpleGroupProvider::new);
     }
 
     private void registerDualPanelsItem() {
-        register(GreyWolfShellSlots.FileMenu.NEW_GROUP, 300, () -> {
+        register(AppShellSlots.FileMenu.NEW_GROUP, 300, () -> {
             var item = new MenuItem("Dual _Panels", new FontIconView(CoreIcons.DUAL_PANELS));
             item.setAccelerator(
                     new KeyCodeCombination(KeyCode.N, KeyCombination.CONTROL_DOWN, KeyCodeCombination.SHIFT_DOWN));
-            item.setOnAction(new DualPanelsItemHandler(getGreyWolf()));
+            item.setOnAction(new DualPanelsItemHandler(getApp()));
             return new SimpleControlProvider<>(item);
         });
     }
 
     private void registerNextThemeItem() {
-        register(GreyWolfShellSlots.ToolsMenu.SETTINGS_GROUP, 200, () -> new ItemProvider("Next Theme", null,
-                new NextThemeItemHandler(getGreyWolf())));
+        register(AppShellSlots.ToolsMenu.SETTINGS_GROUP, 200, () -> new ItemProvider("Next Theme", null,
+                new NextThemeItemHandler(getApp())));
     }
 
     private void registerExitItem() {
-        register(GreyWolfShellSlots.FileMenu.LIFECYCLE_GROUP, 1000, () -> new ItemProvider("E_xit",
+        register(AppShellSlots.FileMenu.LIFECYCLE_GROUP, 1000, () -> new ItemProvider("E_xit",
                 new KeyCodeCombination(KeyCode.Q, KeyCombination.CONTROL_DOWN),
-                new ExitItemHandler(getGreyWolf())));
+                new ExitItemHandler(getApp())));
     }
 
     private void registerViewMenu() {
-        register(GreyWolfShellSlots.ViewMenu.MENU, () -> new SimpleControlProvider<>(new DynamicMenu("_View")));
+        register(AppShellSlots.ViewMenu.MENU, () -> new SimpleControlProvider<>(new DynamicMenu("_View")));
     }
 
     private void registerToolsMenu() {
-        register(GreyWolfShellSlots.ToolsMenu.MENU, () -> new SimpleControlProvider<>(new DynamicMenu("_Tools")));
-        register(GreyWolfShellSlots.ToolsMenu.BASE_GROUP, SimpleGroupProvider::new);
-        register(GreyWolfShellSlots.ToolsMenu.PLUGINS_GROUP, SimpleGroupProvider::new);
-        register(GreyWolfShellSlots.ToolsMenu.SETTINGS_GROUP, SimpleGroupProvider::new);
+        register(AppShellSlots.ToolsMenu.MENU, () -> new SimpleControlProvider<>(new DynamicMenu("_Tools")));
+        register(AppShellSlots.ToolsMenu.BASE_GROUP, SimpleGroupProvider::new);
+        register(AppShellSlots.ToolsMenu.PLUGINS_GROUP, SimpleGroupProvider::new);
+        register(AppShellSlots.ToolsMenu.SETTINGS_GROUP, SimpleGroupProvider::new);
     }
 
     private void registerPluginsItem() {
-        register(GreyWolfShellSlots.ToolsMenu.PLUGINS_GROUP, 100, () -> new ItemProvider("_Plugins...", null,
-                new PluginsItemHandler(getGreyWolf())));
+        register(AppShellSlots.ToolsMenu.PLUGINS_GROUP, 100, () -> new ItemProvider("_Plugins...", null,
+                new PluginsItemHandler(getApp())));
     }
 
     private void registerBookmarksItem() {
-        register(GreyWolfShellSlots.ToolsMenu.SETTINGS_GROUP, 100, () -> {
-            var provider = new ItemProvider("_Bookmarks...", null, new BookmarksItemHandler(getGreyWolf()));
-            provider.getControl().setDisable(getGreyWolf().getFileStorageRegistry().getBookmarkStorage().isEmpty());
+        register(AppShellSlots.ToolsMenu.SETTINGS_GROUP, 100, () -> {
+            var provider = new ItemProvider("_Bookmarks...", null, new BookmarksItemHandler(getApp()));
+            provider.getControl().setDisable(getApp().getFileStorageRegistry().getBookmarkStorage().isEmpty());
             return provider;
         });
     }
 
     private void registerSettingsItem() {
-        register(GreyWolfShellSlots.ToolsMenu.SETTINGS_GROUP, 200, () -> new ItemProvider("_Settings", null,
-                new ExitItemHandler(getGreyWolf())));
+        register(AppShellSlots.ToolsMenu.SETTINGS_GROUP, 200, () -> new ItemProvider("_Settings", null,
+                new ExitItemHandler(getApp())));
     }
 
     private void registerDevToolsMenu() {
-        register(GreyWolfShellSlots.DevToolsMenu.MENU,
+        register(AppShellSlots.DevToolsMenu.MENU,
                 () -> new SimpleControlProvider<>(new DynamicMenu("_DevTools")));
-        register(GreyWolfShellSlots.DevToolsMenu.BASE_GROUP, SimpleGroupProvider::new);
+        register(AppShellSlots.DevToolsMenu.BASE_GROUP, SimpleGroupProvider::new);
     }
 
     private void registerHelpMenu() {
-        register(GreyWolfShellSlots.HelpMenu.MENU, () -> new SimpleControlProvider<>(new DynamicMenu("_Help")));
-        register(GreyWolfShellSlots.HelpMenu.BASE_GROUP, SimpleGroupProvider::new);
+        register(AppShellSlots.HelpMenu.MENU, () -> new SimpleControlProvider<>(new DynamicMenu("_Help")));
+        register(AppShellSlots.HelpMenu.BASE_GROUP, SimpleGroupProvider::new);
     }
 
     private void registerAboutItem() {
-        register(GreyWolfShellSlots.HelpMenu.BASE_GROUP, 10000, () -> new ItemProvider("_About GreyWolf", null,
-                new AboutItemHandler(getGreyWolf())));
+        register(AppShellSlots.HelpMenu.BASE_GROUP, 10000, () -> new ItemProvider("_About GreyWolf", null,
+                new AboutItemHandler(getApp())));
     }
 }

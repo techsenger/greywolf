@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.devtools.shellfx.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.slots.GreyWolfShellSlots;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.slots.AppShellSlots;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.devtools.style.DevToolsIcons;
 import com.techsenger.shellfx.material.icon.FontIconView;
@@ -28,10 +28,10 @@ import javafx.scene.control.MenuItem;
  *
  * @author Pavel Castornii
  */
-public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
-    public ShellControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ShellControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -40,9 +40,9 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
     }
 
     private void registerShellFxToolsItem() {
-        register(GreyWolfShellSlots.DevToolsMenu.BASE_GROUP, 200, () -> {
+        register(AppShellSlots.DevToolsMenu.BASE_GROUP, 200, () -> {
             var item = new MenuItem("ShellFX Tools", new FontIconView(DevToolsIcons.TOOLS));
-            item.setOnAction(new ShellFxToolsItemHandler(getGreyWolf()));
+            item.setOnAction(new ShellFxToolsItemHandler(getApp()));
             return new SimpleControlProvider<>(item);
         });
     }

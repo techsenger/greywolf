@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.area.ViewModeType;
 import java.util.function.Supplier;
@@ -31,9 +31,9 @@ public class ModeItemHandler extends AbstractAreaItemHandler {
 
     private final ViewModeType modeType;
 
-    public ModeItemHandler(GreyWolf greyWolf, Supplier<@Nullable NavigatorAreaPort> areaSupplier,
+    public ModeItemHandler(GreyWolfApp app, Supplier<@Nullable NavigatorAreaPort> areaSupplier,
             ViewModeType modeType) {
-        super(greyWolf, areaSupplier);
+        super(app, areaSupplier);
         this.modeType = modeType;
     }
 

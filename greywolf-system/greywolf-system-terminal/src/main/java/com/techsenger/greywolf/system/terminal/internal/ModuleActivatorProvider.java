@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.terminal.internal;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.config.AbstractConfigModuleActivator;
 import com.techsenger.greywolf.system.terminal.registrars.ActionFileOwnerControlRegistrar;
 import com.techsenger.greywolf.system.terminal.registrars.PanelControlRegistrar;
@@ -41,14 +41,14 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
     @Override
     public void activate(ModuleContext mc) throws Exception {
         super.activate(mc);
-        var greyWolf = GreyWolf.getInstance(mc.getFramework().getContext());
+        var app = GreyWolfApp.getInstance(mc.getFramework().getContext());
         registrarManager = new RegistrarManager(List.of(
-                new ToolBarSlotRegistrar(greyWolf),
-                new ShellControlRegistrar(greyWolf),
-                new PanelControlRegistrar(greyWolf),
-                new ActionFileOwnerControlRegistrar(greyWolf),
-                new WorkspaceControlRegistrar(greyWolf),
-                new ToolBarControlRegistrar(greyWolf)));
+                new ToolBarSlotRegistrar(app),
+                new ShellControlRegistrar(app),
+                new PanelControlRegistrar(app),
+                new ActionFileOwnerControlRegistrar(app),
+                new WorkspaceControlRegistrar(app),
+                new ToolBarControlRegistrar(app)));
         registrarManager.registerAll();
     }
 

@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.utils.ComponentUtils;
 import com.techsenger.shellfx.storage.base.StorageFile;
@@ -37,14 +37,14 @@ public class SendItemHandler extends AbstractAreaItemHandler {
     /**
      * Creates a handler.
      *
-     * @param greyWolf the application
+     * @param app the application
      * @param areaSupplier provides the area whose other panel receives the file, or {@code null} for none
      * @param fileSelector tells the file to send, or {@code null} for none, such as the selected file or the current
      *     folder of the area
      */
-    public SendItemHandler(GreyWolf greyWolf, Supplier<@Nullable NavigatorAreaPort> areaSupplier,
+    public SendItemHandler(GreyWolfApp app, Supplier<@Nullable NavigatorAreaPort> areaSupplier,
             Function<NavigatorAreaPort, @Nullable StorageFile> fileSelector) {
-        super(greyWolf, areaSupplier);
+        super(app, areaSupplier);
         this.fileSelector = fileSelector;
     }
 

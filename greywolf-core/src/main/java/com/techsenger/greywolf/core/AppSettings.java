@@ -14,21 +14,22 @@
  * limitations under the License.
  */
 
-package com.techsenger.greywolf.core.clipboard;
+package com.techsenger.greywolf.core;
 
-import com.techsenger.annotations.Nullable;
-import javafx.beans.property.ObjectProperty;
+import com.techsenger.shellfx.core.settings.AbstractShellSettings;
+import com.techsenger.shellfx.core.settings.AppearanceSettings;
+import com.techsenger.shellfx.core.settings.DefaultAppearanceSettings;
 
 /**
- * Holds one content at a time, which setting a new one replaces.
  *
  * @author Pavel Castornii
  */
-public interface GreyWolfClipboard {
+public class AppSettings extends AbstractShellSettings {
 
-    @Nullable ClipboardContent getContent();
+    private final AppearanceSettings appearance = new DefaultAppearanceSettings();
 
-    void setContent(@Nullable ClipboardContent content);
-
-    ObjectProperty<@Nullable ClipboardContent> contentProperty();
+    @Override
+    public AppearanceSettings getAppearance() {
+        return appearance;
+    }
 }

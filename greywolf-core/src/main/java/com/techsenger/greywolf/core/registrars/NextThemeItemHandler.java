@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.core.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.shellfx.material.theme.AtlantaFxTheme;
 import javafx.event.ActionEvent;
 
@@ -26,15 +26,15 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class NextThemeItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class NextThemeItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public NextThemeItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public NextThemeItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var settings = getGreyWolf().getSettings();
+        var settings = getApp().getSettings();
         var appearance = settings.getAppearance();
         var themes = AtlantaFxTheme.values();
         var current = appearance.getTheme();

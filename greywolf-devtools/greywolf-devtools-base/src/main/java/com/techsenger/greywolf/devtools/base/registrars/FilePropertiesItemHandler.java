@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.devtools.base.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
-import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
+import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogConfig;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogParams;
 import com.techsenger.shellfx.storage.base.FileEntryType;
@@ -30,22 +30,22 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class FilePropertiesItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class FilePropertiesItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public FilePropertiesItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public FilePropertiesItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var greyWolf = getGreyWolf();
-        var config = greyWolf.getConfigManager().getOrCreateConfig(FilePropertiesDialogConfig.class,
+        var app = getApp();
+        var config = app.getConfigManager().getOrCreateConfig(FilePropertiesDialogConfig.class,
                 FilePropertiesDialogConfig::new);
-        var storage = greyWolf.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
+        var storage = app.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
         var file = storage.createVirtual(storage.getUri(), FileEntryType.FILE, "dummy-file.txt");
-        var params = new FilePropertiesDialogParams(config, greyWolf.getSettings(), file);
-        var view = GwStorageComponentFactory.createFilePropertiesDialog(greyWolf.getStylesheetRegistry(), params);
-        greyWolf.getShell().getComposer().addDialog(view);
+        var params = new FilePropertiesDialogParams(config, app.getSettings(), file);
+        var view = AppStorageComponentFactory.createFilePropertiesDialog(app.getStylesheetRegistry(), params);
+        app.getShell().getComposer().addDialog(view);
         view.getViewModel().setVisible(true);
     }
 }

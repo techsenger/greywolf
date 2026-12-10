@@ -17,8 +17,8 @@
 package com.techsenger.greywolf.system.navigator.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import java.util.function.Supplier;
 import javafx.event.ActionEvent;
@@ -29,18 +29,18 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public abstract class AbstractAreaItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public abstract class AbstractAreaItemHandler extends AbstractAppHandler<ActionEvent> {
 
     private final Supplier<@Nullable NavigatorAreaPort> areaSupplier;
 
     /**
      * Creates a handler.
      *
-     * @param greyWolf the application
+     * @param app the application
      * @param areaSupplier provides the area to act on when the item is activated, or {@code null} for none
      */
-    protected AbstractAreaItemHandler(GreyWolf greyWolf, Supplier<@Nullable NavigatorAreaPort> areaSupplier) {
-        super(greyWolf);
+    protected AbstractAreaItemHandler(GreyWolfApp app, Supplier<@Nullable NavigatorAreaPort> areaSupplier) {
+        super(app);
         this.areaSupplier = areaSupplier;
     }
 

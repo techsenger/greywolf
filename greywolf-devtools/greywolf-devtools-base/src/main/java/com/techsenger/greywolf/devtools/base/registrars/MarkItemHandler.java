@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.devtools.base.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
-import com.techsenger.greywolf.system.navigator.GwNavigatorComponentFactory;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
+import com.techsenger.greywolf.system.navigator.AppNavigatorComponentFactory;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogConfig;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
 import com.techsenger.greywolf.system.navigator.mark.MarkOperationType;
@@ -30,19 +30,19 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class MarkItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class MarkItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public MarkItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public MarkItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var greyWolf = getGreyWolf();
-        var config = greyWolf.getConfigManager().getOrCreateConfig(MarkDialogConfig.class, MarkDialogConfig::new);
-        var params = new MarkDialogParams(config, greyWolf.getSettings(), MarkOperationType.MARK);
-        var view = GwNavigatorComponentFactory.createMarkDialog(greyWolf.getStylesheetRegistry(), params);
-        greyWolf.getShell().getComposer().addDialog(view);
+        var app = getApp();
+        var config = app.getConfigManager().getOrCreateConfig(MarkDialogConfig.class, MarkDialogConfig::new);
+        var params = new MarkDialogParams(config, app.getSettings(), MarkOperationType.MARK);
+        var view = AppNavigatorComponentFactory.createMarkDialog(app.getStylesheetRegistry(), params);
+        app.getShell().getComposer().addDialog(view);
         view.getViewModel().setVisible(true);
     }
 }

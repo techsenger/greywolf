@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import java.util.function.Function;
@@ -36,14 +36,14 @@ public class ClipboardPasteItemHandler extends AbstractAreaItemHandler {
     /**
      * Creates a handler.
      *
-     * @param greyWolf the application
+     * @param app the application
      * @param areaSupplier provides the area that performs the paste, or {@code null} for none
      * @param directorySelector tells the directory to paste into, or {@code null} for none, such as the current
      *     directory of the area
      */
-    public ClipboardPasteItemHandler(GreyWolf greyWolf, Supplier<@Nullable NavigatorAreaPort> areaSupplier,
+    public ClipboardPasteItemHandler(GreyWolfApp app, Supplier<@Nullable NavigatorAreaPort> areaSupplier,
             Function<NavigatorAreaPort, @Nullable StorageFile> directorySelector) {
-        super(greyWolf, areaSupplier);
+        super(app, areaSupplier);
         this.directorySelector = directorySelector;
     }
 

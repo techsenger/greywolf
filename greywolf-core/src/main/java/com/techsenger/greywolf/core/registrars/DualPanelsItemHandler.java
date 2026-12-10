@@ -16,12 +16,12 @@
 
 package com.techsenger.greywolf.core.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.GwCoreComponentFactory;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.AppCoreComponentFactory;
 import com.techsenger.greywolf.core.panels.DualPanelsTabConfig;
 import com.techsenger.greywolf.core.panels.DualPanelsTabParams;
 import com.techsenger.greywolf.core.panels.DualPanelsTabView;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import javafx.event.ActionEvent;
 
 /**
@@ -30,10 +30,10 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class DualPanelsItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class DualPanelsItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public DualPanelsItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public DualPanelsItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -42,7 +42,7 @@ public class DualPanelsItemHandler extends AbstractGreyWolfHandler<ActionEvent> 
         var configManager = shell.getContext().getConfigManager();
         var config = configManager.getOrCreateConfig(DualPanelsTabConfig.class, DualPanelsTabConfig::new);
         var params = new DualPanelsTabParams(config);
-        var view = GwCoreComponentFactory.createDualPanelsTab(shell, params);
+        var view = AppCoreComponentFactory.createDualPanelsTab(shell, params);
         shell.getComposer().getWorkspace().getComposer().addTab(view);
     }
 }

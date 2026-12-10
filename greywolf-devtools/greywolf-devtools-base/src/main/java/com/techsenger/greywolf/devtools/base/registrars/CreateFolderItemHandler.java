@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.devtools.base.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
-import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
+import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.name.NameDialogConfig;
 import com.techsenger.greywolf.storage.ui.name.NameDialogParams;
 import com.techsenger.greywolf.storage.ui.name.NameDialogType;
@@ -30,20 +30,20 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class CreateFolderItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class CreateFolderItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public CreateFolderItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public CreateFolderItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var greyWolf = getGreyWolf();
-        var config = greyWolf.getConfigManager().getOrCreateConfig(NameDialogConfig.class,
+        var app = getApp();
+        var config = app.getConfigManager().getOrCreateConfig(NameDialogConfig.class,
                 NameDialogConfig::new);
-        var params = new NameDialogParams(config, greyWolf.getSettings(), NameDialogType.CREATE_FOLDER);
-        var view = GwStorageComponentFactory.createNameDialog(greyWolf.getStylesheetRegistry(), params);
-        greyWolf.getShell().getComposer().addDialog(view);
+        var params = new NameDialogParams(config, app.getSettings(), NameDialogType.CREATE_FOLDER);
+        var view = AppStorageComponentFactory.createNameDialog(app.getStylesheetRegistry(), params);
+        app.getShell().getComposer().addDialog(view);
         view.getViewModel().setVisible(true);
     }
 }

@@ -18,8 +18,8 @@ package com.techsenger.greywolf.system.navigator.registrars;
 
 import atlantafx.base.theme.Styles;
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.slots.ToolBarSlots;
 import com.techsenger.greywolf.system.navigator.style.NavigatorIcons;
@@ -52,7 +52,7 @@ import javafx.scene.control.Tooltip;
  *
  * @author Pavel Castornii
  */
-public class ToolBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class ToolBarControlRegistrar extends AbstractAppControlRegistrar {
 
     /**
      * Provides a flat icon button that can be disabled by a condition derived from the area of the tool bar.
@@ -113,8 +113,8 @@ public class ToolBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
     private static final List<Integer> COLUMN_COUNTS = IntStream.rangeClosed(MIN_COLUMN_COUNT, MAX_COLUMN_COUNT)
             .boxed().toList();
 
-    public ToolBarControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ToolBarControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -188,10 +188,10 @@ public class ToolBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
      * storage registry is created.
      */
     private void registerBookmarkButton() {
-        if (getGreyWolf().getFileStorageRegistry().getBookmarkStorage().isEmpty()) {
+        if (getApp().getFileStorageRegistry().getBookmarkStorage().isEmpty()) {
             return;
         }
-        register(ToolBarSlots.LOCATION_GROUP, 100, () -> new BookmarkButtonProvider(getGreyWolf()));
+        register(ToolBarSlots.LOCATION_GROUP, 100, () -> new BookmarkButtonProvider(getApp()));
     }
 
     private void registerCutButton() {
@@ -207,7 +207,7 @@ public class ToolBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
 
     private void registerPasteButton() {
         register(ToolBarSlots.CLIPBOARD_GROUP, 300, () -> new ButtonProvider(StorageUiIcons.PASTE,
-                "Paste from Clipboard", area -> AreaConditions.pasteDisabled(getGreyWolf().getClipboard()),
+                "Paste from Clipboard", area -> AreaConditions.pasteDisabled(getApp().getClipboard()),
                 NavigatorAreaPort::onPasteFromClipboard, true));
     }
 

@@ -20,7 +20,7 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.pty4j.PtyProcess;
 import com.pty4j.PtyProcessBuilder;
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolfSettings;
+import com.techsenger.greywolf.core.AppSettings;
 import com.techsenger.greywolf.system.terminal.TerminalTabPort;
 import com.techsenger.greywolf.system.terminal.find.FindPanelPort;
 import com.techsenger.jeditermfx.core.util.Platform;
@@ -47,7 +47,7 @@ import javafx.beans.property.SimpleObjectProperty;
 public class TerminalAreaViewModel extends AbstractAreaViewModel<TerminalAreaComposer>
         implements TerminalAreaPort {
 
-    private final GreyWolfSettings settings;
+    private final AppSettings settings;
 
     private final TerminalTabPort tab;
 

@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.devtools.base.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
-import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
+import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.transfer.ConflictDialogConfig;
 import com.techsenger.greywolf.storage.ui.transfer.ConflictDialogParams;
 import com.techsenger.greywolf.storage.ui.transfer.ConflictDialogPort;
@@ -31,23 +31,23 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class ConflictItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class ConflictItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public ConflictItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ConflictItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var greyWolf = getGreyWolf();
-        var config = greyWolf.getConfigManager().getOrCreateConfig(ConflictDialogConfig.class,
+        var app = getApp();
+        var config = app.getConfigManager().getOrCreateConfig(ConflictDialogConfig.class,
                 ConflictDialogConfig::new);
-        var params = new ConflictDialogParams(config, greyWolf.getSettings());
-        var view = GwStorageComponentFactory.createConflictDialog(greyWolf.getStylesheetRegistry(), params);
+        var params = new ConflictDialogParams(config, app.getSettings());
+        var view = AppStorageComponentFactory.createConflictDialog(app.getStylesheetRegistry(), params);
         var viewModel = view.getViewModel();
-        greyWolf.getShell().getComposer().addDialog(view);
+        app.getShell().getComposer().addDialog(view);
         ConflictDialogPort dialog = viewModel;
-        var storage = greyWolf.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
+        var storage = app.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
         // Long enough to force the readonly path field to scroll past its start, verifying it lands on the end.
         var targetUri = UriUtils.resolvePath(storage.getUri(),
                 "very/deeply/nested/example/directory/structure/for/testing/the/path/field/scrolling/to/its/"

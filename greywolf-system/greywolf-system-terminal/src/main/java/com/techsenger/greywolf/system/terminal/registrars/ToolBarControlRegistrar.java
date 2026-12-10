@@ -18,8 +18,8 @@ package com.techsenger.greywolf.system.terminal.registrars;
 
 import atlantafx.base.theme.Styles;
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.shared.style.SharedIcons;
 import com.techsenger.greywolf.system.terminal.area.TerminalAreaPort;
 import com.techsenger.greywolf.system.terminal.area.TerminalCommand;
@@ -55,7 +55,7 @@ import javafx.util.Callback;
  *
  * @author Pavel Castornii
  */
-public class ToolBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class ToolBarControlRegistrar extends AbstractAppControlRegistrar {
 
     /**
      * Provides a flat icon button that can be disabled by a condition derived from the area of the tool bar.
@@ -102,8 +102,8 @@ public class ToolBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
         }
     }
 
-    public ToolBarControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ToolBarControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override

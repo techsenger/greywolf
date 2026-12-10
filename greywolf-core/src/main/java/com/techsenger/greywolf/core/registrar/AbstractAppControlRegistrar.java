@@ -16,30 +16,29 @@
 
 package com.techsenger.greywolf.core.registrar;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.GreyWolfShellView;
-import javafx.event.Event;
-import javafx.event.EventHandler;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.AppShellView;
+import com.techsenger.shellfx.core.registrars.AbstractControlRegistrar;
 
 /**
- * Base handler of the controls GreyWolf and its plugins register, such as the action of a menu item.
+ * Base control registrar for GreyWolf.
  *
- * @param <E> the type of the handled event
  * @author Pavel Castornii
  */
-public abstract class AbstractGreyWolfHandler<E extends Event> implements EventHandler<E> {
+public abstract class AbstractAppControlRegistrar extends AbstractControlRegistrar {
 
-    private final GreyWolf greyWolf;
+    private final GreyWolfApp app;
 
-    protected AbstractGreyWolfHandler(GreyWolf greyWolf) {
-        this.greyWolf = greyWolf;
+    public AbstractAppControlRegistrar(GreyWolfApp app) {
+        super(app.getControlRegistry());
+        this.app = app;
     }
 
-    protected GreyWolf getGreyWolf() {
-        return greyWolf;
+    public GreyWolfApp getApp() {
+        return app;
     }
 
-    protected GreyWolfShellView getShell() {
-        return greyWolf.getShell();
+    public AppShellView getShell() {
+        return this.app.getShell();
     }
 }

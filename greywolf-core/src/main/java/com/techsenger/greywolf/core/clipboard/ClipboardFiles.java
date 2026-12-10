@@ -34,7 +34,7 @@ public final class ClipboardFiles implements ClipboardContent {
      *
      * @param clipboard the clipboard to watch
      */
-    public static BooleanBinding presentIn(GreyWolfClipboard clipboard) {
+    public static BooleanBinding presentIn(AppClipboard clipboard) {
         return Bindings.createBooleanBinding(() -> clipboard.getContent() instanceof ClipboardFiles,
                 clipboard.contentProperty());
     }

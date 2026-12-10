@@ -17,8 +17,8 @@
 package com.techsenger.greywolf.system.navigator.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.system.navigator.actions.NavigatorActions.Name;
 import com.techsenger.greywolf.system.navigator.area.ContextTarget;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
@@ -42,7 +42,7 @@ import javafx.scene.control.MenuItem;
  *
  * @author Pavel Castornii
  */
-public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class AreaControlRegistrar extends AbstractAppControlRegistrar {
 
     private static final class AreaMenuProvider
             extends SimpleControlProvider<NavigatorAreaView, DynamicContextMenu> {
@@ -100,9 +100,9 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
 
     private final ActionRegistry actionRegistry;
 
-    public AreaControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
-        this.actionRegistry = greyWolf.getActionRegistry();
+    public AreaControlRegistrar(GreyWolfApp app) {
+        super(app);
+        this.actionRegistry = app.getActionRegistry();
     }
 
     @Override
@@ -136,7 +136,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 super.initialize(view);
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onRunnable(area));
-                getControl().setOnAction(new RunItemHandler(getGreyWolf(), () -> area));
+                getControl().setOnAction(new RunItemHandler(getApp(), () -> area));
             }
 
             @Override
@@ -156,7 +156,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 super.initialize(view);
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onFolder(area));
-                getControl().setOnAction(new OpenItemHandler(getGreyWolf(), () -> area));
+                getControl().setOnAction(new OpenItemHandler(getApp(), () -> area));
             }
 
             @Override
@@ -175,7 +175,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onFolder(area));
                 getControl().setOnAction(new OpenInNewTabItemHandler(
-                        getGreyWolf(), () -> area, NavigatorAreaPort::getFile));
+                        getApp(), () -> area, NavigatorAreaPort::getFile));
             }
 
             @Override
@@ -193,7 +193,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 super.initialize(view);
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onFile(area));
-                getControl().setOnAction(new OpenInSystemItemHandler(getGreyWolf(), () -> area));
+                getControl().setOnAction(new OpenInSystemItemHandler(getApp(), () -> area));
             }
 
             @Override
@@ -214,7 +214,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 super.initialize(view);
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onFile(area));
-                getControl().setOnAction(new ClipboardCopyItemHandler(getGreyWolf(), () -> area));
+                getControl().setOnAction(new ClipboardCopyItemHandler(getApp(), () -> area));
             }
 
             @Override
@@ -233,7 +233,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 super.initialize(view);
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onFile(area));
-                getControl().setOnAction(new ClipboardCutItemHandler(getGreyWolf(), () -> area));
+                getControl().setOnAction(new ClipboardCutItemHandler(getApp(), () -> area));
             }
 
             @Override
@@ -252,9 +252,9 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 super.initialize(view);
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onEmptyPlace(area));
-                getControl().disableProperty().bind(AreaConditions.pasteDisabled(getGreyWolf().getClipboard()));
+                getControl().disableProperty().bind(AreaConditions.pasteDisabled(getApp().getClipboard()));
                 getControl().setOnAction(new ClipboardPasteItemHandler(
-                        getGreyWolf(), () -> area, NavigatorAreaPort::getDirectory));
+                        getApp(), () -> area, NavigatorAreaPort::getDirectory));
             }
 
             @Override
@@ -274,9 +274,9 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 super.initialize(view);
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onFolder(area));
-                getControl().disableProperty().bind(AreaConditions.pasteDisabled(getGreyWolf().getClipboard()));
+                getControl().disableProperty().bind(AreaConditions.pasteDisabled(getApp().getClipboard()));
                 getControl().setOnAction(new ClipboardPasteItemHandler(
-                        getGreyWolf(), () -> area, NavigatorAreaPort::getFile));
+                        getApp(), () -> area, NavigatorAreaPort::getFile));
             }
 
             @Override
@@ -297,7 +297,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 super.initialize(view);
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onEmptyPlace(area));
-                getControl().setOnAction(new CreateFolderItemHandler(getGreyWolf(), () -> area));
+                getControl().setOnAction(new CreateFolderItemHandler(getApp(), () -> area));
             }
 
             @Override
@@ -315,7 +315,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 super.initialize(view);
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onEmptyPlace(area));
-                getControl().setOnAction(new CreateFileItemHandler(getGreyWolf(), () -> area));
+                getControl().setOnAction(new CreateFileItemHandler(getApp(), () -> area));
             }
 
             @Override
@@ -335,7 +335,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 super.initialize(view);
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onFile(area));
-                getControl().setOnAction(new CopyItemHandler(getGreyWolf(), () -> area));
+                getControl().setOnAction(new CopyItemHandler(getApp(), () -> area));
             }
 
             @Override
@@ -353,7 +353,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 super.initialize(view);
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onFile(area));
-                getControl().setOnAction(new MoveItemHandler(getGreyWolf(), () -> area));
+                getControl().setOnAction(new MoveItemHandler(getApp(), () -> area));
             }
 
             @Override
@@ -372,7 +372,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onFile(area));
                 getControl().setOnAction(new SendItemHandler(
-                        getGreyWolf(), () -> area, NavigatorAreaPort::getFile));
+                        getApp(), () -> area, NavigatorAreaPort::getFile));
             }
 
             @Override
@@ -392,7 +392,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 // it is here only to carry the hotkey of the action, so it is never shown
                 getControl().setVisible(false);
                 getControl().setOnAction(new SendItemHandler(
-                        getGreyWolf(), () -> area, NavigatorAreaPort::getDirectory));
+                        getApp(), () -> area, NavigatorAreaPort::getDirectory));
             }
         });
     }
@@ -407,7 +407,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 super.initialize(view);
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onFile(area));
-                getControl().setOnAction(new RenameItemHandler(getGreyWolf(), () -> area));
+                getControl().setOnAction(new RenameItemHandler(getApp(), () -> area));
             }
 
             @Override
@@ -426,7 +426,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 super.initialize(view);
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onFile(area));
-                getControl().setOnAction(new DeleteItemHandler(getGreyWolf(), () -> area));
+                getControl().setOnAction(new DeleteItemHandler(getApp(), () -> area));
             }
 
             @Override
@@ -445,7 +445,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
                 var area = view.getViewModel();
-                getControl().setOnAction(new MarkItemHandler(getGreyWolf(), () -> area, true));
+                getControl().setOnAction(new MarkItemHandler(getApp(), () -> area, true));
             }
         });
 
@@ -456,7 +456,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
                 var area = view.getViewModel();
-                getControl().setOnAction(new MarkItemHandler(getGreyWolf(), () -> area, false));
+                getControl().setOnAction(new MarkItemHandler(getApp(), () -> area, false));
             }
         });
 
@@ -467,7 +467,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
                 var area = view.getViewModel();
-                getControl().setOnAction(new InvertMarkItemHandler(getGreyWolf(), () -> area));
+                getControl().setOnAction(new InvertMarkItemHandler(getApp(), () -> area));
             }
         });
     }
@@ -482,7 +482,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 super.initialize(view);
                 var area = view.getViewModel();
                 getControl().visibleProperty().bind(onFile(area));
-                getControl().setOnAction(new PropertiesItemHandler(getGreyWolf(), () -> area));
+                getControl().setOnAction(new PropertiesItemHandler(getApp(), () -> area));
             }
 
             @Override

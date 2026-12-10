@@ -18,8 +18,8 @@ package com.techsenger.greywolf.system.navigator;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolfShellPort;
-import com.techsenger.greywolf.core.GreyWolfShellView;
+import com.techsenger.greywolf.core.AppShellPort;
+import com.techsenger.greywolf.core.AppShellView;
 import com.techsenger.greywolf.core.panels.PanelTabDockPort;
 import com.techsenger.greywolf.core.panels.PanelTabDockView;
 import com.techsenger.greywolf.core.panels.Placement;
@@ -197,13 +197,13 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
         }
 
         @Override
-        public GreyWolfShellView getShell() {
-            return (GreyWolfShellView) super.getShell();
+        public AppShellView getShell() {
+            return (AppShellView) super.getShell();
         }
 
         @Override
-        public GreyWolfShellPort getShellPort() {
-            return (GreyWolfShellPort) super.getShellPort();
+        public AppShellPort getShellPort() {
+            return (AppShellPort) super.getShellPort();
         }
 
         @Override
@@ -221,7 +221,7 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
         }
 
         protected NavigatorTabView createTab(NavigatorTabParams params) {
-            return GwNavigatorComponentFactory.createNavigatorTab(getShell(), params);
+            return AppNavigatorComponentFactory.createNavigatorTab(getShell(), params);
         }
 
         protected ToolBarView createToolBar(NavigatorAreaPort areaPort) {
@@ -229,7 +229,7 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
             var params = new ToolBarParams(context.getFileStorageRegistry(), context.getSettings(),
                     getViewModel().getInitialDirectory());
             var builder = new ControlBuilder(context.getSlotRegistry(), context.getControlRegistry());
-            return GwNavigatorComponentFactory.createToolBar(builder, context.getStylesheetRegistry(), areaPort, this,
+            return AppNavigatorComponentFactory.createToolBar(builder, context.getStylesheetRegistry(), areaPort, this,
                     params);
         }
 
@@ -241,7 +241,7 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
         protected NavigatorAreaView createArea() {
             var tab = getViewModel();
             var params = new NavigatorAreaParams(tab.getConfig().getArea(), tab, tab.getInitialDirectory());
-            return GwNavigatorComponentFactory.createNavigatorArea(NavigatorTabView.this, params);
+            return AppNavigatorComponentFactory.createNavigatorArea(NavigatorTabView.this, params);
         }
 
         protected LocationTabView createLocationTab(LocationTabParams params) {
@@ -350,7 +350,7 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
         }
     }
 
-    public NavigatorTabView(NavigatorTabViewModel viewModel, GreyWolfShellView shell) {
+    public NavigatorTabView(NavigatorTabViewModel viewModel, AppShellView shell) {
         super(viewModel, shell);
     }
 

@@ -18,8 +18,8 @@ package com.techsenger.greywolf.core.panels;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolfShellPort;
-import com.techsenger.greywolf.core.GreyWolfShellView;
+import com.techsenger.greywolf.core.AppShellPort;
+import com.techsenger.greywolf.core.AppShellView;
 import com.techsenger.patternfx.mvvm.ChildView;
 import com.techsenger.patternfx.mvvm.ParentView;
 import com.techsenger.shellfx.core.tab.AbstractHostTabView;
@@ -164,13 +164,13 @@ public final class DualPanelsTabView extends AbstractHostTabView<DualPanelsTabVi
         }
 
         @Override
-        public GreyWolfShellView getShell() {
-            return (GreyWolfShellView) super.getShell();
+        public AppShellView getShell() {
+            return (AppShellView) super.getShell();
         }
 
         @Override
-        public GreyWolfShellPort getShellPort() {
-            return (GreyWolfShellPort) super.getShellPort();
+        public AppShellPort getShellPort() {
+            return (AppShellPort) super.getShellPort();
         }
 
         /**
@@ -251,7 +251,7 @@ public final class DualPanelsTabView extends AbstractHostTabView<DualPanelsTabVi
         }
     }
 
-    public DualPanelsTabView(DualPanelsTabViewModel viewModel, GreyWolfShellView shell) {
+    public DualPanelsTabView(DualPanelsTabViewModel viewModel, AppShellView shell) {
         super(viewModel, shell);
     }
 

@@ -17,10 +17,10 @@
 package com.techsenger.greywolf.core.internal;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.GreyWolfSettings;
-import com.techsenger.greywolf.core.GreyWolfShellView;
-import com.techsenger.greywolf.core.clipboard.GreyWolfClipboard;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.AppSettings;
+import com.techsenger.greywolf.core.AppShellView;
+import com.techsenger.greywolf.core.clipboard.AppClipboard;
 import com.techsenger.greywolf.core.config.LayerConfigManager;
 import com.techsenger.greywolf.core.internal.plugin.PluginManagerImpl;
 import com.techsenger.greywolf.core.project.ProjectInfo;
@@ -45,34 +45,34 @@ import javafx.scene.text.Font;
  *
  * @author Pavel Castornii
  */
-public class GreyWolfImpl implements GreyWolf {
+public class GreyWolfAppImpl implements GreyWolfApp {
 
     private static final Object INSTANCE_KEY = new Object();
 
     @LazyInit
-    private static GreyWolfImpl instance;
+    private static GreyWolfAppImpl instance;
 
     @SuppressWarnings("NullAway")
-    public static GreyWolfImpl getInstance(FrameworkContext context) {
-        return (GreyWolfImpl) context.getProperties().get(INSTANCE_KEY);
+    public static GreyWolfAppImpl getInstance(FrameworkContext context) {
+        return (GreyWolfAppImpl) context.getProperties().get(INSTANCE_KEY);
     }
 
     @SuppressWarnings("NullAway")
-    public static GreyWolfImpl getInstance() {
+    public static GreyWolfAppImpl getInstance() {
         return instance;
     }
 
     static void create(Framework framework, ComponentDescriptor componentDescriptor) {
-        instance = new GreyWolfImpl(framework, componentDescriptor);
+        instance = new GreyWolfAppImpl(framework, componentDescriptor);
         framework.getContext().getProperties().put(INSTANCE_KEY, instance);
     }
 
     static void launch() {
-        Application.launch(GreyWolfApplication.class);
+        Application.launch(JavaFxApplication.class);
     }
 
-    private static GreyWolfSettings createSettings() {
-        var settings = new GreyWolfSettings();
+    private static AppSettings createSettings() {
+        var settings = new AppSettings();
         var appearance = settings.getAppearance();
         appearance.setRegularFont(Font.font("Inter", 14));
         appearance.setMonospaceFont(Font.font("JetBrains Mono", 14));
@@ -85,7 +85,7 @@ public class GreyWolfImpl implements GreyWolf {
 
     private final Framework weaverbird;
 
-    private final GreyWolfSettings settings = createSettings();
+    private final AppSettings settings = createSettings();
 
     private final SlotRegistry slotRegistry = new SlotRegistry();
 
@@ -99,14 +99,14 @@ public class GreyWolfImpl implements GreyWolf {
 
     private final FileStorageRegistry storageRegistry = new DefaultFileStorageRegistry();
 
-    private final GreyWolfClipboard clipboard = new GreyWolfClipboardImpl();
+    private final AppClipboard clipboard = new AppClipboardImpl();
 
     private final LayerConfigManager configManager;
 
     @LazyInit
     private HostServices hostServices;
 
-    public GreyWolfImpl(Framework weaverbird, ComponentDescriptor componentDescriptor) {
+    public GreyWolfAppImpl(Framework weaverbird, ComponentDescriptor componentDescriptor) {
         this.pluginManager = new PluginManagerImpl(this, componentDescriptor);
         this.weaverbird = weaverbird;
         this.configManager = new LayerConfigManagerImpl();
@@ -118,8 +118,8 @@ public class GreyWolfImpl implements GreyWolf {
     }
 
     @Override
-    public GreyWolfShellView getShell() {
-        return GreyWolfApplication.getShell();
+    public AppShellView getShell() {
+        return JavaFxApplication.getShell();
     }
 
     @Override
@@ -133,7 +133,7 @@ public class GreyWolfImpl implements GreyWolf {
     }
 
     @Override
-    public GreyWolfSettings getSettings() {
+    public AppSettings getSettings() {
         return this.settings;
     }
 
@@ -169,7 +169,7 @@ public class GreyWolfImpl implements GreyWolf {
     }
 
     @Override
-    public GreyWolfClipboard getClipboard() {
+    public AppClipboard getClipboard() {
         return clipboard;
     }
 

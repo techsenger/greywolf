@@ -46,7 +46,7 @@ public final class AboutDialogView extends AbstractDialogView<AboutDialogViewMod
     private static final String COPYRIGHT = "Copyright 2026 Pavel Castornii. For more information, visit the ";
 
     private static final String LICENSE = """
-            GreyWolf is licensed under the Apache License, Version 2.0. It includes third-party libraries and \
+            GreyWolfApp is licensed under the Apache License, Version 2.0. It includes third-party libraries and \
             components that are distributed under their own licenses, so review those licenses as well before \
             using or redistributing this software.""";
 

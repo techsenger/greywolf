@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.terminal;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
-import com.techsenger.greywolf.core.GreyWolfShellView;
+import com.techsenger.greywolf.core.AppShellView;
 import com.techsenger.greywolf.core.panels.PlacementResolver;
 import com.techsenger.greywolf.system.terminal.area.TerminalAreaParams;
 import com.techsenger.greywolf.system.terminal.area.TerminalAreaPort;
@@ -114,15 +114,15 @@ public final class TerminalTabView extends AbstractTabView<TerminalTabViewModel>
         }
 
         @Override
-        public GreyWolfShellView getShell() {
-            return (GreyWolfShellView) super.getShell();
+        public AppShellView getShell() {
+            return (AppShellView) super.getShell();
         }
 
         private ToolBarView createToolBar(TerminalAreaPort areaPort) {
             var params = new ToolBarParams();
             var context = getShell().getContext();
             var builder = new ControlBuilder(context.getSlotRegistry(), context.getControlRegistry());
-            return GwTerminalComponentFactory.createToolBar(builder, areaPort, params);
+            return AppTerminalComponentFactory.createToolBar(builder, areaPort, params);
         }
 
         private DockHostView<?> createLayout() {
@@ -132,13 +132,13 @@ public final class TerminalTabView extends AbstractTabView<TerminalTabViewModel>
 
         private TerminalTabView createTerminal(String path) {
             var params = new TerminalTabParams(getViewModel().getConfig(), path);
-            return GwTerminalComponentFactory.createTerminalTab(getShell(), tabContainer, params);
+            return AppTerminalComponentFactory.createTerminalTab(getShell(), tabContainer, params);
         }
 
         private TerminalAreaView createArea() {
             var params = new TerminalAreaParams(getViewModel().getConfig().getArea(),
                     getShell().getContext().getSettings(), getViewModel(), getViewModel().getPath());
-            return GwTerminalComponentFactory.createTerminalArea(params);
+            return AppTerminalComponentFactory.createTerminalArea(params);
         }
     }
 

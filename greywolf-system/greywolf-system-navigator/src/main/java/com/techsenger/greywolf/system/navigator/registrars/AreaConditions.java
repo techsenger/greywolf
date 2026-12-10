@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.registrars;
 
 import com.techsenger.greywolf.core.clipboard.ClipboardFiles;
-import com.techsenger.greywolf.core.clipboard.GreyWolfClipboard;
+import com.techsenger.greywolf.core.clipboard.AppClipboard;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import javafx.beans.binding.Bindings;
 import javafx.beans.value.ObservableValue;
@@ -48,7 +48,7 @@ final class AreaConditions {
     /**
      * Returns {@code true} while the clipboard holds no files to paste.
      */
-    static ObservableValue<Boolean> pasteDisabled(GreyWolfClipboard clipboard) {
+    static ObservableValue<Boolean> pasteDisabled(AppClipboard clipboard) {
         return ClipboardFiles.presentIn(clipboard).not();
     }
 }

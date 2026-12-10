@@ -16,20 +16,30 @@
 
 package com.techsenger.greywolf.core;
 
-import com.techsenger.shellfx.core.ShellConfig;
-import java.io.Serial;
+import com.techsenger.greywolf.core.workspace.WorkspacePort;
+import com.techsenger.shellfx.core.ShellPort;
 
 /**
- * Config of the GreyWolf shell.
  *
  * @author Pavel Castornii
  */
-public class GreyWolfShellConfig extends ShellConfig {
+public interface AppShellPort extends ShellPort {
 
-    @Serial
-    private static final long serialVersionUID = 1L;
+    interface ComposerAccess extends ShellPort.ComposerAccess {
 
-    public GreyWolfShellConfig() {
-        setMaximized(true);
+        @Override
+        WorkspacePort getWorkspacePort();
     }
+
+    @Override
+    ComposerAccess getComposerAccess();
+
+    @Override
+    AppShellContextAccess getContextAccess();
+
+    /**
+     * Tells the shell that the set of registered plugin controls has changed, so the menu bar and the workspace
+     * can be rebuilt from the registries.
+     */
+    void onPluginsUpdated();
 }

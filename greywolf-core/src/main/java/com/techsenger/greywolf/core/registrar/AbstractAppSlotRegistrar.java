@@ -16,29 +16,24 @@
 
 package com.techsenger.greywolf.core.registrar;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.GreyWolfShellView;
-import com.techsenger.shellfx.core.registrars.AbstractControlRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.shellfx.core.registrars.AbstractSlotRegistrar;
 
 /**
- * Base control registrar for GreyWolf.
+ * Base slot registrar for GreyWolf.
  *
  * @author Pavel Castornii
  */
-public abstract class AbstractGreyWolfControlRegistrar extends AbstractControlRegistrar {
+public abstract class AbstractAppSlotRegistrar extends AbstractSlotRegistrar {
 
-    private final GreyWolf greyWolf;
+    private final GreyWolfApp app;
 
-    public AbstractGreyWolfControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf.getControlRegistry());
-        this.greyWolf = greyWolf;
+    public AbstractAppSlotRegistrar(GreyWolfApp app) {
+        super(app.getSlotRegistry());
+        this.app = app;
     }
 
-    public GreyWolf getGreyWolf() {
-        return greyWolf;
-    }
-
-    public GreyWolfShellView getShell() {
-        return this.greyWolf.getShell();
+    public GreyWolfApp getApp() {
+        return app;
     }
 }

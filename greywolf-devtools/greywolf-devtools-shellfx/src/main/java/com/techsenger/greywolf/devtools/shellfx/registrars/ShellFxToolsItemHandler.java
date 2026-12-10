@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.devtools.shellfx.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.GreyWolfShellView;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.AppShellView;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.connectorfx.LocalConnector;
 import com.techsenger.shellfx.core.tab.TabView;
 import com.techsenger.shellfx.core.window.WindowType;
@@ -41,10 +41,10 @@ import javafx.stage.Modality;
  *
  * @author Pavel Castornii
  */
-public class ShellFxToolsItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class ShellFxToolsItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public ShellFxToolsItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ShellFxToolsItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -78,10 +78,10 @@ public class ShellFxToolsItemHandler extends AbstractGreyWolfHandler<ActionEvent
         return false;
     }
 
-    private void showAlreadyOpenAlert(GreyWolfShellView shell) {
-        var greyWolf = getGreyWolf();
-        var params = new AlertDialogParams(WindowType.TOP_LEVEL, greyWolf.getSettings(), AlertDialogType.INFO);
-        var view = DialogsComponentFactory.createAlertDialog(greyWolf.getStylesheetRegistry(), params);
+    private void showAlreadyOpenAlert(AppShellView shell) {
+        var app = getApp();
+        var params = new AlertDialogParams(WindowType.TOP_LEVEL, app.getSettings(), AlertDialogType.INFO);
+        var view = DialogsComponentFactory.createAlertDialog(app.getStylesheetRegistry(), params);
         var viewModel = view.getViewModel();
         viewModel.setMessage("DevTools are already open in this tab.");
         view.getWindow().initOwner(shell.getWindow());
@@ -89,7 +89,7 @@ public class ShellFxToolsItemHandler extends AbstractGreyWolfHandler<ActionEvent
         viewModel.setVisible(true);
     }
 
-    private DevToolsTabDockView<?> createDevToolsDock(GreyWolfShellView shell) {
+    private DevToolsTabDockView<?> createDevToolsDock(AppShellView shell) {
         var context = shell.getContext();
         var connector = new LocalConnector(shell.getWindow(), null);
         var configManager = context.getConfigManager();
@@ -99,7 +99,7 @@ public class ShellFxToolsItemHandler extends AbstractGreyWolfHandler<ActionEvent
         return DevToolsComponentFactory.createDevToolsTabDock(shell, shell, params);
     }
 
-    private DevToolsWindowView<?> createDevToolsWindow(GreyWolfShellView shell) {
+    private DevToolsWindowView<?> createDevToolsWindow(AppShellView shell) {
         var context = shell.getContext();
         var settings = context.getSettings();
         var configManager = context.getConfigManager();

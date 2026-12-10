@@ -16,11 +16,11 @@
 
 package com.techsenger.greywolf.system.navigator.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.panels.PanelTabDockView;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.greywolf.core.registries.FileStorageRegistryUtils;
-import com.techsenger.greywolf.system.navigator.GwNavigatorComponentFactory;
+import com.techsenger.greywolf.system.navigator.AppNavigatorComponentFactory;
 import com.techsenger.greywolf.system.navigator.NavigatorTabConfig;
 import com.techsenger.greywolf.system.navigator.NavigatorTabParams;
 import com.techsenger.greywolf.system.navigator.NavigatorTabView;
@@ -32,12 +32,12 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class PanelNavigatorItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class PanelNavigatorItemHandler extends AbstractAppHandler<ActionEvent> {
 
     private final PanelTabDockView panelTabDock;
 
-    public PanelNavigatorItemHandler(GreyWolf greyWolf, PanelTabDockView panelTabDock) {
-        super(greyWolf);
+    public PanelNavigatorItemHandler(GreyWolfApp app, PanelTabDockView panelTabDock) {
+        super(app);
         this.panelTabDock = panelTabDock;
     }
 
@@ -50,7 +50,7 @@ public class PanelNavigatorItemHandler extends AbstractGreyWolfHandler<ActionEve
         var config = context.getConfigManager().getOrCreateConfig(NavigatorTabConfig.class,
                 NavigatorTabConfig::new);
         var params = new NavigatorTabParams(config, directory);
-        var view = GwNavigatorComponentFactory.createNavigatorTab(shell, params);
+        var view = AppNavigatorComponentFactory.createNavigatorTab(shell, params);
         panelTabDock.getComposer().addTab(view);
         view.requestFocus();
     }

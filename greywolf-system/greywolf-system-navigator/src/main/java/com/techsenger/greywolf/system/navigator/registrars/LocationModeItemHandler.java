@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.system.navigator.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.greywolf.system.navigator.location.LocationMode;
 import com.techsenger.greywolf.system.navigator.location.LocationTabParams;
 import com.techsenger.greywolf.system.navigator.utils.ComponentUtils;
@@ -32,14 +32,14 @@ import javafx.scene.control.CheckMenuItem;
  *
  * @author Pavel Castornii
  */
-public class LocationModeItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class LocationModeItemHandler extends AbstractAppHandler<ActionEvent> {
 
     private final CheckMenuItem item;
 
     private final LocationMode mode;
 
-    public LocationModeItemHandler(GreyWolf greyWolf, CheckMenuItem item, LocationMode mode) {
-        super(greyWolf);
+    public LocationModeItemHandler(GreyWolfApp app, CheckMenuItem item, LocationMode mode) {
+        super(app);
         this.item = item;
         this.mode = mode;
     }

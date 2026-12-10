@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.devtools.weaverbird.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
-import com.techsenger.weaverbird.gui.WbGuiComponentFactory;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
+import com.techsenger.weaverbird.gui.GuiComponentFactory;
 import com.techsenger.weaverbird.gui.diagram.DiagramTabConfig;
 import com.techsenger.weaverbird.gui.diagram.DiagramTabParams;
 import com.techsenger.weaverbird.gui.settings.DiagramSettings;
@@ -28,24 +28,24 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class DiagramItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class DiagramItemHandler extends AbstractAppHandler<ActionEvent> {
 
     private final DiagramSettings settings;
 
-    public DiagramItemHandler(GreyWolf greyWolf, DiagramSettings settings) {
-        super(greyWolf);
+    public DiagramItemHandler(GreyWolfApp app, DiagramSettings settings) {
+        super(app);
         this.settings = settings;
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var greyWolf = getGreyWolf();
+        var app = getApp();
         var shell = getShell();
         var workspace = shell.getComposer().getWorkspace();
 
-        var config = greyWolf.getConfigManager().getOrCreateConfig(DiagramTabConfig.class, DiagramTabConfig::new);
-        var params = new DiagramTabParams(config, greyWolf.getWeaverbird(), null, null, settings);
-        var view = WbGuiComponentFactory.createDiagramTab(shell, params);
+        var config = app.getConfigManager().getOrCreateConfig(DiagramTabConfig.class, DiagramTabConfig::new);
+        var params = new DiagramTabParams(config, app.getWeaverbird(), null, null, settings);
+        var view = GuiComponentFactory.createDiagramTab(shell, params);
         workspace.getComposer().addTab(view);
     }
 }

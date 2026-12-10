@@ -16,10 +16,10 @@
 
 package com.techsenger.greywolf.system.terminal.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.slots.PanelTabDockSlots;
 import com.techsenger.greywolf.core.panels.PanelTabDockView;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.material.icon.FontIconView;
@@ -31,10 +31,10 @@ import javafx.scene.control.MenuItem;
  *
  * @author Pavel Castornii
  */
-public class PanelControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class PanelControlRegistrar extends AbstractAppControlRegistrar {
 
-    public PanelControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public PanelControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -45,7 +45,7 @@ public class PanelControlRegistrar extends AbstractGreyWolfControlRegistrar {
             @Override
             public void initialize(PanelTabDockView view) {
                 super.initialize(view);
-                getControl().setOnAction(new NewTerminalItemHandler(getGreyWolf(), view));
+                getControl().setOnAction(new NewTerminalItemHandler(getApp(), view));
             }
         });
     }

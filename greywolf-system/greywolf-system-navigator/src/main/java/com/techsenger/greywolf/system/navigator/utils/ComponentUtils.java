@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.utils;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolfShellView;
+import com.techsenger.greywolf.core.AppShellView;
 import com.techsenger.greywolf.core.panels.DualPanelsTabView;
 import com.techsenger.greywolf.core.panels.Panel;
 import com.techsenger.greywolf.core.panels.Placement;
@@ -42,7 +42,7 @@ public final class ComponentUtils {
      * Returns the navigator tab that currently has focus within {@code shell}'s current panel manager
      * tab's panel, or {@code null} if no such tab is focused.
      */
-    public static @Nullable NavigatorTabView getCurrentManagerTab(GreyWolfShellView shell) {
+    public static @Nullable NavigatorTabView getCurrentManagerTab(AppShellView shell) {
         var workspace = shell.getComposer().getWorkspace();
         var currentTab = workspace.getComposer().getSelectedTab();
         if (currentTab instanceof NavigatorTabView navigatorTab) {
@@ -59,7 +59,7 @@ public final class ComponentUtils {
      * Returns the area of the navigator tab that currently has focus within {@code shell}, or {@code null} if no
      * such tab is focused.
      */
-    public static @Nullable NavigatorAreaView getCurrentArea(GreyWolfShellView shell) {
+    public static @Nullable NavigatorAreaView getCurrentArea(AppShellView shell) {
         var managerTab = getCurrentManagerTab(shell);
         return managerTab == null ? null : managerTab.getComposer().getArea();
     }
@@ -83,7 +83,7 @@ public final class ComponentUtils {
      * Returns the receiver that is the selected tab of the panel other than the one {@code placement} names, or
      * {@code null} if the placement is not a panel, the shell shows no dual panels tab, or that tab cannot receive.
      */
-    public static @Nullable FileReceiverPort getOtherPanelReceiver(GreyWolfShellView shell,
+    public static @Nullable FileReceiverPort getOtherPanelReceiver(AppShellView shell,
             @Nullable Placement placement) {
         if (placement == null || !placement.isPanel()) {
             return null;
@@ -101,7 +101,7 @@ public final class ComponentUtils {
      * Returns a lazy value of the tab that currently has focus within {@code shell}: the selected workspace tab or,
      * for a dual panels tab, the current tab of its panels. The caller keeps it to remove its own listener.
      */
-    public static ObservableValue<@Nullable TabView<?>> observeCurrentTab(GreyWolfShellView shell) {
+    public static ObservableValue<@Nullable TabView<?>> observeCurrentTab(AppShellView shell) {
         return shell.getComposer().getWorkspace().getComposer().selectedTabProperty().flatMap(tab ->
                 tab instanceof DualPanelsTabView dualPanels
                         ? dualPanels.getComposer().currentTabProperty()

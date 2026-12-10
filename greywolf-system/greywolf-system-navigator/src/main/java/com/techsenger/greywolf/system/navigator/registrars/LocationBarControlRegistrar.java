@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.system.navigator.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
 import com.techsenger.greywolf.system.navigator.utils.ComponentUtils;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
@@ -32,7 +32,7 @@ import javafx.scene.control.MenuItem;
  *
  * @author Pavel Castornii
  */
-public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class LocationBarControlRegistrar extends AbstractAppControlRegistrar {
 
     /**
      * The class the items of the open group are registered for; the group is declared for any view that shows files,
@@ -42,8 +42,8 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
     private static final Class<LocationBarView<?>> VIEW_CLASS =
             (Class<LocationBarView<?>>) (Class<?>) LocationBarView.class;
 
-    public LocationBarControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public LocationBarControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -55,7 +55,7 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
             public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
                 var port = view.getViewModel();
-                getControl().setOnAction(new OpenInItemHandler(getGreyWolf(),
+                getControl().setOnAction(new OpenInItemHandler(getApp(),
                         () -> ComponentUtils.getAreaPort(view), area -> port.getActionFile()));
             }
         });
@@ -67,7 +67,7 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
             public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
                 var port = view.getViewModel();
-                getControl().setOnAction(new OpenInNewTabItemHandler(getGreyWolf(),
+                getControl().setOnAction(new OpenInNewTabItemHandler(getApp(),
                         () -> ComponentUtils.getAreaPort(view), area -> port.getActionFile()));
             }
         });
@@ -79,7 +79,7 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
             public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
                 var port = view.getViewModel();
-                getControl().setOnAction(new SendItemHandler(getGreyWolf(),
+                getControl().setOnAction(new SendItemHandler(getApp(),
                         () -> ComponentUtils.getAreaPort(view), area -> port.getActionFile()));
             }
         });

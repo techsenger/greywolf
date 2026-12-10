@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.system.terminal.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
 import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
@@ -33,10 +33,10 @@ import javafx.scene.control.MenuItem;
  *
  * @author Pavel Castornii
  */
-public class ActionFileOwnerControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class ActionFileOwnerControlRegistrar extends AbstractAppControlRegistrar {
 
-    public ActionFileOwnerControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ActionFileOwnerControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -49,7 +49,7 @@ public class ActionFileOwnerControlRegistrar extends AbstractGreyWolfControlRegi
                 super.initialize(view);
                 var file = view.getViewModel().actionFileProperty();
                 getControl().visibleProperty().bind(file.map(StorageFile::isRunnable));
-                getControl().setOnAction(new RunInTerminalItemHandler(getGreyWolf(), () -> view));
+                getControl().setOnAction(new RunInTerminalItemHandler(getApp(), () -> view));
             }
 
             @Override
@@ -69,7 +69,7 @@ public class ActionFileOwnerControlRegistrar extends AbstractGreyWolfControlRegi
                 var file = view.getViewModel().actionFileProperty();
                 getControl().visibleProperty().bind(file.map(
                         f -> f.isDirectory() && f.getStorage().getCategory() == StorageCategory.SYSTEM));
-                getControl().setOnAction(new OpenInTerminalItemHandler(getGreyWolf(), () -> view));
+                getControl().setOnAction(new OpenInTerminalItemHandler(getApp(), () -> view));
             }
 
             @Override

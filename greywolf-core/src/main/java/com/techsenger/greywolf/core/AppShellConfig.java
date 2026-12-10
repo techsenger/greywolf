@@ -16,16 +16,20 @@
 
 package com.techsenger.greywolf.core;
 
-import com.techsenger.shellfx.core.DefaultShellParams;
-import com.techsenger.shellfx.core.ShellContextAccess;
+import com.techsenger.shellfx.core.ShellConfig;
+import java.io.Serial;
 
 /**
+ * Config of the GreyWolf shell.
  *
  * @author Pavel Castornii
  */
-public final class GreyWolfShellParams extends DefaultShellParams {
+public class AppShellConfig extends ShellConfig {
 
-    public GreyWolfShellParams(GreyWolfShellConfig config, ShellContextAccess contextAccess) {
-        super(config, contextAccess);
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    public AppShellConfig() {
+        setMaximized(true);
     }
 }

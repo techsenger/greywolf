@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.devtools.weaverbird.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.slots.GreyWolfShellSlots;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.slots.AppShellSlots;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.weaverbird.gui.settings.DiagramSettings;
@@ -29,12 +29,12 @@ import javafx.scene.control.MenuItem;
  *
  * @author Pavel Castornii
  */
-public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private final DiagramSettings diagramSettings;
 
-    public ShellControlRegistrar(GreyWolf greyWolf, DiagramSettings settings) {
-        super(greyWolf);
+    public ShellControlRegistrar(GreyWolfApp app, DiagramSettings settings) {
+        super(app);
         this.diagramSettings = settings;
     }
 
@@ -45,17 +45,17 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
     }
 
     private void registerConsoleItem() {
-        register(GreyWolfShellSlots.DevToolsMenu.BASE_GROUP, 300, () -> {
+        register(AppShellSlots.DevToolsMenu.BASE_GROUP, 300, () -> {
             var item = new MenuItem("Weaverbird Console", new FontIconView(WeaverbirdIcons.CONSOLE));
-            item.setOnAction(new ConsoleItemHandler(getGreyWolf()));
+            item.setOnAction(new ConsoleItemHandler(getApp()));
             return new SimpleControlProvider<>(item);
         });
     }
 
     private void registerDiagramsItem() {
-        register(GreyWolfShellSlots.DevToolsMenu.BASE_GROUP, 400, () -> {
+        register(AppShellSlots.DevToolsMenu.BASE_GROUP, 400, () -> {
             var item = new MenuItem("Weaverbird Diagrams", new FontIconView(WeaverbirdIcons.DIAGRAMS));
-            item.setOnAction(new DiagramItemHandler(getGreyWolf(), diagramSettings));
+            item.setOnAction(new DiagramItemHandler(getApp(), diagramSettings));
             return new SimpleControlProvider<>(item);
         });
     }

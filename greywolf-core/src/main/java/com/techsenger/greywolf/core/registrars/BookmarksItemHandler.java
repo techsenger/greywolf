@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.core.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.storage.ui.StorageComponentFactory;
 import com.techsenger.shellfx.storage.ui.bookmark.BookmarksDialogConfig;
@@ -31,24 +31,24 @@ import javafx.stage.Modality;
  *
  * @author Pavel Castornii
  */
-public class BookmarksItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class BookmarksItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public BookmarksItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public BookmarksItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var greyWolf = getGreyWolf();
-        var storageRegistry = greyWolf.getFileStorageRegistry();
+        var app = getApp();
+        var storageRegistry = app.getFileStorageRegistry();
         if (storageRegistry.getBookmarkStorage().isEmpty()) {
             return;
         }
-        var configManager = greyWolf.getConfigManager();
+        var configManager = app.getConfigManager();
         var config = configManager.getOrCreateConfig(BookmarksDialogConfig.class, BookmarksDialogConfig::new);
-        var params = new BookmarksDialogParams(config, WindowType.TOP_LEVEL, greyWolf.getSettings(), storageRegistry,
+        var params = new BookmarksDialogParams(config, WindowType.TOP_LEVEL, app.getSettings(), storageRegistry,
                 configManager);
-        var view = StorageComponentFactory.createBookmarksDialog(greyWolf, params);
+        var view = StorageComponentFactory.createBookmarksDialog(app, params);
         var viewModel = view.getViewModel();
         view.getWindow().initOwner(getShell().getWindow());
         view.getWindow().initModality(Modality.APPLICATION_MODAL);

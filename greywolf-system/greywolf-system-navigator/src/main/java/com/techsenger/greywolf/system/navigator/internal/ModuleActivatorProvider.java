@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.internal;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.config.AbstractConfigModuleActivator;
 import com.techsenger.greywolf.system.navigator.registrars.ActionRegistrar;
 import com.techsenger.greywolf.system.navigator.registrars.AreaControlRegistrar;
@@ -46,19 +46,19 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
     @Override
     public void activate(ModuleContext mc) throws Exception {
         super.activate(mc);
-        var greyWolf = GreyWolf.getInstance(mc.getFramework().getContext());
+        var app = GreyWolfApp.getInstance(mc.getFramework().getContext());
         registrarManager = new RegistrarManager(List.of(
-                new BundleRegistrar(greyWolf),
-                new ActionRegistrar(greyWolf),
-                new ShellSlotRegistrar(greyWolf),
-                new ToolBarSlotRegistrar(greyWolf),
-                new AreaSlotRegistrar(greyWolf),
-                new ShellControlRegistrar(greyWolf),
-                new WorkspaceControlRegistrar(greyWolf),
-                new ToolBarControlRegistrar(greyWolf),
-                new AreaControlRegistrar(greyWolf),
-                new LocationBarControlRegistrar(greyWolf),
-                new DirectoryTreeControlRegistrar(greyWolf)));
+                new BundleRegistrar(app),
+                new ActionRegistrar(app),
+                new ShellSlotRegistrar(app),
+                new ToolBarSlotRegistrar(app),
+                new AreaSlotRegistrar(app),
+                new ShellControlRegistrar(app),
+                new WorkspaceControlRegistrar(app),
+                new ToolBarControlRegistrar(app),
+                new AreaControlRegistrar(app),
+                new LocationBarControlRegistrar(app),
+                new DirectoryTreeControlRegistrar(app)));
         registrarManager.registerAll();
     }
 

@@ -17,11 +17,11 @@
 package com.techsenger.greywolf.system.terminal.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.GreyWolfShellView;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.AppShellView;
 import com.techsenger.greywolf.core.panels.DualPanelsTabView;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
-import com.techsenger.greywolf.core.slots.GreyWolfShellSlots;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
+import com.techsenger.greywolf.core.slots.AppShellSlots;
 import com.techsenger.greywolf.storage.ui.view.ActionFileTabView;
 import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
@@ -41,9 +41,9 @@ import javafx.scene.control.MenuItem;
  *
  * @author Pavel Castornii
  */
-public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
-    private static ObservableValue<@Nullable ActionFileOwnerView<?>> observeActionFileOwner(GreyWolfShellView shell) {
+    private static ObservableValue<@Nullable ActionFileOwnerView<?>> observeActionFileOwner(AppShellView shell) {
         var workspace = shell.getComposer().getWorkspace();
         return workspace.getComposer().selectedTabProperty().flatMap(tab -> {
             if (tab instanceof DualPanelsTabView dualPanels) {
@@ -60,8 +60,8 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
         return null;
     }
 
-    public ShellControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ShellControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -72,30 +72,30 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
     }
 
     private void registerTerminalItem() {
-        register(GreyWolfShellSlots.FileMenu.NEW_GROUP, 200, () -> {
+        register(AppShellSlots.FileMenu.NEW_GROUP, 200, () -> {
             var item = new MenuItem("Terminal", new FontIconView(TerminalIcons.TERMINAL));
-            item.setOnAction(new TerminalItemHandler(getGreyWolf()));
+            item.setOnAction(new TerminalItemHandler(getApp()));
             return new SimpleControlProvider<>(item);
         });
     }
 
     private void registerRunInTerminalItem() {
-        register(GreyWolfShellSlots.FileMenu.RUN_GROUP, 200, () -> new SimpleControlProvider<GreyWolfShellView,
+        register(AppShellSlots.FileMenu.RUN_GROUP, 200, () -> new SimpleControlProvider<AppShellView,
                 MenuItem>(new MenuItem("Run in _Terminal", new FontIconView(TerminalIcons.TERMINAL))) {
 
             @Override
-            public void initialize(GreyWolfShellView shell) {
+            public void initialize(AppShellView shell) {
                 super.initialize(shell);
                 var fileOwner = observeActionFileOwner(shell);
                 getControl().visibleProperty().bind(fileOwner
                         .flatMap(view -> view.getViewModel().actionFileProperty())
                         .map(StorageFile::isRunnable)
                         .orElse(false));
-                getControl().setOnAction(new RunInTerminalItemHandler(getGreyWolf(), fileOwner::getValue));
+                getControl().setOnAction(new RunInTerminalItemHandler(getApp(), fileOwner::getValue));
             }
 
             @Override
-            public void deinitialize(GreyWolfShellView shell) {
+            public void deinitialize(AppShellView shell) {
                 super.deinitialize(shell);
                 getControl().visibleProperty().unbind();
                 getControl().setOnAction(null);
@@ -104,22 +104,22 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
     }
 
     private void registerOpenInTerminalItem() {
-        register(GreyWolfShellSlots.FileMenu.OPEN_GROUP, 400, () -> new SimpleControlProvider<GreyWolfShellView,
+        register(AppShellSlots.FileMenu.OPEN_GROUP, 400, () -> new SimpleControlProvider<AppShellView,
                 MenuItem>(new MenuItem("Open in _Terminal", new FontIconView(TerminalIcons.TERMINAL))) {
 
             @Override
-            public void initialize(GreyWolfShellView shell) {
+            public void initialize(AppShellView shell) {
                 super.initialize(shell);
                 var fileView = observeActionFileOwner(shell);
                 getControl().visibleProperty().bind(fileView
                         .flatMap(view -> view.getViewModel().actionFileProperty())
                         .map(file -> file.isDirectory() && file.getStorage().getCategory() == StorageCategory.SYSTEM)
                         .orElse(false));
-                getControl().setOnAction(new OpenInTerminalItemHandler(getGreyWolf(), fileView::getValue));
+                getControl().setOnAction(new OpenInTerminalItemHandler(getApp(), fileView::getValue));
             }
 
             @Override
-            public void deinitialize(GreyWolfShellView shell) {
+            public void deinitialize(AppShellView shell) {
                 super.deinitialize(shell);
                 getControl().visibleProperty().unbind();
                 getControl().setOnAction(null);

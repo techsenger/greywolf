@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.techsenger.greywolf.system.terminal;
 
 import com.techsenger.greywolf.system.terminal.area.TerminalAreaParams;
@@ -36,7 +37,7 @@ import com.techsenger.shellfx.core.tab.TabContainerView;
  *
  * @author Pavel Castornii
  */
-public final class GwTerminalComponentFactory {
+public final class AppTerminalComponentFactory {
 
     /**
      * Creates the tab of the terminal that runs a shell session in the directory given in the params.
@@ -97,7 +98,7 @@ public final class GwTerminalComponentFactory {
         return view;
     }
 
-    private GwTerminalComponentFactory() {
+    private AppTerminalComponentFactory() {
         // empty
     }
 }

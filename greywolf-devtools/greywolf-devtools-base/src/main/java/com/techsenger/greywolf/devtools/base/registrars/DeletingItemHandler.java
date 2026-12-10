@@ -16,10 +16,10 @@
 
 package com.techsenger.greywolf.devtools.base.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.greywolf.storage.base.delete.DeleteProgress;
-import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
+import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.delete.DeletingDialogConfig;
 import com.techsenger.greywolf.storage.ui.delete.DeletingDialogParams;
 import com.techsenger.greywolf.storage.ui.delete.DeletingDialogPort;
@@ -32,22 +32,22 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class DeletingItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class DeletingItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public DeletingItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public DeletingItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var greyWolf = getGreyWolf();
-        var config = greyWolf.getConfigManager().getOrCreateConfig(DeletingDialogConfig.class,
+        var app = getApp();
+        var config = app.getConfigManager().getOrCreateConfig(DeletingDialogConfig.class,
                 DeletingDialogConfig::new);
-        var params = new DeletingDialogParams(config, greyWolf.getSettings());
-        var view = GwStorageComponentFactory.createDeletingDialog(greyWolf.getStylesheetRegistry(), params);
-        greyWolf.getShell().getComposer().addDialog(view);
+        var params = new DeletingDialogParams(config, app.getSettings());
+        var view = AppStorageComponentFactory.createDeletingDialog(app.getStylesheetRegistry(), params);
+        app.getShell().getComposer().addDialog(view);
         DeletingDialogPort port = view.getViewModel();
-        var storage = greyWolf.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
+        var storage = app.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
         // Long enough to force the path label's leading-ellipsis truncation into view.
         var currentUri = UriUtils.resolvePath(storage.getUri(),
                 "very/deeply/nested/example/directory/structure/for/testing/leading/ellipsis/behavior/"

@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.core.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.slots.PanelTabDockSlots;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfSlotRegistrar;
+import com.techsenger.greywolf.core.registrar.AbstractAppSlotRegistrar;
 
 /**
  * Builds the tree of slots of the &quot;New&quot; popup of the panel tab dock - permanently, since greywolf-core is
@@ -26,10 +26,10 @@ import com.techsenger.greywolf.core.registrar.AbstractGreyWolfSlotRegistrar;
  *
  * @author Pavel Castornii
  */
-public class PanelSlotRegistrar extends AbstractGreyWolfSlotRegistrar {
+public class PanelSlotRegistrar extends AbstractAppSlotRegistrar {
 
-    public PanelSlotRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public PanelSlotRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override

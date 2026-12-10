@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.system.navigator.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.slots.GreyWolfShellSlots;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfSlotRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.slots.AppShellSlots;
+import com.techsenger.greywolf.core.registrar.AbstractAppSlotRegistrar;
 import com.techsenger.greywolf.system.navigator.slots.NavigatorShellSlots;
 
 /**
@@ -28,21 +28,21 @@ import com.techsenger.greywolf.system.navigator.slots.NavigatorShellSlots;
  *
  * @author Pavel Castornii
  */
-public class ShellSlotRegistrar extends AbstractGreyWolfSlotRegistrar {
+public class ShellSlotRegistrar extends AbstractAppSlotRegistrar {
 
-    public ShellSlotRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ShellSlotRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void register() {
-        register(GreyWolfShellSlots.FileMenu.MENU, 400, NavigatorShellSlots.FileMenu.OTHER_PANEL_GROUP);
-        register(GreyWolfShellSlots.FileMenu.MENU, 500, NavigatorShellSlots.FileMenu.PROPERTIES_GROUP);
+        register(AppShellSlots.FileMenu.MENU, 400, NavigatorShellSlots.FileMenu.OTHER_PANEL_GROUP);
+        register(AppShellSlots.FileMenu.MENU, 500, NavigatorShellSlots.FileMenu.PROPERTIES_GROUP);
 
-        register(GreyWolfShellSlots.MAIN_MENU, 200, NavigatorShellSlots.MarkMenu.MENU);
+        register(AppShellSlots.MAIN_MENU, 200, NavigatorShellSlots.MarkMenu.MENU);
         register(NavigatorShellSlots.MarkMenu.MENU, 100, NavigatorShellSlots.MarkMenu.DEFAULT_GROUP);
 
-        register(GreyWolfShellSlots.ViewMenu.MENU, 100, NavigatorShellSlots.ViewMenu.NAVIGATOR_GROUP);
+        register(AppShellSlots.ViewMenu.MENU, 100, NavigatorShellSlots.ViewMenu.NAVIGATOR_GROUP);
 
         register(NavigatorShellSlots.ViewMenu.NAVIGATOR_GROUP, 100, NavigatorShellSlots.ColumnsMenu.MENU);
         register(NavigatorShellSlots.ColumnsMenu.MENU, 100, NavigatorShellSlots.ColumnsMenu.DEFAULT_GROUP);

@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolfShellPort;
+import com.techsenger.greywolf.core.AppShellPort;
 import com.techsenger.greywolf.core.panels.Placement;
 import com.techsenger.greywolf.storage.ui.view.FileReceiverPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
@@ -43,7 +43,7 @@ public interface NavigatorTabPort extends HostTabPort, FileReceiverPort {
     interface ComposerAccess extends HostTabPort.ComposerAccess {
 
         @Override
-        GreyWolfShellPort getShellPort();
+        AppShellPort getShellPort();
 
         /**
          * Returns the port of this tab's composed toolbar.

@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.shared.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.clipboard.ClipboardFiles;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeView;
 import com.techsenger.greywolf.shared.slots.DirectoryTreeSlots.NodeMenu;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
@@ -36,10 +36,10 @@ import javafx.scene.control.MenuItem;
  *
  * @author Pavel Castornii
  */
-public class DirectoryTreeControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class DirectoryTreeControlRegistrar extends AbstractAppControlRegistrar {
 
-    public DirectoryTreeControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public DirectoryTreeControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -56,7 +56,7 @@ public class DirectoryTreeControlRegistrar extends AbstractGreyWolfControlRegist
             @Override
             public void initialize(DirectoryTreeView<?> view) {
                 super.initialize(view);
-                getControl().setOnAction(new DirectoryRefreshItemHandler(getGreyWolf(), view.getViewModel()));
+                getControl().setOnAction(new DirectoryRefreshItemHandler(getApp(), view.getViewModel()));
             }
         });
 
@@ -70,7 +70,7 @@ public class DirectoryTreeControlRegistrar extends AbstractGreyWolfControlRegist
             public void initialize(DirectoryTreeView<?> view) {
                 super.initialize(view);
                 var port = view.getViewModel();
-                getControl().setOnAction(new FilePropertiesItemHandler(getGreyWolf(), view, port::getActionFile));
+                getControl().setOnAction(new FilePropertiesItemHandler(getApp(), view, port::getActionFile));
             }
         });
 
@@ -81,8 +81,8 @@ public class DirectoryTreeControlRegistrar extends AbstractGreyWolfControlRegist
             public void initialize(DirectoryTreeView<?> view) {
                 super.initialize(view);
                 var port = view.getViewModel();
-                getControl().disableProperty().bind(ClipboardFiles.presentIn(getGreyWolf().getClipboard()).not());
-                getControl().setOnAction(new PasteIntoFolderItemHandler(getGreyWolf(), view, port::getActionFile,
+                getControl().disableProperty().bind(ClipboardFiles.presentIn(getApp().getClipboard()).not());
+                getControl().setOnAction(new PasteIntoFolderItemHandler(getApp(), view, port::getActionFile,
                         folder -> port.onDirectoryRefresh(folder)));
             }
 

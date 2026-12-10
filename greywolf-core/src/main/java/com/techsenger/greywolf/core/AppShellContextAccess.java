@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.core;
 
-import com.techsenger.greywolf.core.clipboard.GreyWolfClipboard;
+import com.techsenger.greywolf.core.clipboard.AppClipboard;
 import com.techsenger.greywolf.core.plugin.PluginManager;
 import com.techsenger.shellfx.core.ShellContextAccess;
 import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
@@ -29,18 +29,18 @@ import com.techsenger.weaverbird.core.api.Framework;
  *
  * @author Pavel Castornii
  */
-public interface GreyWolfShellContextAccess extends ShellContextAccess {
+public interface AppShellContextAccess extends ShellContextAccess {
 
     Version getVersion();
 
     Framework getWeaverbird();
 
     @Override
-    GreyWolfSettings getSettings();
+    AppSettings getSettings();
 
     FileStorageRegistry getFileStorageRegistry();
 
     PluginManager getPluginManager();
 
-    GreyWolfClipboard getClipboard();
+    AppClipboard getClipboard();
 }

@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.shared.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfSlotRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppSlotRegistrar;
 import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
 import com.techsenger.shellfx.storage.ui.slots.LocationBarSlots.SegmentMenu;
 
@@ -27,10 +27,10 @@ import com.techsenger.shellfx.storage.ui.slots.LocationBarSlots.SegmentMenu;
  *
  * @author Pavel Castornii
  */
-public class LocationBarSlotRegistrar extends AbstractGreyWolfSlotRegistrar {
+public class LocationBarSlotRegistrar extends AbstractAppSlotRegistrar {
 
-    public LocationBarSlotRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public LocationBarSlotRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override

@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.core.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.core.slots.WorkspaceSlots;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.registries.SimpleGroupProvider;
@@ -29,10 +29,10 @@ import com.techsenger.shellfx.material.menu.DynamicContextMenu;
  *
  * @author Pavel Castornii
  */
-public class WorkspaceControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class WorkspaceControlRegistrar extends AbstractAppControlRegistrar {
 
-    public WorkspaceControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public WorkspaceControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override

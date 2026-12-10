@@ -21,7 +21,7 @@ import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.core.plugin.Plugin;
 import com.techsenger.greywolf.core.style.CoreIcons;
-import com.techsenger.greywolf.storage.base.GreyWolfFileProvider;
+import com.techsenger.greywolf.storage.base.AppFileProvider;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.config.ConfigManager;
@@ -136,7 +136,7 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
     private static final Logger logger = LoggerFactory.getLogger(PluginDialogViewModel.class);
 
     private static final String THIRD_PARTY_WARNING = """
-            Third-party plugins run with the same permissions as GreyWolf and can access your files and network. \
+            Third-party plugins run with the same permissions as GreyWolfApp and can access your files and network. \
             Install plugins only from sources you trust.
 
             Techsenger assumes no responsibility for any damage, data loss, or security issues caused by \
@@ -565,7 +565,7 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
         var chooserConfig = configManager.getOrCreateConfig(ChooserDialogConfig.class, ChooserDialogConfig::new);
         var params = new FileChooserDialogParams(chooserConfig, getWindowType(), getSettings(),
                 this.fileStorageRegistry, this.configManager, FileChooserType.OPEN);
-        params.setFileProvider(new GreyWolfFileProvider(this.fileStorageRegistry::getAllStorages));
+        params.setFileProvider(new AppFileProvider(this.fileStorageRegistry::getAllStorages));
         params.setFileRefiner(new DefaultFileRefiner(this.fileStorageRegistry::getAllStorages));
         params.setTwoPhaseSortPolicy(TwoPhaseSortPolicy.AFTER_EACH_PHASE);
         params.setDirectory(archiveDirectory);

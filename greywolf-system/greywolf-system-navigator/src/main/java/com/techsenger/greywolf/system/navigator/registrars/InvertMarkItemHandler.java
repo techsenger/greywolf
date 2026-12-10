@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import java.util.function.Supplier;
 
@@ -28,8 +28,8 @@ import java.util.function.Supplier;
  */
 public class InvertMarkItemHandler extends AbstractAreaItemHandler {
 
-    public InvertMarkItemHandler(GreyWolf greyWolf, Supplier<@Nullable NavigatorAreaPort> areaSupplier) {
-        super(greyWolf, areaSupplier);
+    public InvertMarkItemHandler(GreyWolfApp app, Supplier<@Nullable NavigatorAreaPort> areaSupplier) {
+        super(app, areaSupplier);
     }
 
     @Override

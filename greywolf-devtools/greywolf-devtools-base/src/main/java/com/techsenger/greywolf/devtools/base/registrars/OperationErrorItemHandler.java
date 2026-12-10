@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.devtools.base.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
-import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
+import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.operation.OperationErrorDialogConfig;
 import com.techsenger.greywolf.storage.ui.operation.OperationErrorDialogParams;
 import com.techsenger.greywolf.storage.ui.operation.OperationErrorDialogPort;
@@ -31,24 +31,24 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class OperationErrorItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class OperationErrorItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public OperationErrorItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public OperationErrorItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var greyWolf = getGreyWolf();
-        var config = greyWolf.getConfigManager().getOrCreateConfig(OperationErrorDialogConfig.class,
+        var app = getApp();
+        var config = app.getConfigManager().getOrCreateConfig(OperationErrorDialogConfig.class,
                 OperationErrorDialogConfig::new);
-        var params = new OperationErrorDialogParams(config, greyWolf.getSettings());
-        var view = GwStorageComponentFactory.createOperationErrorDialog(greyWolf.getStylesheetRegistry(), params);
+        var params = new OperationErrorDialogParams(config, app.getSettings());
+        var view = AppStorageComponentFactory.createOperationErrorDialog(app.getStylesheetRegistry(), params);
         var viewModel = view.getViewModel();
-        greyWolf.getShell().getComposer().addDialog(view);
+        app.getShell().getComposer().addDialog(view);
         OperationErrorDialogPort dialog = viewModel;
         dialog.setMessage("Access denied while copying the file");
-        var storage = greyWolf.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
+        var storage = app.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
         // Long enough to force the readonly path field to scroll past its start, verifying it lands on the end.
         var sourceUri = UriUtils.resolvePath(storage.getUri(),
                 "very/deeply/nested/example/directory/structure/for/testing/the/path/field/scrolling/to/its/"

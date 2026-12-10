@@ -17,11 +17,11 @@
 package com.techsenger.greywolf.shared.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.greywolf.shared.internal.ContainerUtils;
 import com.techsenger.shellfx.storage.base.StorageFile;
-import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
+import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogButtons;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogConfig;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogParams;
@@ -35,7 +35,7 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class FilePropertiesItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class FilePropertiesItemHandler extends AbstractAppHandler<ActionEvent> {
 
     private final ParentView<?> view;
 
@@ -44,13 +44,13 @@ public class FilePropertiesItemHandler extends AbstractGreyWolfHandler<ActionEve
     /**
      * Creates a handler.
      *
-     * @param greyWolf the application
+     * @param app the application
      * @param view the component the menu belongs to
      * @param fileSupplier tells the file to show the properties of, or {@code null} for none
      */
-    public FilePropertiesItemHandler(GreyWolf greyWolf, ParentView<?> view,
+    public FilePropertiesItemHandler(GreyWolfApp app, ParentView<?> view,
             Supplier<@Nullable StorageFile> fileSupplier) {
-        super(greyWolf);
+        super(app);
         this.view = view;
         this.fileSupplier = fileSupplier;
     }
@@ -62,10 +62,10 @@ public class FilePropertiesItemHandler extends AbstractGreyWolfHandler<ActionEve
         if (file == null || container == null) {
             return;
         }
-        var config = getGreyWolf().getConfigManager().getOrCreateConfig(FilePropertiesDialogConfig.class,
+        var config = getApp().getConfigManager().getOrCreateConfig(FilePropertiesDialogConfig.class,
                 FilePropertiesDialogConfig::new);
-        var params = new FilePropertiesDialogParams(config, getGreyWolf().getSettings(), file);
-        var dialogView = GwStorageComponentFactory.createFilePropertiesDialog(getGreyWolf().getStylesheetRegistry(),
+        var params = new FilePropertiesDialogParams(config, getApp().getSettings(), file);
+        var dialogView = AppStorageComponentFactory.createFilePropertiesDialog(getApp().getStylesheetRegistry(),
                 params);
         container.addDialog(dialogView);
         var dialog = dialogView.getViewModel();

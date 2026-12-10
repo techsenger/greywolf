@@ -16,30 +16,13 @@
 
 package com.techsenger.greywolf.core;
 
-import com.techsenger.greywolf.core.workspace.WorkspacePort;
-import com.techsenger.shellfx.core.ShellPort;
+import com.techsenger.shellfx.core.ShellContext;
 
 /**
+ * The whole context of the GreyWolf shell, available to views.
  *
  * @author Pavel Castornii
  */
-public interface GreyWolfShellPort extends ShellPort {
+public interface AppShellContext extends AppShellContextAccess, ShellContext {
 
-    interface ComposerAccess extends ShellPort.ComposerAccess {
-
-        @Override
-        WorkspacePort getWorkspacePort();
-    }
-
-    @Override
-    ComposerAccess getComposerAccess();
-
-    @Override
-    GreyWolfShellContextAccess getContextAccess();
-
-    /**
-     * Tells the shell that the set of registered plugin controls has changed, so the menu bar and the workspace
-     * can be rebuilt from the registries.
-     */
-    void onPluginsUpdated();
 }

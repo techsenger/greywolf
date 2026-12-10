@@ -14,26 +14,24 @@
  * limitations under the License.
  */
 
-package com.techsenger.greywolf.core.registrar;
+package com.techsenger.greywolf.core;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.shellfx.core.registrars.AbstractSlotRegistrar;
+import com.techsenger.greywolf.core.config.LayerConfigManager;
+import com.techsenger.greywolf.core.internal.GreyWolfAppImpl;
+import com.techsenger.weaverbird.core.api.FrameworkContext;
 
 /**
- * Base slot registrar for GreyWolf.
  *
  * @author Pavel Castornii
  */
-public abstract class AbstractGreyWolfSlotRegistrar extends AbstractSlotRegistrar {
+public interface GreyWolfApp extends AppShellContext {
 
-    private final GreyWolf greyWolf;
-
-    public AbstractGreyWolfSlotRegistrar(GreyWolf greyWolf) {
-        super(greyWolf.getSlotRegistry());
-        this.greyWolf = greyWolf;
+    static GreyWolfApp getInstance(FrameworkContext context) {
+        return GreyWolfAppImpl.getInstance(context);
     }
 
-    public GreyWolf getGreyWolf() {
-        return greyWolf;
-    }
+    AppShellView getShell();
+
+    @Override
+    LayerConfigManager getConfigManager();
 }

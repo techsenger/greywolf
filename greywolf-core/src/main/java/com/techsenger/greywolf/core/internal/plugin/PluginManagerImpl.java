@@ -18,7 +18,7 @@ package com.techsenger.greywolf.core.internal.plugin;
 
 import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.boot.core.FileConstants;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.plugin.Plugin;
 import com.techsenger.greywolf.core.plugin.PluginManager;
 import com.techsenger.shellfx.storage.base.StorageFile;
@@ -53,18 +53,18 @@ public class PluginManagerImpl implements PluginManager {
 
     private static final Logger logger = LoggerFactory.getLogger(PluginManagerImpl.class);
 
-    private final GreyWolf greyWolf;
+    private final GreyWolfApp app;
 
     private final ComponentDescriptor componentDescriptor;
 
-    public PluginManagerImpl(GreyWolf greyWolf, ComponentDescriptor descriptor) {
-        this.greyWolf = greyWolf;
+    public PluginManagerImpl(GreyWolfApp app, ComponentDescriptor descriptor) {
+        this.app = app;
         this.componentDescriptor = descriptor;
     }
 
     @Override
     public @Unmodifiable List<Plugin> getPlugins() throws ComponentException, UnknownComponentException {
-        var framework = greyWolf.getWeaverbird();
+        var framework = app.getWeaverbird();
         List<ComponentConfig> configs = new ArrayList<>();
         for (var entry : framework.getRegistry().getAddedComponents()) {
             var config = framework.getComponentManager().readConfig(entry.getName(), entry.getVersion());
@@ -88,7 +88,7 @@ public class PluginManagerImpl implements PluginManager {
     public void startPlugins(List<? extends Plugin> pluginsToActivate, PluginListener pluginListener)
             throws ComponentException, UnknownComponentException {
         try {
-            var componentManager = greyWolf.getWeaverbird().getComponentManager();
+            var componentManager = app.getWeaverbird().getComponentManager();
             if (!pluginsToActivate.isEmpty()) {
                 var pluginsByConfig = pluginsToActivate.stream()
                         .collect(Collectors.toMap(Plugin::getComponentConfig, p -> p));
@@ -105,7 +105,7 @@ public class PluginManagerImpl implements PluginManager {
                 });
             }
         } finally {
-            Platform.runLater(() -> greyWolf.getShell().getViewModel().onPluginsUpdated());
+            Platform.runLater(() -> app.getShell().getViewModel().onPluginsUpdated());
         }
     }
 
@@ -118,14 +118,14 @@ public class PluginManagerImpl implements PluginManager {
      * @throws IOException if the archive cannot be read or the temporary file cannot be written
      */
     void addPlugin(StorageFile archive) throws ComponentException, IOException {
-        var tempDirectory = greyWolf.getWeaverbird().getPathManager().getTempDirectory();
+        var tempDirectory = app.getWeaverbird().getPathManager().getTempDirectory();
         Files.createDirectories(tempDirectory);
         var archivePath = Files.createTempFile(tempDirectory, "plugin-", ".zip");
         try {
             try (var in = archive.getStorage().openInputStream(archive.getUri(), OperationType.PRIMARY)) {
                 Files.copy(in, archivePath, StandardCopyOption.REPLACE_EXISTING);
             }
-            greyWolf.getWeaverbird().getComponentManager().addComponent(archivePath);
+            app.getWeaverbird().getComponentManager().addComponent(archivePath);
         } finally {
             Files.deleteIfExists(archivePath);
         }
@@ -135,7 +135,7 @@ public class PluginManagerImpl implements PluginManager {
             moduleListener) throws ComponentException {
         for (var p : pluginsToResolve) {
             pluginListener.onStarted(p);
-            greyWolf.getWeaverbird().getComponentManager().resolveComponent(p.getComponentConfig(), moduleListener);
+            app.getWeaverbird().getComponentManager().resolveComponent(p.getComponentConfig(), moduleListener);
             Platform.runLater(() -> ((ObservablePlugin) p).setState(PluginState.INSTALLED));
             pluginListener.onFinished(p);
         }
@@ -150,7 +150,7 @@ public class PluginManagerImpl implements PluginManager {
     void stopPlugins(List<? extends Plugin> pluginsToDeactivate, PluginListener pluginListener)
             throws ComponentException, UnknownComponentException {
         try {
-            var fw = greyWolf.getWeaverbird();
+            var fw = app.getWeaverbird();
             if (!pluginsToDeactivate.isEmpty()) {
                 var componentsByNameVer = fw.getComponentManager().getComponents()
                         .stream()
@@ -166,7 +166,7 @@ public class PluginManagerImpl implements PluginManager {
                 }
             }
         } finally {
-            Platform.runLater(() -> greyWolf.getShell().getViewModel().onPluginsUpdated());
+            Platform.runLater(() -> app.getShell().getViewModel().onPluginsUpdated());
         }
     }
 
@@ -175,7 +175,7 @@ public class PluginManagerImpl implements PluginManager {
             throws ComponentException {
         for (var p : pluginsToUnresolve) {
             pluginListener.onStarted(p);
-            greyWolf.getWeaverbird().getComponentManager().unresolveComponent(p.getComponentConfig(), moduleListener);
+            app.getWeaverbird().getComponentManager().unresolveComponent(p.getComponentConfig(), moduleListener);
             Platform.runLater(() -> ((ObservablePlugin) p).setState(PluginState.ACTIVATED));
             pluginListener.onFinished(p);
         }
@@ -185,7 +185,7 @@ public class PluginManagerImpl implements PluginManager {
             throws ComponentException {
         for (var p : pluginsToRemove) {
             pluginListener.onStarted(p);
-            greyWolf.getWeaverbird().getComponentManager().removeComponent(p.getComponentConfig());
+            app.getWeaverbird().getComponentManager().removeComponent(p.getComponentConfig());
             pluginListener.onFinished(p);
         }
     }
@@ -203,7 +203,7 @@ public class PluginManagerImpl implements PluginManager {
     }
 
     private PluginState resolvePluginState(Set<ComponentEntry> activatedComponents, ComponentConfig config) {
-        var framework = greyWolf.getWeaverbird();
+        var framework = app.getWeaverbird();
         if (framework.getRegistry().isComponentResolved(config.getName(), config.getVersion())) {
             if (activatedComponents.contains(new ComponentEntry(config))) {
                 return PluginState.ACTIVATED;
@@ -216,7 +216,7 @@ public class PluginManagerImpl implements PluginManager {
     }
 
     private Path getActivatedPluginsPath() {
-        var configDirPath = greyWolf.getWeaverbird().getPathManager().getPathResolver()
+        var configDirPath = app.getWeaverbird().getPathManager().getPathResolver()
                 .resolveDataDirectory(componentDescriptor.getConfig());
         var xmlFilePath = configDirPath.resolve(FileConstants.ACTIVATED_PLUGINS);
         return xmlFilePath;

@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.techsenger.greywolf.core;
 
 import com.techsenger.greywolf.core.panels.DualPanelsTabParams;
@@ -33,7 +34,7 @@ import javafx.stage.Stage;
  *
  * @author Pavel Castornii
  */
-public final class GwCoreComponentFactory {
+public final class AppCoreComponentFactory {
 
     /**
      * Creates the main shell of the application that shows its menu bar, workspace and windows on the given stage.
@@ -43,10 +44,10 @@ public final class GwCoreComponentFactory {
      * @param params the params of the shell
      * @return the initialized view
      */
-    public static GreyWolfShellView createShell(GreyWolfShellContext context, Stage stage,
-            GreyWolfShellParams params) {
-        var viewModel = new GreyWolfShellViewModel(params);
-        var view = new GreyWolfShellView(viewModel, context, stage);
+    public static AppShellView createShell(AppShellContext context, Stage stage,
+            AppShellParams params) {
+        var viewModel = new AppShellViewModel(params);
+        var view = new AppShellView(viewModel, context, stage);
         view.initialize();
         return view;
     }
@@ -72,7 +73,7 @@ public final class GwCoreComponentFactory {
      * @param params the params of the tab
      * @return the initialized view
      */
-    public static DualPanelsTabView createDualPanelsTab(GreyWolfShellView shell, DualPanelsTabParams params) {
+    public static DualPanelsTabView createDualPanelsTab(AppShellView shell, DualPanelsTabParams params) {
         var viewModel = new DualPanelsTabViewModel(params);
         var view = new DualPanelsTabView(viewModel, shell);
         view.initialize();
@@ -93,7 +94,7 @@ public final class GwCoreComponentFactory {
         return view;
     }
 
-    private GwCoreComponentFactory() {
+    private AppCoreComponentFactory() {
         // empty
     }
 }

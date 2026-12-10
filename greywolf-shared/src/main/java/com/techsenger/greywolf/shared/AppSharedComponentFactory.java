@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.techsenger.greywolf.shared;
 
 import com.techsenger.greywolf.shared.directory.DirectoryTreeParams;
@@ -26,7 +27,7 @@ import com.techsenger.shellfx.core.registries.ControlBuilder;
  *
  * @author Pavel Castornii
  */
-public final class GwSharedComponentFactory {
+public final class AppSharedComponentFactory {
 
     /**
      * Creates the tree of the directories of a storage, whose nodes have the context menu registered for their slot.
@@ -42,7 +43,7 @@ public final class GwSharedComponentFactory {
         return view;
     }
 
-    private GwSharedComponentFactory() {
+    private AppSharedComponentFactory() {
         // empty
     }
 }

@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.samples.plugin.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
 import com.techsenger.greywolf.samples.plugin.style.PluginIcons;
 import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
@@ -32,10 +32,10 @@ import javafx.scene.control.MenuItem;
  *
  * @author Pavel Castornii
  */
-public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class AreaControlRegistrar extends AbstractAppControlRegistrar {
 
-    public AreaControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public AreaControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -47,7 +47,7 @@ public class AreaControlRegistrar extends AbstractGreyWolfControlRegistrar {
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
                 var item = new MenuItem("Sample plugin item", new FontIconView(PluginIcons.ROCKET));
-                item.setOnAction(new ShowFileItemHandler(getGreyWolf(), view));
+                item.setOnAction(new ShowFileItemHandler(getApp(), view));
                 setControl(item);
             }
         });

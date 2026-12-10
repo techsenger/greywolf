@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.core.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.slots.GreyWolfShellSlots;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfSlotRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.slots.AppShellSlots;
+import com.techsenger.greywolf.core.registrar.AbstractAppSlotRegistrar;
 
 /**
  * Builds the tree of slots of GreyWolf' own shell menus - permanently, since greywolf-core is never
@@ -26,31 +26,31 @@ import com.techsenger.greywolf.core.registrar.AbstractGreyWolfSlotRegistrar;
  *
  * @author Pavel Castornii
  */
-public class ShellSlotRegistrar extends AbstractGreyWolfSlotRegistrar {
+public class ShellSlotRegistrar extends AbstractAppSlotRegistrar {
 
-    public ShellSlotRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ShellSlotRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void register() {
-        register(GreyWolfShellSlots.MAIN_MENU, 100, GreyWolfShellSlots.FileMenu.MENU);
-        register(GreyWolfShellSlots.MAIN_MENU, 300, GreyWolfShellSlots.ViewMenu.MENU);
-        register(GreyWolfShellSlots.MAIN_MENU, 400, GreyWolfShellSlots.ToolsMenu.MENU);
-        register(GreyWolfShellSlots.MAIN_MENU, 600, GreyWolfShellSlots.HelpMenu.MENU);
+        register(AppShellSlots.MAIN_MENU, 100, AppShellSlots.FileMenu.MENU);
+        register(AppShellSlots.MAIN_MENU, 300, AppShellSlots.ViewMenu.MENU);
+        register(AppShellSlots.MAIN_MENU, 400, AppShellSlots.ToolsMenu.MENU);
+        register(AppShellSlots.MAIN_MENU, 600, AppShellSlots.HelpMenu.MENU);
 
-        register(GreyWolfShellSlots.FileMenu.MENU, 100, GreyWolfShellSlots.FileMenu.NEW_GROUP);
-        register(GreyWolfShellSlots.FileMenu.MENU, 200, GreyWolfShellSlots.FileMenu.RUN_GROUP);
-        register(GreyWolfShellSlots.FileMenu.MENU, 300, GreyWolfShellSlots.FileMenu.OPEN_GROUP);
-        register(GreyWolfShellSlots.FileMenu.MENU, 10000, GreyWolfShellSlots.FileMenu.LIFECYCLE_GROUP);
+        register(AppShellSlots.FileMenu.MENU, 100, AppShellSlots.FileMenu.NEW_GROUP);
+        register(AppShellSlots.FileMenu.MENU, 200, AppShellSlots.FileMenu.RUN_GROUP);
+        register(AppShellSlots.FileMenu.MENU, 300, AppShellSlots.FileMenu.OPEN_GROUP);
+        register(AppShellSlots.FileMenu.MENU, 10000, AppShellSlots.FileMenu.LIFECYCLE_GROUP);
 
-        register(GreyWolfShellSlots.ToolsMenu.MENU, 100, GreyWolfShellSlots.ToolsMenu.BASE_GROUP);
-        register(GreyWolfShellSlots.ToolsMenu.MENU, 10000, GreyWolfShellSlots.ToolsMenu.PLUGINS_GROUP);
-        register(GreyWolfShellSlots.ToolsMenu.MENU, 10100, GreyWolfShellSlots.ToolsMenu.SETTINGS_GROUP);
-        register(GreyWolfShellSlots.ToolsMenu.BASE_GROUP, 10000, GreyWolfShellSlots.DevToolsMenu.MENU);
+        register(AppShellSlots.ToolsMenu.MENU, 100, AppShellSlots.ToolsMenu.BASE_GROUP);
+        register(AppShellSlots.ToolsMenu.MENU, 10000, AppShellSlots.ToolsMenu.PLUGINS_GROUP);
+        register(AppShellSlots.ToolsMenu.MENU, 10100, AppShellSlots.ToolsMenu.SETTINGS_GROUP);
+        register(AppShellSlots.ToolsMenu.BASE_GROUP, 10000, AppShellSlots.DevToolsMenu.MENU);
 
-        register(GreyWolfShellSlots.DevToolsMenu.MENU, 100, GreyWolfShellSlots.DevToolsMenu.BASE_GROUP);
+        register(AppShellSlots.DevToolsMenu.MENU, 100, AppShellSlots.DevToolsMenu.BASE_GROUP);
 
-        register(GreyWolfShellSlots.HelpMenu.MENU, 100, GreyWolfShellSlots.HelpMenu.BASE_GROUP);
+        register(AppShellSlots.HelpMenu.MENU, 100, AppShellSlots.HelpMenu.BASE_GROUP);
     }
 }

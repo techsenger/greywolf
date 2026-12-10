@@ -18,7 +18,7 @@ package com.techsenger.greywolf.system.navigator.registrars;
 
 import atlantafx.base.theme.Styles;
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarView;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.window.WindowType;
@@ -43,7 +43,7 @@ import javafx.scene.control.Tooltip;
  */
 final class BookmarkButtonProvider extends SimpleControlProvider<ToolBarView, ToggleButton> {
 
-    private final GreyWolf greyWolf;
+    private final GreyWolfApp app;
 
     private final StorageListener bookmarkListener = (uri, operation, operationType) -> {
         if (operation != FileOperations.LIST) {
@@ -57,18 +57,18 @@ final class BookmarkButtonProvider extends SimpleControlProvider<ToolBarView, To
 
     private @Nullable BookmarkSupport support;
 
-    BookmarkButtonProvider(GreyWolf greyWolf) {
-        this.greyWolf = greyWolf;
+    BookmarkButtonProvider(GreyWolfApp app) {
+        this.app = app;
     }
 
     @Override
     public void initialize(ToolBarView view) {
         super.initialize(view);
         this.view = view;
-        var opener = new SimpleBookmarkDialogOpener(greyWolf,
+        var opener = new SimpleBookmarkDialogOpener(app,
                 dialog -> view.getComposer().getDialogContainer().addDialog(dialog));
-        var bookmarkSupport = new BookmarkSupport(opener, greyWolf.getFileStorageRegistry(),
-                greyWolf.getConfigManager(), greyWolf.getSettings(), WindowType.NESTED);
+        var bookmarkSupport = new BookmarkSupport(opener, app.getFileStorageRegistry(),
+                app.getConfigManager(), app.getSettings(), WindowType.NESTED);
         this.support = bookmarkSupport;
         var button = new ToggleButton(null, new FontIconView(StorageIcons.BOOKMARK));
         button.getStyleClass().addAll(StyleClasses.SQUARE, Styles.FLAT);
@@ -81,14 +81,14 @@ final class BookmarkButtonProvider extends SimpleControlProvider<ToolBarView, To
             updateState();
         });
         setControl(button);
-        greyWolf.getFileStorageRegistry().getBookmarkStorage().ifPresent(s -> s.addListener(bookmarkListener));
+        app.getFileStorageRegistry().getBookmarkStorage().ifPresent(s -> s.addListener(bookmarkListener));
         view.getComposer().getAreaPort().directoryProperty().addListener(directoryListener);
         updateState();
     }
 
     @Override
     public void deinitialize(ToolBarView view) {
-        greyWolf.getFileStorageRegistry().getBookmarkStorage().ifPresent(s -> s.removeListener(bookmarkListener));
+        app.getFileStorageRegistry().getBookmarkStorage().ifPresent(s -> s.removeListener(bookmarkListener));
         view.getComposer().getAreaPort().directoryProperty().removeListener(directoryListener);
         this.view = null;
         this.support = null;
@@ -108,7 +108,7 @@ final class BookmarkButtonProvider extends SimpleControlProvider<ToolBarView, To
         var dir = toolBar.getComposer().getAreaPort().getDirectory();
         var bookmarkable = false;
         var bookmarked = false;
-        if (dir != null && greyWolf.getFileStorageRegistry().getBookmarkStorage().isPresent()
+        if (dir != null && app.getFileStorageRegistry().getBookmarkStorage().isPresent()
                 && BookmarkSupport.isBookmarkable(dir)) {
             bookmarkable = true;
             bookmarked = bookmarkSupport.isBookmarked(dir);

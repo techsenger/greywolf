@@ -17,10 +17,10 @@
 package com.techsenger.greywolf.shared.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.clipboard.ClipboardFiles;
 import com.techsenger.greywolf.core.clipboard.ClipboardOperation;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.greywolf.shared.internal.ContainerUtils;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.ui.transfer.CopyOperation;
@@ -40,7 +40,7 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class PasteIntoFolderItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class PasteIntoFolderItemHandler extends AbstractAppHandler<ActionEvent> {
 
     private final ParentView<?> view;
 
@@ -51,14 +51,14 @@ public class PasteIntoFolderItemHandler extends AbstractGreyWolfHandler<ActionEv
     /**
      * Creates a handler.
      *
-     * @param greyWolf the application
+     * @param app the application
      * @param view the component the menu belongs to
      * @param folderSupplier tells the folder to paste into, or {@code null} for none
      * @param onContentChanged called with the folder when the paste has changed its content
      */
-    public PasteIntoFolderItemHandler(GreyWolf greyWolf, ParentView<?> view,
+    public PasteIntoFolderItemHandler(GreyWolfApp app, ParentView<?> view,
             Supplier<@Nullable StorageFile> folderSupplier, Consumer<StorageFile> onContentChanged) {
-        super(greyWolf);
+        super(app);
         this.view = view;
         this.folderSupplier = folderSupplier;
         this.onContentChanged = onContentChanged;
@@ -68,17 +68,17 @@ public class PasteIntoFolderItemHandler extends AbstractGreyWolfHandler<ActionEv
     public void handle(ActionEvent event) {
         var folder = folderSupplier.get();
         var container = ContainerUtils.findContainer(view);
-        var clipboard = getGreyWolf().getClipboard();
+        var clipboard = getApp().getClipboard();
         if (folder == null || container == null || !(clipboard.getContent() instanceof ClipboardFiles content)) {
             return;
         }
         var cut = content.getOperation() == ClipboardOperation.CUT;
-        var configManager = getGreyWolf().getConfigManager();
+        var configManager = getApp().getConfigManager();
         var config = configManager.getOrCreateConfig(TargetDialogConfig.class, TargetDialogConfig::new);
-        var params = new TargetDialogParams(config, getGreyWolf().getSettings(), configManager,
+        var params = new TargetDialogParams(config, getApp().getSettings(), configManager,
                 cut ? TransferOperationType.MOVE : TransferOperationType.COPY, content.getFiles(),
                 content.getDirectory());
-        var composer = new DefaultTransferComposer(container, getGreyWolf().getStylesheetRegistry());
+        var composer = new DefaultTransferComposer(container, getApp().getStylesheetRegistry());
         var operation = cut ? new MoveOperation(composer, params, folder) : new CopyOperation(composer, params, folder);
         operation.setOnFinished((target) -> {
             if (cut) {

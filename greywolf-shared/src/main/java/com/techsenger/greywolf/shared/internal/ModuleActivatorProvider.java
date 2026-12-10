@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.shared.internal;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.shared.registrars.DirectoryTreeControlRegistrar;
 import com.techsenger.greywolf.shared.registrars.DirectoryTreeSlotRegistrar;
 import com.techsenger.greywolf.shared.registrars.LocationBarControlRegistrar;
@@ -40,12 +40,12 @@ public class ModuleActivatorProvider implements ModuleActivator {
 
     @Override
     public void activate(ModuleContext mc) throws Exception {
-        var greyWolf = GreyWolf.getInstance(mc.getFramework().getContext());
+        var app = GreyWolfApp.getInstance(mc.getFramework().getContext());
         registrarManager = new RegistrarManager(List.of(
-                new LocationBarSlotRegistrar(greyWolf),
-                new DirectoryTreeSlotRegistrar(greyWolf),
-                new LocationBarControlRegistrar(greyWolf),
-                new DirectoryTreeControlRegistrar(greyWolf)));
+                new LocationBarSlotRegistrar(app),
+                new DirectoryTreeSlotRegistrar(app),
+                new LocationBarControlRegistrar(app),
+                new DirectoryTreeControlRegistrar(app)));
         registrarManager.registerAll();
     }
 

@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.shared.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.clipboard.ClipboardFiles;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.registries.SimpleGroupProvider;
@@ -35,10 +35,10 @@ import javafx.scene.control.MenuItem;
  *
  * @author Pavel Castornii
  */
-public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class LocationBarControlRegistrar extends AbstractAppControlRegistrar {
 
-    public LocationBarControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public LocationBarControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -55,7 +55,7 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
             public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
                 var port = view.getViewModel();
-                getControl().setOnAction(new FilePropertiesItemHandler(getGreyWolf(), view, port::getActionFile));
+                getControl().setOnAction(new FilePropertiesItemHandler(getApp(), view, port::getActionFile));
             }
         });
 
@@ -66,8 +66,8 @@ public class LocationBarControlRegistrar extends AbstractGreyWolfControlRegistra
             public void initialize(LocationBarView<?> view) {
                 super.initialize(view);
                 var port = view.getViewModel();
-                getControl().disableProperty().bind(ClipboardFiles.presentIn(getGreyWolf().getClipboard()).not());
-                getControl().setOnAction(new PasteIntoFolderItemHandler(getGreyWolf(), view, port::getActionFile,
+                getControl().disableProperty().bind(ClipboardFiles.presentIn(getApp().getClipboard()).not());
+                getControl().setOnAction(new PasteIntoFolderItemHandler(getApp(), view, port::getActionFile,
                         folder -> { }));
             }
 

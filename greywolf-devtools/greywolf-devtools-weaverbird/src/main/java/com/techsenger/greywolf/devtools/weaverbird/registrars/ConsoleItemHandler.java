@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.devtools.weaverbird.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
-import com.techsenger.weaverbird.gui.WbGuiComponentFactory;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
+import com.techsenger.weaverbird.gui.GuiComponentFactory;
 import com.techsenger.weaverbird.gui.console.ConsoleTabConfig;
 import com.techsenger.weaverbird.gui.console.ConsoleTabParams;
 import javafx.event.ActionEvent;
@@ -27,21 +27,21 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class ConsoleItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class ConsoleItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public ConsoleItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ConsoleItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var greyWolf = getGreyWolf();
+        var app = getApp();
         var shell = getShell();
         var workspace = shell.getComposer().getWorkspace();
 
-        var config = greyWolf.getConfigManager().getOrCreateConfig(ConsoleTabConfig.class, ConsoleTabConfig::new);
-        var params = new ConsoleTabParams(config, greyWolf.getWeaverbird(), null, null);
-        var view = WbGuiComponentFactory.createConsoleTab(shell, params);
+        var config = app.getConfigManager().getOrCreateConfig(ConsoleTabConfig.class, ConsoleTabConfig::new);
+        var params = new ConsoleTabParams(config, app.getWeaverbird(), null, null);
+        var view = GuiComponentFactory.createConsoleTab(shell, params);
         workspace.getComposer().addTab(view);
     }
 }

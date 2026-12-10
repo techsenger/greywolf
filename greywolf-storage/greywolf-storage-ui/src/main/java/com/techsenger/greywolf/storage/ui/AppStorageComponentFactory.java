@@ -48,7 +48,7 @@ import com.techsenger.shellfx.core.registries.StylesheetRegistry;
  *
  * @author Pavel Castornii
  */
-public final class GwStorageComponentFactory {
+public final class AppStorageComponentFactory {
 
     /**
      * Creates the dialog that asks the user how to resolve a conflict of a transfer, when a file already exists in the
@@ -174,7 +174,7 @@ public final class GwStorageComponentFactory {
         return view;
     }
 
-    private GwStorageComponentFactory() {
+    private AppStorageComponentFactory() {
         // empty
     }
 }

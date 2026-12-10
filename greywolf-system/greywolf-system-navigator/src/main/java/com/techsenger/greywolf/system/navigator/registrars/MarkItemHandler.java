@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import java.util.function.Supplier;
 
@@ -30,8 +30,8 @@ public class MarkItemHandler extends AbstractAreaItemHandler {
 
     private final boolean marked;
 
-    public MarkItemHandler(GreyWolf greyWolf, Supplier<@Nullable NavigatorAreaPort> areaSupplier, boolean marked) {
-        super(greyWolf, areaSupplier);
+    public MarkItemHandler(GreyWolfApp app, Supplier<@Nullable NavigatorAreaPort> areaSupplier, boolean marked) {
+        super(app, areaSupplier);
         this.marked = marked;
     }
 

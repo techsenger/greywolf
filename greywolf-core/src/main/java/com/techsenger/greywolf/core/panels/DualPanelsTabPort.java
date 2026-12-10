@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.core.panels;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolfShellPort;
+import com.techsenger.greywolf.core.AppShellPort;
 import com.techsenger.shellfx.core.tab.HostTabPort;
 import com.techsenger.shellfx.core.tab.TabPort;
 import javafx.beans.property.ReadOnlyObjectProperty;
@@ -31,7 +31,7 @@ public interface DualPanelsTabPort extends HostTabPort {
     interface ComposerAccess extends HostTabPort.ComposerAccess {
 
         @Override
-        GreyWolfShellPort getShellPort();
+        AppShellPort getShellPort();
 
         Panel getCurrentPanel();
 

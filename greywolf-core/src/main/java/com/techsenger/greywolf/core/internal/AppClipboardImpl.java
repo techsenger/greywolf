@@ -18,7 +18,7 @@ package com.techsenger.greywolf.core.internal;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.clipboard.ClipboardContent;
-import com.techsenger.greywolf.core.clipboard.GreyWolfClipboard;
+import com.techsenger.greywolf.core.clipboard.AppClipboard;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 
@@ -26,7 +26,7 @@ import javafx.beans.property.ReadOnlyObjectWrapper;
  *
  * @author Pavel Castornii
  */
-public final class GreyWolfClipboardImpl implements GreyWolfClipboard {
+public final class AppClipboardImpl implements AppClipboard {
 
     private final ReadOnlyObjectWrapper<@Nullable ClipboardContent> content = new ReadOnlyObjectWrapper<>();
 

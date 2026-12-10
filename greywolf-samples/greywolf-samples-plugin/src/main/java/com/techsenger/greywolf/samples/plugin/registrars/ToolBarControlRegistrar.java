@@ -17,8 +17,8 @@
 package com.techsenger.greywolf.samples.plugin.registrars;
 
 import atlantafx.base.theme.Styles;
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.system.navigator.slots.ToolBarSlots;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarView;
 import com.techsenger.greywolf.samples.plugin.style.PluginIcons;
@@ -39,10 +39,10 @@ import javafx.scene.control.Tooltip;
  *
  * @author Pavel Castornii
  */
-public class ToolBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class ToolBarControlRegistrar extends AbstractAppControlRegistrar {
 
-    public ToolBarControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ToolBarControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -60,7 +60,7 @@ public class ToolBarControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 // staying pressed.
                 button.setOnAction(e -> OverlayUtils.runMouseAction(button, e2 -> {
                     var tab = Objects.requireNonNull(view.getComposer().getParent());
-                    new ShowFileItemHandler(getGreyWolf(), tab.getComposer().getArea()).handle(e2);
+                    new ShowFileItemHandler(getApp(), tab.getComposer().getArea()).handle(e2);
                 }));
                 setControl(button);
             }

@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.shared.directory;
 
-import com.techsenger.greywolf.core.GreyWolfSettings;
+import com.techsenger.greywolf.core.AppSettings;
 import com.techsenger.shellfx.base.registry.ItemRegistry;
 import com.techsenger.shellfx.core.area.AreaParams;
 import com.techsenger.shellfx.storage.base.FileStorage;
@@ -32,7 +32,7 @@ public class DirectoryTreeParams extends AreaParams {
 
     private final ItemRegistry<FileStorage> storageRegistry;
 
-    private final GreyWolfSettings settings;
+    private final AppSettings settings;
 
     /**
      * Creates params.
@@ -42,7 +42,7 @@ public class DirectoryTreeParams extends AreaParams {
      * @param settings the settings
      */
     public DirectoryTreeParams(StorageProvider storageProvider, ItemRegistry<FileStorage> storageRegistry,
-            GreyWolfSettings settings) {
+            AppSettings settings) {
         super(null);
         this.storageProvider = storageProvider;
         this.storageRegistry = storageRegistry;
@@ -57,7 +57,7 @@ public class DirectoryTreeParams extends AreaParams {
         return storageRegistry;
     }
 
-    public GreyWolfSettings getSettings() {
+    public AppSettings getSettings() {
         return settings;
     }
 }

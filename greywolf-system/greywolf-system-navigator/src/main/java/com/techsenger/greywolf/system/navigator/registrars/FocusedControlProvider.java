@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolfShellView;
+import com.techsenger.greywolf.core.AppShellView;
 import com.techsenger.greywolf.system.navigator.NavigatorTabView;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
 import com.techsenger.greywolf.system.navigator.utils.ComponentUtils;
@@ -34,9 +34,9 @@ import javafx.scene.control.MenuItem;
  * @param <C> the type of the menu item
  * @author Pavel Castornii
  */
-class FocusedControlProvider<C extends MenuItem> extends ActionControlProvider<GreyWolfShellView, C> {
+class FocusedControlProvider<C extends MenuItem> extends ActionControlProvider<AppShellView, C> {
 
-    private final GreyWolfShellView shell;
+    private final AppShellView shell;
 
     private @Nullable ObservableValue<@Nullable NavigatorTabView> tab;
 
@@ -47,13 +47,13 @@ class FocusedControlProvider<C extends MenuItem> extends ActionControlProvider<G
      * @param actionName the name of the action of the item, whose hotkey is the accelerator of the item
      * @param shell the shell the navigator tab is looked up in
      */
-    FocusedControlProvider(C item, ActionName actionName, GreyWolfShellView shell) {
+    FocusedControlProvider(C item, ActionName actionName, AppShellView shell) {
         super(item, actionName, shell.getContext().getActionRegistry());
         this.shell = shell;
     }
 
     @Override
-    public void initialize(GreyWolfShellView view) {
+    public void initialize(AppShellView view) {
         super.initialize(view);
         tab = ComponentUtils.observeCurrentTab(shell)
                 .map(currentTab -> currentTab instanceof NavigatorTabView managerTab ? managerTab : null);
@@ -61,7 +61,7 @@ class FocusedControlProvider<C extends MenuItem> extends ActionControlProvider<G
     }
 
     @Override
-    public void deinitialize(GreyWolfShellView view) {
+    public void deinitialize(AppShellView view) {
         super.deinitialize(view);
         getControl().visibleProperty().unbind();
         getControl().setOnAction(null);

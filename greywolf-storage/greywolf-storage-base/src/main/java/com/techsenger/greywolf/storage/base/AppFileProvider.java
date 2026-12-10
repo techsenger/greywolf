@@ -54,9 +54,9 @@ import org.slf4j.LoggerFactory;
  *
  * @author Pavel Castornii
  */
-public class GreyWolfFileProvider extends DefaultFileProvider {
+public class AppFileProvider extends DefaultFileProvider {
 
-    private static final Logger logger = LoggerFactory.getLogger(GreyWolfFileProvider.class);
+    private static final Logger logger = LoggerFactory.getLogger(AppFileProvider.class);
 
     private static final long RECENT_TIMEOUT_SECONDS = 10;
 
@@ -65,7 +65,7 @@ public class GreyWolfFileProvider extends DefaultFileProvider {
      *
      * @param storageProvider tells the storages the targets of links and the recorded files may lie in
      */
-    public GreyWolfFileProvider(StorageProvider storageProvider) {
+    public AppFileProvider(StorageProvider storageProvider) {
         super(storageProvider);
     }
 

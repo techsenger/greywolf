@@ -17,10 +17,10 @@
 package com.techsenger.greywolf.core.internal;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
-import com.techsenger.greywolf.core.GreyWolfShellConfig;
-import com.techsenger.greywolf.core.GreyWolfShellParams;
-import com.techsenger.greywolf.core.GreyWolfShellView;
-import com.techsenger.greywolf.core.GwCoreComponentFactory;
+import com.techsenger.greywolf.core.AppShellConfig;
+import com.techsenger.greywolf.core.AppShellParams;
+import com.techsenger.greywolf.core.AppShellView;
+import com.techsenger.greywolf.core.AppCoreComponentFactory;
 import com.techsenger.greywolf.core.registrars.PanelControlRegistrar;
 import com.techsenger.greywolf.core.registrars.PanelSlotRegistrar;
 import com.techsenger.greywolf.core.registrars.ShellControlRegistrar;
@@ -52,16 +52,16 @@ import org.slf4j.LoggerFactory;
  *
  * @author Pavel Castornii
  */
-public class GreyWolfApplication extends Application {
+public class JavaFxApplication extends Application {
 
-    private static final Logger logger = LoggerFactory.getLogger(GreyWolfApplication.class);
+    private static final Logger logger = LoggerFactory.getLogger(JavaFxApplication.class);
 
     private static final double FONT_SIZE = 14;
 
     @LazyInit
-    private static GreyWolfShellView shell;
+    private static AppShellView shell;
 
-    static GreyWolfShellView getShell() {
+    static AppShellView getShell() {
         return shell;
     }
 
@@ -85,46 +85,46 @@ public class GreyWolfApplication extends Application {
         Thread.setDefaultUncaughtExceptionHandler((thread, throwable) ->
             logger.error("Uncaught exception in {}", thread.getName(), throwable)
         );
-        var greyWolf = GreyWolfImpl.getInstance();
-        shell = createShell(stage, greyWolf);
+        var app = GreyWolfAppImpl.getInstance();
+        shell = createShell(stage, app);
         var workspace = createWorkspace();
         shell.getComposer().addWorkspace(workspace);
         new RegistrarManager(List.of(
-                new ShellSlotRegistrar(greyWolf),
-                new PanelSlotRegistrar(greyWolf),
-                new WorkspaceSlotRegistrar(greyWolf),
-                new PlacesAreaSlotRegistrar(greyWolf.getSlotRegistry()),
-                new ShellControlRegistrar(greyWolf),
-                new PanelControlRegistrar(greyWolf),
-                new WorkspaceControlRegistrar(greyWolf),
-                new PlacesAreaControlRegistrar(greyWolf, greyWolf.getFileStorageRegistry())))
+                new ShellSlotRegistrar(app),
+                new PanelSlotRegistrar(app),
+                new WorkspaceSlotRegistrar(app),
+                new PlacesAreaSlotRegistrar(app.getSlotRegistry()),
+                new ShellControlRegistrar(app),
+                new PanelControlRegistrar(app),
+                new WorkspaceControlRegistrar(app),
+                new PlacesAreaControlRegistrar(app, app.getFileStorageRegistry())))
                 .registerAll();
         shell.getViewModel().onPluginsUpdated();
         shell.getViewModel().setVisible(true);
     }
 
-    private GreyWolfShellView createShell(Stage stage, GreyWolfImpl greyWolf) {
+    private AppShellView createShell(Stage stage, GreyWolfAppImpl app) {
         // application stylesheets
         var defaultIconFont = Fonts.MATERIAL_DESIGN_ICONS;
         FontIconView.setDefaultIconFamily(defaultIconFont.getFamily());
-        var stylesheetRegistry = greyWolf.getStylesheetRegistry();
+        var stylesheetRegistry = app.getStylesheetRegistry();
         stylesheetRegistry.register(AbstractWindowView.createDefaultStylesheets());
         stylesheetRegistry.register(IconStylesheetFactory.forDefaultFont(defaultIconFont));
         stylesheetRegistry.register(IconStylesheetFactory.forAllModules());
         stylesheetRegistry.register(StorageIconStylesheetFactory.forAllModules());
 
-        // greyWolf is the context of the shellfx
-        greyWolf.setHostServices(getHostServices());
-        var config = greyWolf.getConfigManager().getOrCreateConfig(GreyWolfShellConfig.class,
-                GreyWolfShellConfig::new);
-        var params = new GreyWolfShellParams(config, greyWolf);
-        var view = GwCoreComponentFactory.createShell(greyWolf, stage, params);
+        // app is the context of the shellfx
+        app.setHostServices(getHostServices());
+        var config = app.getConfigManager().getOrCreateConfig(AppShellConfig.class,
+                AppShellConfig::new);
+        var params = new AppShellParams(config, app);
+        var view = AppCoreComponentFactory.createShell(app, stage, params);
         view.getViewModel().setTitle("Techsenger GreyWolf");
         return view;
     }
 
     private WorkspaceView createWorkspace() {
         var params = new AreaParams(null);
-        return GwCoreComponentFactory.createWorkspace(shell.getContext(), params);
+        return AppCoreComponentFactory.createWorkspace(shell.getContext(), params);
     }
 }

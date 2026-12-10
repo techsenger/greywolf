@@ -16,22 +16,16 @@
 
 package com.techsenger.greywolf.core;
 
-import com.techsenger.greywolf.core.config.LayerConfigManager;
-import com.techsenger.greywolf.core.internal.GreyWolfImpl;
-import com.techsenger.weaverbird.core.api.FrameworkContext;
+import com.techsenger.shellfx.core.DefaultShellParams;
+import com.techsenger.shellfx.core.ShellContextAccess;
 
 /**
  *
  * @author Pavel Castornii
  */
-public interface GreyWolf extends GreyWolfShellContext {
+public final class AppShellParams extends DefaultShellParams {
 
-    static GreyWolf getInstance(FrameworkContext context) {
-        return GreyWolfImpl.getInstance(context);
+    public AppShellParams(AppShellConfig config, ShellContextAccess contextAccess) {
+        super(config, contextAccess);
     }
-
-    GreyWolfShellView getShell();
-
-    @Override
-    LayerConfigManager getConfigManager();
 }

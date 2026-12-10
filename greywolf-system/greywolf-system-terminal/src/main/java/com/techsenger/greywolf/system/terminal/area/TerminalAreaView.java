@@ -18,7 +18,7 @@ package com.techsenger.greywolf.system.terminal.area;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.system.terminal.GwTerminalComponentFactory;
+import com.techsenger.greywolf.system.terminal.AppTerminalComponentFactory;
 import com.techsenger.greywolf.system.terminal.find.FindPanelParams;
 import com.techsenger.greywolf.system.terminal.find.FindPanelPort;
 import com.techsenger.greywolf.system.terminal.find.FindPanelView;
@@ -71,7 +71,7 @@ public class TerminalAreaView extends AbstractAreaView<TerminalAreaViewModel> {
 
         protected FindPanelView createFindPanel(FindPanelConfig config) {
             var params = new FindPanelParams(config, widget.getTerminalTextBuffer());
-            return GwTerminalComponentFactory.createFindPanel(widget.getTerminalPanel(), params);
+            return AppTerminalComponentFactory.createFindPanel(widget.getTerminalPanel(), params);
         }
     }
 

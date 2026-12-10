@@ -16,13 +16,16 @@
 
 package com.techsenger.greywolf.core;
 
-import com.techsenger.shellfx.core.ShellContext;
+import com.techsenger.shellfx.core.ShellComposer;
 
 /**
- * The whole context of the GreyWolf shell, available to views.
  *
  * @author Pavel Castornii
  */
-public interface GreyWolfShellContext extends GreyWolfShellContextAccess, ShellContext {
+public interface AppShellComposer extends ShellComposer, AppShellPort.ComposerAccess {
 
+    /**
+     * Opens the modal plugins dialog over the shell.
+     */
+    void openPluginsDialog();
 }

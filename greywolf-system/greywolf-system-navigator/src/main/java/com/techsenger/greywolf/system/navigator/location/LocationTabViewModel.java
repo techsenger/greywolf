@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.location;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolfSettings;
+import com.techsenger.greywolf.core.AppSettings;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeParams;
 import com.techsenger.greywolf.storage.ui.view.DirectoryListenerPort;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
@@ -39,7 +39,7 @@ public final class LocationTabViewModel extends AbstractTabViewModel<LocationTab
 
     private final FileStorageRegistry storageRegistry;
 
-    private final GreyWolfSettings settings;
+    private final AppSettings settings;
 
     private final ObjectProperty<LocationMode> mode = new SimpleObjectProperty<>();
 

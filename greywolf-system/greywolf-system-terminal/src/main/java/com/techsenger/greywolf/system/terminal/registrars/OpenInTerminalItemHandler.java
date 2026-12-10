@@ -17,10 +17,10 @@
 package com.techsenger.greywolf.system.terminal.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.greywolf.core.utils.TabContainerUtils;
-import com.techsenger.greywolf.system.terminal.GwTerminalComponentFactory;
+import com.techsenger.greywolf.system.terminal.AppTerminalComponentFactory;
 import com.techsenger.greywolf.system.terminal.TerminalTabConfig;
 import com.techsenger.greywolf.system.terminal.TerminalTabParams;
 import com.techsenger.greywolf.system.terminal.TerminalTabView;
@@ -35,12 +35,12 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class OpenInTerminalItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class OpenInTerminalItemHandler extends AbstractAppHandler<ActionEvent> {
 
     private final Supplier<@Nullable ActionFileOwnerView<?>> fileOwnerSupplier;
 
-    public OpenInTerminalItemHandler(GreyWolf greyWolf, Supplier<@Nullable ActionFileOwnerView<?>> fileOwnerSupplier) {
-        super(greyWolf);
+    public OpenInTerminalItemHandler(GreyWolfApp app, Supplier<@Nullable ActionFileOwnerView<?>> fileOwnerSupplier) {
+        super(app);
         this.fileOwnerSupplier = fileOwnerSupplier;
     }
 
@@ -59,7 +59,7 @@ public class OpenInTerminalItemHandler extends AbstractGreyWolfHandler<ActionEve
         var shell = getShell();
         var config = shell.getContext().getConfigManager()
                 .getOrCreateConfig(TerminalTabConfig.class, TerminalTabConfig::new);
-        var view = GwTerminalComponentFactory.createTerminalTab(shell, container, new TerminalTabParams(config, path));
+        var view = AppTerminalComponentFactory.createTerminalTab(shell, container, new TerminalTabParams(config, path));
         container.getComposer().addTab(view);
         view.requestFocus();
     }

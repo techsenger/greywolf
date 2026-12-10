@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.devtools.base.slots;
 
-import com.techsenger.greywolf.core.GreyWolfShellView;
+import com.techsenger.greywolf.core.AppShellView;
 import com.techsenger.shellfx.material.slot.GroupSlot;
 import com.techsenger.shellfx.material.slot.MenuSlot;
 import javafx.scene.control.MenuItem;
@@ -31,10 +31,10 @@ public final class BaseDevToolsShellSlots {
 
     public static final class NavigatorMenu {
 
-        public static final MenuSlot<GreyWolfShellView> MENU = new MenuSlot<>(GreyWolfShellView.class, "Navigator");
+        public static final MenuSlot<AppShellView> MENU = new MenuSlot<>(AppShellView.class, "Navigator");
 
-        public static final GroupSlot<GreyWolfShellView, MenuItem> BASE_GROUP =
-                new GroupSlot<>(GreyWolfShellView.class, "Base");
+        public static final GroupSlot<AppShellView, MenuItem> BASE_GROUP =
+                new GroupSlot<>(AppShellView.class, "Base");
 
         private NavigatorMenu() {
             // empty

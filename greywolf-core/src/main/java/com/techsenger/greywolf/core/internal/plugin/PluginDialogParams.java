@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.core.internal.plugin;
 
-import com.techsenger.greywolf.core.GreyWolfSettings;
+import com.techsenger.greywolf.core.AppSettings;
 import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.shellfx.core.config.ConfigManager;
 import com.techsenger.shellfx.core.dialog.DialogParams;
@@ -34,14 +34,14 @@ public class PluginDialogParams extends DialogParams {
 
     private final FileStorageRegistry fileStorageRegistry;
 
-    private final GreyWolfSettings settings;
+    private final AppSettings settings;
 
     private final ConfigManager configManager;
 
     private final HostServices hostServices;
 
     public PluginDialogParams(PluginDialogConfig config, PluginManagerImpl pluginManager,
-            FileStorageRegistry fileStorageRegistry, GreyWolfSettings settings, ConfigManager configManager,
+            FileStorageRegistry fileStorageRegistry, AppSettings settings, ConfigManager configManager,
             HostServices hostServices) {
         super(config, WindowType.TOP_LEVEL, settings);
         this.pluginManager = pluginManager;

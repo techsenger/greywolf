@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.storage.ui.delete;
 
-import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
+import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.operation.AbstractOperationComposer;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.core.window.WindowContainerView;
@@ -34,7 +34,7 @@ public final class DefaultDeleteComposer extends AbstractOperationComposer imple
 
     @Override
     public DeletingDialogPort openDeletingDialog(DeletingDialogParams params) {
-        var view = GwStorageComponentFactory.createDeletingDialog(getStylesheetRegistry(), params);
+        var view = AppStorageComponentFactory.createDeletingDialog(getStylesheetRegistry(), params);
         getContainer().addDialog(view);
         return view.getViewModel();
     }

@@ -18,13 +18,13 @@ package com.techsenger.greywolf.system.navigator.area;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
-import com.techsenger.greywolf.core.GreyWolfSettings;
+import com.techsenger.greywolf.core.AppSettings;
 import com.techsenger.greywolf.core.clipboard.ClipboardFiles;
 import com.techsenger.greywolf.core.clipboard.ClipboardOperation;
-import com.techsenger.greywolf.core.clipboard.GreyWolfClipboard;
+import com.techsenger.greywolf.core.clipboard.AppClipboard;
 import com.techsenger.greywolf.core.panels.PanelTabDockPort;
 import com.techsenger.greywolf.core.panels.Placement;
-import com.techsenger.greywolf.storage.base.GreyWolfFileProvider;
+import com.techsenger.greywolf.storage.base.AppFileProvider;
 import com.techsenger.greywolf.storage.ui.name.NameDialogConfig;
 import com.techsenger.greywolf.storage.ui.name.NameDialogParams;
 import com.techsenger.greywolf.storage.ui.name.NameDialogType;
@@ -208,7 +208,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     private final FileStorageRegistry storageRegistry;
 
-    private final GreyWolfSettings settings;
+    private final AppSettings settings;
 
     private final SettingsListener settingsListener = this::applySettings;
 
@@ -216,7 +216,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     private final ConfigManager configManager;
 
-    private final GreyWolfClipboard clipboard;
+    private final AppClipboard clipboard;
 
     //VIEW MODE //////////////////////////////////////////////
 
@@ -348,7 +348,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         var context = tab.getComposerAccess().getShellPort().getContextAccess();
         storageRegistry = context.getFileStorageRegistry();
         settings = context.getSettings();
-        fileProvider = new GreyWolfFileProvider(storageRegistry::getAllStorages);
+        fileProvider = new AppFileProvider(storageRegistry::getAllStorages);
         fileRefiner = new DefaultFileRefiner(storageRegistry::getAllStorages);
         this.configManager = context.getConfigManager();
         clipboard = context.getClipboard();
@@ -1015,7 +1015,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         navigateTo(getParams().getDirectory());
     }
 
-    GreyWolfSettings getSettings() {
+    AppSettings getSettings() {
         return this.settings;
     }
 

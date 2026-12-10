@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.system.navigator.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.core.slots.WorkspaceSlots;
 import com.techsenger.greywolf.system.navigator.style.NavigatorIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
@@ -30,17 +30,17 @@ import javafx.scene.control.MenuItem;
  *
  * @author Pavel Castornii
  */
-public class WorkspaceControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class WorkspaceControlRegistrar extends AbstractAppControlRegistrar {
 
-    public WorkspaceControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public WorkspaceControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void register() {
         register(WorkspaceSlots.NewMenu.DEFAULT_GROUP, 100, () -> {
             var item = new MenuItem("New _Navigator", new FontIconView(NavigatorIcons.NAVIGATOR));
-            item.setOnAction(new ShellNavigatorItemHandler(getGreyWolf()));
+            item.setOnAction(new ShellNavigatorItemHandler(getApp()));
             return new SimpleControlProvider<>(item);
         });
     }

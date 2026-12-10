@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.system.navigator.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.system.navigator.actions.NavigatorActions;
 import com.techsenger.shellfx.base.registrar.AbstractRegistrar;
 import com.techsenger.shellfx.core.registries.BundleRegistry;
@@ -28,8 +28,8 @@ import com.techsenger.shellfx.core.registries.BundleRegistry;
  */
 public class BundleRegistrar extends AbstractRegistrar<BundleRegistry> {
 
-    public BundleRegistrar(GreyWolf greyWolf) {
-        super(greyWolf.getBundleRegistry());
+    public BundleRegistrar(GreyWolfApp app) {
+        super(app.getBundleRegistry());
     }
 
     @Override

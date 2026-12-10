@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.samples.plugin.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
@@ -34,20 +34,20 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class ShowFileItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class ShowFileItemHandler extends AbstractAppHandler<ActionEvent> {
 
     private final NavigatorAreaView areaView;
 
-    public ShowFileItemHandler(GreyWolf greyWolf, NavigatorAreaView areaView) {
-        super(greyWolf);
+    public ShowFileItemHandler(GreyWolfApp app, NavigatorAreaView areaView) {
+        super(app);
         this.areaView = areaView;
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var greyWolf = getGreyWolf();
+        var app = getApp();
         var file = areaView.getViewModel().getFile();
-        var params = new AlertDialogParams(WindowType.NESTED, greyWolf.getSettings(), AlertDialogType.INFO);
+        var params = new AlertDialogParams(WindowType.NESTED, app.getSettings(), AlertDialogType.INFO);
         var dialog = areaView.getComposer().openAlertDialog(params);
         dialog.setMessage(file != null ? "Current file: " + file.getName() : "No file is selected");
         dialog.setVisible(true);

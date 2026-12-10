@@ -16,10 +16,10 @@
 
 package com.techsenger.greywolf.devtools.base.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.greywolf.storage.base.transfer.TransferProgress;
-import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
+import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.transfer.TransferOperationType;
 import com.techsenger.greywolf.storage.ui.transfer.TransferringDialogConfig;
 import com.techsenger.greywolf.storage.ui.transfer.TransferringDialogParams;
@@ -33,23 +33,23 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class TransferringItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class TransferringItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public TransferringItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public TransferringItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var greyWolf = getGreyWolf();
-        var config = greyWolf.getConfigManager().getOrCreateConfig(TransferringDialogConfig.class,
+        var app = getApp();
+        var config = app.getConfigManager().getOrCreateConfig(TransferringDialogConfig.class,
                 TransferringDialogConfig::new);
-        var params = new TransferringDialogParams(config, greyWolf.getSettings(), TransferOperationType.COPY);
-        var view = GwStorageComponentFactory.createTransferringDialog(greyWolf.getStylesheetRegistry(), params);
+        var params = new TransferringDialogParams(config, app.getSettings(), TransferOperationType.COPY);
+        var view = AppStorageComponentFactory.createTransferringDialog(app.getStylesheetRegistry(), params);
         var viewModel = view.getViewModel();
-        greyWolf.getShell().getComposer().addDialog(view);
+        app.getShell().getComposer().addDialog(view);
         TransferringDialogPort dialog = viewModel;
-        var storage = greyWolf.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
+        var storage = app.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
         var dummyUri = storage.getUri();
         // Long enough to force the From/To labels' leading-ellipsis truncation into view.
         var sourceUri = UriUtils.resolvePath(dummyUri,

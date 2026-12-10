@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolfShellView;
+import com.techsenger.greywolf.core.AppShellView;
 import com.techsenger.shellfx.core.action.ActionName;
 import java.util.Objects;
 import java.util.function.BiConsumer;
@@ -48,7 +48,7 @@ abstract class SelectedControlProvider<C extends MenuItem> extends FocusedContro
      * @param actionName the name of the action of the item, whose hotkey is the accelerator of the item
      * @param selectedSetter sets the selected state of the item, for example {@code CheckMenuItem::setSelected}
      */
-    SelectedControlProvider(C item, GreyWolfShellView shell, ActionName actionName,
+    SelectedControlProvider(C item, AppShellView shell, ActionName actionName,
             BiConsumer<C, Boolean> selectedSetter) {
         super(item, actionName, shell);
         this.selectedSetter = selectedSetter;
@@ -56,7 +56,7 @@ abstract class SelectedControlProvider<C extends MenuItem> extends FocusedContro
     }
 
     @Override
-    public void initialize(GreyWolfShellView view) {
+    public void initialize(AppShellView view) {
         super.initialize(view);
         selected = observeSelected();
         selectedSetter.accept(getControl(), selected.getValue());
@@ -64,7 +64,7 @@ abstract class SelectedControlProvider<C extends MenuItem> extends FocusedContro
     }
 
     @Override
-    public void deinitialize(GreyWolfShellView view) {
+    public void deinitialize(AppShellView view) {
         super.deinitialize(view);
         Objects.requireNonNull(selected).removeListener(selectedListener);
     }

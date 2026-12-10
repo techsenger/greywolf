@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.core.config;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.shellfx.core.FileStore;
 import com.techsenger.weaverbird.core.spi.module.ModuleActivator;
 import com.techsenger.weaverbird.core.spi.module.ModuleContext;
@@ -41,7 +41,7 @@ public abstract class AbstractConfigModuleActivator implements ModuleActivator {
     public void activate(ModuleContext mc) throws Exception {
         var file = new FileStore<LayerConfigData>(resolveDataDirectory(mc).resolve(getStoreFileName()),
                 getClass().getClassLoader(), LayerConfigData::new);
-        var configManager = GreyWolf.getInstance(mc.getFramework().getContext()).getConfigManager();
+        var configManager = GreyWolfApp.getInstance(mc.getFramework().getContext()).getConfigManager();
         configPersistence = new LayerConfigPersistence(mc.getComponent().getLayer(), file, configManager);
         configPersistence.restore();
     }

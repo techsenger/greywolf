@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.shared.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.greywolf.shared.directory.DirectoryTreePort;
 import javafx.event.ActionEvent;
 
@@ -26,12 +26,12 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class DirectoryRefreshItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class DirectoryRefreshItemHandler extends AbstractAppHandler<ActionEvent> {
 
     private final DirectoryTreePort tree;
 
-    public DirectoryRefreshItemHandler(GreyWolf greyWolf, DirectoryTreePort tree) {
-        super(greyWolf);
+    public DirectoryRefreshItemHandler(GreyWolfApp app, DirectoryTreePort tree) {
+        super(app);
         this.tree = tree;
     }
 

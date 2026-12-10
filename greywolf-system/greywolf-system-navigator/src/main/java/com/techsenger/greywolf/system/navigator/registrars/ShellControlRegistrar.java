@@ -17,11 +17,11 @@
 package com.techsenger.greywolf.system.navigator.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.GreyWolfShellView;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.AppShellView;
 import com.techsenger.greywolf.core.panels.PanelTabDockView;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
-import com.techsenger.greywolf.core.slots.GreyWolfShellSlots;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
+import com.techsenger.greywolf.core.slots.AppShellSlots;
 import com.techsenger.greywolf.core.slots.PanelTabDockSlots;
 import com.techsenger.greywolf.system.navigator.NavigatorFileColumns;
 import com.techsenger.greywolf.system.navigator.actions.NavigatorActions.Name;
@@ -57,7 +57,7 @@ import javafx.scene.control.RadioMenuItem;
  *
  * @author Pavel Castornii
  */
-public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private static boolean isFolder(StorageFile file) {
         return file.isDirectory() || file.isDirectoryLink();
@@ -82,8 +82,8 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
         return fileMatches(provider, applicable).map(matches -> !matches);
     }
 
-    public ShellControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ShellControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -126,10 +126,10 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
     }
 
     private void registerShellNavigatorItem() {
-        register(GreyWolfShellSlots.FileMenu.NEW_GROUP, 100, () -> {
+        register(AppShellSlots.FileMenu.NEW_GROUP, 100, () -> {
             var item = new MenuItem("_Navigator", new FontIconView(NavigatorIcons.NAVIGATOR));
-            AcceleratorUtils.bindHotkey(item, Name.NEW_NAVIGATOR, getGreyWolf().getActionRegistry());
-            item.setOnAction(new ShellNavigatorItemHandler(getGreyWolf()));
+            AcceleratorUtils.bindHotkey(item, Name.NEW_NAVIGATOR, getApp().getActionRegistry());
+            item.setOnAction(new ShellNavigatorItemHandler(getApp()));
             return new SimpleControlProvider<>(item);
         });
     }
@@ -140,67 +140,67 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
     }
 
     private void registerRunItem() {
-        register(GreyWolfShellSlots.FileMenu.RUN_GROUP, 100, () -> new FocusedControlProvider<>(
+        register(AppShellSlots.FileMenu.RUN_GROUP, 100, () -> new FocusedControlProvider<>(
                 new MenuItem("_Run"), Name.RUN, getShell()) {
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
                 getControl().visibleProperty().bind(fileMatches(this, StorageFile::isRunnable));
-                getControl().setOnAction(new RunItemHandler(getGreyWolf(), ShellControlRegistrar.this::currentArea));
+                getControl().setOnAction(new RunItemHandler(getApp(), ShellControlRegistrar.this::currentArea));
             }
         });
     }
 
     private void registerOpenItems() {
-        register(GreyWolfShellSlots.FileMenu.OPEN_GROUP, 100, () -> new FocusedControlProvider<>(
+        register(AppShellSlots.FileMenu.OPEN_GROUP, 100, () -> new FocusedControlProvider<>(
                 new MenuItem("_Open"), Name.OPEN, getShell()) {
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
                 getControl().disableProperty().bind(disabledUnless(this, ShellControlRegistrar::isFolder));
-                getControl().setOnAction(new OpenItemHandler(getGreyWolf(), ShellControlRegistrar.this::currentArea));
+                getControl().setOnAction(new OpenItemHandler(getApp(), ShellControlRegistrar.this::currentArea));
             }
 
             @Override
-            public void deinitialize(GreyWolfShellView v) {
+            public void deinitialize(AppShellView v) {
                 super.deinitialize(v);
                 getControl().disableProperty().unbind();
             }
         });
 
-        register(GreyWolfShellSlots.FileMenu.OPEN_GROUP, 200, () -> new FocusedControlProvider<>(
+        register(AppShellSlots.FileMenu.OPEN_GROUP, 200, () -> new FocusedControlProvider<>(
                 new MenuItem("Open in _New Tab"), Name.OPEN_IN_NEW_TAB, getShell()) {
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
                 getControl().disableProperty().bind(disabledUnless(this, ShellControlRegistrar::isFolder));
                 getControl().setOnAction(new OpenInNewTabItemHandler(
-                        getGreyWolf(), ShellControlRegistrar.this::currentArea, NavigatorAreaPort::getFile));
+                        getApp(), ShellControlRegistrar.this::currentArea, NavigatorAreaPort::getFile));
             }
 
             @Override
-            public void deinitialize(GreyWolfShellView v) {
+            public void deinitialize(AppShellView v) {
                 super.deinitialize(v);
                 getControl().disableProperty().unbind();
             }
         });
 
-        register(GreyWolfShellSlots.FileMenu.OPEN_GROUP, 300, () -> new FocusedControlProvider<>(
+        register(AppShellSlots.FileMenu.OPEN_GROUP, 300, () -> new FocusedControlProvider<>(
                 new MenuItem("Open in _System"), Name.OPEN_IN_SYSTEM, getShell()) {
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
                 getControl().disableProperty().bind(disabledUnless(this, file -> !file.isParentEntry()));
                 getControl().setOnAction(new OpenInSystemItemHandler(
-                        getGreyWolf(), ShellControlRegistrar.this::currentArea));
+                        getApp(), ShellControlRegistrar.this::currentArea));
             }
 
             @Override
-            public void deinitialize(GreyWolfShellView v) {
+            public void deinitialize(AppShellView v) {
                 super.deinitialize(v);
                 getControl().disableProperty().unbind();
             }
@@ -212,15 +212,15 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 new MenuItem("Propert_ies"), Name.PROPERTIES, getShell()) {
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
                 getControl().disableProperty().bind(disabledUnless(this, file -> !file.isParentEntry()));
                 getControl().setOnAction(new PropertiesItemHandler(
-                        getGreyWolf(), ShellControlRegistrar.this::currentArea));
+                        getApp(), ShellControlRegistrar.this::currentArea));
             }
 
             @Override
-            public void deinitialize(GreyWolfShellView v) {
+            public void deinitialize(AppShellView v) {
                 super.deinitialize(v);
                 getControl().disableProperty().unbind();
             }
@@ -232,10 +232,10 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 new MenuItem("Send _to Other Panel"), Name.SEND_TO, getShell()) {
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
                 getControl().setOnAction(new SendItemHandler(
-                        getGreyWolf(), ShellControlRegistrar.this::currentArea, NavigatorAreaPort::getFile));
+                        getApp(), ShellControlRegistrar.this::currentArea, NavigatorAreaPort::getFile));
             }
         });
     }
@@ -245,13 +245,13 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 new MenuItem("Send Current to _Other Panel"), Name.SEND_CURRENT, getShell()) {
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
                 // it is here only to carry the hotkey of the action, so it is never shown
                 getControl().visibleProperty().unbind();
                 getControl().setVisible(false);
                 getControl().setOnAction(new SendItemHandler(
-                        getGreyWolf(), ShellControlRegistrar.this::currentArea, NavigatorAreaPort::getDirectory));
+                        getApp(), ShellControlRegistrar.this::currentArea, NavigatorAreaPort::getDirectory));
             }
         });
     }
@@ -266,10 +266,10 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 new MenuItem("_Mark..."), Name.MARK, getShell()) {
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
                 getControl().setOnAction(new MarkDialogItemHandler(
-                        getGreyWolf(), ShellControlRegistrar.this::currentArea, MarkOperationType.MARK));
+                        getApp(), ShellControlRegistrar.this::currentArea, MarkOperationType.MARK));
             }
         });
     }
@@ -279,10 +279,10 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 new MenuItem("_Unmark..."), Name.UNMARK, getShell()) {
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
                 getControl().setOnAction(new MarkDialogItemHandler(
-                        getGreyWolf(), ShellControlRegistrar.this::currentArea, MarkOperationType.UNMARK));
+                        getApp(), ShellControlRegistrar.this::currentArea, MarkOperationType.UNMARK));
             }
         });
     }
@@ -292,10 +292,10 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 new MenuItem("_Invert Marking"), Name.INVERT_MARKING, getShell()) {
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
                 getControl().setOnAction(new InvertMarkItemHandler(
-                        getGreyWolf(), ShellControlRegistrar.this::currentArea));
+                        getApp(), ShellControlRegistrar.this::currentArea));
             }
         });
     }
@@ -305,10 +305,10 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 new MenuItem("Mark _All"), Name.MARK_ALL, getShell()) {
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
                 getControl().setOnAction(new MarkItemHandler(
-                        getGreyWolf(), ShellControlRegistrar.this::currentArea, true));
+                        getApp(), ShellControlRegistrar.this::currentArea, true));
             }
         });
     }
@@ -318,10 +318,10 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
                 new MenuItem("U_nmark All"), Name.UNMARK_ALL, getShell()) {
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
                 getControl().setOnAction(new MarkItemHandler(
-                        getGreyWolf(), ShellControlRegistrar.this::currentArea, false));
+                        getApp(), ShellControlRegistrar.this::currentArea, false));
             }
         });
     }
@@ -350,7 +350,7 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
             }
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
                 getControl().disableProperty().bind(observeArea()
                         .map(NavigatorAreaView::getViewModel)
@@ -358,11 +358,11 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
                         .map(type -> type != ViewModeType.DETAILS)
                         .orElse(true));
                 getControl().setOnAction(new ColumnItemHandler(
-                        getGreyWolf(), ShellControlRegistrar.this::currentArea, getControl(), columnName));
+                        getApp(), ShellControlRegistrar.this::currentArea, getControl(), columnName));
             }
 
             @Override
-            public void deinitialize(GreyWolfShellView v) {
+            public void deinitialize(AppShellView v) {
                 super.deinitialize(v);
                 getControl().disableProperty().unbind();
             }
@@ -388,10 +388,10 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
             }
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
                 getControl().setOnAction(new ModeItemHandler(
-                        getGreyWolf(), ShellControlRegistrar.this::currentArea, modeType));
+                        getApp(), ShellControlRegistrar.this::currentArea, modeType));
             }
         });
     }
@@ -411,9 +411,9 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
             }
 
             @Override
-            public void initialize(GreyWolfShellView v) {
+            public void initialize(AppShellView v) {
                 super.initialize(v);
-                getControl().setOnAction(new LocationModeItemHandler(getGreyWolf(), getControl(), mode));
+                getControl().setOnAction(new LocationModeItemHandler(getApp(), getControl(), mode));
             }
         });
     }
@@ -425,7 +425,7 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
             @Override
             public void initialize(PanelTabDockView view) {
                 super.initialize(view);
-                getControl().setOnAction(new PanelNavigatorItemHandler(getGreyWolf(), view));
+                getControl().setOnAction(new PanelNavigatorItemHandler(getApp(), view));
             }
         });
     }

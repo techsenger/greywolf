@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.registrars;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolf;
+import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.shellfx.material.table.TableColumnName;
 import java.util.function.Supplier;
@@ -34,9 +34,9 @@ public class ColumnItemHandler extends AbstractAreaItemHandler {
 
     private final TableColumnName columnName;
 
-    public ColumnItemHandler(GreyWolf greyWolf, Supplier<@Nullable NavigatorAreaPort> areaSupplier,
+    public ColumnItemHandler(GreyWolfApp app, Supplier<@Nullable NavigatorAreaPort> areaSupplier,
             CheckMenuItem item, TableColumnName columnName) {
-        super(greyWolf, areaSupplier);
+        super(app, areaSupplier);
         this.item = item;
         this.columnName = columnName;
     }

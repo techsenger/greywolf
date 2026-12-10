@@ -16,9 +16,9 @@
 
 package com.techsenger.greywolf.devtools.base.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfHandler;
-import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
+import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.transfer.SourceDialogConfig;
 import com.techsenger.greywolf.storage.ui.transfer.SourceDialogParams;
 import com.techsenger.greywolf.storage.ui.transfer.TransferOperationType;
@@ -34,27 +34,27 @@ import javafx.event.ActionEvent;
  *
  * @author Pavel Castornii
  */
-public class SourceItemHandler extends AbstractGreyWolfHandler<ActionEvent> {
+public class SourceItemHandler extends AbstractAppHandler<ActionEvent> {
 
-    public SourceItemHandler(GreyWolf greyWolf) {
-        super(greyWolf);
+    public SourceItemHandler(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
     public void handle(ActionEvent event) {
-        var greyWolf = getGreyWolf();
-        var config = greyWolf.getConfigManager().getOrCreateConfig(SourceDialogConfig.class,
+        var app = getApp();
+        var config = app.getConfigManager().getOrCreateConfig(SourceDialogConfig.class,
                 SourceDialogConfig::new);
-        var storage = greyWolf.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
+        var storage = app.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
         var sourceFiles = Stream.of("dummy-file-1.txt", "dummy-file-2.txt", "dummy-file-3.txt")
                 .map(name -> storage.createVirtual(
                         UriUtils.resolvePath(storage.getUri(), name, false), FileEntryType.FILE, name))
                 .toList();
-        var params = new SourceDialogParams(config, greyWolf.getSettings(), greyWolf.getConfigManager(),
+        var params = new SourceDialogParams(config, app.getSettings(), app.getConfigManager(),
                 TransferOperationType.COPY, sourceFiles, storage.getRoot(),
-                () -> greyWolf.getFileStorageRegistry().getAllStorages(), null);
-        var view = GwStorageComponentFactory.createSourceDialog(greyWolf.getStylesheetRegistry(), params);
-        greyWolf.getShell().getComposer().addDialog(view);
+                () -> app.getFileStorageRegistry().getAllStorages(), null);
+        var view = AppStorageComponentFactory.createSourceDialog(app.getStylesheetRegistry(), params);
+        app.getShell().getComposer().addDialog(view);
         view.getViewModel().setVisible(true);
     }
 }

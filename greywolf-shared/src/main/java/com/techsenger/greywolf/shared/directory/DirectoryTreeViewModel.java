@@ -19,8 +19,8 @@ package com.techsenger.greywolf.shared.directory;
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
-import com.techsenger.greywolf.core.GreyWolfSettings;
-import com.techsenger.greywolf.storage.base.GreyWolfFileProvider;
+import com.techsenger.greywolf.core.AppSettings;
+import com.techsenger.greywolf.storage.base.AppFileProvider;
 import com.techsenger.patternfx.mvvm.ChildComposer;
 import com.techsenger.shellfx.base.registry.ItemRegistry;
 import com.techsenger.shellfx.base.registry.ItemRegistryListener;
@@ -102,7 +102,7 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
 
     private final StorageProvider storageProvider;
 
-    private final GreyWolfFileProvider fileProvider;
+    private final AppFileProvider fileProvider;
 
     private final DefaultFileRefiner fileRefiner;
 
@@ -111,7 +111,7 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
     private final ItemRegistryListener<FileStorage> storageChangesListener =
             (added, removed) -> UiExecutor.execute(this::updateStorages);
 
-    private final GreyWolfSettings settings;
+    private final AppSettings settings;
 
     private final SettingsListener settingsListener = this::applySettings;
 
@@ -163,7 +163,7 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
         super(params);
         this.settings = params.getSettings();
         this.storageProvider = params.getStorageProvider();
-        this.fileProvider = new GreyWolfFileProvider(storageProvider);
+        this.fileProvider = new AppFileProvider(storageProvider);
         this.fileRefiner = new DefaultFileRefiner(storageProvider);
         this.storageRegistry = params.getStorageRegistry();
     }

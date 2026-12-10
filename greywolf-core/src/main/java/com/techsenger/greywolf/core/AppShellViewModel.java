@@ -31,25 +31,25 @@ import org.slf4j.LoggerFactory;
  *
  * @author Pavel Castornii
  */
-public final class GreyWolfShellViewModel extends DefaultShellViewModel<GreyWolfShellComposer>
-        implements GreyWolfShellPort {
+public final class AppShellViewModel extends DefaultShellViewModel<AppShellComposer>
+        implements AppShellPort {
 
-    private static final Logger logger = LoggerFactory.getLogger(GreyWolfShellViewModel.class);
+    private static final Logger logger = LoggerFactory.getLogger(AppShellViewModel.class);
 
     private final ObservableSource<Void> upgradeMenuBarSource = new SimpleObservableSource<>();
 
-    public GreyWolfShellViewModel(GreyWolfShellParams params) {
+    public AppShellViewModel(AppShellParams params) {
         super(params);
     }
 
     @Override
-    public GreyWolfShellPort.ComposerAccess getComposerAccess() {
-        return (GreyWolfShellPort.ComposerAccess) super.getComposerAccess();
+    public AppShellPort.ComposerAccess getComposerAccess() {
+        return (AppShellPort.ComposerAccess) super.getComposerAccess();
     }
 
     @Override
-    public GreyWolfShellContextAccess getContextAccess() {
-        return (GreyWolfShellContextAccess) super.getContextAccess();
+    public AppShellContextAccess getContextAccess() {
+        return (AppShellContextAccess) super.getContextAccess();
     }
 
     @Override
@@ -59,8 +59,8 @@ public final class GreyWolfShellViewModel extends DefaultShellViewModel<GreyWolf
     }
 
     @Override
-    protected GreyWolfShellParams getParams() {
-        return (GreyWolfShellParams) super.getParams();
+    protected AppShellParams getParams() {
+        return (AppShellParams) super.getParams();
     }
 
     @Override

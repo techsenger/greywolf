@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.area;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.GreyWolfSettings;
+import com.techsenger.greywolf.core.AppSettings;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogPort;
 import com.techsenger.shellfx.storage.base.StorageFile;
@@ -106,5 +106,5 @@ public interface NavigatorAreaComposer extends ChildComposer {
      * @param settings the settings of those dialogs.
      * @return the not-yet-started operation.
      */
-    DeleteOperation createDeleteOperation(ConfigManager configManager, GreyWolfSettings settings);
+    DeleteOperation createDeleteOperation(ConfigManager configManager, AppSettings settings);
 }

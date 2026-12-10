@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.devtools.base.registrars;
 
-import com.techsenger.greywolf.core.GreyWolf;
-import com.techsenger.greywolf.core.registrar.AbstractGreyWolfControlRegistrar;
+import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.devtools.base.slots.BaseDevToolsShellSlots;
 import com.techsenger.greywolf.devtools.base.OptionalModules;
 import com.techsenger.greywolf.system.navigator.NavigatorTabView;
@@ -36,10 +36,10 @@ import javafx.scene.control.MenuItem;
  *
  * @author Pavel Castornii
  */
-public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
+public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
-    public ShellControlRegistrar(GreyWolf greyWolf) {
-        super(greyWolf);
+    public ShellControlRegistrar(GreyWolfApp app) {
+        super(app);
     }
 
     @Override
@@ -67,10 +67,10 @@ public class ShellControlRegistrar extends AbstractGreyWolfControlRegistrar {
     }
 
     private void registerItem(int position, String text,
-            Function<GreyWolf, EventHandler<ActionEvent>> handlerFactory) {
+            Function<GreyWolfApp, EventHandler<ActionEvent>> handlerFactory) {
         register(BaseDevToolsShellSlots.NavigatorMenu.BASE_GROUP, position, () -> {
             var item = new MenuItem(text);
-            item.setOnAction(handlerFactory.apply(getGreyWolf()));
+            item.setOnAction(handlerFactory.apply(getApp()));
             return new SimpleControlProvider<>(item);
         });
     }

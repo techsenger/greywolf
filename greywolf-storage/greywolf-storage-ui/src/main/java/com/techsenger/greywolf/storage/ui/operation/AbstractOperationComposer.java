@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.storage.ui.operation;
 
-import com.techsenger.greywolf.storage.ui.GwStorageComponentFactory;
+import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.core.window.WindowContainerView;
 import com.techsenger.shellfx.dialogs.DialogsComponentFactory;
@@ -54,7 +54,7 @@ public abstract class AbstractOperationComposer implements OperationComposer {
 
     @Override
     public OperationErrorDialogPort openOperationErrorDialog(OperationErrorDialogParams params) {
-        var view = GwStorageComponentFactory.createOperationErrorDialog(stylesheetRegistry, params);
+        var view = AppStorageComponentFactory.createOperationErrorDialog(stylesheetRegistry, params);
         getContainer().addDialog(view);
         return view.getViewModel();
     }

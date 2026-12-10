@@ -71,9 +71,9 @@ Maven multi-module reactor, root `pom.xml`, Java 25, JPMS (every module has a `m
   into a folder - are filled by shared itself: they run the operations of `greywolf-storage-ui` in the window
   container above the component and tell the components above it (`DirectoryListenerPort`) that the content of a
   folder has changed.
-- `greywolf-core` — the main application: shell (`GreyWolfShellViewModel`/`GreyWolfShellView`), the
+- `greywolf-core` — the main application: shell (`AppShellViewModel`/`AppShellView`), the
   dual panels tab (`DualPanelsTabView`/`PanelTabDockView` in `core/panels`), slot catalogs shared
-  across modules (`core/slots`: `GreyWolfShellSlots`, `PanelTabDockSlots`, `WorkspaceSlots`) plus this module's own
+  across modules (`core/slots`: `AppShellSlots`, `PanelTabDockSlots`, `WorkspaceSlots`) plus this module's own
   control wiring (the closed `core/registrars`: registrars and item handlers, see "Menus and registries"),
   plugin management (`core/plugin`, `core/internal/plugin`).
 - `greywolf-boot` — the actual entry point (`boot.Boot#main`); starts the Weaverbird `Framework`, resolves
@@ -157,8 +157,14 @@ code for worked examples), a component is built from five files, illustrated by
   add `@Override` on the implementation — don't invent new visibility or reshape it while promoting.
 
 Construction order for a child component: `new XxxViewModel(params)` → `new XxxView(viewModel, ...)` →
-`view.initialize()`. Look at an existing `createXxx()` factory method on a sibling `Composer` before adding a
-new child component type — the pattern is consistent everywhere.
+`view.initialize()`. Every module with components visible outside it (public views in exported packages) has a
+component factory in its root package (`AppCoreComponentFactory`, `AppNavigatorComponentFactory`, ...; see "Naming
+convention") with a static `createXxx(dependencies..., params)` method per public View constructor that performs
+these three steps and returns the initialized view. Create components through the factories - this module's, or
+shellfx's (`DialogsComponentFactory`, `LayoutComponentFactory`, `StorageComponentFactory`, ...) and weaverbird's
+(`GuiComponentFactory`) - and let a `Composer`'s `createXxx()` delegate to them. Build a component by hand only when
+a factory can't: an anonymous subclass of the View/ViewModel, a step needed between construction and `initialize()`,
+or a component of a non-exported package. When adding a public component, add its method to the module's factory.
 
 ## Architecture: ViewModel state
 
@@ -293,8 +299,8 @@ modifiable collection to subclasses through a `protected` accessor rather than w
 GreyWolf uses registries for dynamic, order-independent, plugin-friendly UI composition —
 components register contributions by symbolic slot rather than direct object reference, so registration can
 happen before the target component (or even its plugin) is loaded/created. shellfx splits this in two registries
-(`com.techsenger.shellfx.core.registries`), both reached through the shell's `ShellContext` (`GreyWolf`
-implements it, so `greyWolf.getSlotRegistry()`/`getControlRegistry()`):
+(`com.techsenger.shellfx.core.registries`), both reached through the shell's `ShellContext` (`GreyWolfApp`
+implements it, so `app.getSlotRegistry()`/`getControlRegistry()`):
 
 - `SlotRegistry` holds the structure: `register(parent, position, child)` puts a slot into another one (a menu bar
   holds menus, a menu/context menu holds groups of menu items, a group holds nested menus).
@@ -309,14 +315,14 @@ Slots (`com.techsenger.shellfx.material.slot`: `MenuBarSlot`, `MenuSlot`, `Conte
 assembles the final menu tree (a simple `ControlBuilder` does the same for tool bar groups);
 `MenuBarManager`/`ContextMenuManager` (`material.menu`) then wire that tree's runtime behavior (action dispatch,
 visibility). The slots are declared in `XxxSlots` catalogs named after the component or module that declares them
-(`GreyWolfShellSlots`, `PanelTabDockSlots`, `NavigatorShellSlots`), all in the module's exported `slots` package.
+(`AppShellSlots`, `PanelTabDockSlots`, `NavigatorShellSlots`), all in the module's exported `slots` package.
 
 A module does not have one registrar: for each component it registers into it has an `XSlotRegistrar` (extends
-`AbstractGreyWolfSlotRegistrar`; puts slots into the tree, only needed when the module owns or places menus/groups), an
-`XControlRegistrar` (extends `AbstractGreyWolfControlRegistrar`; binds the factories of the menus, groups and items),
+`AbstractAppSlotRegistrar`; puts slots into the tree, only needed when the module owns or places menus/groups), an
+`XControlRegistrar` (extends `AbstractAppControlRegistrar`; binds the factories of the menus, groups and items),
 or both - each is optional, a component gets only the kind it needs. `X` is the component the registrations go into
-(`ShellControlRegistrar`, `ToolBarSlotRegistrar`). The base classes (`AbstractGreyWolfSlotRegistrar`,
-`AbstractGreyWolfControlRegistrar`, `AbstractGreyWolfHandler`) live in the exported
+(`ShellControlRegistrar`, `ToolBarSlotRegistrar`). The base classes (`AbstractAppSlotRegistrar`,
+`AbstractAppControlRegistrar`, `AbstractAppHandler`) live in the exported
 `greywolf-core/.../core/registrar`. A module keeps two packages for this: `slots` (exported) holds its
 `XxxSlots` catalogs - every slot is an extension point, so every slot is public, whichever component it belongs to -
 and `registrars` (closed, never exported) holds all of its registrars together with their item handlers and helpers,
@@ -335,8 +341,8 @@ An accelerator is the hotkey of an `Action` shown by a `MenuItem` (`item.acceler
 area), and several instances of a component can be open at once (two navigators), so their items would put the same
 key combinations into the one map of the accelerators of the scene and overwrite each other. Therefore the shell keeps
 the accelerators of the scene with the `AcceleratorManager` of shellfx (see its Javadoc) through
-`GreyWolfShellView#updateAccelerators()`: the manager walks an iterator over the components to ask, in the order of
-their priority: the shell (`GreyWolfShellView` is `AcceleratorAware` itself and its items are those of the main menu),
+`AppShellView#updateAccelerators()`: the manager walks an iterator over the components to ask, in the order of
+their priority: the shell (`AppShellView` is `AcceleratorAware` itself and its items are those of the main menu),
 the workspace and the selected workspace tab with its components, depth-first, and takes the items of every one that
 implements `AcceleratorAware`. A component decides itself whether it is in use: the area of a navigator that is not
 selected, or whose panel is not active, returns an empty list, so the shell knows nothing about the dual panels. The
@@ -417,6 +423,18 @@ together. The package-private `xWrapper()`/`xSource()` pair still groups with ea
 package-private block further down the class, not next to the public `getX()`/`xProperty()`.
 
 ## Naming convention
+
+**Project prefix.** GreyWolf is the end application built on the shellfx/weaverbird platforms, so its own classes
+that specialize a platform concept carry the `App` prefix: `AppShellView`, `AppShellViewModel`, `AppShellSlots`,
+`AppSettings`, `AppClipboard`, `AppFileProvider`, the registrar bases `AbstractAppSlotRegistrar`/
+`AbstractAppControlRegistrar`/`AbstractAppHandler`, and the component factories `App<Module>ComponentFactory`
+(`AppCoreComponentFactory`, `AppSharedComponentFactory`, `AppStorageComponentFactory`,
+`AppNavigatorComponentFactory`, `AppTerminalComponentFactory`). The prefix keeps them apart from the platform's
+classes of the same role (`ShellView`, `CoreComponentFactory`, `StorageComponentFactory`) and tells a plugin that the
+class belongs to the host application. The facade of the application is `GreyWolfApp` (implemented by
+`GreyWolfAppImpl`): the registrars and handlers reach it through `getApp()`, and a variable or field holding it is
+named `app`. The subclass of the JavaFX `Application` is `core.internal.JavaFxApplication`. Don't add other
+`GreyWolf*` or `Gw*` classes; the platforms themselves use no prefix (`CoreComponentFactory`, `GuiComponentFactory`).
 
 Component classes follow: `[UniqueName][Role][Element]`, e.g. `AlertDialogView`, `EditorTabViewModel`,
 `InfoPopupParams`, `ToolBarPort`. Role examples: `Tab`, `Window`, `Popup`, `Area`, `Panel`, `ToolBar`. Element

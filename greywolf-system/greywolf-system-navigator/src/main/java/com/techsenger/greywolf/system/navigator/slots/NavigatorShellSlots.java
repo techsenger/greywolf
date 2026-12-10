@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.system.navigator.slots;
 
-import com.techsenger.greywolf.core.GreyWolfShellView;
+import com.techsenger.greywolf.core.AppShellView;
 import com.techsenger.shellfx.material.slot.GroupSlot;
 import com.techsenger.shellfx.material.slot.MenuSlot;
 import javafx.scene.control.MenuItem;
@@ -31,10 +31,10 @@ public final class NavigatorShellSlots {
 
     public static final class ColumnsMenu {
 
-        public static final MenuSlot<GreyWolfShellView> MENU = new MenuSlot<>(GreyWolfShellView.class, "Columns");
+        public static final MenuSlot<AppShellView> MENU = new MenuSlot<>(AppShellView.class, "Columns");
 
-        public static final GroupSlot<GreyWolfShellView, MenuItem> DEFAULT_GROUP =
-                new GroupSlot<>(GreyWolfShellView.class, "Default");
+        public static final GroupSlot<AppShellView, MenuItem> DEFAULT_GROUP =
+                new GroupSlot<>(AppShellView.class, "Default");
 
         private ColumnsMenu() {
             // empty
@@ -43,11 +43,11 @@ public final class NavigatorShellSlots {
 
     public static final class FileMenu {
 
-        public static final GroupSlot<GreyWolfShellView, MenuItem> OTHER_PANEL_GROUP =
-                new GroupSlot<>(GreyWolfShellView.class, "OtherPanel");
+        public static final GroupSlot<AppShellView, MenuItem> OTHER_PANEL_GROUP =
+                new GroupSlot<>(AppShellView.class, "OtherPanel");
 
-        public static final GroupSlot<GreyWolfShellView, MenuItem> PROPERTIES_GROUP =
-                new GroupSlot<>(GreyWolfShellView.class, "Properties");
+        public static final GroupSlot<AppShellView, MenuItem> PROPERTIES_GROUP =
+                new GroupSlot<>(AppShellView.class, "Properties");
 
         private FileMenu() {
             // empty
@@ -56,10 +56,10 @@ public final class NavigatorShellSlots {
 
     public static final class MarkMenu {
 
-        public static final MenuSlot<GreyWolfShellView> MENU = new MenuSlot<>(GreyWolfShellView.class, "Mark");
+        public static final MenuSlot<AppShellView> MENU = new MenuSlot<>(AppShellView.class, "Mark");
 
-        public static final GroupSlot<GreyWolfShellView, MenuItem> DEFAULT_GROUP =
-                new GroupSlot<>(GreyWolfShellView.class, "Default");
+        public static final GroupSlot<AppShellView, MenuItem> DEFAULT_GROUP =
+                new GroupSlot<>(AppShellView.class, "Default");
 
         private MarkMenu() {
             // empty
@@ -68,10 +68,10 @@ public final class NavigatorShellSlots {
 
     public static final class ModeMenu {
 
-        public static final MenuSlot<GreyWolfShellView> MENU = new MenuSlot<>(GreyWolfShellView.class, "Mode");
+        public static final MenuSlot<AppShellView> MENU = new MenuSlot<>(AppShellView.class, "Mode");
 
-        public static final GroupSlot<GreyWolfShellView, MenuItem> DEFAULT_GROUP =
-                new GroupSlot<>(GreyWolfShellView.class, "Default");
+        public static final GroupSlot<AppShellView, MenuItem> DEFAULT_GROUP =
+                new GroupSlot<>(AppShellView.class, "Default");
 
         private ModeMenu() {
             // empty
@@ -80,8 +80,8 @@ public final class NavigatorShellSlots {
 
     public static final class ViewMenu {
 
-        public static final GroupSlot<GreyWolfShellView, MenuItem> NAVIGATOR_GROUP =
-                new GroupSlot<>(GreyWolfShellView.class, "Navigator");
+        public static final GroupSlot<AppShellView, MenuItem> NAVIGATOR_GROUP =
+                new GroupSlot<>(AppShellView.class, "Navigator");
 
         private ViewMenu() {
             // empty
