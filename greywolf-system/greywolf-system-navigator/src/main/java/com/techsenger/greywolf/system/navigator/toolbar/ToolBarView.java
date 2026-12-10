@@ -39,6 +39,7 @@ import com.techsenger.shellfx.storage.ui.location.LocationBarView;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.ToolBar;
 import javafx.scene.layout.HBox;
@@ -85,6 +86,9 @@ public final class ToolBarView extends AbstractPanelToolBarView<ToolBarViewModel
             getModifiableChildren().add(locationBar);
             var node = locationBar.getNode();
             HBox.setHgrow(node, Priority.ALWAYS);
+            // the tool bars have 1px more padding at the bottom for their bottom line, so their buttons are centered
+            // 0.5px above the center of the row, and the location bar is centered the same way
+            HBox.setMargin(node, new Insets(0, 0, 1, 0));
             locationRow.getChildren().add(1, node);
             updateLocationBarSize(viewModel.getPlacement());
         }
