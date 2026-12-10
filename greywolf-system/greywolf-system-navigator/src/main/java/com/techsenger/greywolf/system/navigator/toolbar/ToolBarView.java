@@ -85,7 +85,7 @@ public final class ToolBarView extends AbstractPanelToolBarView<ToolBarViewModel
             getModifiableChildren().add(locationBar);
             var node = locationBar.getNode();
             HBox.setHgrow(node, Priority.ALWAYS);
-            centerBox.getChildren().setAll(node);
+            locationRow.getChildren().add(1, node);
             updateLocationBarSize(viewModel.getPlacement());
         }
 
@@ -139,8 +139,6 @@ public final class ToolBarView extends AbstractPanelToolBarView<ToolBarViewModel
 
     private final HBox locationRow = new HBox();
 
-    private final HBox centerBox = new HBox();
-
     private final List<Controls<ToolBarView, ToolBar>> controls = new ArrayList<>();
 
     public ToolBarView(ToolBarViewModel viewModel, ControlBuilder controlBuilder, StylesheetRegistry stylesheetRegistry,
@@ -178,12 +176,8 @@ public final class ToolBarView extends AbstractPanelToolBarView<ToolBarViewModel
         box.getStyleClass().add("tool-bar-rows");
         locationRow.getStyleClass().add("location-row");
         locationRow.setAlignment(Pos.CENTER_LEFT);
-        // the place looks like a part of the tool bars of the row: the same padding and background, so the node is
-        // centered vertically as the buttons are, and keeps its own height instead of the height of the row
-        centerBox.getStyleClass().addAll("tool-bar", StyleClasses.BLEND);
-        centerBox.setAlignment(Pos.CENTER_LEFT);
-        centerBox.setFillHeight(false);
-        HBox.setHgrow(centerBox, Priority.ALWAYS);
+        // the location bar keeps its own height instead of the height of the tool bars
+        locationRow.setFillHeight(false);
         buildToolBars(getViewModel().getPlacement());
     }
 
@@ -204,7 +198,12 @@ public final class ToolBarView extends AbstractPanelToolBarView<ToolBarViewModel
         var inWorkspace = placement == Placement.WORKSPACE;
         var navigation = buildToolBar(ToolBarSlots.NAVIGATION_TOOL_BAR, slot -> true);
         var location = buildToolBar(ToolBarSlots.LOCATION_TOOL_BAR, slot -> true);
-        locationRow.getChildren().setAll(navigation, centerBox, location);
+        locationRow.getChildren().setAll(navigation, location);
+        var locationBar = getComposer().locationBar;
+        // at the first build there is no location bar yet: the composer puts it between the tool bars later
+        if (locationBar != null) {
+            locationRow.getChildren().add(1, locationBar.getNode());
+        }
         var main = buildToolBar(ToolBarSlots.MAIN_TOOL_BAR,
                 slot -> !inWorkspace || slot != ToolBarSlots.PANELS_GROUP);
         box.getChildren().setAll(locationRow, main);
