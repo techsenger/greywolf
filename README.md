@@ -63,14 +63,14 @@ assembles compatible component versions according to their declared requirements
 ## Demo <a name="demo"></a>
 
 ### Navigator <a name="demo-navigator"></a>
-<p><img width="1200" height="800" alt="GreyWolf Navigator" src="https://github.com/user-attachments/assets/2b2fc9bb-4f19-459a-b938-4081fee19f90" /></p>
+<p><img width="1200" height="800" alt="GreyWolf Navigator" src="https://github.com/user-attachments/assets/e55681d5-5425-4dc5-aefd-d5845dae684d" /></p>
 
 ### Terminal <a name="demo-terminal"></a>
-<p><img width="1200" height="800" alt="GreyWolf Terminal" src="https://github.com/user-attachments/assets/33788f8d-bb20-417d-acf3-5883d14e01fa" /></p>
+<p><img width="1200" height="800" alt="GreyWolf Terminal" src="https://github.com/user-attachments/assets/1a868632-7f95-4260-a164-36bdc45e2f31" /></p>
 
 ### Dual Panels <a name="demo-dual-panels"></a>
-<p><img width="1200" height="800" alt="GreyWolf Dual Panels" src="https://github.com/user-attachments/assets/94230ebd-b593-4ff9-b9e3-556099971dc7" /></p>
-<p><img width="1200" height="800" alt="GreyWolf Dual Panels" src="https://github.com/user-attachments/assets/95ce29c8-19f0-45fa-a603-03951c4f245e" /></p>
+<p><img width="1200" height="800" alt="GreyWolf Dual Panels" src="https://github.com/user-attachments/assets/7718cfb5-d20d-4e37-8c36-1090cb0791bb" /></p>
+<p><img width="1200" height="800" alt="GreyWolf Dual Panels" src="https://github.com/user-attachments/assets/60ae3ea5-f5ab-46c4-933e-880fd060e832" /></p>
 
 ## Features <a name="features"></a>
 
