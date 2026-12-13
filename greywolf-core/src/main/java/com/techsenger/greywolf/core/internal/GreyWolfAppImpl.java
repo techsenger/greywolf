@@ -27,7 +27,7 @@ import com.techsenger.greywolf.core.project.ProjectInfo;
 import com.techsenger.shellfx.storage.base.registries.DefaultFileStorageRegistry;
 import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.shellfx.core.registries.ActionRegistry;
-import com.techsenger.shellfx.core.registries.BundleRegistry;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.registries.ControlRegistry;
 import com.techsenger.shellfx.core.registries.SlotRegistry;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
