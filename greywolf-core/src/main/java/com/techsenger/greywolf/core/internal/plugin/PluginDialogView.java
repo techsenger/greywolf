@@ -245,7 +245,7 @@ public final class PluginDialogView extends AbstractDialogView<PluginDialogViewM
     }
 
     private void buildToolBar() {
-        toolBar.getStyleClass().addAll(StyleClasses.BLEND, "inline");
+        toolBar.getStyleClass().addAll(StyleClasses.BLEND, StyleClasses.LOCAL);
         setupButton(this.addButton, "Add");
         setupButton(this.removeButton, "Remove");
         setupButton(this.installButton, "Install");
