@@ -19,10 +19,9 @@ package com.techsenger.greywolf.shared.directory;
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
-import com.techsenger.greywolf.core.AppSettings;
+import com.techsenger.greywolf.core.AppShellContextAccess;
 import com.techsenger.greywolf.storage.base.AppFileProvider;
 import com.techsenger.patternfx.mvvm.ChildComposer;
-import com.techsenger.shellfx.base.registry.ItemRegistry;
 import com.techsenger.shellfx.base.registry.ItemRegistryListener;
 import com.techsenger.shellfx.core.area.AbstractAreaViewModel;
 import com.techsenger.shellfx.core.settings.SettingsListener;
@@ -38,7 +37,6 @@ import com.techsenger.shellfx.storage.base.FileStorage;
 import com.techsenger.shellfx.storage.base.OperationType;
 import com.techsenger.shellfx.storage.base.StorageCategory;
 import com.techsenger.shellfx.storage.base.StorageFile;
-import com.techsenger.shellfx.storage.base.StorageProvider;
 import com.techsenger.toolkit.fx.value.ObservableSource;
 import com.techsenger.toolkit.fx.value.SimpleObservableSource;
 import java.io.IOException;
@@ -100,18 +98,12 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
         };
     }
 
-    private final StorageProvider storageProvider;
-
     private final AppFileProvider fileProvider;
 
     private final DefaultFileRefiner fileRefiner;
 
-    private final ItemRegistry<FileStorage> storageRegistry;
-
     private final ItemRegistryListener<FileStorage> storageChangesListener =
             (added, removed) -> UiExecutor.execute(this::updateStorages);
-
-    private final AppSettings settings;
 
     private final SettingsListener settingsListener = this::applySettings;
 
@@ -161,11 +153,9 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
 
     public DirectoryTreeViewModel(DirectoryTreeParams params) {
         super(params);
-        this.settings = params.getSettings();
-        this.storageProvider = params.getStorageProvider();
-        this.fileProvider = new AppFileProvider(storageProvider);
-        this.fileRefiner = new DefaultFileRefiner(storageProvider);
-        this.storageRegistry = params.getStorageRegistry();
+        var storageRegistry = getContextAccess().getFileStorageRegistry();
+        this.fileProvider = new AppFileProvider(storageRegistry);
+        this.fileRefiner = new DefaultFileRefiner(storageRegistry);
     }
 
     @Override
@@ -251,16 +241,17 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        setStorages(storageProvider.getStorages());
-        this.storageRegistry.addListener(storageChangesListener);
-        this.settings.addListener(settingsListener);
+        var registry = getContextAccess().getFileStorageRegistry();
+        setStorages(registry.getAllStorages());
+        registry.addListener(storageChangesListener);
+        getContextAccess().getSettings().addListener(settingsListener);
     }
 
     @Override
     protected void preDeinitialize() {
         super.preDeinitialize();
-        storageRegistry.removeListener(storageChangesListener);
-        settings.removeListener(settingsListener);
+        getContextAccess().getFileStorageRegistry().removeListener(storageChangesListener);
+        getContextAccess().getSettings().removeListener(settingsListener);
     }
 
     protected Theme getTheme() {
@@ -416,11 +407,11 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
     }
 
     /**
-     * Brings the shown storages up to date with the provider: a storage that is gone is removed together with what was
+     * Brings the shown storages up to date with the registry: a storage that is gone is removed together with what was
      * loaded under it, and a new one is added at its place, so what the user has opened stays as it is.
      */
     private void updateStorages() {
-        var current = storageProvider.getStorages();
+        var current = getContextAccess().getFileStorageRegistry().getAllStorages();
         var gone = modifiableStorages.stream().filter(storage -> !current.contains(storage)).toList();
         gone.forEach(storage -> removeLoadedDescendants(storage.getRoot()));
         modifiableStorages.removeAll(gone);
@@ -444,6 +435,10 @@ public class DirectoryTreeViewModel<C extends ChildComposer> extends AbstractAre
     }
 
     private void applySettings() {
-        theme.set(settings.getAppearance().getTheme());
+        theme.set(getContextAccess().getSettings().getAppearance().getTheme());
+    }
+
+    private AppShellContextAccess getContextAccess() {
+        return getParams().getContextAccess();
     }
 }

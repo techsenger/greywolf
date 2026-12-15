@@ -23,6 +23,8 @@ import com.techsenger.greywolf.shared.directory.DirectoryTreeParams;
 import com.techsenger.greywolf.shared.directory.DirectoryTreePort;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeView;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.ShellView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
 import com.techsenger.shellfx.core.tab.AbstractTabView;
@@ -172,9 +174,12 @@ public final class LocationTabView extends AbstractTabView<LocationTabViewModel>
          * nodes, resetting any previous collapsed state back to an even split.
          */
         private CollapsibleSplitPane<String> buildSplitPane() {
+            var registry = getViewModel().getBundleRegistry();
             splitPane.getItems().setAll(List.of(
-                    new SplitPaneItem<>(directoryTree.getNode(), "Folder Tree"),
-                    new SplitPaneItem<>(placesArea.getNode(), "User Places")));
+                    new SplitPaneItem<>(directoryTree.getNode(),
+                            I18nUtils.getText(registry, AppNavigatorBundle.Location.FOLDER_TREE), registry),
+                    new SplitPaneItem<>(placesArea.getNode(),
+                            I18nUtils.getText(registry, AppNavigatorBundle.Location.USER_PLACES), registry)));
             VBox.setVgrow(splitPane, Priority.ALWAYS);
             return splitPane;
         }

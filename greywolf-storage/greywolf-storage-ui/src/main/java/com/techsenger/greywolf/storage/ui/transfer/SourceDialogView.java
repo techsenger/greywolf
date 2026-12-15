@@ -16,6 +16,8 @@
 
 package com.techsenger.greywolf.storage.ui.transfer;
 
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -29,7 +31,7 @@ import javafx.scene.layout.Priority;
  */
 public final class SourceDialogView extends AbstractTransferDialogView<SourceDialogViewModel<?>> {
 
-    private final Label targetLabel = new Label("Target");
+    private final Label targetLabel = new Label();
 
     private final ComboBox<String> targetComboBox = new ComboBox<>();
 
@@ -39,6 +41,7 @@ public final class SourceDialogView extends AbstractTransferDialogView<SourceDia
 
     @Override
     protected void buildCounterpartRow(GridPane gridPane, int row) {
+        targetLabel.setText(I18nUtils.getText(getViewModel().getBundleRegistry(), AppStorageUiBundle.Transfer.TARGET));
         targetComboBox.setEditable(true);
         targetComboBox.setMaxWidth(Double.MAX_VALUE);
         targetLabel.setMinWidth(Label.USE_PREF_SIZE);

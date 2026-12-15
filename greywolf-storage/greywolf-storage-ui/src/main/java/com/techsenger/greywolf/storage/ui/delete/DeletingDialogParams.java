@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.storage.ui.delete;
 
 import com.techsenger.greywolf.storage.ui.operation.DetailsDialogParams;
-import com.techsenger.shellfx.core.settings.ShellSettings;
+import com.techsenger.shellfx.core.ShellContextAccess;
 import com.techsenger.shellfx.core.window.WindowType;
 
 /**
@@ -29,8 +29,8 @@ import com.techsenger.shellfx.core.window.WindowType;
  */
 public class DeletingDialogParams extends DetailsDialogParams {
 
-    public DeletingDialogParams(DeletingDialogConfig config, ShellSettings settings) {
-        super(config, WindowType.NESTED, settings);
+    public DeletingDialogParams(DeletingDialogConfig config, ShellContextAccess contextAccess) {
+        super(config, contextAccess, WindowType.NESTED);
     }
 
     @Override

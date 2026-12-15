@@ -18,6 +18,8 @@ package com.techsenger.greywolf.core.registrar;
 
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.AppShellView;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.i18n.TextKey;
 import com.techsenger.shellfx.core.registrars.AbstractControlRegistrar;
 
 /**
@@ -40,5 +42,9 @@ public abstract class AbstractAppControlRegistrar extends AbstractControlRegistr
 
     public AppShellView getShell() {
         return this.app.getShell();
+    }
+
+    protected final String getI18nText(TextKey key) {
+        return I18nUtils.getText(getApp().getBundleRegistry(), key);
     }
 }

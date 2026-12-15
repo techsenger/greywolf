@@ -19,6 +19,7 @@ package com.techsenger.greywolf.devtools.base;
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.config.AbstractConfigModuleActivator;
+import com.techsenger.greywolf.devtools.base.registrars.BundleRegistrar;
 import com.techsenger.greywolf.devtools.base.registrars.ShellControlRegistrar;
 import com.techsenger.greywolf.devtools.base.registrars.ShellSlotRegistrar;
 import com.techsenger.shellfx.base.registrar.RegistrarManager;
@@ -39,6 +40,7 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
         super.activate(mc);
         var app = GreyWolfApp.getInstance(mc.getFramework().getContext());
         registrarManager = new RegistrarManager(List.of(
+                new BundleRegistrar(app.getBundleRegistry()),
                 new ShellSlotRegistrar(app),
                 new ShellControlRegistrar(app)));
         registrarManager.registerAll();

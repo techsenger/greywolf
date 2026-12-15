@@ -51,9 +51,8 @@ public class SourceItemHandler extends AbstractAppHandler<ActionEvent> {
                 .map(name -> storage.createVirtual(
                         UriUtils.resolvePath(storage.getUri(), name, false), FileEntryType.FILE, name))
                 .toList();
-        var params = new SourceDialogParams(config, app.getSettings(), app.getConfigManager(),
-                TransferOperationType.COPY, sourceFiles, storage.getRoot(),
-                () -> app.getFileStorageRegistry().getAllStorages(), null);
+        var params = new SourceDialogParams(config, app, TransferOperationType.COPY, sourceFiles, storage.getRoot(),
+                null);
         var view = AppStorageComponentFactory.createSourceDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
         SourceDialogPort port = view.getViewModel();

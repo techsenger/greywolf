@@ -19,6 +19,7 @@ package com.techsenger.greywolf.system.terminal.registrars;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
+import com.techsenger.greywolf.system.terminal.i18n.AppTerminalBundle;
 import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.material.icon.FontIconView;
@@ -42,7 +43,8 @@ public class ActionFileOwnerControlRegistrar extends AbstractAppControlRegistrar
     @Override
     public void register() {
         register(ActionFileOwnerSlots.RUN_GROUP, 200, () -> new SimpleControlProvider<ActionFileOwnerView<?>, MenuItem>(
-                new MenuItem("Run in _Terminal", new FontIconView(TerminalIcons.TERMINAL))) {
+                new MenuItem(getI18nText(AppTerminalBundle.Registrars.RUN_IN_TERMINAL),
+                new FontIconView(TerminalIcons.TERMINAL))) {
 
             @Override
             public void initialize(ActionFileOwnerView<?> view) {
@@ -61,8 +63,10 @@ public class ActionFileOwnerControlRegistrar extends AbstractAppControlRegistrar
             }
         });
 
-        register(ActionFileOwnerSlots.OPEN_GROUP, 400, () -> new SimpleControlProvider<ActionFileOwnerView<?>,
-                MenuItem>(new MenuItem("Open in _Terminal", new FontIconView(TerminalIcons.TERMINAL))) {
+        register(ActionFileOwnerSlots.OPEN_GROUP, 400,
+                () -> new SimpleControlProvider<ActionFileOwnerView<?>, MenuItem>(
+                        new MenuItem(getI18nText(AppTerminalBundle.Registrars.OPEN_IN_TERMINAL),
+                        new FontIconView(TerminalIcons.TERMINAL))) {
 
             @Override
             public void initialize(ActionFileOwnerView<?> view) {

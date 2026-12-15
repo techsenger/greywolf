@@ -20,7 +20,9 @@ import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.devtools.base.slots.BaseDevToolsShellSlots;
 import com.techsenger.greywolf.devtools.base.OptionalModules;
+import com.techsenger.greywolf.devtools.base.i18n.BaseDevToolsBundle;
 import com.techsenger.greywolf.system.navigator.NavigatorTabView;
+import com.techsenger.shellfx.base.i18n.TextKey;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.registries.SimpleGroupProvider;
 import com.techsenger.shellfx.material.menu.DynamicMenu;
@@ -46,30 +48,31 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
     public void register() {
         if (OptionalModules.isPresent(() -> NavigatorTabView.class)) {
             registerNavigatorMenu();
-            registerItem(100, "Create _File...", CreateFileItemHandler::new);
-            registerItem(200, "Create _Folder...", CreateFolderItemHandler::new);
-            registerItem(300, "_Mark...", MarkItemHandler::new);
-            registerItem(400, "_Properties...", FilePropertiesItemHandler::new);
-            registerItem(500, "_Source...", SourceItemHandler::new);
-            registerItem(600, "_Target...", TargetItemHandler::new);
-            registerItem(700, "Con_flict", ConflictItemHandler::new);
-            registerItem(800, "_Operation Error", OperationErrorItemHandler::new);
-            registerItem(900, "Tra_nsferring", TransferringItemHandler::new);
-            registerItem(1000, "_Deleting", DeletingItemHandler::new);
-            registerItem(1100, "_Rename...", RenameItemHandler::new);
+            registerItem(100, BaseDevToolsBundle.Registrars.CREATE_FILE, CreateFileItemHandler::new);
+            registerItem(200, BaseDevToolsBundle.Registrars.CREATE_FOLDER, CreateFolderItemHandler::new);
+            registerItem(300, BaseDevToolsBundle.Registrars.MARK, MarkItemHandler::new);
+            registerItem(400, BaseDevToolsBundle.Registrars.PROPERTIES, FilePropertiesItemHandler::new);
+            registerItem(500, BaseDevToolsBundle.Registrars.SOURCE, SourceItemHandler::new);
+            registerItem(600, BaseDevToolsBundle.Registrars.TARGET, TargetItemHandler::new);
+            registerItem(700, BaseDevToolsBundle.Registrars.CONFLICT, ConflictItemHandler::new);
+            registerItem(800, BaseDevToolsBundle.Registrars.OPERATION_ERROR, OperationErrorItemHandler::new);
+            registerItem(900, BaseDevToolsBundle.Registrars.TRANSFERRING, TransferringItemHandler::new);
+            registerItem(1000, BaseDevToolsBundle.Registrars.DELETING, DeletingItemHandler::new);
+            registerItem(1100, BaseDevToolsBundle.Registrars.RENAME, RenameItemHandler::new);
         }
     }
 
     private void registerNavigatorMenu() {
         register(BaseDevToolsShellSlots.NavigatorMenu.MENU,
-                () -> new SimpleControlProvider<>(new DynamicMenu("_Navigator")));
+                () -> new SimpleControlProvider<>(
+                new DynamicMenu(getI18nText(BaseDevToolsBundle.Registrars.NAVIGATOR_MENU))));
         register(BaseDevToolsShellSlots.NavigatorMenu.BASE_GROUP, SimpleGroupProvider::new);
     }
 
-    private void registerItem(int position, String text,
+    private void registerItem(int position, TextKey textKey,
             Function<GreyWolfApp, EventHandler<ActionEvent>> handlerFactory) {
         register(BaseDevToolsShellSlots.NavigatorMenu.BASE_GROUP, position, () -> {
-            var item = new MenuItem(text);
+            var item = new MenuItem(getI18nText(textKey));
             item.setOnAction(handlerFactory.apply(getApp()));
             return new SimpleControlProvider<>(item);
         });

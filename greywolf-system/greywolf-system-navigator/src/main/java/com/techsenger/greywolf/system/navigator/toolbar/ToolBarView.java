@@ -70,9 +70,7 @@ public final class ToolBarView extends AbstractPanelToolBarView<ToolBarViewModel
         public void compose() {
             super.compose();
             var viewModel = getViewModel();
-            var storageRegistry = viewModel.getStorageRegistry();
-            this.locationBar = createLocationBar(new LocationBarParams(() -> storageRegistry.getAllStorages(),
-                    viewModel.getSettings()));
+            this.locationBar = createLocationBar(new LocationBarParams(viewModel.getContextAccess()));
             var barPort = getLocationBarPort();
             barPort.setShowStorageIcon(false);
             // the path is shown without waiting for the area to read the directory; it is set before the listener

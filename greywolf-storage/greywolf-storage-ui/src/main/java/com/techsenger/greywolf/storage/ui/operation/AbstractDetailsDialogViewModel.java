@@ -16,6 +16,7 @@
 
 package com.techsenger.greywolf.storage.ui.operation;
 
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.config.ConfigUtils;
 import com.techsenger.shellfx.core.dialog.AbstractDialogViewModel;
 import com.techsenger.shellfx.core.window.WindowComposer;
@@ -36,6 +37,10 @@ public abstract class AbstractDetailsDialogViewModel<C extends WindowComposer> e
 
     protected AbstractDetailsDialogViewModel(DetailsDialogParams params) {
         super(params);
+    }
+
+    public BundleRegistry getBundleRegistry() {
+        return getParams().getContextAccess().getBundleRegistry();
     }
 
     @Override

@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.storage.ui.properties;
 
+import com.techsenger.shellfx.core.ShellContextAccess;
 import com.techsenger.shellfx.core.dialog.DialogParams;
-import com.techsenger.shellfx.core.settings.ShellSettings;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import java.util.Objects;
@@ -32,8 +32,9 @@ public class FilePropertiesDialogParams extends DialogParams {
 
     private final StorageFile file;
 
-    public FilePropertiesDialogParams(FilePropertiesDialogConfig config, ShellSettings settings, StorageFile file) {
-        super(config, WindowType.NESTED, settings);
+    public FilePropertiesDialogParams(FilePropertiesDialogConfig config, ShellContextAccess contextAccess,
+            StorageFile file) {
+        super(config, contextAccess, WindowType.NESTED);
         this.file = file;
     }
 

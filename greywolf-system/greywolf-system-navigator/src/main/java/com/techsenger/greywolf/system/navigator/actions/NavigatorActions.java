@@ -16,14 +16,13 @@
 
 package com.techsenger.greywolf.system.navigator.actions;
 
-import com.techsenger.annotations.Nullable;
-import com.techsenger.shellfx.base.bundle.BundleName;
-import com.techsenger.shellfx.base.bundle.TextKey;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
+import com.techsenger.shellfx.base.i18n.Multilingual;
+import com.techsenger.shellfx.base.i18n.TextKey;
 import com.techsenger.shellfx.core.action.Action;
 import com.techsenger.shellfx.core.action.ActionGroupName;
 import com.techsenger.shellfx.core.action.ActionName;
 import java.util.List;
-import java.util.ResourceBundle;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
@@ -40,38 +39,25 @@ public final class NavigatorActions {
     /**
      * The name of the bundle with the texts of the actions and of their groups.
      */
-    public enum Bundle implements BundleName {
-
-        NAVIGATOR;
-
-        @Override
-        public @Nullable String getText() {
-            return null;
-        }
-    }
-
-    /**
-     * The groups the actions are listed in.
-     */
     @SuppressWarnings("ImmutableEnumChecker")
-    public enum Group implements ActionGroupName {
+    public enum Group implements ActionGroupName, Multilingual {
 
-        FILE("group.file"),
+        FILE(AppNavigatorBundle.Actions.FILE_GROUP),
 
-        MARK("group.mark"),
+        MARK(AppNavigatorBundle.Actions.MARK_GROUP),
 
-        CLIPBOARD("group.clipboard"),
+        CLIPBOARD(AppNavigatorBundle.Actions.CLIPBOARD_GROUP),
 
-        OPEN("group.open"),
+        OPEN(AppNavigatorBundle.Actions.OPEN_GROUP),
 
-        OTHER_PANEL("group.other.panel"),
+        OTHER_PANEL(AppNavigatorBundle.Actions.OTHER_PANEL_GROUP),
 
-        VIEW("group.view");
+        VIEW(AppNavigatorBundle.Actions.VIEW_GROUP);
 
         private final TextKey textKey;
 
-        Group(String key) {
-            this.textKey = new TextKey(Bundle.NAVIGATOR, key);
+        Group(TextKey textKey) {
+            this.textKey = textKey;
         }
 
         @Override
@@ -80,8 +66,8 @@ public final class NavigatorActions {
         }
 
         @Override
-        public @Nullable String getText() {
-            return null;
+        public String getText() {
+            return name();
         }
     }
 
@@ -89,76 +75,76 @@ public final class NavigatorActions {
      * The names of the actions; each name is also the key of the text of its action.
      */
     @SuppressWarnings("ImmutableEnumChecker")
-    public enum Name implements ActionName {
+    public enum Name implements ActionName, Multilingual {
 
-        NEW_NAVIGATOR("action.new.navigator"),
+        NEW_NAVIGATOR(AppNavigatorBundle.Actions.NEW_NAVIGATOR),
 
-        CREATE_FOLDER("action.create.folder"),
+        CREATE_FOLDER(AppNavigatorBundle.Actions.CREATE_FOLDER),
 
-        CREATE_FILE("action.create.file"),
+        CREATE_FILE(AppNavigatorBundle.Actions.CREATE_FILE),
 
-        COPY("action.copy"),
+        COPY(AppNavigatorBundle.Actions.COPY),
 
-        MOVE("action.move"),
+        MOVE(AppNavigatorBundle.Actions.MOVE),
 
-        RENAME("action.rename"),
+        RENAME(AppNavigatorBundle.Actions.RENAME),
 
-        DELETE("action.delete"),
+        DELETE(AppNavigatorBundle.Actions.DELETE),
 
-        PROPERTIES("action.properties"),
+        PROPERTIES(AppNavigatorBundle.Actions.PROPERTIES),
 
-        MARK("action.mark"),
+        MARK(AppNavigatorBundle.Actions.MARK),
 
-        UNMARK("action.unmark"),
+        UNMARK(AppNavigatorBundle.Actions.UNMARK),
 
-        INVERT_MARKING("action.invert.marking"),
+        INVERT_MARKING(AppNavigatorBundle.Actions.INVERT_MARKING),
 
-        MARK_ALL("action.mark.all"),
+        MARK_ALL(AppNavigatorBundle.Actions.MARK_ALL),
 
-        UNMARK_ALL("action.unmark.all"),
+        UNMARK_ALL(AppNavigatorBundle.Actions.UNMARK_ALL),
 
-        COPY_TO_CLIPBOARD("action.copy.to.clipboard"),
+        COPY_TO_CLIPBOARD(AppNavigatorBundle.Actions.COPY_TO_CLIPBOARD),
 
-        CUT_TO_CLIPBOARD("action.cut.to.clipboard"),
+        CUT_TO_CLIPBOARD(AppNavigatorBundle.Actions.CUT_TO_CLIPBOARD),
 
-        PASTE_FROM_CLIPBOARD("action.paste.from.clipboard"),
+        PASTE_FROM_CLIPBOARD(AppNavigatorBundle.Actions.PASTE_FROM_CLIPBOARD),
 
-        PASTE_INTO_FOLDER("action.paste.into.folder"),
+        PASTE_INTO_FOLDER(AppNavigatorBundle.Actions.PASTE_INTO_FOLDER),
 
-        RUN("action.run"),
+        RUN(AppNavigatorBundle.Actions.RUN),
 
-        OPEN("action.open"),
+        OPEN(AppNavigatorBundle.Actions.OPEN),
 
-        OPEN_IN_NEW_TAB("action.open.in.new.tab"),
+        OPEN_IN_NEW_TAB(AppNavigatorBundle.Actions.OPEN_IN_NEW_TAB),
 
-        OPEN_IN_SYSTEM("action.open.in.system"),
+        OPEN_IN_SYSTEM(AppNavigatorBundle.Actions.OPEN_IN_SYSTEM),
 
-        SEND_TO("action.send.to"),
+        SEND_TO(AppNavigatorBundle.Actions.SEND_TO),
 
-        SEND_CURRENT("action.send.current"),
+        SEND_CURRENT(AppNavigatorBundle.Actions.SEND_CURRENT),
 
-        MODE_LIST("action.mode.list"),
+        MODE_LIST(AppNavigatorBundle.Actions.MODE_LIST),
 
-        MODE_TILES("action.mode.tiles"),
+        MODE_TILES(AppNavigatorBundle.Actions.MODE_TILES),
 
-        MODE_DETAILS("action.mode.details"),
+        MODE_DETAILS(AppNavigatorBundle.Actions.MODE_DETAILS),
 
-        COLUMN_SIZE("action.column.size"),
+        COLUMN_SIZE(AppNavigatorBundle.Actions.COLUMN_SIZE),
 
-        COLUMN_TYPE("action.column.type"),
+        COLUMN_TYPE(AppNavigatorBundle.Actions.COLUMN_TYPE),
 
-        COLUMN_LAST_MODIFIED("action.column.last.modified"),
+        COLUMN_LAST_MODIFIED(AppNavigatorBundle.Actions.COLUMN_LAST_MODIFIED),
 
-        LOCATION_TREE("action.location.tree"),
+        LOCATION_TREE(AppNavigatorBundle.Actions.LOCATION_TREE),
 
-        LOCATION_PLACES("action.location.places"),
+        LOCATION_PLACES(AppNavigatorBundle.Actions.LOCATION_PLACES),
 
-        LOCATION_TREE_AND_PLACES("action.location.tree.and.places");
+        LOCATION_TREE_AND_PLACES(AppNavigatorBundle.Actions.LOCATION_TREE_AND_PLACES);
 
         private final TextKey textKey;
 
-        Name(String key) {
-            this.textKey = new TextKey(Bundle.NAVIGATOR, key);
+        Name(TextKey textKey) {
+            this.textKey = textKey;
         }
 
         @Override
@@ -167,8 +153,8 @@ public final class NavigatorActions {
         }
 
         @Override
-        public @Nullable String getText() {
-            return null;
+        public String getText() {
+            return name();
         }
     }
 
@@ -221,10 +207,6 @@ public final class NavigatorActions {
      *
      * @return the bundle, to be registered under {@link Bundle#NAVIGATOR}
      */
-    public static ResourceBundle loadBundle() {
-        return ResourceBundle.getBundle(NavigatorActions.class.getPackageName() + ".actions");
-    }
-
     private NavigatorActions() {
         // empty
     }

@@ -23,6 +23,7 @@ import com.techsenger.greywolf.core.panels.DualPanelsTabView;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.core.slots.AppShellSlots;
 import com.techsenger.greywolf.storage.ui.view.ActionFileTabView;
+import com.techsenger.greywolf.system.terminal.i18n.AppTerminalBundle;
 import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.tab.TabView;
@@ -74,15 +75,17 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerTerminalItem() {
         register(AppShellSlots.FileMenu.NEW_GROUP, 200, () -> {
-            var item = new MenuItem("Terminal", new FontIconView(TerminalIcons.TERMINAL));
+            var item = new MenuItem(getI18nText(AppTerminalBundle.Registrars.TERMINAL),
+                    new FontIconView(TerminalIcons.TERMINAL));
             item.setOnAction(new TerminalItemHandler(getApp()));
             return new SimpleControlProvider<>(item);
         });
     }
 
     private void registerRunInTerminalItem() {
-        register(AppShellSlots.FileMenu.RUN_GROUP, 200, () -> new SimpleControlProvider<AppShellView,
-                MenuItem>(new MenuItem("Run in _Terminal", new FontIconView(TerminalIcons.TERMINAL))) {
+        register(AppShellSlots.FileMenu.RUN_GROUP, 200, () -> new SimpleControlProvider<AppShellView, MenuItem>(
+                new MenuItem(getI18nText(AppTerminalBundle.Registrars.RUN_IN_TERMINAL),
+                new FontIconView(TerminalIcons.TERMINAL))) {
 
             @Override
             public void initialize(AppShellView shell) {
@@ -106,8 +109,9 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
     }
 
     private void registerOpenInTerminalItem() {
-        register(AppShellSlots.FileMenu.OPEN_GROUP, 400, () -> new SimpleControlProvider<AppShellView,
-                MenuItem>(new MenuItem("Open in _Terminal", new FontIconView(TerminalIcons.TERMINAL))) {
+        register(AppShellSlots.FileMenu.OPEN_GROUP, 400, () -> new SimpleControlProvider<AppShellView, MenuItem>(
+                new MenuItem(getI18nText(AppTerminalBundle.Registrars.OPEN_IN_TERMINAL),
+                new FontIconView(TerminalIcons.TERMINAL))) {
 
             @Override
             public void initialize(AppShellView shell) {

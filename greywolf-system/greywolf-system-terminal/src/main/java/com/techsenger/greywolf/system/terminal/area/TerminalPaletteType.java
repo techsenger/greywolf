@@ -16,34 +16,40 @@
 
 package com.techsenger.greywolf.system.terminal.area;
 
+import com.techsenger.greywolf.system.terminal.i18n.AppTerminalBundle;
+import com.techsenger.shellfx.base.i18n.Multilingual;
+import com.techsenger.shellfx.base.i18n.TextKey;
+
 /**
  *
  * @author Pavel Castornii
  */
-public enum TerminalPaletteType {
+@SuppressWarnings("ImmutableEnumChecker")
+public enum TerminalPaletteType implements Multilingual {
 
     /**
      * 16 colors.
      */
-    THEME_16("Theme 16"),
+    THEME_16(AppTerminalBundle.Area.THEME_16),
 
     /**
      * 32 colors high contrast.
      */
-    THEME_32_HC("Theme 32 HC"),
+    THEME_32_HC(AppTerminalBundle.Area.THEME_32_HC),
 
     /**
      * 32 colors low contrast.
      */
-    THEME_32_LC("Theme 32 LC");
+    THEME_32_LC(AppTerminalBundle.Area.THEME_32_LC);
 
-    private final String name;
+    private final TextKey textKey;
 
-    TerminalPaletteType(String name) {
-        this.name = name;
+    TerminalPaletteType(TextKey textKey) {
+        this.textKey = textKey;
     }
 
-    public String getName() {
-        return name;
+    @Override
+    public TextKey getTextKey() {
+        return textKey;
     }
 }

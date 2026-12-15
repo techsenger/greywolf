@@ -18,7 +18,6 @@ package com.techsenger.greywolf.system.navigator.area;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.AppSettings;
 import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.delete.DefaultDeleteComposer;
 import com.techsenger.greywolf.storage.ui.delete.DeleteOperation;
@@ -41,8 +40,8 @@ import com.techsenger.greywolf.system.navigator.slots.NavigatorAreaSlots;
 import com.techsenger.greywolf.system.navigator.style.NavigatorIconResolver;
 import com.techsenger.greywolf.system.navigator.style.NavigatorIcons;
 import com.techsenger.greywolf.system.navigator.style.NavigatorStyleResolver;
+import com.techsenger.shellfx.core.ShellContextAccess;
 import com.techsenger.shellfx.core.area.AbstractAreaView;
-import com.techsenger.shellfx.core.config.ConfigManager;
 import com.techsenger.shellfx.core.dialog.DialogPort;
 import com.techsenger.shellfx.core.dialog.DialogView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
@@ -172,9 +171,9 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         }
 
         @Override
-        public DeleteOperation createDeleteOperation(ConfigManager configManager, AppSettings settings) {
+        public DeleteOperation createDeleteOperation(ShellContextAccess contextAccess) {
             var composer = new DefaultDeleteComposer(getTab().getComposer(), getStylesheetRegistry());
-            return new DeleteOperation(composer, configManager, settings);
+            return new DeleteOperation(composer, contextAccess);
         }
 
         @Override
@@ -399,7 +398,8 @@ public final class NavigatorAreaView extends AbstractAreaView<NavigatorAreaViewM
         });
         tableView.setRowFactory(tv -> createFileRow());
         var columnBuilder = new NavigatorColumnBuilder(getViewModel().getSettings().getAppearance().getRegularFont(),
-                decorator);
+                decorator,
+                getViewModel().getBundleRegistry());
         columnManager.registerColumnFactory(FileColumns.NAME,
                 () -> columnBuilder.buildNameColumn());
         columnManager.registerColumnFactory(FileColumns.SIZE, () -> {

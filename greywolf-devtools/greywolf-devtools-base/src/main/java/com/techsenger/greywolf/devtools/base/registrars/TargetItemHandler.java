@@ -50,8 +50,8 @@ public class TargetItemHandler extends AbstractAppHandler<ActionEvent> {
         var sourceFile = storage.createVirtual(
                 UriUtils.resolvePath(storage.getUri(), "dummy-source-folder/dummy-file.txt", false),
                 FileEntryType.FILE, "dummy-file.txt");
-        var params = new TargetDialogParams(config, app.getSettings(), app.getConfigManager(),
-                TransferOperationType.COPY, List.of(sourceFile), storage.getRoot());
+        var params = new TargetDialogParams(config, app, TransferOperationType.COPY, List.of(sourceFile),
+                storage.getRoot());
         var view = AppStorageComponentFactory.createTargetDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
         TargetDialogPort port = view.getViewModel();

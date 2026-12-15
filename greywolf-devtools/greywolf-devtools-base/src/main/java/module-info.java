@@ -28,6 +28,7 @@ module com.techsenger.greywolf.devtools.base {
     requires com.techsenger.shellfx.dialogs;
     requires com.techsenger.shellfx.material;
     requires com.techsenger.shellfx.storage.base;
+    requires com.techsenger.shellfx.storage.ui;
     requires com.google.errorprone.annotations;
     requires javafx.base;
     requires javafx.graphics;

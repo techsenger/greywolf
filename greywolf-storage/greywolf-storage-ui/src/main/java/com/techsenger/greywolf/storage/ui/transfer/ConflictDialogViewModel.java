@@ -17,6 +17,9 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.annotations.Nullable;
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.config.ConfigUtils;
@@ -42,6 +45,10 @@ public final class ConflictDialogViewModel<C extends WindowComposer> extends Abs
 
     public ConflictDialogViewModel(ConflictDialogParams params) {
         super(params);
+    }
+
+    public BundleRegistry getBundleRegistry() {
+        return getParams().getContextAccess().getBundleRegistry();
     }
 
     @Override
@@ -92,7 +99,7 @@ public final class ConflictDialogViewModel<C extends WindowComposer> extends Abs
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        setTitle("File Already Exists");
+        setTitle(I18nUtils.getText(getBundleRegistry(), AppStorageUiBundle.Transfer.CONFLICT_TITLE));
         setIcon(DialogIcons.WARNING);
         setRightButtons(ConflictDialogButtons.SKIP, ConflictDialogButtons.RENAME, ConflictDialogButtons.OVERWRITE);
         setButtonDefault(ConflictDialogButtons.OVERWRITE, true);

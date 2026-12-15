@@ -16,11 +16,10 @@
 
 package com.techsenger.greywolf.core.internal.about;
 
-import com.techsenger.greywolf.core.AppSettings;
+import com.techsenger.greywolf.core.AppShellContextAccess;
 import com.techsenger.shellfx.core.dialog.DialogParams;
 import com.techsenger.shellfx.core.window.WindowType;
 import java.util.Objects;
-import javafx.application.HostServices;
 
 /**
  *
@@ -28,22 +27,20 @@ import javafx.application.HostServices;
  */
 public class AboutDialogParams extends DialogParams {
 
-    private final HostServices hostServices;
-
     /**
      * Creates params.
      *
      * @param config the dialog config
-     * @param settings the application settings
-     * @param hostServices the host services used to open a URL in the browser of the user
+     * @param contextAccess the access to the context of the shell, whose settings, texts and host services, which
+     *     open a URL in the browser of the user, the dialog uses
      */
-    public AboutDialogParams(AboutDialogConfig config, AppSettings settings, HostServices hostServices) {
-        super(config, WindowType.TOP_LEVEL, settings);
-        this.hostServices = hostServices;
+    public AboutDialogParams(AboutDialogConfig config, AppShellContextAccess contextAccess) {
+        super(config, contextAccess, WindowType.TOP_LEVEL);
     }
 
-    public HostServices getHostServices() {
-        return hostServices;
+    @Override
+    public AppShellContextAccess getContextAccess() {
+        return (AppShellContextAccess) super.getContextAccess();
     }
 
     @Override
@@ -55,6 +52,5 @@ public class AboutDialogParams extends DialogParams {
     public void validate() {
         super.validate();
         Objects.requireNonNull(getConfig());
-        Objects.requireNonNull(hostServices);
     }
 }

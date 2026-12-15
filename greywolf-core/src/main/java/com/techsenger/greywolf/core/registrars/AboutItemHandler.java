@@ -39,9 +39,8 @@ public class AboutItemHandler extends AbstractAppHandler<ActionEvent> {
     @Override
     public void handle(ActionEvent event) {
         var app = getApp();
-        var config = app.getConfigManager().getOrCreateConfig(AboutDialogConfig.class,
-                AboutDialogConfig::new);
-        var params = new AboutDialogParams(config, app.getSettings(), app.getHostServices());
+        var config = app.getConfigManager().getOrCreateConfig(AboutDialogConfig.class, AboutDialogConfig::new);
+        var params = new AboutDialogParams(config, app);
         var viewModel = new AboutDialogViewModel<>(params);
         var view = new AboutDialogView(viewModel, app.getStylesheetRegistry());
         view.initialize();

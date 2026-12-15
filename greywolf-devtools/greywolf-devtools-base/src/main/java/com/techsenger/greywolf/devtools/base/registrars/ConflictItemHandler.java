@@ -42,7 +42,7 @@ public class ConflictItemHandler extends AbstractAppHandler<ActionEvent> {
         var app = getApp();
         var config = app.getConfigManager().getOrCreateConfig(ConflictDialogConfig.class,
                 ConflictDialogConfig::new);
-        var params = new ConflictDialogParams(config, app.getSettings());
+        var params = new ConflictDialogParams(config, app);
         var view = AppStorageComponentFactory.createConflictDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
         ConflictDialogPort port = view.getViewModel();

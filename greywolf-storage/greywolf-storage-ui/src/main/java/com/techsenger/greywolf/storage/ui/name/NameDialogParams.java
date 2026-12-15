@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.storage.ui.name;
 
-import com.techsenger.shellfx.core.settings.ShellSettings;
+import com.techsenger.shellfx.core.ShellContextAccess;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.dialogs.text.TextsDialogParams;
 
@@ -29,8 +29,8 @@ public class NameDialogParams extends TextsDialogParams {
 
     private final NameDialogType type;
 
-    public NameDialogParams(NameDialogConfig config, ShellSettings settings, NameDialogType type) {
-        super(config, WindowType.NESTED, settings);
+    public NameDialogParams(NameDialogConfig config, ShellContextAccess contextAccess, NameDialogType type) {
+        super(config, contextAccess, WindowType.NESTED);
         this.type = type;
     }
 

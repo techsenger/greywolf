@@ -21,6 +21,7 @@ module com.techsenger.greywolf.devtools.shellfx {
     requires com.techsenger.toolkit.core;
     requires com.techsenger.weaverbird.core;
     requires com.techsenger.greywolf.core;
+    requires com.techsenger.shellfx.base;
     requires com.techsenger.shellfx.core;
     requires com.techsenger.shellfx.material;
     requires com.techsenger.shellfx.layout;

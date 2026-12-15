@@ -19,8 +19,12 @@ package com.techsenger.greywolf.devtools.shellfx;
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.config.AbstractConfigModuleActivator;
+import com.techsenger.greywolf.devtools.shellfx.registrars.BundleRegistrar;
 import com.techsenger.greywolf.devtools.shellfx.registrars.ShellControlRegistrar;
+import com.techsenger.shellfx.base.registrar.RegistrarManager;
+import com.techsenger.shellfx.devtools.registrars.DevtoolsBundleRegistrar;
 import com.techsenger.weaverbird.core.spi.module.ModuleContext;
+import java.util.List;
 
 /**
  *
@@ -29,19 +33,22 @@ import com.techsenger.weaverbird.core.spi.module.ModuleContext;
 public class ModuleActivatorProvider extends AbstractConfigModuleActivator  {
 
     @LazyInit
-    private ShellControlRegistrar controlRegistrar;
+    private RegistrarManager registrarManager;
 
     @Override
     public void activate(ModuleContext mc) throws Exception {
         super.activate(mc);
         var app = GreyWolfApp.getInstance(mc.getFramework().getContext());
-        this.controlRegistrar = new ShellControlRegistrar(app);
-        this.controlRegistrar.register();
+        registrarManager = new RegistrarManager(List.of(
+                new DevtoolsBundleRegistrar(app.getBundleRegistry()),
+                new BundleRegistrar(app.getBundleRegistry()),
+                new ShellControlRegistrar(app)));
+        registrarManager.registerAll();
     }
 
     @Override
     public void deactivate(ModuleContext mc) throws Exception {
-        this.controlRegistrar.unregister();
+        registrarManager.unregisterAll();
         super.deactivate(mc);
     }
 }

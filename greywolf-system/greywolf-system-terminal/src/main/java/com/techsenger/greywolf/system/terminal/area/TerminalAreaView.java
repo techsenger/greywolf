@@ -70,7 +70,8 @@ public class TerminalAreaView extends AbstractAreaView<TerminalAreaViewModel> {
         }
 
         protected FindPanelView createFindPanel(FindPanelConfig config) {
-            var params = new FindPanelParams(config, widget.getTerminalTextBuffer());
+            var params = new FindPanelParams(config, getViewModel().getBundleRegistry(),
+                    widget.getTerminalTextBuffer());
             return AppTerminalComponentFactory.createFindPanel(widget.getTerminalPanel(), params);
         }
     }

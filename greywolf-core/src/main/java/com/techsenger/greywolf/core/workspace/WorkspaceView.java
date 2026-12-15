@@ -18,8 +18,10 @@ package com.techsenger.greywolf.core.workspace;
 
 import atlantafx.base.theme.Styles;
 import com.techsenger.annotations.Nullable;
+import com.techsenger.greywolf.core.i18n.AppCoreBundle;
 import com.techsenger.greywolf.core.slots.WorkspaceSlots;
 import com.techsenger.greywolf.core.style.CoreIcons;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.ShellContext;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
 import com.techsenger.shellfx.core.registries.Controls;
@@ -73,7 +75,7 @@ public class WorkspaceView extends TabHostView<WorkspaceViewModel> {
         getNode().getStylesheets().add(css);
         getNode().getStyleClass().add("workspace-tab-pane");
         newButton.getStyleClass().addAll(StyleClasses.SQUARE, Styles.FLAT, StyleClasses.SIZE_M, "workspace-new-button");
-        newButton.setTooltip(new Tooltip("New"));
+        newButton.setTooltip(new Tooltip(I18nUtils.getText(getViewModel().getBundleRegistry(), AppCoreBundle.NEW)));
         var buttonBox = new HBox(newButton);
         buttonBox.setPadding(new Insets(1, 0, 0, Spacing.getHorizontalHalf()));
         buttonBox.setAlignment(Pos.CENTER);

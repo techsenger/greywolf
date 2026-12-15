@@ -66,7 +66,8 @@ public class RunInTerminalItemHandler extends AbstractAppHandler<ActionEvent> {
         var shell = getShell();
         var config = shell.getContext().getConfigManager()
                 .getOrCreateConfig(TerminalTabConfig.class, TerminalTabConfig::new);
-        var params = new TerminalTabParams(config, directory.toString());
+        var params = new TerminalTabParams(config, shell.getContext().getBundleRegistry(),
+                directory.toString());
         var view = AppTerminalComponentFactory.createTerminalTab(shell, container, params);
         container.getComposer().addTab(view);
         view.getComposer().getAreaPort().onRunFile(path.toString());

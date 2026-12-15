@@ -27,13 +27,10 @@ import javafx.beans.property.ReadOnlyBooleanWrapper;
 public final class PanelTabDockViewModel extends TabDockViewModel<PanelTabDockComposer>
         implements PanelTabDockPort, ActivatedPanelTabDockPort {
 
-    private final Panel panel;
-
     private final ReadOnlyBooleanWrapper active = new ReadOnlyBooleanWrapper(false);
 
     public PanelTabDockViewModel(PanelTabDockParams params) {
         super(params);
-        this.panel = params.getPanel();
     }
 
     @Override
@@ -43,7 +40,7 @@ public final class PanelTabDockViewModel extends TabDockViewModel<PanelTabDockCo
 
     @Override
     public Panel getPanel() {
-        return panel;
+        return getParams().getPanel();
     }
 
     @Override

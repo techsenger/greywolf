@@ -16,13 +16,10 @@
 
 package com.techsenger.greywolf.core.internal.plugin;
 
-import com.techsenger.greywolf.core.AppSettings;
-import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
-import com.techsenger.shellfx.core.config.ConfigManager;
+import com.techsenger.greywolf.core.AppShellContextAccess;
 import com.techsenger.shellfx.core.dialog.DialogParams;
 import com.techsenger.shellfx.core.window.WindowType;
 import java.util.Objects;
-import javafx.application.HostServices;
 
 /**
  *
@@ -30,41 +27,13 @@ import javafx.application.HostServices;
  */
 public class PluginDialogParams extends DialogParams {
 
-    private final PluginManagerImpl pluginManager;
-
-    private final FileStorageRegistry fileStorageRegistry;
-
-    private final AppSettings settings;
-
-    private final ConfigManager configManager;
-
-    private final HostServices hostServices;
-
-    public PluginDialogParams(PluginDialogConfig config, PluginManagerImpl pluginManager,
-            FileStorageRegistry fileStorageRegistry, AppSettings settings, ConfigManager configManager,
-            HostServices hostServices) {
-        super(config, WindowType.TOP_LEVEL, settings);
-        this.pluginManager = pluginManager;
-        this.fileStorageRegistry = fileStorageRegistry;
-        this.settings = settings;
-        this.configManager = configManager;
-        this.hostServices = hostServices;
+    public PluginDialogParams(PluginDialogConfig config, AppShellContextAccess contextAccess) {
+        super(config, contextAccess, WindowType.TOP_LEVEL);
     }
 
-    public PluginManagerImpl getPluginManager() {
-        return pluginManager;
-    }
-
-    public FileStorageRegistry getFileStorageRegistry() {
-        return fileStorageRegistry;
-    }
-
-    public ConfigManager getConfigManager() {
-        return configManager;
-    }
-
-    public HostServices getHostServices() {
-        return hostServices;
+    @Override
+    public AppShellContextAccess getContextAccess() {
+        return (AppShellContextAccess) super.getContextAccess();
     }
 
     @Override
@@ -76,9 +45,5 @@ public class PluginDialogParams extends DialogParams {
     public void validate() {
         super.validate();
         Objects.requireNonNull(getConfig());
-        Objects.requireNonNull(pluginManager);
-        Objects.requireNonNull(fileStorageRegistry);
-        Objects.requireNonNull(configManager);
-        Objects.requireNonNull(hostServices);
     }
 }

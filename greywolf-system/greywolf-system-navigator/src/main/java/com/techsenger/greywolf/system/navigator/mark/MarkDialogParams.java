@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.system.navigator.mark;
 
-import com.techsenger.greywolf.core.AppSettings;
+import com.techsenger.greywolf.core.AppShellContextAccess;
 import com.techsenger.shellfx.core.dialog.DialogParams;
 import com.techsenger.shellfx.core.window.WindowType;
 import java.util.Objects;
@@ -31,9 +31,15 @@ public class MarkDialogParams extends DialogParams {
 
     private final MarkOperationType operationType;
 
-    public MarkDialogParams(MarkDialogConfig config, AppSettings settings, MarkOperationType operationType) {
-        super(config, WindowType.NESTED, settings);
+    public MarkDialogParams(MarkDialogConfig config, AppShellContextAccess contextAccess,
+            MarkOperationType operationType) {
+        super(config, contextAccess, WindowType.NESTED);
         this.operationType = operationType;
+    }
+
+    @Override
+    public AppShellContextAccess getContextAccess() {
+        return (AppShellContextAccess) super.getContextAccess();
     }
 
     public MarkOperationType getOperationType() {

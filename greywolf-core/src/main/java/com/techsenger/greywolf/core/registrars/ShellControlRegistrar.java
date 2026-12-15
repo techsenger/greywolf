@@ -19,6 +19,7 @@ package com.techsenger.greywolf.core.registrars;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.AppShellView;
+import com.techsenger.greywolf.core.i18n.AppCoreBundle;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.core.slots.AppShellSlots;
 import com.techsenger.greywolf.core.style.CoreIcons;
@@ -85,7 +86,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
     }
 
     private void registerFileMenu() {
-        register(AppShellSlots.FileMenu.MENU, () -> new SimpleControlProvider<>(new DynamicMenu("_File")));
+        register(AppShellSlots.FileMenu.MENU,
+                () -> new SimpleControlProvider<>(new DynamicMenu(getI18nText(AppCoreBundle.Registrars.FILE_MENU))));
         register(AppShellSlots.FileMenu.NEW_GROUP, SimpleGroupProvider::new);
         register(AppShellSlots.FileMenu.RUN_GROUP, SimpleGroupProvider::new);
         register(AppShellSlots.FileMenu.OPEN_GROUP, SimpleGroupProvider::new);
@@ -94,7 +96,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerDualPanelsItem() {
         register(AppShellSlots.FileMenu.NEW_GROUP, 300, () -> {
-            var item = new MenuItem("Dual _Panels", new FontIconView(CoreIcons.DUAL_PANELS));
+            var item = new MenuItem(getI18nText(AppCoreBundle.Registrars.DUAL_PANELS),
+                    new FontIconView(CoreIcons.DUAL_PANELS));
             item.setAccelerator(
                     new KeyCodeCombination(KeyCode.N, KeyCombination.CONTROL_DOWN, KeyCodeCombination.SHIFT_DOWN));
             item.setOnAction(new DualPanelsItemHandler(getApp()));
@@ -103,58 +106,70 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
     }
 
     private void registerNextThemeItem() {
-        register(AppShellSlots.ToolsMenu.SETTINGS_GROUP, 200, () -> new ItemProvider("Next Theme", null,
+        register(AppShellSlots.ToolsMenu.SETTINGS_GROUP, 200,
+                () -> new ItemProvider(getI18nText(AppCoreBundle.Registrars.NEXT_THEME), null,
                 new NextThemeItemHandler(getApp())));
     }
 
     private void registerExitItem() {
-        register(AppShellSlots.FileMenu.LIFECYCLE_GROUP, 1000, () -> new ItemProvider("E_xit",
+        register(AppShellSlots.FileMenu.LIFECYCLE_GROUP, 1000,
+                () -> new ItemProvider(getI18nText(AppCoreBundle.Registrars.EXIT),
                 new KeyCodeCombination(KeyCode.Q, KeyCombination.CONTROL_DOWN),
                 new ExitItemHandler(getApp())));
     }
 
     private void registerViewMenu() {
-        register(AppShellSlots.ViewMenu.MENU, () -> new SimpleControlProvider<>(new DynamicMenu("_View")));
+        register(AppShellSlots.ViewMenu.MENU,
+                () -> new SimpleControlProvider<>(new DynamicMenu(getI18nText(AppCoreBundle.Registrars.VIEW_MENU))));
     }
 
     private void registerToolsMenu() {
-        register(AppShellSlots.ToolsMenu.MENU, () -> new SimpleControlProvider<>(new DynamicMenu("_Tools")));
+        register(AppShellSlots.ToolsMenu.MENU,
+                () -> new SimpleControlProvider<>(new DynamicMenu(getI18nText(AppCoreBundle.Registrars.TOOLS_MENU))));
         register(AppShellSlots.ToolsMenu.BASE_GROUP, SimpleGroupProvider::new);
         register(AppShellSlots.ToolsMenu.PLUGINS_GROUP, SimpleGroupProvider::new);
         register(AppShellSlots.ToolsMenu.SETTINGS_GROUP, SimpleGroupProvider::new);
     }
 
     private void registerPluginsItem() {
-        register(AppShellSlots.ToolsMenu.PLUGINS_GROUP, 100, () -> new ItemProvider("_Plugins...", null,
+        register(AppShellSlots.ToolsMenu.PLUGINS_GROUP, 100,
+                () -> new ItemProvider(getI18nText(AppCoreBundle.Registrars.PLUGINS), null,
                 new PluginsItemHandler(getApp())));
     }
 
     private void registerBookmarksItem() {
         register(AppShellSlots.ToolsMenu.SETTINGS_GROUP, 100, () -> {
-            var provider = new ItemProvider("_Bookmarks...", null, new BookmarksItemHandler(getApp()));
+            var provider = new ItemProvider(getI18nText(AppCoreBundle.Registrars.BOOKMARKS), null,
+                    new BookmarksItemHandler(getApp()));
             provider.getControl().setDisable(getApp().getFileStorageRegistry().getBookmarkStorage().isEmpty());
             return provider;
         });
     }
 
     private void registerSettingsItem() {
-        register(AppShellSlots.ToolsMenu.SETTINGS_GROUP, 200, () -> new ItemProvider("_Settings", null,
-                new ExitItemHandler(getApp())));
+        register(AppShellSlots.ToolsMenu.SETTINGS_GROUP, 200, () -> {
+            var item = new MenuItem(getI18nText(AppCoreBundle.Registrars.SETTINGS));
+            // there is no settings dialog yet
+            item.setDisable(true);
+            return new SimpleControlProvider<>(item);
+        });
     }
 
     private void registerDevToolsMenu() {
-        register(AppShellSlots.DevToolsMenu.MENU,
-                () -> new SimpleControlProvider<>(new DynamicMenu("_DevTools")));
+        register(AppShellSlots.DevToolsMenu.MENU, () -> new SimpleControlProvider<>(
+                new DynamicMenu(getI18nText(AppCoreBundle.Registrars.DEVTOOLS_MENU))));
         register(AppShellSlots.DevToolsMenu.BASE_GROUP, SimpleGroupProvider::new);
     }
 
     private void registerHelpMenu() {
-        register(AppShellSlots.HelpMenu.MENU, () -> new SimpleControlProvider<>(new DynamicMenu("_Help")));
+        register(AppShellSlots.HelpMenu.MENU,
+                () -> new SimpleControlProvider<>(new DynamicMenu(getI18nText(AppCoreBundle.Registrars.HELP_MENU))));
         register(AppShellSlots.HelpMenu.BASE_GROUP, SimpleGroupProvider::new);
     }
 
     private void registerAboutItem() {
-        register(AppShellSlots.HelpMenu.BASE_GROUP, 10000, () -> new ItemProvider("_About GreyWolf", null,
+        register(AppShellSlots.HelpMenu.BASE_GROUP, 10000,
+                () -> new ItemProvider(getI18nText(AppCoreBundle.Registrars.ABOUT), null,
                 new AboutItemHandler(getApp())));
     }
 }

@@ -41,7 +41,7 @@ public class DualPanelsItemHandler extends AbstractAppHandler<ActionEvent> {
         var shell = getShell();
         var configManager = shell.getContext().getConfigManager();
         var config = configManager.getOrCreateConfig(DualPanelsTabConfig.class, DualPanelsTabConfig::new);
-        var params = new DualPanelsTabParams(config);
+        var params = new DualPanelsTabParams(config, getApp().getBundleRegistry());
         var view = AppCoreComponentFactory.createDualPanelsTab(shell, params);
         shell.getComposer().getWorkspace().getComposer().addTab(view);
     }

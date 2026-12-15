@@ -16,6 +16,7 @@
 
 package com.techsenger.greywolf.core.panels;
 
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.tab.HostTabParams;
 import java.util.Objects;
 
@@ -25,8 +26,15 @@ import java.util.Objects;
  */
 public class DualPanelsTabParams extends HostTabParams {
 
-    public DualPanelsTabParams(DualPanelsTabConfig config) {
+    private final BundleRegistry bundleRegistry;
+
+    public DualPanelsTabParams(DualPanelsTabConfig config, BundleRegistry bundleRegistry) {
         super(config);
+        this.bundleRegistry = bundleRegistry;
+    }
+
+    public BundleRegistry getBundleRegistry() {
+        return bundleRegistry;
     }
 
     @Override

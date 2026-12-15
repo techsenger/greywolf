@@ -19,6 +19,7 @@ package com.techsenger.greywolf.shared.registrars;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.clipboard.ClipboardFiles;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
+import com.techsenger.greywolf.shared.i18n.AppSharedBundle;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.registries.SimpleGroupProvider;
@@ -49,7 +50,7 @@ public class LocationBarControlRegistrar extends AbstractAppControlRegistrar {
         register(SegmentMenu.PROPERTIES_GROUP, SimpleGroupProvider::new);
 
         register(SegmentMenu.PROPERTIES_GROUP, 100, () -> new SimpleControlProvider<>(
-                new MenuItem("P_roperties")) {
+                new MenuItem(getI18nText(AppSharedBundle.Registrars.PROPERTIES))) {
 
             @Override
             public void initialize(LocationBarView<?> view) {
@@ -60,7 +61,8 @@ public class LocationBarControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(SegmentMenu.CLIPBOARD_GROUP, 100, () -> new SimpleControlProvider<>(
-                new MenuItem("Paste into _Folder", new FontIconView(StorageUiIcons.PASTE))) {
+                new MenuItem(getI18nText(AppSharedBundle.Registrars.PASTE_INTO_FOLDER),
+                        new FontIconView(StorageUiIcons.PASTE))) {
 
             @Override
             public void initialize(LocationBarView<?> view) {

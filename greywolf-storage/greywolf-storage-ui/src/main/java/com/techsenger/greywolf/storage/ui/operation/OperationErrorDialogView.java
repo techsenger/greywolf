@@ -17,6 +17,8 @@
 package com.techsenger.greywolf.storage.ui.operation;
 
 import atlantafx.base.theme.Styles;
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.dialog.AbstractDialogView;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.material.button.ResultButton;
@@ -38,13 +40,13 @@ public final class OperationErrorDialogView extends AbstractDialogView<Operation
 
     private final VBox mainBox = new VBox(Spacing.getVertical(), messageLabel, pathTextArea);
 
-    private final ResultButton skipButton = new ResultButton(OperationErrorDialogButtons.SKIP, "Skip");
+    private final ResultButton skipButton = new ResultButton(OperationErrorDialogButtons.SKIP);
 
-    private final ResultButton skipAllButton = new ResultButton(OperationErrorDialogButtons.SKIP_ALL, "Skip All");
+    private final ResultButton skipAllButton = new ResultButton(OperationErrorDialogButtons.SKIP_ALL);
 
-    private final ResultButton retryButton = new ResultButton(OperationErrorDialogButtons.RETRY, "Retry");
+    private final ResultButton retryButton = new ResultButton(OperationErrorDialogButtons.RETRY);
 
-    private final ResultButton abortButton = new ResultButton(OperationErrorDialogButtons.ABORT, "Abort");
+    private final ResultButton abortButton = new ResultButton(OperationErrorDialogButtons.ABORT);
 
     public OperationErrorDialogView(OperationErrorDialogViewModel<?> viewModel, StylesheetRegistry stylesheetRegistry) {
         super(viewModel, stylesheetRegistry);
@@ -58,6 +60,11 @@ public final class OperationErrorDialogView extends AbstractDialogView<Operation
     @Override
     protected void build() {
         super.build();
+        var registry = getViewModel().getBundleRegistry();
+        skipButton.setText(I18nUtils.getText(registry, AppStorageUiBundle.SKIP));
+        skipAllButton.setText(I18nUtils.getText(registry, AppStorageUiBundle.Operation.SKIP_ALL));
+        retryButton.setText(I18nUtils.getText(registry, AppStorageUiBundle.Operation.RETRY));
+        abortButton.setText(I18nUtils.getText(registry, AppStorageUiBundle.Operation.ABORT));
         getIconViewBox().getStyleClass().add(Styles.DANGER);
         messageLabel.setWrapText(true);
         messageLabel.setWrapText(true);

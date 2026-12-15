@@ -19,14 +19,17 @@ package com.techsenger.greywolf.devtools.weaverbird;
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.config.AbstractConfigModuleActivator;
+import com.techsenger.greywolf.devtools.weaverbird.registrars.BundleRegistrar;
 import com.techsenger.greywolf.devtools.weaverbird.registrars.ShellControlRegistrar;
-import com.techsenger.shellfx.base.registry.Registration;
+import com.techsenger.greywolf.devtools.weaverbird.registrars.StylesheetRegistrar;
+import com.techsenger.shellfx.base.registrar.RegistrarManager;
 import com.techsenger.toolkit.fx.color.ColorUtils;
 import com.techsenger.weaverbird.core.spi.module.ModuleContext;
+import com.techsenger.weaverbird.gui.registrars.GuiBundleRegistrar;
 import com.techsenger.weaverbird.gui.settings.DiagramSettings;
 import com.techsenger.weaverbird.gui.settings.LayoutEngine;
 import com.techsenger.weaverbird.gui.settings.LineType;
-import com.techsenger.weaverbird.gui.style.WeaverbirdIconStylesheets;
+import java.util.List;
 
 /**
  *
@@ -35,10 +38,7 @@ import com.techsenger.weaverbird.gui.style.WeaverbirdIconStylesheets;
 public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
 
     @LazyInit
-    private ShellControlRegistrar controlRegistrar;
-
-    @LazyInit
-    private Registration stylesheetRegistration;
+    private RegistrarManager registrarManager;
 
     @Override
     public void activate(ModuleContext mc) throws Exception {
@@ -52,15 +52,17 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
         var appearance = appContext.getSettings().getAppearance();
         settings.setLayerColor(ColorUtils.toColor(appearance.getTheme().getPalette().getAccent3Color()));
         settings.setModuleColor(ColorUtils.toColor(appearance.getTheme().getPalette().getDanger3Color()));
-        this.controlRegistrar = new ShellControlRegistrar(app, settings);
-        this.controlRegistrar.register();
-        this.stylesheetRegistration = app.getStylesheetRegistry().register(WeaverbirdIconStylesheets.getAll());
+        registrarManager = new RegistrarManager(List.of(
+                new GuiBundleRegistrar(app.getBundleRegistry()),
+                new BundleRegistrar(app.getBundleRegistry()),
+                new StylesheetRegistrar(app.getStylesheetRegistry()),
+                new ShellControlRegistrar(app, settings)));
+        registrarManager.registerAll();
     }
 
     @Override
     public void deactivate(ModuleContext mc) throws Exception {
-        this.controlRegistrar.unregister();
-        this.stylesheetRegistration.unregister();
+        registrarManager.unregisterAll();
         super.deactivate(mc);
     }
 }

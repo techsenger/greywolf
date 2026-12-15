@@ -16,8 +16,11 @@
 
 package com.techsenger.greywolf.storage.ui.properties;
 
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.dialog.AbstractDialogViewModel;
@@ -30,11 +33,12 @@ import java.util.function.Consumer;
  */
 public final class FilePropertiesDialogViewModel<C extends WindowComposer> extends AbstractDialogViewModel<C> {
 
-    private final StorageFile file;
-
     public FilePropertiesDialogViewModel(FilePropertiesDialogParams params) {
         super(params);
-        this.file = params.getFile();
+    }
+
+    public BundleRegistry getBundleRegistry() {
+        return getParams().getContextAccess().getBundleRegistry();
     }
 
     @Override
@@ -48,7 +52,7 @@ public final class FilePropertiesDialogViewModel<C extends WindowComposer> exten
     }
 
     public StorageFile getFile() {
-        return file;
+        return getParams().getFile();
     }
 
     @Override
@@ -59,7 +63,7 @@ public final class FilePropertiesDialogViewModel<C extends WindowComposer> exten
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        setTitle("File Properties");
+        setTitle(I18nUtils.getText(getBundleRegistry(), AppStorageUiBundle.Properties.TITLE));
         setIcon(StorageUiIcons.PROPERTIES);
         setResizable(true);
         setRightButtons(FilePropertiesDialogButtons.CLOSE);

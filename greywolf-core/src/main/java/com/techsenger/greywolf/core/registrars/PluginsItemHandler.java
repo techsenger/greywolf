@@ -17,19 +17,19 @@
 package com.techsenger.greywolf.core.registrars;
 
 import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.core.i18n.AppCoreBundle;
 import com.techsenger.greywolf.core.internal.plugin.PluginDialogConfig;
 import com.techsenger.greywolf.core.internal.plugin.PluginDialogParams;
 import com.techsenger.greywolf.core.internal.plugin.PluginDialogView;
 import com.techsenger.greywolf.core.internal.plugin.PluginDialogViewModel;
-import com.techsenger.greywolf.core.internal.plugin.PluginManagerImpl;
 import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.dialog.DialogPort;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.dialogs.DialogsComponentFactory;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogPort;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogType;
-import java.util.ArrayList;
 import java.util.List;
 import javafx.event.ActionEvent;
 import javafx.stage.Modality;
@@ -60,10 +60,12 @@ public class PluginsItemHandler extends AbstractAppHandler<ActionEvent> {
         var shellStage = getShell().getWindow();
         var workspacePort = getShell().getComposer().getWorkspacePort();
         var hasTabs = workspacePort.getComposerAccess().getTabCount() > 0;
+        var registry = getApp().getBundleRegistry();
         var otherWindowTitles = Window.getWindows().stream()
                 .filter(w -> w instanceof Stage && w.isShowing() && w != shellStage)
                 .map(w -> ((Stage) w).getTitle())
-                .map(t -> t == null || t.isBlank() ? "Untitled" : t)
+                .map(t -> t == null || t.isBlank()
+                        ? I18nUtils.getText(registry, AppCoreBundle.Registrars.UNTITLED_WINDOW) : t)
                 .toList();
         if (hasTabs || !otherWindowTitles.isEmpty()) {
             showBlockedAlert(hasTabs, otherWindowTitles);
@@ -71,9 +73,7 @@ public class PluginsItemHandler extends AbstractAppHandler<ActionEvent> {
         }
         var config = app.getConfigManager().getOrCreateConfig(PluginDialogConfig.class,
                 PluginDialogConfig::new);
-        var params = new PluginDialogParams(config, (PluginManagerImpl) app.getPluginManager(),
-                app.getFileStorageRegistry(), app.getSettings(), app.getConfigManager(),
-                app.getHostServices());
+        var params = new PluginDialogParams(config, app);
         var view = new PluginDialogView(new PluginDialogViewModel(params), app);
         view.initialize();
         view.getWindow().initOwner(app.getShell().getWindow());
@@ -83,20 +83,23 @@ public class PluginsItemHandler extends AbstractAppHandler<ActionEvent> {
     }
 
     private void showBlockedAlert(boolean hasTabs, List<String> windowTitles) {
-        var parts = new ArrayList<String>();
-        if (hasTabs) {
-            parts.add("all tabs");
-        }
-        if (!windowTitles.isEmpty()) {
-            parts.add("secondary windows (" + String.join(", ", windowTitles) + ")");
-        }
         var app = getApp();
-        var params = new AlertDialogParams(WindowType.TOP_LEVEL, app.getSettings(), AlertDialogType.WARNING);
+        var params = new AlertDialogParams(app, WindowType.TOP_LEVEL, AlertDialogType.WARNING);
         var view = DialogsComponentFactory.createAlertDialog(app.getStylesheetRegistry(), params);
         view.getWindow().initOwner(getShell().getWindow());
         view.getWindow().initModality(Modality.APPLICATION_MODAL);
         AlertDialogPort port = view.getViewModel();
-        port.setMessage("Please close " + String.join(" and ", parts) + " before opening the Plugins dialog.");
+        port.setMessage(createBlockedMessage(hasTabs, windowTitles));
         port.setVisible(true);
+    }
+
+    private String createBlockedMessage(boolean hasTabs, List<String> windowTitles) {
+        var registry = getApp().getBundleRegistry();
+        if (windowTitles.isEmpty()) {
+            return I18nUtils.getText(registry, AppCoreBundle.Registrars.CLOSE_TABS);
+        }
+        var key = hasTabs ? AppCoreBundle.Registrars.CLOSE_TABS_AND_WINDOWS
+                : AppCoreBundle.Registrars.CLOSE_WINDOWS;
+        return I18nUtils.getText(registry, key).formatted(String.join(", ", windowTitles));
     }
 }

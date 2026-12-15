@@ -18,9 +18,7 @@ package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.shellfx.storage.base.StorageFile;
-import com.techsenger.shellfx.storage.base.StorageProvider;
-import com.techsenger.shellfx.core.config.ConfigManager;
-import com.techsenger.shellfx.core.settings.ShellSettings;
+import com.techsenger.shellfx.storage.ui.StorageShellContextAccess;
 import java.util.List;
 import java.util.Objects;
 
@@ -34,25 +32,23 @@ public final class SourceDialogParams extends TransferDialogParams {
 
     private final StorageFile target;
 
-    private final StorageProvider storageProvider;
-
     private final @Nullable StorageFile currentFile;
 
     /**
      * Creates params.
      *
+     * @param contextAccess the access to the context of the shell, whose registry of the storages tells every
+     *     storage the entered target may belong to, each time they are needed; the storage of the target
+     *     directory is tried first.
      * @param target the directory currently shown on the target side, the default target of the transfer.
-     * @param storageProvider tells every storage the entered target may belong to, each time they are needed; the
-     *     storage of the target directory is tried first.
      * @param currentFile the file currently selected on the source side, whose entry type a renamed target gets;
      *     {@code null} when a single source may not be given a new name while it is transferred.
      */
-    public SourceDialogParams(SourceDialogConfig config, ShellSettings settings, ConfigManager configManager,
+    public SourceDialogParams(SourceDialogConfig config, StorageShellContextAccess contextAccess,
             TransferOperationType operationType, List<StorageFile> sourceFiles, StorageFile target,
-            StorageProvider storageProvider, @Nullable StorageFile currentFile) {
-        super(config, settings, configManager, operationType, sourceFiles);
+            @Nullable StorageFile currentFile) {
+        super(config, contextAccess, operationType, sourceFiles);
         this.target = target;
-        this.storageProvider = storageProvider;
         this.currentFile = currentFile;
     }
 
@@ -60,8 +56,9 @@ public final class SourceDialogParams extends TransferDialogParams {
         return target;
     }
 
-    public StorageProvider getStorageProvider() {
-        return storageProvider;
+    @Override
+    public StorageShellContextAccess getContextAccess() {
+        return (StorageShellContextAccess) super.getContextAccess();
     }
 
     public @Nullable StorageFile getCurrentFile() {
@@ -77,6 +74,5 @@ public final class SourceDialogParams extends TransferDialogParams {
     public void validate() {
         super.validate();
         Objects.requireNonNull(target, "Target can't be null");
-        Objects.requireNonNull(storageProvider, "Storage provider can't be null");
     }
 }

@@ -19,7 +19,9 @@ package com.techsenger.greywolf.system.navigator.registrars;
 import atlantafx.base.theme.Styles;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolfApp;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarView;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.material.UiExecutor;
@@ -67,8 +69,7 @@ final class BookmarkButtonProvider extends SimpleControlProvider<ToolBarView, To
         this.view = view;
         var opener = new SimpleBookmarkDialogOpener(app,
                 dialog -> view.getComposer().getDialogContainer().addDialog(dialog));
-        var bookmarkSupport = new BookmarkSupport(opener, app.getFileStorageRegistry(),
-                app.getConfigManager(), app.getSettings(), WindowType.NESTED);
+        var bookmarkSupport = new BookmarkSupport(opener, app, WindowType.NESTED);
         this.support = bookmarkSupport;
         var button = new ToggleButton(null, new FontIconView(StorageIcons.BOOKMARK));
         button.getStyleClass().addAll(StyleClasses.SQUARE, Styles.FLAT);
@@ -116,6 +117,8 @@ final class BookmarkButtonProvider extends SimpleControlProvider<ToolBarView, To
         var button = getControl();
         button.setDisable(!bookmarkable);
         button.setSelected(bookmarked);
-        button.setTooltip(new Tooltip(bookmarked ? "Remove Bookmark" : "Bookmark This Directory"));
+        button.setTooltip(new Tooltip(I18nUtils.getText(app.getBundleRegistry(), bookmarked
+                ? AppNavigatorBundle.Registrars.REMOVE_BOOKMARK
+                        : AppNavigatorBundle.Registrars.ADD_BOOKMARK)));
     }
 }

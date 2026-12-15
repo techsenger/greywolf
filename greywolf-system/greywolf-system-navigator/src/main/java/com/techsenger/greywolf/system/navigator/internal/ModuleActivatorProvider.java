@@ -48,7 +48,7 @@ public class ModuleActivatorProvider extends AbstractConfigModuleActivator {
         super.activate(mc);
         var app = GreyWolfApp.getInstance(mc.getFramework().getContext());
         registrarManager = new RegistrarManager(List.of(
-                new BundleRegistrar(app),
+                new BundleRegistrar(app.getBundleRegistry()),
                 new ActionRegistrar(app),
                 new ShellSlotRegistrar(app),
                 new ToolBarSlotRegistrar(app),

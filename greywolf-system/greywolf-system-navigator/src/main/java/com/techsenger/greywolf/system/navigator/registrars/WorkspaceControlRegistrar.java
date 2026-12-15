@@ -19,6 +19,7 @@ package com.techsenger.greywolf.system.navigator.registrars;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.core.slots.WorkspaceSlots;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
 import com.techsenger.greywolf.system.navigator.style.NavigatorIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.material.icon.FontIconView;
@@ -39,7 +40,8 @@ public class WorkspaceControlRegistrar extends AbstractAppControlRegistrar {
     @Override
     public void register() {
         register(WorkspaceSlots.NewMenu.DEFAULT_GROUP, 100, () -> {
-            var item = new MenuItem("New _Navigator", new FontIconView(NavigatorIcons.NAVIGATOR));
+            var item = new MenuItem(getI18nText(AppNavigatorBundle.Registrars.NEW_NAVIGATOR),
+                    new FontIconView(NavigatorIcons.NAVIGATOR));
             item.setOnAction(new ShellNavigatorItemHandler(getApp()));
             return new SimpleControlProvider<>(item);
         });

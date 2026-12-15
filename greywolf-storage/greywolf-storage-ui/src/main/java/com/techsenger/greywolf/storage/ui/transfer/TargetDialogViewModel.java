@@ -29,16 +29,13 @@ import com.techsenger.shellfx.storage.base.StorageFile;
 public final class TargetDialogViewModel<C extends TransferDialogComposer> extends AbstractTransferDialogViewModel<C>
         implements TargetDialogPort {
 
-    private final StorageFile sourceDirectory;
-
     public TargetDialogViewModel(TargetDialogParams params) {
         super(params);
-        this.sourceDirectory = params.getSourceDirectory();
     }
 
     @Override
     public StorageFile getSourceDirectory() {
-        return sourceDirectory;
+        return getParams().getSourceDirectory();
     }
 
     @Override

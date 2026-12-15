@@ -17,6 +17,7 @@
 package com.techsenger.greywolf.storage.base.transfer;
 
 import com.techsenger.annotations.Nullable;
+import com.techsenger.greywolf.storage.base.i18n.AppStorageBaseBundle;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.storage.base.FileStorage;
 import com.techsenger.greywolf.storage.base.operation.AbstractScanner;
@@ -79,8 +80,7 @@ public final class TransferScanner extends AbstractScanner<TransferPlan> {
             ScanListener<TransferPlan> listener) throws IOException {
         for (var source : sources) {
             if (source.isDirectory() && isSelfOrAncestor(source.getUri(), targetDirectory.getUri())) {
-                throw new IllegalArgumentException(
-                        "Can't transfer '" + source.getName() + "' into itself or one of its own subfolders.");
+                throw new SelfTransferException(source.getName());
             }
         }
         var tasks = new ArrayList<TransferTask>();
@@ -110,7 +110,7 @@ public final class TransferScanner extends AbstractScanner<TransferPlan> {
         var task = new TransferTask(source, targetUri);
         if (source.isLink()) {
             skipped.add(new FailedOperation(task, new UnsupportedOperationException("Links are not supported"),
-                    "Links are not supported: '" + source.getName() + "'."));
+                    AppStorageBaseBundle.Transfer.LINKS_NOT_SUPPORTED, source.getName()));
             return;
         }
         tasks.add(task);

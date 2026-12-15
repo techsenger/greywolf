@@ -17,11 +17,10 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.annotations.Unmodifiable;
-import com.techsenger.shellfx.storage.base.StorageFile;
-import com.techsenger.shellfx.core.config.ConfigManager;
+import com.techsenger.shellfx.core.ShellContextAccess;
 import com.techsenger.shellfx.core.dialog.DialogParams;
-import com.techsenger.shellfx.core.settings.ShellSettings;
 import com.techsenger.shellfx.core.window.WindowType;
+import com.techsenger.shellfx.storage.base.StorageFile;
 import java.util.List;
 import java.util.Objects;
 
@@ -36,26 +35,15 @@ import java.util.Objects;
  */
 public class TransferDialogParams extends DialogParams {
 
-    private final ConfigManager configManager;
-
     private final TransferOperationType operationType;
 
     private final List<StorageFile> sourceFiles;
 
-    protected TransferDialogParams(TransferDialogConfig config, ShellSettings settings, ConfigManager configManager,
+    protected TransferDialogParams(TransferDialogConfig config, ShellContextAccess contextAccess,
             TransferOperationType operationType, List<StorageFile> sourceFiles) {
-        super(config, WindowType.NESTED, settings);
-        this.configManager = configManager;
+        super(config, contextAccess, WindowType.NESTED);
         this.operationType = operationType;
         this.sourceFiles = List.copyOf(sourceFiles);
-    }
-
-    /**
-     * Forwarded, unused by this dialog's own config, to the dialogs the transfer operation opens once scanning
-     * completes, and used by this dialog for the standard dialogs it opens itself.
-     */
-    public ConfigManager getConfigManager() {
-        return configManager;
     }
 
     /**
@@ -78,15 +66,9 @@ public class TransferDialogParams extends DialogParams {
     }
 
     @Override
-    public ShellSettings getSettings() {
-        return (ShellSettings) super.getSettings();
-    }
-
-    @Override
     public void validate() {
         super.validate();
         Objects.requireNonNull(getConfig());
-        Objects.requireNonNull(configManager, "Config manager can't be null");
         Objects.requireNonNull(operationType, "Operation type can't be null");
         if (sourceFiles.isEmpty()) {
             throw new IllegalArgumentException("Source files can't be empty");

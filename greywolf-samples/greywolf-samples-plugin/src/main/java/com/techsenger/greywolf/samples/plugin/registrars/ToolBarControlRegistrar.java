@@ -19,6 +19,7 @@ package com.techsenger.greywolf.samples.plugin.registrars;
 import atlantafx.base.theme.Styles;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
+import com.techsenger.greywolf.samples.plugin.i18n.SamplePluginBundle;
 import com.techsenger.greywolf.system.navigator.slots.ToolBarSlots;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarView;
 import com.techsenger.greywolf.samples.plugin.style.PluginIcons;
@@ -54,7 +55,7 @@ public class ToolBarControlRegistrar extends AbstractAppControlRegistrar {
                 super.initialize(view);
                 var button = new Button(null, new FontIconView(PluginIcons.ROCKET));
                 button.getStyleClass().addAll(StyleClasses.SQUARE, Styles.FLAT);
-                button.setTooltip(new Tooltip("Sample plugin button"));
+                button.setTooltip(new Tooltip(getI18nText(SamplePluginBundle.Registrars.BUTTON)));
                 // The tool bar is built before its tab owns it, so the area is looked up when the button is pressed.
                 // The dialog covers the button, so it is opened through OverlayUtils to keep the button from
                 // staying pressed.

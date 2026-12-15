@@ -19,12 +19,15 @@ package com.techsenger.greywolf.core.internal.plugin;
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
+import com.techsenger.greywolf.core.i18n.AppCoreBundle;
 import com.techsenger.greywolf.core.plugin.Plugin;
 import com.techsenger.greywolf.core.style.CoreIcons;
 import com.techsenger.greywolf.storage.base.AppFileProvider;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.i18n.TextKey;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
-import com.techsenger.shellfx.core.config.ConfigManager;
 import com.techsenger.shellfx.core.config.ConfigUtils;
 import com.techsenger.shellfx.core.dialog.AbstractDialogViewModel;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogButtons;
@@ -35,10 +38,9 @@ import com.techsenger.shellfx.dialogs.progress.ProgressDialogParams;
 import com.techsenger.shellfx.dialogs.progress.ProgressDialogPort;
 import com.techsenger.shellfx.material.RequestSetter;
 import com.techsenger.shellfx.material.UiExecutor;
+import com.techsenger.shellfx.storage.base.UriUtils;
 import com.techsenger.shellfx.storage.base.async.DefaultFileRefiner;
 import com.techsenger.shellfx.storage.base.async.TwoPhaseSortPolicy;
-import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
-import com.techsenger.shellfx.storage.base.UriUtils;
 import com.techsenger.shellfx.storage.ui.chooser.ChooserDialogButtons;
 import com.techsenger.shellfx.storage.ui.chooser.ChooserDialogConfig;
 import com.techsenger.shellfx.storage.ui.chooser.ExtensionFilter;
@@ -52,12 +54,11 @@ import com.techsenger.weaverbird.core.api.component.UnknownComponentException;
 import com.techsenger.weaverbird.core.api.module.ArtifactEventListener;
 import com.techsenger.weaverbird.core.api.module.ModuleArtifact;
 import java.net.URI;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.Consumer;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import javafx.application.HostServices;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
@@ -135,22 +136,7 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
 
     private static final Logger logger = LoggerFactory.getLogger(PluginDialogViewModel.class);
 
-    private static final String THIRD_PARTY_WARNING = """
-            Third-party plugins run with the same permissions as GreyWolfApp and can access your files and network. \
-            Install plugins only from sources you trust.
-
-            Techsenger assumes no responsibility for any damage, data loss, or security issues caused by \
-            third-party plugins. You are responsible for assessing the risks before installing them.
-
-            Continue?""";
-
     private final PluginManagerImpl pluginManager;
-
-    private final FileStorageRegistry fileStorageRegistry;
-
-    private final ConfigManager configManager;
-
-    private final HostServices hostServices;
 
     private final ObservableList<ObservablePlugin> modifiablePlugins = FXCollections.observableArrayList();
 
@@ -181,10 +167,7 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
 
     public PluginDialogViewModel(PluginDialogParams params) {
         super(params);
-        this.pluginManager = params.getPluginManager();
-        this.fileStorageRegistry = params.getFileStorageRegistry();
-        this.configManager = params.getConfigManager();
-        this.hostServices = params.getHostServices();
+        this.pluginManager = (PluginManagerImpl) params.getContextAccess().getPluginManager();
     }
 
     @Override
@@ -278,7 +261,7 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        setTitle("Plugins");
+        setTitle(getI18nText(AppCoreBundle.Plugin.TITLE));
         setIcon(CoreIcons.PLUGINS);
         setResizable(true);
         setMinHeight(400);
@@ -311,9 +294,10 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
     }
 
     void onAdd() {
-        var alertParams = new AlertDialogParams(getWindowType(), getSettings(), AlertDialogType.CONFIRMATION);
+        var alertParams = new AlertDialogParams(getParams().getContextAccess(), getWindowType(),
+                AlertDialogType.CONFIRMATION);
         var confirmDialog = getComposer().openAlertDialog(alertParams);
-        confirmDialog.setMessage(THIRD_PARTY_WARNING);
+        confirmDialog.setMessage(getI18nText(AppCoreBundle.Plugin.THIRD_PARTY_WARNING));
         confirmDialog.setButtonDefault(AlertDialogButtons.NO, true);
         confirmDialog.setOnResult((name) -> {
             confirmDialog.closeSafely();
@@ -519,9 +503,10 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
                 setPlugin(null);
             }
         } catch (ComponentException | UnknownComponentException ex) {
-            var message = "Error reading plugins";
+            var message = getI18nText(AppCoreBundle.Plugin.READ_FAILED);
             logger.error(message, ex);
-            var alertParams = new AlertDialogParams(getWindowType(), getSettings(), AlertDialogType.ERROR);
+            var alertParams = new AlertDialogParams(getParams().getContextAccess(), getWindowType(),
+                    AlertDialogType.ERROR);
             var dialog = getComposer().openAlertDialog(alertParams);
             dialog.setMessage(message);
             dialog.setVisible(true);
@@ -542,7 +527,7 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
     }
 
     void onOpenUrl(String url) {
-        hostServices.showDocument(url);
+        getParams().getContextAccess().getHostServices().showDocument(url);
     }
 
     ReadOnlyObjectWrapper<@Nullable ObservablePlugin> pluginWrapper() {
@@ -557,21 +542,28 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
         return dividerPosition;
     }
 
+    BundleRegistry getBundleRegistry() {
+        return getParams().getContextAccess().getBundleRegistry();
+    }
+
     ObservableSource<Double> dividerPositionSource() {
         return dividerPositionSource;
     }
 
     private void openArchiveChooser() {
-        var chooserConfig = configManager.getOrCreateConfig(ChooserDialogConfig.class, ChooserDialogConfig::new);
-        var params = new FileChooserDialogParams(chooserConfig, getWindowType(), getSettings(),
-                this.fileStorageRegistry, this.configManager, FileChooserType.OPEN);
-        params.setFileProvider(new AppFileProvider(this.fileStorageRegistry::getAllStorages));
-        params.setFileRefiner(new DefaultFileRefiner(this.fileStorageRegistry::getAllStorages));
+        var contextAccess = getParams().getContextAccess();
+        var chooserConfig = contextAccess.getConfigManager().getOrCreateConfig(ChooserDialogConfig.class,
+                ChooserDialogConfig::new);
+        var storageRegistry = contextAccess.getFileStorageRegistry();
+        var params = new FileChooserDialogParams(chooserConfig, contextAccess, getWindowType(), FileChooserType.OPEN);
+        params.setFileProvider(new AppFileProvider(storageRegistry));
+        params.setFileRefiner(new DefaultFileRefiner(storageRegistry));
         params.setTwoPhaseSortPolicy(TwoPhaseSortPolicy.AFTER_EACH_PHASE);
         params.setDirectory(archiveDirectory);
         var fileChooser = getComposer().openFileChooser(params);
-        var archiveFilter = new ExtensionFilter("Plugin archives", false, "*.zip");
-        fileChooser.setExtensionFilters(List.of(archiveFilter, new ExtensionFilter("All files", false, "*.*")));
+        var archiveFilter = new ExtensionFilter(getI18nText(AppCoreBundle.Plugin.ARCHIVE_FILTER), false, "*.zip");
+        fileChooser.setExtensionFilters(List.of(archiveFilter,
+                new ExtensionFilter(getI18nText(AppCoreBundle.Plugin.ALL_FILES_FILTER), false, "*.*")));
         fileChooser.setExtensionFilter(archiveFilter);
         fileChooser.setOnResult((name) -> {
             if (name.equals(FileChooserDialogButtons.OPEN)) {
@@ -592,10 +584,11 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
                         var filePath = f.getUri().normalize();
                         logger.error("Error adding {}", filePath, ex);
                         UiExecutor.execute(() -> {
-                            var alertParams = new AlertDialogParams(getWindowType(), getSettings(),
+                            var alertParams = new AlertDialogParams(contextAccess, getWindowType(),
                                     AlertDialogType.ERROR);
                             var dialog = getComposer().openAlertDialog(alertParams);
-                            dialog.setMessage("Error adding " + filePath + " : " + ex.getMessage());
+                            dialog.setMessage(getI18nText(AppCoreBundle.Plugin.ADD_FAILED)
+                                    .formatted(filePath, ex.getMessage()));
                             dialog.setVisible(true);
                             onSelectAll(false);
                             onRefresh();
@@ -610,8 +603,10 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
     }
 
     private ProgressDialogPort createProgressDialog() {
-        var config = configManager.getOrCreateConfig(ProgressDialogConfig.class, ProgressDialogConfig::new);
-        var progressParams = new ProgressDialogParams(config, getWindowType(), getSettings());
+        var contextAccess = getParams().getContextAccess();
+        var config = contextAccess.getConfigManager().getOrCreateConfig(ProgressDialogConfig.class,
+                ProgressDialogConfig::new);
+        var progressParams = new ProgressDialogParams(config, contextAccess, getWindowType());
         var progressDialog = getComposer().openProgressDialog(progressParams);
         progressDialog.setStepsVisible(true);
         progressDialog.setOnCloseRequest(() -> {
@@ -649,7 +644,7 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
     private void removePlugins(List<? extends Plugin> pluginsToRemove, ProgressDialogPort progressDialog,
             int currentStep, int stepCount) throws Exception {
         UiExecutor.execute(() -> {
-            progressDialog.setMessage("Removing plugins...");
+            progressDialog.setMessage(getI18nText(AppCoreBundle.Plugin.REMOVING));
             progressDialog.setCurrentStep(currentStep);
             progressDialog.setStepCount(stepCount);
             progressDialog.setProgress(0);
@@ -661,7 +656,7 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
         try {
             this.pluginManager.removePlugins(pluginsToRemove, listener);
         } catch (ComponentException ex) {
-            handleException(ex, "Error removing plugin ", listener);
+            handleException(ex, AppCoreBundle.Plugin.REMOVE_FAILED, listener);
         }
     }
 
@@ -669,7 +664,7 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
     private void installPlugins(List<? extends Plugin> pluginsToInstall, ProgressDialogPort progressDialog,
             int currentStep, int stepCount) throws Exception {
         UiExecutor.execute(() -> {
-            progressDialog.setMessage("Installing plugins...");
+            progressDialog.setMessage(getI18nText(AppCoreBundle.Plugin.INSTALLING));
             progressDialog.setCurrentStep(currentStep);
             progressDialog.setStepCount(stepCount);
             progressDialog.setProgress(0);
@@ -685,7 +680,7 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
         try {
             this.pluginManager.resolvePlugins(pluginsToInstall, pluginListener, moduleListener);
         } catch (ComponentException ex) {
-            handleException(ex, "Error installing plugin ", pluginListener);
+            handleException(ex, AppCoreBundle.Plugin.INSTALL_FAILED, pluginListener);
         }
     }
 
@@ -693,7 +688,7 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
     private void uninstallPlugins(List<? extends Plugin> pluginsToUninstall, ProgressDialogPort progressDialog,
             int currentStep, int stepCount) throws Exception {
         UiExecutor.execute(() -> {
-            progressDialog.setMessage("Uninstalling plugins...");
+            progressDialog.setMessage(getI18nText(AppCoreBundle.Plugin.UNINSTALLING));
             progressDialog.setCurrentStep(currentStep);
             progressDialog.setStepCount(stepCount);
             progressDialog.setProgress(0);
@@ -709,14 +704,14 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
         try {
             this.pluginManager.unresolvePlugins(pluginsToUninstall, pluginListener, moduleListener);
         } catch (ComponentException ex) {
-            handleException(ex, "Error uninstalling plugin ", pluginListener);
+            handleException(ex, AppCoreBundle.Plugin.UNINSTALL_FAILED, pluginListener);
         }
     }
 
     private void activatePlugins(List<? extends Plugin> pluginsToActivate, ProgressDialogPort progressDialog,
             int currentStep, int stepCount) throws Exception {
         UiExecutor.execute(() -> {
-            progressDialog.setMessage("Activating plugins...");
+            progressDialog.setMessage(getI18nText(AppCoreBundle.Plugin.ACTIVATING));
             progressDialog.setCurrentStep(currentStep);
             progressDialog.setStepCount(stepCount);
             progressDialog.setProgress(0);
@@ -728,14 +723,14 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
         try {
             this.pluginManager.startPlugins(pluginsToActivate, pluginListener);
         } catch (ComponentException | UnknownComponentException  ex) {
-            handleException(ex, "Error activating plugin ", pluginListener);
+            handleException(ex, AppCoreBundle.Plugin.ACTIVATE_FAILED, pluginListener);
         }
     }
 
     private void deactivatePlugins(List<? extends Plugin> pluginsToDeactivate, ProgressDialogPort progressDialog,
             int currentStep, int stepCount) throws Exception {
         UiExecutor.execute(() -> {
-            progressDialog.setMessage("Deactivating plugins...");
+            progressDialog.setMessage(getI18nText(AppCoreBundle.Plugin.DEACTIVATING));
             progressDialog.setCurrentStep(currentStep);
             progressDialog.setStepCount(stepCount);
             progressDialog.setProgress(0);
@@ -747,15 +742,21 @@ public final class PluginDialogViewModel extends AbstractDialogViewModel<PluginD
         try {
             this.pluginManager.stopPlugins(pluginsToDeactivate, pluginListener);
         } catch (ComponentException | UnknownComponentException  ex) {
-            handleException(ex, "Error deactivating plugin ", pluginListener);
+            handleException(ex, AppCoreBundle.Plugin.DEACTIVATE_FAILED, pluginListener);
         }
     }
 
-    private void handleException(Exception ex, String msg, PluginProgressListener listener) throws Exception {
-        var finalMsg = msg + listener.startedPlugin.getComponentConfig().getFullName();
+    private String getI18nText(TextKey key) {
+        return I18nUtils.getText(getBundleRegistry(), key);
+    }
+
+    private void handleException(Exception ex, TextKey msg, PluginProgressListener listener) throws Exception {
+        var pluginName = listener.startedPlugin.getComponentConfig().getFullName();
+        var finalMsg = getI18nText(msg).formatted(pluginName);
         logger.error(finalMsg, ex);
         UiExecutor.execute(() -> {
-            var alertParams = new AlertDialogParams(getWindowType(), getSettings(), AlertDialogType.ERROR);
+            var alertParams = new AlertDialogParams(getParams().getContextAccess(), getWindowType(),
+                    AlertDialogType.ERROR);
             var dialog = getComposer().openAlertDialog(alertParams);
             dialog.setMessage(finalMsg + " : " + ex.getMessage());
             dialog.setVisible(true);

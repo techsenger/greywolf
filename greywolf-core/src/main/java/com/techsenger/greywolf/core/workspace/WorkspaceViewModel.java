@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.core.workspace;
 
-import com.techsenger.shellfx.core.area.AreaParams;
 import com.techsenger.shellfx.layout.tabhost.TabHostComposer;
+import com.techsenger.shellfx.layout.tabhost.TabHostParams;
 import com.techsenger.shellfx.layout.tabhost.TabHostViewModel;
 import com.techsenger.toolkit.fx.value.ObservableSource;
 import com.techsenger.toolkit.fx.value.SimpleObservableSource;
@@ -30,7 +30,7 @@ public final class WorkspaceViewModel extends TabHostViewModel<TabHostComposer> 
 
     private final ObservableSource<Void> upgradeTabHeaderSource = new SimpleObservableSource<>();
 
-    public WorkspaceViewModel(AreaParams params) {
+    public WorkspaceViewModel(TabHostParams params) {
         super(params);
     }
 

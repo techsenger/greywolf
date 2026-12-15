@@ -17,6 +17,9 @@
 package com.techsenger.greywolf.system.navigator.area;
 
 import com.techsenger.greywolf.system.navigator.NavigatorFileColumns;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.storage.ui.style.FileLabels;
 import com.techsenger.shellfx.material.icon.FontIconView;
@@ -27,6 +30,7 @@ import com.techsenger.shellfx.storage.ui.FileCellUpdater;
 import com.techsenger.shellfx.storage.ui.FileColumnBuilder;
 import com.techsenger.shellfx.storage.ui.FileColumns;
 import com.techsenger.shellfx.storage.ui.FileStringConverter;
+import com.techsenger.shellfx.storage.ui.i18n.StorageUiBundle;
 import com.techsenger.shellfx.storage.ui.style.FileDecorator;
 import java.util.Comparator;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -40,6 +44,8 @@ import javafx.scene.text.Font;
  */
 final class NavigatorColumnBuilder extends FileColumnBuilder {
 
+    private final BundleRegistry bundleRegistry;
+
     private static String getDisplayName(StorageFile file) {
         if (file.isParentEntry()) {
             return "..";
@@ -47,13 +53,15 @@ final class NavigatorColumnBuilder extends FileColumnBuilder {
         return file.getName();
     }
 
-    NavigatorColumnBuilder(Font font, FileDecorator decorator) {
-        super(font, decorator);
+    NavigatorColumnBuilder(Font font, FileDecorator decorator, BundleRegistry bundleRegistry) {
+        super(font, decorator, bundleRegistry);
+        this.bundleRegistry = bundleRegistry;
     }
 
     @Override
     public NamedTableColumn<StorageFile, StorageFile> buildNameColumn() {
-        var nameColumn = new NamedTableColumn<StorageFile, StorageFile>(FileColumns.NAME, "Name");
+        var nameColumn = new NamedTableColumn<StorageFile, StorageFile>(FileColumns.NAME,
+                I18nUtils.getText(bundleRegistry, StorageUiBundle.NAME_COLUMN));
         nameColumn.setCellValueFactory(data -> new ReadOnlyObjectWrapper<StorageFile>(data.getValue()));
         var converter = new FileStringConverter();
         nameColumn.setCellFactory(col -> new TextFieldTableCell<StorageFile, StorageFile>(converter) {
@@ -98,13 +106,14 @@ final class NavigatorColumnBuilder extends FileColumnBuilder {
     }
 
     public NamedTableColumn<StorageFile, StorageFile> buildTypeColumn() {
-        var typeColumn = new NamedTableColumn<StorageFile, StorageFile>(NavigatorFileColumns.TYPE, "Type");
+        var typeColumn = new NamedTableColumn<StorageFile, StorageFile>(NavigatorFileColumns.TYPE,
+                I18nUtils.getText(bundleRegistry, AppNavigatorBundle.TYPE_COLUMN));
         typeColumn.setCellValueFactory(data -> new ReadOnlyObjectWrapper<StorageFile>(data.getValue()));
         typeColumn.setCellFactory(callBack -> new TableCell<StorageFile, StorageFile>() {
 
                 private final FileCellUpdater updater = new FileCellUpdater(file -> {
                     DecorationCellUtils.updateDecoration(this, null, getDecorator().getDecoration(file));
-                    setText(FileLabels.ofEntryOrFileType(file));
+                    setText(FileLabels.ofEntryOrFileType(bundleRegistry, file));
                 });
 
                 @Override
@@ -121,7 +130,8 @@ final class NavigatorColumnBuilder extends FileColumnBuilder {
                 }
             }
         );
-        typeColumn.setComparator(Comparator.comparing((StorageFile f) -> FileLabels.ofEntryOrFileType(f),
+        typeColumn.setComparator(Comparator.comparing(
+                (StorageFile f) -> FileLabels.ofEntryOrFileType(bundleRegistry, f),
                 Comparator.nullsFirst(String.CASE_INSENSITIVE_ORDER)));
         typeColumn.setResizable(true);
         return typeColumn;

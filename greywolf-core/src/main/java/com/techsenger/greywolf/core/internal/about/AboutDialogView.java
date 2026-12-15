@@ -16,7 +16,9 @@
 
 package com.techsenger.greywolf.core.internal.about;
 
+import com.techsenger.greywolf.core.i18n.AppCoreBundle;
 import com.techsenger.greywolf.core.style.CoreIcons;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.dialog.AbstractDialogView;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.material.button.ResultButton;
@@ -43,36 +45,26 @@ public final class AboutDialogView extends AbstractDialogView<AboutDialogViewMod
 
     private static final String SITE_URL = "https://github.com/techsenger/greywolf";
 
-    private static final String COPYRIGHT = "Copyright 2026 Pavel Castornii. For more information, visit the ";
-
-    private static final String LICENSE = """
-            GreyWolfApp is licensed under the Apache License, Version 2.0. It includes third-party libraries and \
-            components that are distributed under their own licenses, so review those licenses as well before \
-            using or redistributing this software.""";
-
-    private static final String SUPPORT = "If you find GreyWolf useful, consider contributing to its development "
-            + "or supporting the project financially.";
-
     private final Label titleLabel = new Label("GreyWolf");
 
     private final Label versionLabel = new Label();
 
-    private final Text copyrightText = new Text(COPYRIGHT);
+    private final Text copyrightText = new Text();
 
-    private final Hyperlink siteLink = new Hyperlink("Project Page");
+    private final Hyperlink siteLink = new Hyperlink();
 
     private final Text periodText = new Text(".");
 
     private final TextFlow copyrightFlow = new TextFlow(copyrightText, siteLink, periodText);
 
-    private final Label licenseLabel = new Label(LICENSE);
+    private final Label licenseLabel = new Label();
 
-    private final Label supportLabel = new Label(SUPPORT);
+    private final Label supportLabel = new Label();
 
-    private final ResultButton contributeButton = new ResultButton(AboutDialogButtons.CONTRIBUTE, "Contribute",
+    private final ResultButton contributeButton = new ResultButton(AboutDialogButtons.CONTRIBUTE, null,
             new FontIconView(CoreIcons.CONTRIBUTE));
 
-    private final ResultButton donateButton = new ResultButton(AboutDialogButtons.DONATE, "Donate",
+    private final ResultButton donateButton = new ResultButton(AboutDialogButtons.DONATE, null,
             new FontIconView(CoreIcons.DONATE));
 
     public AboutDialogView(AboutDialogViewModel<?> viewModel, StylesheetRegistry stylesheetRegistry) {
@@ -87,6 +79,13 @@ public final class AboutDialogView extends AbstractDialogView<AboutDialogViewMod
     @Override
     protected void build() {
         super.build();
+        var registry = getViewModel().getBundleRegistry();
+        copyrightText.setText(I18nUtils.getText(registry, AppCoreBundle.About.COPYRIGHT));
+        siteLink.setText(I18nUtils.getText(registry, AppCoreBundle.About.PROJECT_PAGE));
+        licenseLabel.setText(I18nUtils.getText(registry, AppCoreBundle.About.LICENSE));
+        supportLabel.setText(I18nUtils.getText(registry, AppCoreBundle.About.SUPPORT));
+        contributeButton.setText(I18nUtils.getText(registry, AppCoreBundle.About.CONTRIBUTE));
+        donateButton.setText(I18nUtils.getText(registry, AppCoreBundle.About.DONATE));
         var css = AboutDialogView.class.getResource("about-dialog.css").toExternalForm();
         getContentBox().getStylesheets().add(css);
         titleLabel.getStyleClass().add("about-dialog-title");

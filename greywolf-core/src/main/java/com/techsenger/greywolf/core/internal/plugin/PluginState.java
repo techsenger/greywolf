@@ -16,21 +16,31 @@
 
 package com.techsenger.greywolf.core.internal.plugin;
 
+import com.techsenger.greywolf.core.i18n.AppCoreBundle;
+import com.techsenger.shellfx.base.i18n.Multilingual;
+import com.techsenger.shellfx.base.i18n.TextKey;
+
 /**
  *
  * @author Pavel Castornii
  */
-public enum PluginState {
+@SuppressWarnings("ImmutableEnumChecker")
+public enum PluginState implements Multilingual {
 
-    AVAILABLE("Available"), INSTALLED("Installed"), ACTIVATED("Activated");
+    AVAILABLE(AppCoreBundle.Plugin.AVAILABLE),
 
-    private final String text;
+    INSTALLED(AppCoreBundle.Plugin.INSTALLED),
 
-    PluginState(String text) {
-        this.text = text;
+    ACTIVATED(AppCoreBundle.Plugin.ACTIVATED);
+
+    private final TextKey textKey;
+
+    PluginState(TextKey textKey) {
+        this.textKey = textKey;
     }
 
-    public String getText() {
-        return text;
+    @Override
+    public TextKey getTextKey() {
+        return textKey;
     }
 }

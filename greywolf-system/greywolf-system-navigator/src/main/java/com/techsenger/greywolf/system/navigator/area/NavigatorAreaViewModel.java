@@ -19,9 +19,9 @@ package com.techsenger.greywolf.system.navigator.area;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.annotations.Unmodifiable;
 import com.techsenger.greywolf.core.AppSettings;
+import com.techsenger.greywolf.core.AppShellContextAccess;
 import com.techsenger.greywolf.core.clipboard.ClipboardFiles;
 import com.techsenger.greywolf.core.clipboard.ClipboardOperation;
-import com.techsenger.greywolf.core.clipboard.AppClipboard;
 import com.techsenger.greywolf.core.panels.PanelTabDockPort;
 import com.techsenger.greywolf.core.panels.Placement;
 import com.techsenger.greywolf.storage.base.AppFileProvider;
@@ -39,14 +39,17 @@ import com.techsenger.greywolf.storage.ui.transfer.TransferOperationType;
 import com.techsenger.greywolf.system.navigator.NavigatorTabConfig;
 import com.techsenger.greywolf.system.navigator.NavigatorTabParams;
 import com.techsenger.greywolf.system.navigator.NavigatorTabPort;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
 import com.techsenger.greywolf.system.navigator.mark.MarkCriteria;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogButtons;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogConfig;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
 import com.techsenger.greywolf.system.navigator.mark.MarkOperationType;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.i18n.TextKey;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.area.AbstractAreaViewModel;
 import com.techsenger.shellfx.core.config.ConfigListener;
-import com.techsenger.shellfx.core.config.ConfigManager;
 import com.techsenger.shellfx.core.settings.SettingsListener;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
@@ -77,7 +80,6 @@ import com.techsenger.shellfx.storage.base.async.DefaultFileRefiner;
 import com.techsenger.shellfx.storage.base.async.FileProvider;
 import com.techsenger.shellfx.storage.base.async.FileRefinement;
 import com.techsenger.shellfx.storage.base.async.FileRefiner;
-import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.shellfx.storage.ui.StorageErrors;
 import com.techsenger.shellfx.storage.ui.location.LocationBarPort;
 import com.techsenger.toolkit.core.os.OsUtils;
@@ -95,7 +97,6 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Queue;
@@ -204,19 +205,11 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         return null;
     }
 
-    private final NavigatorTabPort tab;
-
-    private final FileStorageRegistry storageRegistry;
-
-    private final AppSettings settings;
+    private final AppShellContextAccess contextAccess;
 
     private final SettingsListener settingsListener = this::applySettings;
 
     private @Nullable Theme styledTheme;
-
-    private final ConfigManager configManager;
-
-    private final AppClipboard clipboard;
 
     //VIEW MODE //////////////////////////////////////////////
 
@@ -324,8 +317,9 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     /**
      * URIs of the directories visited by this area; resolved back into a directory entry on demand via
-     * {@link #storageRegistry} rather than kept as live file references, since the storage a URI belongs to may be
-     * unregistered (e.g. a custom/remote storage disconnecting) between the visit and a later Back/Forward.
+     * the storage registry of the context rather than kept as live file references, since the storage a URI
+     * belongs to may be unregistered (e.g. a custom/remote storage disconnecting) between the visit and a later
+     * Back/Forward.
      */
     private final NavigationHistory<URI> history = new NavigationHistory<>();
 
@@ -344,14 +338,10 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     public NavigatorAreaViewModel(NavigatorAreaParams params) {
         super(params);
-        this.tab = params.getTab();
-        var context = tab.getComposerAccess().getShellPort().getContextAccess();
-        storageRegistry = context.getFileStorageRegistry();
-        settings = context.getSettings();
-        fileProvider = new AppFileProvider(storageRegistry::getAllStorages);
-        fileRefiner = new DefaultFileRefiner(storageRegistry::getAllStorages);
-        this.configManager = context.getConfigManager();
-        clipboard = context.getClipboard();
+        this.contextAccess = getTab().getComposerAccess().getShellPort().getContextAccess();
+        var storageRegistry = contextAccess.getFileStorageRegistry();
+        fileProvider = new AppFileProvider(storageRegistry);
+        fileRefiner = new DefaultFileRefiner(storageRegistry);
         this.columnInfos = createColumnInfos(TableConfigUtils.createDefault());
     }
 
@@ -628,8 +618,8 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     @Override
     public void onMark(MarkOperationType operationType) {
-        var config = configManager.getOrCreateConfig(MarkDialogConfig.class, MarkDialogConfig::new);
-        var params = new MarkDialogParams(config, settings, operationType);
+        var config = contextAccess.getConfigManager().getOrCreateConfig(MarkDialogConfig.class, MarkDialogConfig::new);
+        var params = new MarkDialogParams(config, contextAccess, operationType);
         var dialog = getComposer().openMarkDialog(params);
         dialog.setOnResult((name) -> {
             if (name == MarkDialogButtons.CANCEL) {
@@ -650,14 +640,14 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     @Override
     public void onCreateFile() {
-        var nameDialog = openNameDialog(NameDialogType.CREATE_FILE, dialog -> createEntry(dialog, "File", false,
+        var nameDialog = openNameDialog(NameDialogType.CREATE_FILE, dialog -> createEntry(dialog, false,
                 (storage, uri, name) -> storage.createFile(uri, name, OperationType.PRIMARY)));
         nameDialog.setVisible(true);
     }
 
     @Override
     public void onCreateFolder() {
-        var nameDialog = openNameDialog(NameDialogType.CREATE_FOLDER, dialog -> createEntry(dialog, "Folder", true,
+        var nameDialog = openNameDialog(NameDialogType.CREATE_FOLDER, dialog -> createEntry(dialog, true,
                 (storage, uri, name) -> {
                     storage.createDirectory(uri, OperationType.PRIMARY);
                     return storage.getFile(uri, OperationType.SECONDARY);
@@ -692,22 +682,23 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     @Override
     public void onPasteIntoFolder(StorageFile folder) {
-        if (!(clipboard.getContent() instanceof ClipboardFiles content)) {
-            showWarning("Clipboard is empty.");
+        if (!(contextAccess.getClipboard().getContent() instanceof ClipboardFiles content)) {
+            showWarning(getI18nText(AppNavigatorBundle.Area.CLIPBOARD_EMPTY));
             return;
         }
         var files = content.getFiles();
         var sourceDirectory = content.getDirectory();
         var cut = content.getOperation() == ClipboardOperation.CUT;
-        var config = configManager.getOrCreateConfig(TargetDialogConfig.class, TargetDialogConfig::new);
-        var params = new TargetDialogParams(config, settings, configManager,
+        var config = contextAccess.getConfigManager().getOrCreateConfig(TargetDialogConfig.class,
+                TargetDialogConfig::new);
+        var params = new TargetDialogParams(config, contextAccess,
                 cut ? TransferOperationType.MOVE : TransferOperationType.COPY, files, sourceDirectory);
         var operation = cut ? getComposer().createMoveOperation(params, folder)
                 : getComposer().createCopyOperation(params, folder);
         operation.setOnFinished((target) -> {
             requestFocus();
             if (cut) {
-                clipboard.setContent(null);
+                contextAccess.getClipboard().setContent(null);
             }
             refresh(getFile());
             if (!refreshOtherPanelIfShowing(target, List.of()) && cut) {
@@ -736,10 +727,10 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     public void onDelete() {
         var sources = getMarkedFilesInOrder();
         if (sources.isEmpty()) {
-            showWarning("Nothing is marked or selected to delete.");
+            showWarning(getI18nText(AppNavigatorBundle.Area.NOTHING_TO_DELETE));
             return;
         }
-        var deleteOperation = getComposer().createDeleteOperation(configManager, settings);
+        var deleteOperation = getComposer().createDeleteOperation(contextAccess);
         deleteOperation.setSources(sources);
         deleteOperation.setOnFinished(() -> {
             requestFocus();
@@ -759,8 +750,9 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     @Override
     public void onFileProperties(StorageFile file) {
-        var config = configManager.getOrCreateConfig(FilePropertiesDialogConfig.class, FilePropertiesDialogConfig::new);
-        var params = new FilePropertiesDialogParams(config, settings, file);
+        var config = contextAccess.getConfigManager().getOrCreateConfig(FilePropertiesDialogConfig.class,
+                FilePropertiesDialogConfig::new);
+        var params = new FilePropertiesDialogParams(config, contextAccess, file);
         var dialog = getComposer().openFilePropertiesDialog(params);
         dialog.setOnResult((name) -> {
             if (name == FilePropertiesDialogButtons.CLOSE) {
@@ -908,7 +900,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         // a link is entered by going to the directory it finally points to, whose storage is found from its URI
         var targetFile = link.getTarget();
         var targetUri = targetFile != null ? targetFile.getUri() : link.getTargetUri();
-        navigateAsync(targetUri, () -> storageRegistry.getStorage(targetUri)
+        navigateAsync(targetUri, () -> contextAccess.getFileStorageRegistry().getStorage(targetUri)
                 .orElseThrow(() -> new NoSuchFileException(targetUri.toString()))
                 .getFile(targetUri, OperationType.SECONDARY), getDirectory(), () -> {
             var dir = getDirectory();
@@ -923,15 +915,15 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         Objects.requireNonNull(folder, "Folder can't be null");
         var link = folder.getLink();
         var target = link == null ? null : link.getTarget();
-        var config = configManager.getOrCreateConfig(NavigatorTabConfig.class, NavigatorTabConfig::new);
-        tab.getComposerAccess().openTab(new NavigatorTabParams(config, target != null ? target : folder));
+        var config = contextAccess.getConfigManager().getOrCreateConfig(NavigatorTabConfig.class,
+                NavigatorTabConfig::new);
+        getTab().getComposerAccess().openTab(new NavigatorTabParams(config, target != null ? target : folder));
     }
 
     @Override
     public void onOpenFile(StorageFile file) {
         Objects.requireNonNull(file, "File can't be null");
-        var context = tab.getComposerAccess().getShellPort().getContextAccess();
-        context.getHostServices().showDocument(file.getUri().toString());
+        contextAccess.getHostServices().showDocument(file.getUri().toString());
         file.getStorage().notifyOperation(file.getUri(), FileOperations.READ, OperationType.PRIMARY);
     }
 
@@ -956,7 +948,8 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
             builder.start().getOutputStream().close();
             file.getStorage().notifyOperation(file.getUri(), FileOperations.READ, OperationType.PRIMARY);
         } catch (IOException ex) {
-            showError("Couldn't run '" + file.getName() + "': " + StorageErrors.describe(ex) + ".");
+            showError(getI18nText(AppNavigatorBundle.Area.RUN_FAILED)
+                    .formatted(file.getName(), StorageErrors.describe(contextAccess.getBundleRegistry(), ex)));
         }
     }
 
@@ -978,14 +971,6 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     @Override
-    protected void preDeinitialize() {
-        super.preDeinitialize();
-        getConfig().removeListener(configListener);
-        settings.removeListener(settingsListener);
-        cancelTasks();
-    }
-
-    @Override
     protected NavigatorAreaConfig getConfig() {
         return (NavigatorAreaConfig) super.getConfig();
     }
@@ -999,8 +984,8 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        styledTheme = settings.getAppearance().getTheme();
-        settings.addListener(settingsListener);
+        styledTheme = contextAccess.getSettings().getAppearance().getTheme();
+        contextAccess.getSettings().addListener(settingsListener);
         viewModeType.addListener((ov, oldV, newV) -> {
             var current = getCurrentViewModes();
             current.setCurrentType(newV);
@@ -1015,8 +1000,20 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         navigateTo(getParams().getDirectory());
     }
 
+    @Override
+    protected void preDeinitialize() {
+        super.preDeinitialize();
+        getConfig().removeListener(configListener);
+        contextAccess.getSettings().removeListener(settingsListener);
+        cancelTasks();
+    }
+
+    BundleRegistry getBundleRegistry() {
+        return contextAccess.getBundleRegistry();
+    }
+
     AppSettings getSettings() {
-        return this.settings;
+        return contextAccess.getSettings();
     }
 
     void onChangePanel() {
@@ -1190,14 +1187,14 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     /**
      * Replays history entry at {@code index} through
      * {@link #navigateAsync(URI, Callable, StorageFile, Runnable, Runnable)}: unlike the common case, the target
-     * directory isn't known yet, so its resolver looks it up from the stored URI via {@link #storageRegistry}
-     * instead of just returning an already-known directory entry. Never records a new entry in
+     * directory isn't known yet, so its resolver looks it up from the stored URI via the storage registry of the
+     * context instead of just returning an already-known directory entry. Never records a new entry in
      * {@link #history}, since this replays one that is already recorded; the position in {@link #history}
      * moves to {@code index} only once the entry has been read.
      */
     private void goToHistory(int index) {
         var uri = Objects.requireNonNull(history.getEntry(index));
-        navigateAsync(uri, () -> storageRegistry.getStorage(uri)
+        navigateAsync(uri, () -> contextAccess.getFileStorageRegistry().getStorage(uri)
                 .orElseThrow(() -> new NoSuchFileException(uri.toString()))
                 .getFile(uri, OperationType.SECONDARY), getDirectory(), () -> {
             history.setIndex(index);
@@ -1262,8 +1259,8 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
                     // a directory that is gone from a storage that is there is not a place to come back to
                     if (cause instanceof NoSuchFileException
                             && dir.getStorage().getCategory() != StorageCategory.RECENT
-                            && storageRegistry.getStorage(dir.getUri()).isPresent()) {
-                        storageRegistry.getRecentStorage().ifPresent(recent ->
+                            && contextAccess.getFileStorageRegistry().getStorage(dir.getUri()).isPresent()) {
+                        contextAccess.getFileStorageRegistry().getRecentStorage().ifPresent(recent ->
                                 recent.remove(dir.getUri(), OperationType.SECONDARY));
                     }
                     showNavigationError(uri, requestId, cause, onFailed);
@@ -1278,7 +1275,8 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
             if (requestId == navigationRequestId) {
                 waiting.set(false);
             }
-            showError("Couldn't open '" + uri + "': " + StorageErrors.describe(cause) + ".");
+            showError(getI18nText(AppNavigatorBundle.Area.OPEN_FAILED)
+                    .formatted(uri, StorageErrors.describe(contextAccess.getBundleRegistry(), cause)));
             if (onFailed != null) {
                 onFailed.run();
             }
@@ -1308,8 +1306,8 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
             }
             waiting.set(false);
             this.directory.set(dir);
-            tab.setTitle(dir.getName());
-            tab.setTooltip(dir.getUri().toString());
+            getTab().setTitle(dir.getName());
+            getTab().setTooltip(dir.getUri().toString());
             modifiableFiles.forEach(pending::remove);
             setFiles(finalFiles);
             setFile(fileToSelect);
@@ -1528,7 +1526,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     private LocationBarPort getLocationBarPort() {
-        return tab.getComposerAccess().getToolBarPort().getComposerAccess().getLocationBarPort();
+        return getTab().getComposerAccess().getToolBarPort().getComposerAccess().getLocationBarPort();
     }
 
     private void pushToLocationBar(StorageFile dir) {
@@ -1541,7 +1539,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     private void pushToLocationTab(StorageFile dir) {
-        var port = tab.getComposerAccess().getLocationTabPort();
+        var port = getTab().getComposerAccess().getLocationTabPort();
         if (port != null) {
             port.setDirectory(dir);
         }
@@ -1620,7 +1618,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         }
         // a link is described by where it points to, not by its own name; the target may be in another storage
         var targetUri = link.getTargetUri();
-        setFileInfo(storageRegistry.getStorage(targetUri)
+        setFileInfo(contextAccess.getFileStorageRegistry().getStorage(targetUri)
                 .map(storage -> storage.getLocationConverter().toLocation(targetUri))
                 .orElse(targetUri.toString()));
     }
@@ -1652,8 +1650,8 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * {@code okAction} is called when the user confirms the name.
      */
     private TextsDialogPort openNameDialog(NameDialogType type, Consumer<TextsDialogPort> okAction) {
-        var config = configManager.getOrCreateConfig(NameDialogConfig.class, NameDialogConfig::new);
-        var params = new NameDialogParams(config, settings, type);
+        var config = contextAccess.getConfigManager().getOrCreateConfig(NameDialogConfig.class, NameDialogConfig::new);
+        var params = new NameDialogParams(config, contextAccess, type);
         var dialog = getComposer().openNameDialog(params);
         dialog.setSelection(new IndexRange(0, dialog.getText().length()));
         dialog.setOnResult((name) -> {
@@ -1667,15 +1665,16 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
         return dialog;
     }
 
-    private void createEntry(TextsDialogPort dialog, String kind, boolean directory, EntryCreator creator) {
-        var lowerKind = kind.toLowerCase(Locale.ROOT);
+    private void createEntry(TextsDialogPort dialog, boolean directory, EntryCreator creator) {
         var name = dialog.getText().trim();
         if (name.isEmpty()) {
-            showWarning(kind + " name is not specified.");
+            showWarning(getI18nText(directory ? AppNavigatorBundle.Area.FOLDER_NAME_EMPTY
+                    : AppNavigatorBundle.Area.FILE_NAME_EMPTY));
             return;
         }
         if (name.contains("/") || name.contains("\\")) {
-            showWarning(kind + " name can't contain '/' or '\\'.");
+            showWarning(getI18nText(directory ? AppNavigatorBundle.Area.FOLDER_NAME_HAS_SEPARATOR
+                    : AppNavigatorBundle.Area.FILE_NAME_HAS_SEPARATOR));
             return;
         }
         var storage = getDirectory().getStorage();
@@ -1692,9 +1691,10 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
             var finalFailure = failure;
             UiExecutor.execute(() -> {
                 if (finalFailure != null) {
-                    logger.warn("{} Error creating {} at {}", getDescriptor().getLogPrefix(), lowerKind, uri,
+                    logger.warn("{} Error creating {} at {}", getDescriptor().getLogPrefix(),
+                            directory ? "folder" : "file", uri,
                             finalFailure);
-                    showError(describe(finalFailure, name, lowerKind));
+                    showError(describe(finalFailure, name, directory));
                     return;
                 }
                 refresh(finalFile);
@@ -1707,11 +1707,11 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     private void renameFile(StorageFile file, TextsDialogPort dialog) {
         var newName = dialog.getText().trim();
         if (newName.isEmpty()) {
-            showWarning("Name is not specified.");
+            showWarning(getI18nText(AppNavigatorBundle.Area.NAME_EMPTY));
             return;
         }
         if (newName.contains("/") || newName.contains("\\")) {
-            showWarning("Name can't contain '/' or '\\'.");
+            showWarning(getI18nText(AppNavigatorBundle.Area.NAME_HAS_SEPARATOR));
             return;
         }
         if (newName.equals(file.getName())) {
@@ -1749,36 +1749,44 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
 
     private String describeRenameFailure(Exception ex, String oldName, String newName) {
         if (ex instanceof FileAlreadyExistsException) {
-            return "An entry named '" + newName + "' already exists.";
+            return getI18nText(AppNavigatorBundle.Area.ENTRY_EXISTS).formatted(newName);
         }
         if (ex instanceof AccessDeniedException) {
-            return "Access denied while renaming '" + oldName + "'.";
+            return getI18nText(AppNavigatorBundle.Area.RENAME_DENIED).formatted(oldName);
         }
         if (ex instanceof NoSuchFileException) {
-            return "'" + oldName + "' no longer exists.";
+            return getI18nText(AppNavigatorBundle.Area.GONE).formatted(oldName);
         }
-        return "Couldn't rename '" + oldName + "' to '" + newName + "': " + ex.getMessage();
+        return getI18nText(AppNavigatorBundle.Area.RENAME_FAILED).formatted(oldName, newName, ex.getMessage());
     }
 
-    private String describe(Exception ex, String name, String kind) {
+    private String describe(Exception ex, String name, boolean directory) {
         if (ex instanceof FileAlreadyExistsException) {
-            return "A " + kind + " named '" + name + "' already exists.";
+            return getI18nText(directory ? AppNavigatorBundle.Area.FOLDER_EXISTS : AppNavigatorBundle.Area.FILE_EXISTS)
+                    .formatted(name);
         }
         if (ex instanceof AccessDeniedException) {
-            return "Access denied while creating " + kind + " '" + name + "'.";
+            return getI18nText(directory ? AppNavigatorBundle.Area.CREATE_FOLDER_DENIED
+                    : AppNavigatorBundle.Area.CREATE_FILE_DENIED).formatted(name);
         }
-        return "Couldn't create " + kind + " '" + name + "': " + ex.getMessage();
+        return getI18nText(directory ? AppNavigatorBundle.Area.CREATE_FOLDER_FAILED
+                : AppNavigatorBundle.Area.CREATE_FILE_FAILED)
+                .formatted(name, ex.getMessage());
+    }
+
+    private String getI18nText(TextKey key) {
+        return I18nUtils.getText(contextAccess.getBundleRegistry(), key);
     }
 
     private void showWarning(String text) {
-        var params = new AlertDialogParams(WindowType.NESTED, settings, AlertDialogType.WARNING);
+        var params = new AlertDialogParams(contextAccess, WindowType.NESTED, AlertDialogType.WARNING);
         var dialog = getComposer().openAlertDialog(params);
         dialog.setMessage(text);
         dialog.setVisible(true);
     }
 
     private void showError(String text) {
-        var params = new AlertDialogParams(WindowType.NESTED, settings, AlertDialogType.ERROR);
+        var params = new AlertDialogParams(contextAccess, WindowType.NESTED, AlertDialogType.ERROR);
         var dialog = getComposer().openAlertDialog(params);
         dialog.setMessage(text);
         dialog.setVisible(true);
@@ -1817,10 +1825,10 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     private void placeInClipboard(ClipboardOperation operation) {
         var files = getMarkedFilesInOrder();
         if (files.isEmpty()) {
-            showWarning("Nothing is marked or selected.");
+            showWarning(getI18nText(AppNavigatorBundle.Area.NOTHING_SELECTED));
             return;
         }
-        clipboard.setContent(new ClipboardFiles(operation, getDirectory(), files));
+        contextAccess.getClipboard().setContent(new ClipboardFiles(operation, getDirectory(), files));
         onUnmarkAll();
     }
 
@@ -1831,18 +1839,18 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     private void transferToOtherPanel(TransferOperationType type) {
         var files = getMarkedFilesInOrder();
         if (files.isEmpty()) {
-            showWarning("Nothing is marked or selected to " + (type == TransferOperationType.MOVE ? "move" : "copy")
-                    + ".");
+            showWarning(getI18nText(type == TransferOperationType.MOVE
+                    ? AppNavigatorBundle.Area.NOTHING_TO_MOVE : AppNavigatorBundle.Area.NOTHING_TO_COPY));
             return;
         }
         var move = type == TransferOperationType.MOVE;
-        var config = configManager.getOrCreateConfig(SourceDialogConfig.class,
+        var config = contextAccess.getConfigManager().getOrCreateConfig(SourceDialogConfig.class,
                 SourceDialogConfig::new);
         // a single moved object may be renamed on the way, which needs the selected file to know the entry type
         var selected = getFile();
         var currentFile = move ? (selected != null ? selected : files.get(0)) : null;
-        var params = new SourceDialogParams(config, settings, configManager, type, files, resolveOtherPanelDirectory(),
-                storageRegistry::getAllStorages, currentFile);
+        var params = new SourceDialogParams(config, getTab().getComposerAccess().getShellPort().getContextAccess(),
+                type, files, resolveOtherPanelDirectory(), currentFile);
         var operation = move ? getComposer().createMoveOperation(params, null)
                 : getComposer().createCopyOperation(params, null);
         operation.setOnFinished((target) -> {
@@ -1863,7 +1871,7 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
      * ports only, so nothing in {@code core.panels} needs to know this is a navigator.
      */
     private @Nullable PanelTabDockPort resolveOtherPanelDock() {
-        var parent = tab.getComposerAccess().getParentPort();
+        var parent = getTab().getComposerAccess().getParentPort();
         if (!(parent instanceof PanelTabDockPort dock)) {
             return null;
         }
@@ -1886,10 +1894,14 @@ public final class NavigatorAreaViewModel extends AbstractAreaViewModel<Navigato
     }
 
     private void applySettings() {
-        var theme = settings.getAppearance().getTheme();
+        var theme = contextAccess.getSettings().getAppearance().getTheme();
         if (theme != styledTheme) {
             styledTheme = theme;
             restyleFilesSource.next(new ArrayList<>(modifiableFiles));
         }
+    }
+
+    private NavigatorTabPort getTab() {
+        return getParams().getTab();
     }
 }

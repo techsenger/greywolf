@@ -19,8 +19,10 @@ package com.techsenger.greywolf.storage.ui.delete;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.storage.base.delete.DeleteProgress;
 import com.techsenger.greywolf.storage.base.delete.Deleter;
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
 import com.techsenger.greywolf.storage.ui.operation.AbstractDetailsDialogViewModel;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.window.WindowComposer;
@@ -77,7 +79,7 @@ public final class DeletingDialogViewModel<C extends WindowComposer> extends Abs
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        setTitle("Deleting Files");
+        setTitle(I18nUtils.getText(getBundleRegistry(), AppStorageUiBundle.Delete.TITLE));
         setIcon(StorageUiIcons.OPERATION_PROGRESS);
         setResizable(false);
         setRightButtons(DeletingDialogButtons.CANCEL);

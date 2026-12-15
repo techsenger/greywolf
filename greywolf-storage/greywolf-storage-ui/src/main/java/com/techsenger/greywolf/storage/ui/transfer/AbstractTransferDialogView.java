@@ -17,7 +17,9 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import atlantafx.base.theme.Styles;
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.dialog.AbstractDialogView;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.core.window.AbstractFrameWindowView;
@@ -71,7 +73,7 @@ public abstract class AbstractTransferDialogView<VM extends AbstractTransferDial
 
     private final Label infoLabel = new Label();
 
-    private final Label maskLabel = new Label("Mask");
+    private final Label maskLabel = new Label();
 
     private final ComboBox<String> maskComboBox = new ComboBox<>();
 
@@ -82,21 +84,21 @@ public abstract class AbstractTransferDialogView<VM extends AbstractTransferDial
 
     private final HBox maskButtonsBox = new HBox(caseSensitiveButton, regexButton);
 
-    private final Label optionsLabel = new Label("Options");
+    private final Label optionsLabel = new Label();
 
-    private final CheckBox followLinksCheckBox = new CheckBox("Follow links");
+    private final CheckBox followLinksCheckBox = new CheckBox();
 
-    private final CheckBox stableSymlinksCheckBox = new CheckBox("Stable symlinks");
+    private final CheckBox stableSymlinksCheckBox = new CheckBox();
 
-    private final CheckBox preserveAttributesCheckBox = new CheckBox("Preserve attributes");
+    private final CheckBox preserveAttributesCheckBox = new CheckBox();
 
-    private final CheckBox checkDataIntegrityCheckBox = new CheckBox("Check data integrity");
+    private final CheckBox checkDataIntegrityCheckBox = new CheckBox();
 
     private final GridPane optionsGridPane = new GridPane();
 
-    private final ResultButton cancelButton = new ResultButton(TransferDialogButtons.CANCEL, "Cancel");
+    private final ResultButton cancelButton = new ResultButton(TransferDialogButtons.CANCEL);
 
-    private final ResultButton okButton = new ResultButton(TransferDialogButtons.OK, "OK");
+    private final ResultButton okButton = new ResultButton(TransferDialogButtons.OK);
 
     protected AbstractTransferDialogView(VM viewModel, StylesheetRegistry stylesheetRegistry) {
         super(viewModel, stylesheetRegistry);
@@ -128,6 +130,17 @@ public abstract class AbstractTransferDialogView<VM extends AbstractTransferDial
     @Override
     protected void build() {
         super.build();
+        var registry = getViewModel().getBundleRegistry();
+        maskLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.MASK));
+        optionsLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.OPTIONS));
+        followLinksCheckBox.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.FOLLOW_LINKS));
+        stableSymlinksCheckBox.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.STABLE_SYMLINKS));
+        preserveAttributesCheckBox.setText(I18nUtils.getText(registry,
+                AppStorageUiBundle.Transfer.PRESERVE_ATTRIBUTES));
+        checkDataIntegrityCheckBox.setText(I18nUtils.getText(registry,
+                AppStorageUiBundle.Transfer.CHECK_DATA_INTEGRITY));
+        cancelButton.setText(I18nUtils.getText(registry, AppStorageUiBundle.CANCEL));
+        okButton.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.OK));
         maskComboBox.setEditable(true);
 
         maskComboBox.setMaxWidth(Double.MAX_VALUE);
@@ -202,8 +215,7 @@ public abstract class AbstractTransferDialogView<VM extends AbstractTransferDial
     protected void addListeners() {
         super.addListeners();
         var viewModel = getViewModel();
-        ValueUtils.callAndAddListener(viewModel.titleProperty(),
-                (ov, oldV, newV) -> updateInfo(newV, viewModel.getSourceFiles().size()));
+        updateInfo(viewModel.getOperationType(), viewModel.getSourceFiles().size());
         ValueUtils.callAndAddListener(viewModel.maskProperty(), (ov, oldV, newV) -> maskComboBox.setValue(newV));
     }
 
@@ -214,7 +226,11 @@ public abstract class AbstractTransferDialogView<VM extends AbstractTransferDial
         maskComboBox.getEditor().textProperty().addListener((ov, oldV, newV) -> viewModel.setMask(newV));
     }
 
-    private void updateInfo(String verb, int count) {
-        infoLabel.setText(verb + " " + count + (count == 1 ? " object" : " objects") + ":");
+    private void updateInfo(TransferOperationType type, int count) {
+        var move = type == TransferOperationType.MOVE;
+        var one = move ? AppStorageUiBundle.Transfer.MOVE_ONE : AppStorageUiBundle.Transfer.COPY_ONE;
+        var many = move ? AppStorageUiBundle.Transfer.MOVE_MANY : AppStorageUiBundle.Transfer.COPY_MANY;
+        var text = I18nUtils.getText(getViewModel().getBundleRegistry(), count == 1 ? one : many);
+        infoLabel.setText(text.formatted(count));
     }
 }

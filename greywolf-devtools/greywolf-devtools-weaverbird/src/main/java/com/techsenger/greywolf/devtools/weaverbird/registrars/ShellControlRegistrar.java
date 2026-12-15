@@ -19,6 +19,7 @@ package com.techsenger.greywolf.devtools.weaverbird.registrars;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.slots.AppShellSlots;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
+import com.techsenger.greywolf.devtools.weaverbird.i18n.WeaverbirdDevToolsBundle;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.weaverbird.gui.settings.DiagramSettings;
@@ -46,7 +47,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerConsoleItem() {
         register(AppShellSlots.DevToolsMenu.BASE_GROUP, 300, () -> {
-            var item = new MenuItem("Weaverbird Console", new FontIconView(WeaverbirdIcons.CONSOLE));
+            var item = new MenuItem(getI18nText(WeaverbirdDevToolsBundle.Registrars.CONSOLE),
+                    new FontIconView(WeaverbirdIcons.CONSOLE));
             item.setOnAction(new ConsoleItemHandler(getApp()));
             return new SimpleControlProvider<>(item);
         });
@@ -54,7 +56,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerDiagramsItem() {
         register(AppShellSlots.DevToolsMenu.BASE_GROUP, 400, () -> {
-            var item = new MenuItem("Weaverbird Diagrams", new FontIconView(WeaverbirdIcons.DIAGRAMS));
+            var item = new MenuItem(getI18nText(WeaverbirdDevToolsBundle.Registrars.DIAGRAMS),
+                    new FontIconView(WeaverbirdIcons.DIAGRAMS));
             item.setOnAction(new DiagramItemHandler(getApp(), diagramSettings));
             return new SimpleControlProvider<>(item);
         });

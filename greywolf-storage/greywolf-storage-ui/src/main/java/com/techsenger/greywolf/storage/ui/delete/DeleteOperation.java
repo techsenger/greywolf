@@ -17,6 +17,7 @@
 package com.techsenger.greywolf.storage.ui.delete;
 
 import com.techsenger.annotations.Nullable;
+import com.techsenger.shellfx.core.ShellContextAccess;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.base.delete.DeleteListener;
 import com.techsenger.greywolf.storage.base.delete.DeletePlan;
@@ -26,15 +27,17 @@ import com.techsenger.greywolf.storage.base.delete.Deleter;
 import com.techsenger.greywolf.storage.base.delete.FailedDeletion;
 import com.techsenger.greywolf.storage.base.operation.ErrorResolution;
 import com.techsenger.greywolf.storage.base.operation.ScanListener;
-import com.techsenger.greywolf.storage.ui.operation.DialogParamsFactory;
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
 import com.techsenger.greywolf.storage.ui.operation.DialogTimer;
 import com.techsenger.greywolf.storage.ui.operation.OperationDialogs;
 import com.techsenger.greywolf.storage.ui.operation.OperationTimings;
-import com.techsenger.shellfx.core.config.ConfigManager;
-import com.techsenger.shellfx.core.settings.ShellSettings;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.i18n.TextKey;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogType;
 import com.techsenger.shellfx.dialogs.progress.ProgressDialogButtons;
+import com.techsenger.shellfx.dialogs.progress.ProgressDialogConfig;
+import com.techsenger.shellfx.dialogs.progress.ProgressDialogParams;
 import com.techsenger.shellfx.dialogs.progress.ProgressDialogPort;
 import com.techsenger.shellfx.material.UiExecutor;
 import com.techsenger.toolkit.core.file.FileUtils;
@@ -107,8 +110,8 @@ public final class DeleteOperation {
 
         @Override
         public void onScanProgress(int foldersFound, int filesFound, long bytesFound) {
-            UiExecutor.execute(() -> dialog.setMessage("Found " + foldersFound + " folder(s), "
-                    + filesFound + " file(s), " + FileUtils.formatSize(bytesFound) + "."));
+            UiExecutor.execute(() -> dialog.setMessage(getI18nText(AppStorageUiBundle.SCAN_PROGRESS)
+                    .formatted(foldersFound, filesFound, FileUtils.formatSize(bytesFound))));
         }
 
         @Override
@@ -124,7 +127,8 @@ public final class DeleteOperation {
             UiExecutor.execute(() -> timer.finish(() -> {
                 closeDialog();
                 phase = Phase.FINISHED;
-                dialogs.showAlert(AlertDialogType.ERROR, "Couldn't scan the files to delete: " + ex.getMessage());
+                dialogs.showAlert(AlertDialogType.ERROR,
+                        getI18nText(AppStorageUiBundle.Delete.SCAN_FAILED).formatted(ex.getMessage()));
             }));
         }
 
@@ -158,7 +162,8 @@ public final class DeleteOperation {
 
         @Override
         public ErrorResolution onError(FailedDeletion failure) {
-            return dialogs.askErrorResolution(failure.message(), failure.file().getUri().toString());
+            return dialogs.askErrorResolution(failure.message(contextAccess.getBundleRegistry()),
+                    failure.file().getUri().toString());
         }
 
         @Override
@@ -166,7 +171,8 @@ public final class DeleteOperation {
             UiExecutor.execute(() -> finishDeletion(() -> {
                 if (!failures.isEmpty()) {
                     dialogs.showAlert(AlertDialogType.WARNING,
-                            deleted + " deleted, " + skipped + " skipped, " + failures.size() + " failed.");
+                            getI18nText(AppStorageUiBundle.Delete.SUMMARY)
+                                    .formatted(deleted, skipped, failures.size()));
                 }
             }));
         }
@@ -177,9 +183,10 @@ public final class DeleteOperation {
         }
 
         @Override
-        public void onAborted(String reason) {
-            UiExecutor.execute(() -> finishDeletion(
-                    () -> dialogs.showAlert(AlertDialogType.ERROR, "Delete aborted: " + reason)));
+        public void onAborted(FailedDeletion failure) {
+            var reason = failure.message(contextAccess.getBundleRegistry()) + " " + failure.file().getUri();
+            UiExecutor.execute(() -> finishDeletion(() -> dialogs.showAlert(AlertDialogType.ERROR,
+                    getI18nText(AppStorageUiBundle.Delete.ABORTED).formatted(reason))));
         }
 
         /**
@@ -199,9 +206,7 @@ public final class DeleteOperation {
 
     private final DeleteComposer composer;
 
-    private final ConfigManager configManager;
-
-    private final ShellSettings settings;
+    private final ShellContextAccess contextAccess;
 
     private final OperationDialogs dialogs;
 
@@ -215,11 +220,10 @@ public final class DeleteOperation {
 
     private Phase phase = Phase.NOT_STARTED;
 
-    public DeleteOperation(DeleteComposer composer, ConfigManager configManager, ShellSettings settings) {
+    public DeleteOperation(DeleteComposer composer, ShellContextAccess contextAccess) {
         this.composer = composer;
-        this.configManager = configManager;
-        this.settings = settings;
-        this.dialogs = new OperationDialogs(composer, configManager, settings);
+        this.contextAccess = contextAccess;
+        this.dialogs = new OperationDialogs(composer, contextAccess);
     }
 
     public void setSources(List<? extends StorageFile> sources) {
@@ -256,10 +260,11 @@ public final class DeleteOperation {
         var hasFolder = files.stream().anyMatch(StorageFile::isDirectory);
         if (files.size() == 1) {
             var name = files.get(0).getName();
-            return hasFolder ? "Delete '" + name + "' and everything inside it?" : "Delete '" + name + "'?";
+            var key = hasFolder ? AppStorageUiBundle.Delete.CONFIRM_FOLDER : AppStorageUiBundle.Delete.CONFIRM_ONE;
+            return getI18nText(key).formatted(name);
         }
-        return "Delete " + files.size() + " selected items" + (hasFolder ? " and everything inside the folders" : "")
-                + "?";
+        var key = hasFolder ? AppStorageUiBundle.Delete.CONFIRM_MANY_FOLDERS : AppStorageUiBundle.Delete.CONFIRM_MANY;
+        return getI18nText(key).formatted(files.size());
     }
 
     /**
@@ -269,14 +274,17 @@ public final class DeleteOperation {
      */
     private void openScanDialog() {
         phase = Phase.SCANNING;
-        var params = DialogParamsFactory.createProgressParams(configManager, WindowType.NESTED, settings);
+        var config = contextAccess.getConfigManager().getOrCreateConfig(ProgressDialogConfig.class,
+                ProgressDialogConfig::new);
+        var params = new ProgressDialogParams(config, contextAccess, WindowType.NESTED);
         var deferredDialog = composer.createProgressDialog(params);
         ProgressDialogPort dialog = deferredDialog.port();
-        dialog.setTitle("Scanning");
+        dialog.setTitle(getI18nText(AppStorageUiBundle.SCANNING));
         dialog.setRightButtons(ProgressDialogButtons.CANCEL);
         dialog.setOnResult((name) -> {
             if (name == ProgressDialogButtons.CANCEL) {
-                confirmCancel("Cancel the delete operation?", scanner::pause, scanner::cancel, scanner::resume);
+                confirmCancel(getI18nText(AppStorageUiBundle.Delete.CANCEL_QUESTION), scanner::pause, scanner::cancel,
+                        scanner::resume);
             }
         });
 
@@ -289,16 +297,22 @@ public final class DeleteOperation {
 
     private void openDeletingDialog(DeletePlan plan) {
         phase = Phase.DELETING;
-        var config = configManager.getOrCreateConfig(DeletingDialogConfig.class, DeletingDialogConfig::new);
+        var config = contextAccess.getConfigManager().getOrCreateConfig(DeletingDialogConfig.class,
+                DeletingDialogConfig::new);
         DeletingDialogPort dialog =
-                composer.openDeletingDialog(new DeletingDialogParams(config, settings));
+                composer.openDeletingDialog(new DeletingDialogParams(config, contextAccess));
         dialog.setOnResult((name) -> {
             if (name == DeletingDialogButtons.CANCEL) {
-                confirmCancel("Cancel the delete operation?", deleter::pause, deleter::cancel, deleter::resume);
+                confirmCancel(getI18nText(AppStorageUiBundle.Delete.CANCEL_QUESTION), deleter::pause, deleter::cancel,
+                        deleter::resume);
             }
         });
         dialog.setVisible(true);
         deleter.start(plan, new DeleteHandler(dialog));
+    }
+
+    private String getI18nText(TextKey key) {
+        return I18nUtils.getText(contextAccess.getBundleRegistry(), key);
     }
 
     /**

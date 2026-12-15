@@ -17,20 +17,22 @@
 package com.techsenger.greywolf.system.terminal.find;
 
 import com.techsenger.jeditermfx.core.model.TerminalTextBuffer;
-import com.techsenger.shellfx.core.area.AreaParams;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.shared.find.FindPanelConfig;
+import com.techsenger.shellfx.shared.find.FindParams;
+import com.techsenger.shellfx.shared.find.FindTrigger;
 import java.util.Objects;
 
 /**
  *
  * @author Pavel Castornii
  */
-public class FindPanelParams extends AreaParams {
+public class FindPanelParams extends FindParams {
 
     private final TerminalTextBuffer textBuffer;
 
-    public FindPanelParams(FindPanelConfig config, TerminalTextBuffer textBuffer) {
-        super(config);
+    public FindPanelParams(FindPanelConfig config, BundleRegistry bundleRegistry, TerminalTextBuffer textBuffer) {
+        super(config, bundleRegistry, FindTrigger.ON_SUBMIT);
         this.textBuffer = textBuffer;
     }
 

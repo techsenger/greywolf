@@ -25,7 +25,7 @@ import com.techsenger.greywolf.core.panels.PanelTabDockViewModel;
 import com.techsenger.greywolf.core.workspace.WorkspaceView;
 import com.techsenger.greywolf.core.workspace.WorkspaceViewModel;
 import com.techsenger.shellfx.core.ShellContext;
-import com.techsenger.shellfx.core.area.AreaParams;
+import com.techsenger.shellfx.layout.tabhost.TabHostParams;
 import javafx.stage.Stage;
 
 /**
@@ -59,7 +59,7 @@ public final class AppCoreComponentFactory {
      * @param params the params of the workspace
      * @return the initialized view
      */
-    public static WorkspaceView createWorkspace(ShellContext context, AreaParams params) {
+    public static WorkspaceView createWorkspace(ShellContext context, TabHostParams params) {
         var viewModel = new WorkspaceViewModel(params);
         var view = new WorkspaceView(viewModel, context);
         view.initialize();

@@ -22,10 +22,10 @@ import com.techsenger.shellfx.storage.base.FileStorageUtils;
 import com.techsenger.shellfx.storage.base.OperationType;
 import com.techsenger.shellfx.storage.base.RecentStorage;
 import com.techsenger.shellfx.storage.base.StorageFile;
-import com.techsenger.shellfx.storage.base.StorageProvider;
 import com.techsenger.shellfx.storage.base.async.AsyncResult;
 import com.techsenger.shellfx.storage.base.async.AsyncTask;
 import com.techsenger.shellfx.storage.base.async.DefaultFileProvider;
+import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import java.io.IOException;
 import java.net.URI;
 import java.nio.file.NoSuchFileException;
@@ -63,10 +63,10 @@ public class AppFileProvider extends DefaultFileProvider {
     /**
      * Creates a provider over the storages that are there at the moment of each operation.
      *
-     * @param storageProvider tells the storages the targets of links and the recorded files may lie in
+     * @param storageRegistry tells the storages the targets of links and the recorded files may lie in
      */
-    public AppFileProvider(StorageProvider storageProvider) {
-        super(storageProvider);
+    public AppFileProvider(FileStorageRegistry storageRegistry) {
+        super(storageRegistry);
     }
 
     @Override
@@ -93,7 +93,7 @@ public class AppFileProvider extends DefaultFileProvider {
      */
     public @Nullable StorageFile checkEntry(RecentStorage recent, StorageFile entry) {
         var uri = entry.getUri();
-        var storage = FileStorageUtils.findByUri(getStorageProvider().getStorages(), uri);
+        var storage = FileStorageUtils.findByUri(getStorageRegistry().getAllStorages(), uri);
         if (storage.isEmpty()) {
             return entry;
         }

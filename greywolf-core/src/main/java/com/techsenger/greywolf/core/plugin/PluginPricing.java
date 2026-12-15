@@ -16,21 +16,29 @@
 
 package com.techsenger.greywolf.core.plugin;
 
+import com.techsenger.greywolf.core.i18n.AppCoreBundle;
+import com.techsenger.shellfx.base.i18n.Multilingual;
+import com.techsenger.shellfx.base.i18n.TextKey;
+
 /**
  *
  * @author Pavel Castornii
  */
-public enum PluginPricing {
+@SuppressWarnings("ImmutableEnumChecker")
+public enum PluginPricing implements Multilingual {
 
-    FREE("Free"), PAID("Paid");
+    FREE(AppCoreBundle.Plugin.FREE),
 
-    private final String text;
+    PAID(AppCoreBundle.Plugin.PAID);
 
-    PluginPricing(String text) {
-        this.text = text;
+    private final TextKey textKey;
+
+    PluginPricing(TextKey textKey) {
+        this.textKey = textKey;
     }
 
-    public String getText() {
-        return text;
+    @Override
+    public TextKey getTextKey() {
+        return textKey;
     }
 }

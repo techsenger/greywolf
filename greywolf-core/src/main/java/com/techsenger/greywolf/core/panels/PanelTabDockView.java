@@ -18,9 +18,11 @@ package com.techsenger.greywolf.core.panels;
 
 import atlantafx.base.theme.Styles;
 import com.google.errorprone.annotations.concurrent.LazyInit;
+import com.techsenger.greywolf.core.i18n.AppCoreBundle;
 import com.techsenger.greywolf.core.slots.PanelTabDockSlots;
 import com.techsenger.greywolf.core.style.CoreIcons;
 import com.techsenger.patternfx.mvvm.ViewUtils;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
 import com.techsenger.shellfx.core.registries.Controls;
 import com.techsenger.shellfx.core.tab.TabView;
@@ -123,7 +125,7 @@ public final class PanelTabDockView extends TabDockView<PanelTabDockViewModel> {
         var css = PanelTabDockView.class.getResource("panel-tab-dock.css").toExternalForm();
         getNode().getStylesheets().add(css);
         newButton.getStyleClass().addAll(StyleClasses.SQUARE, Styles.FLAT, StyleClasses.SIZE_S);
-        newButton.setTooltip(new Tooltip("New"));
+        newButton.setTooltip(new Tooltip(I18nUtils.getText(getViewModel().getBundleRegistry(), AppCoreBundle.NEW)));
         var buttonBox = new HBox(newButton);
         buttonBox.setPadding(new Insets(0, 0, 1, Spacing.getHorizontalHalf()));
         buttonBox.setAlignment(Pos.CENTER);
@@ -157,7 +159,8 @@ public final class PanelTabDockView extends TabDockView<PanelTabDockViewModel> {
         var contextMenu = super.createTabContextMenu(tabs, tab);
         // we use a weak reference as a workaround for JDK-8283449
         var tabRef = new WeakReference<>(tab);
-        var moveToTopLevel = new MenuItem("Move Tab to Top Level");
+        var moveToTopLevel = new MenuItem(I18nUtils.getText(getViewModel().getBundleRegistry(),
+                AppCoreBundle.Panels.MOVE_TO_TOP_LEVEL));
         moveToTopLevel.setOnAction(e -> {
             var t = tabRef.get();
             if (t != null) {
@@ -166,7 +169,8 @@ public final class PanelTabDockView extends TabDockView<PanelTabDockViewModel> {
                 moveTab(t, shell.getComposer().getWorkspace());
             }
         });
-        var moveToOtherPanel = new MenuItem("Move Tab to Other Panel");
+        var moveToOtherPanel = new MenuItem(I18nUtils.getText(getViewModel().getBundleRegistry(),
+                AppCoreBundle.Panels.MOVE_TO_OTHER_PANEL));
         moveToOtherPanel.setOnAction(e -> {
             var t = tabRef.get();
             if (t != null) {

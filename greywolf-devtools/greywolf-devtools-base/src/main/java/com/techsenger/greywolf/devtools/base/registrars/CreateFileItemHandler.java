@@ -42,7 +42,7 @@ public class CreateFileItemHandler extends AbstractAppHandler<ActionEvent> {
         var app = getApp();
         var config = app.getConfigManager().getOrCreateConfig(NameDialogConfig.class,
                 NameDialogConfig::new);
-        var params = new NameDialogParams(config, app.getSettings(), NameDialogType.CREATE_FILE);
+        var params = new NameDialogParams(config, app, NameDialogType.CREATE_FILE);
         var view = AppStorageComponentFactory.createNameDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
         TextsDialogPort port = view.getViewModel();

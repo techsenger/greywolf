@@ -54,7 +54,7 @@ public final class ProgressFormats {
         var hours = totalSeconds / 3600;
         var minutes = (totalSeconds % 3600) / 60;
         var seconds = totalSeconds % 60;
-        return String.format("%02d:%02d:%02d", hours, minutes, seconds);
+        return "%02d:%02d:%02d".formatted(hours, minutes, seconds);
     }
 
     /**

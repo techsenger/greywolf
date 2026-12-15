@@ -18,9 +18,11 @@ package com.techsenger.greywolf.system.terminal;
 
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.panels.Placement;
+import com.techsenger.greywolf.system.terminal.i18n.AppTerminalBundle;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.greywolf.system.terminal.utils.TerminalUtils;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.tab.AbstractTabViewModel;
@@ -34,13 +36,10 @@ import javafx.beans.property.ReadOnlyObjectWrapper;
 public final class TerminalTabViewModel extends AbstractTabViewModel<TerminalTabComposer>
         implements TerminalTabPort {
 
-    private final String path;
-
     private final ReadOnlyObjectWrapper<@Nullable Placement> placement = new ReadOnlyObjectWrapper<>();
 
     public TerminalTabViewModel(TerminalTabParams params) {
         super(params);
-        this.path = params.getPath();
     }
 
     @Override
@@ -69,6 +68,11 @@ public final class TerminalTabViewModel extends AbstractTabViewModel<TerminalTab
     }
 
     @Override
+    public TerminalTabPort.ComposerAccess getComposerAccess() {
+        return getComposer();
+    }
+
+    @Override
     protected TerminalTabParams getParams() {
         return (TerminalTabParams) super.getParams();
     }
@@ -79,14 +83,9 @@ public final class TerminalTabViewModel extends AbstractTabViewModel<TerminalTab
     }
 
     @Override
-    public TerminalTabPort.ComposerAccess getComposerAccess() {
-        return getComposer();
-    }
-
-    @Override
     protected void postInitialize() {
         super.postInitialize();
-        setTitle("Terminal");
+        setTitle(I18nUtils.getText(getParams().getBundleRegistry(), AppTerminalBundle.TITLE));
         setIcon(TerminalIcons.TERMINAL);
         selectedProperty().addListener((ov, oldV, newV) -> {
             if (newV) {
@@ -97,7 +96,7 @@ public final class TerminalTabViewModel extends AbstractTabViewModel<TerminalTab
     }
 
     String getPath() {
-        return this.path;
+        return getParams().getPath();
     }
 
     ReadOnlyObjectWrapper<@Nullable Placement> placementWrapper() {

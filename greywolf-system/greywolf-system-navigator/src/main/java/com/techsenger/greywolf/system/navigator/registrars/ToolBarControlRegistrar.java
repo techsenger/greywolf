@@ -20,11 +20,12 @@ import atlantafx.base.theme.Styles;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
+import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
 import com.techsenger.greywolf.system.navigator.slots.ToolBarSlots;
 import com.techsenger.greywolf.system.navigator.style.NavigatorIcons;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarView;
-import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
 import com.techsenger.shellfx.base.icon.FontIcon;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.registries.SimpleGroupProvider;
@@ -164,23 +165,27 @@ public class ToolBarControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerBackButton() {
         register(ToolBarSlots.NAVIGATION_GROUP, 100, () -> new ButtonProvider(NavigatorIcons.BACK,
-                "Back", area -> area.getHistory().backAvailableProperty().not(), NavigatorAreaPort::onBack, false));
+                getI18nText(AppNavigatorBundle.Registrars.BACK),
+                        area -> area.getHistory().backAvailableProperty().not(),
+                NavigatorAreaPort::onBack, false));
     }
 
     private void registerForwardButton() {
         register(ToolBarSlots.NAVIGATION_GROUP, 200, () -> new ButtonProvider(NavigatorIcons.FORWARD,
-                "Forward", area -> area.getHistory().forwardAvailableProperty().not(), NavigatorAreaPort::onForward,
-                false));
+                getI18nText(AppNavigatorBundle.Registrars.FORWARD),
+                        area -> area.getHistory().forwardAvailableProperty().not(),
+                NavigatorAreaPort::onForward, false));
     }
 
     private void registerUpButton() {
         register(ToolBarSlots.NAVIGATION_GROUP, 300, () -> new ButtonProvider(NavigatorIcons.UP,
-                "Up", area -> area.upAvailableProperty().not(), NavigatorAreaPort::onUp, false));
+                getI18nText(AppNavigatorBundle.Registrars.UP), area -> area.upAvailableProperty().not(),
+                NavigatorAreaPort::onUp, false));
     }
 
     private void registerRefreshButton() {
         register(ToolBarSlots.NAVIGATION_GROUP, 400, () -> new ButtonProvider(NavigatorIcons.REFRESH,
-                "Refresh", null, NavigatorAreaPort::onRefresh, false));
+                getI18nText(AppNavigatorBundle.Registrars.REFRESH), null, NavigatorAreaPort::onRefresh, false));
     }
 
     /**
@@ -195,56 +200,66 @@ public class ToolBarControlRegistrar extends AbstractAppControlRegistrar {
     }
 
     private void registerCutButton() {
-        register(ToolBarSlots.CLIPBOARD_GROUP, 100, () -> new ButtonProvider(StorageUiIcons.CUT, "Cut",
+        register(ToolBarSlots.CLIPBOARD_GROUP, 100,
+                () -> new ButtonProvider(StorageUiIcons.CUT, getI18nText(AppNavigatorBundle.Registrars.CUT_TOOL_TIP),
                 AreaConditions::noActionableFile, NavigatorAreaPort::onCutToClipboard, true));
     }
 
     private void registerCopyButton() {
         register(ToolBarSlots.CLIPBOARD_GROUP, 200, () -> new ButtonProvider(StorageUiIcons.COPY,
-                "Copy to Clipboard", AreaConditions::noActionableFile,
+                getI18nText(AppNavigatorBundle.Registrars.COPY_TO_CLIPBOARD_TOOL_TIP), AreaConditions::noActionableFile,
                 NavigatorAreaPort::onCopyToClipboard, true));
     }
 
     private void registerPasteButton() {
         register(ToolBarSlots.CLIPBOARD_GROUP, 300, () -> new ButtonProvider(StorageUiIcons.PASTE,
-                "Paste from Clipboard", area -> AreaConditions.pasteDisabled(getApp().getClipboard()),
+                getI18nText(AppNavigatorBundle.Registrars.PASTE_FROM_CLIPBOARD_TOOL_TIP),
+                area -> AreaConditions.pasteDisabled(getApp().getClipboard()),
                 NavigatorAreaPort::onPasteFromClipboard, true));
     }
 
     private void registerCreateFolderButton() {
         register(ToolBarSlots.BASE_GROUP, 100, () -> new ButtonProvider(StorageUiIcons.CREATE_FOLDER,
-                "Create Folder", null, NavigatorAreaPort::onCreateFolder, true));
+                getI18nText(AppNavigatorBundle.Registrars.CREATE_FOLDER_TOOL_TIP), null,
+                NavigatorAreaPort::onCreateFolder, true));
     }
 
     private void registerCreateFileButton() {
         register(ToolBarSlots.BASE_GROUP, 200, () -> new ButtonProvider(StorageUiIcons.CREATE_FILE,
-                "Create File", null, NavigatorAreaPort::onCreateFile, true));
+                getI18nText(AppNavigatorBundle.Registrars.CREATE_FILE_TOOL_TIP), null, NavigatorAreaPort::onCreateFile,
+                        true));
     }
 
     private void registerRenameButton() {
-        register(ToolBarSlots.BASE_GROUP, 300, () -> new ButtonProvider(StorageUiIcons.RENAME, "Rename",
+        register(ToolBarSlots.BASE_GROUP, 300,
+                () -> new ButtonProvider(StorageUiIcons.RENAME,
+                getI18nText(AppNavigatorBundle.Registrars.RENAME_TOOL_TIP),
                 AreaConditions::noActionableFile, NavigatorAreaPort::onRename, true));
     }
 
     private void registerDeleteButton() {
-        register(ToolBarSlots.BASE_GROUP, 400, () -> new ButtonProvider(StorageUiIcons.DELETE, "Delete",
+        register(ToolBarSlots.BASE_GROUP, 400,
+                () -> new ButtonProvider(StorageUiIcons.DELETE,
+                getI18nText(AppNavigatorBundle.Registrars.DELETE_TOOL_TIP),
                 AreaConditions::noActionableFile, NavigatorAreaPort::onDelete, true));
     }
 
     private void registerCopyFilesButton() {
         register(ToolBarSlots.PANELS_GROUP, 100, () -> new ButtonProvider(StorageUiIcons.COPY_TO,
-                "Copy to Other Panel", AreaConditions::noActionableFile,
+                getI18nText(AppNavigatorBundle.Registrars.COPY_TO_PANEL_TOOL_TIP), AreaConditions::noActionableFile,
                 NavigatorAreaPort::onCopyToPanel, true));
     }
 
     private void registerMoveFilesButton() {
         register(ToolBarSlots.PANELS_GROUP, 200, () -> new ButtonProvider(StorageUiIcons.MOVE,
-                "Move to Other Panel", AreaConditions::noActionableFile,
+                getI18nText(AppNavigatorBundle.Registrars.MOVE_TO_PANEL_TOOL_TIP), AreaConditions::noActionableFile,
                 NavigatorAreaPort::onMoveToPanel, true));
     }
 
     private void registerFilePropertiesButton() {
-        register(ToolBarSlots.OTHER_GROUP, 100, () -> new ButtonProvider(StorageUiIcons.PROPERTIES, "Properties",
+        register(ToolBarSlots.OTHER_GROUP, 100,
+                () -> new ButtonProvider(StorageUiIcons.PROPERTIES,
+                        getI18nText(AppNavigatorBundle.Registrars.PROPERTIES_TOOL_TIP),
                 AreaConditions::noActionableFile, NavigatorAreaPort::onFileProperties, true));
     }
 
@@ -263,7 +278,7 @@ public class ToolBarControlRegistrar extends AbstractAppControlRegistrar {
                 super.initialize(view);
                 var area = view.getComposer().getAreaPort();
                 var comboBox = new ComboBox<>(FXCollections.observableArrayList(COLUMN_COUNTS));
-                comboBox.setTooltip(new Tooltip("Column Count"));
+                comboBox.setTooltip(new Tooltip(getI18nText(AppNavigatorBundle.Registrars.COLUMN_COUNT)));
                 comboBox.disableProperty().bind(area.viewModeProperty().map(mode -> !mode.hasColumnCount()));
                 columnCountListener = (ov, oldV, newV) -> comboBox.setValue(newV.intValue());
                 ValueUtils.callAndAddListener(area.columnCountProperty(), columnCountListener);

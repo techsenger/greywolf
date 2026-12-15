@@ -191,7 +191,8 @@ public final class DualPanelsTabView extends AbstractHostTabView<DualPanelsTabVi
         }
 
         protected DockHostView<?> createDockHost() {
-            var params = new DockHostParams(getViewModel().getConfig().getDockHost());
+            var params = new DockHostParams(getViewModel().getConfig().getDockHost(),
+                    getShell().getContext().getBundleRegistry());
             var viewModel = new DockHostViewModel<>(params);
             var view = new DockHostView<>(viewModel) {
                 @Override
@@ -209,7 +210,7 @@ public final class DualPanelsTabView extends AbstractHostTabView<DualPanelsTabVi
             var panelConfig = panel == Panel.FIRST
                     ? getViewModel().getConfig().getFirstPanel()
                     : getViewModel().getConfig().getSecondPanel();
-            var params = new PanelTabDockParams(panelConfig, panel);
+            var params = new PanelTabDockParams(panelConfig, getShell().getContext().getBundleRegistry(), panel);
             var viewModel = new PanelTabDockViewModel(params);
             var view = new PanelTabDockView(viewModel, DualPanelsTabView.this);
             view.getComposer().setDockHost(dockHost);

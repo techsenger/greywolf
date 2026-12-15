@@ -25,6 +25,8 @@ module com.techsenger.greywolf.storage.base {
 
     exports com.techsenger.greywolf.storage.base;
     exports com.techsenger.greywolf.storage.base.delete;
+    exports com.techsenger.greywolf.storage.base.i18n;
     exports com.techsenger.greywolf.storage.base.operation;
+    exports com.techsenger.greywolf.storage.base.registrars;
     exports com.techsenger.greywolf.storage.base.transfer;
 }

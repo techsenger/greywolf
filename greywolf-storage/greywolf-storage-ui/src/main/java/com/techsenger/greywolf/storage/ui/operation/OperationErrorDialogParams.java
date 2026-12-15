@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.storage.ui.operation;
 
+import com.techsenger.shellfx.core.ShellContextAccess;
 import com.techsenger.shellfx.core.dialog.DialogParams;
-import com.techsenger.shellfx.core.settings.ShellSettings;
 import com.techsenger.shellfx.core.window.WindowType;
 import java.util.Objects;
 
@@ -30,8 +30,8 @@ import java.util.Objects;
  */
 public class OperationErrorDialogParams extends DialogParams {
 
-    public OperationErrorDialogParams(OperationErrorDialogConfig config, ShellSettings settings) {
-        super(config, WindowType.NESTED, settings);
+    public OperationErrorDialogParams(OperationErrorDialogConfig config, ShellContextAccess contextAccess) {
+        super(config, contextAccess, WindowType.NESTED);
     }
 
     @Override

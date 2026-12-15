@@ -23,6 +23,7 @@ import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogConfig;
 import com.techsenger.greywolf.storage.ui.properties.FilePropertiesDialogParams;
 import com.techsenger.shellfx.core.dialog.DialogPort;
 import com.techsenger.shellfx.storage.base.FileEntryType;
+import com.techsenger.shellfx.storage.base.UriUtils;
 import javafx.event.ActionEvent;
 
 /**
@@ -43,8 +44,9 @@ public class FilePropertiesItemHandler extends AbstractAppHandler<ActionEvent> {
         var config = app.getConfigManager().getOrCreateConfig(FilePropertiesDialogConfig.class,
                 FilePropertiesDialogConfig::new);
         var storage = app.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
-        var file = storage.createVirtual(storage.getUri(), FileEntryType.FILE, "dummy-file.txt");
-        var params = new FilePropertiesDialogParams(config, app.getSettings(), file);
+        var file = storage.createVirtual(UriUtils.resolvePath(storage.getUri(), "dummy-file.txt", false),
+                FileEntryType.FILE, "dummy-file.txt");
+        var params = new FilePropertiesDialogParams(config, app, file);
         var view = AppStorageComponentFactory.createFilePropertiesDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
         DialogPort port = view.getViewModel();

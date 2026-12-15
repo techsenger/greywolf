@@ -18,10 +18,12 @@ package com.techsenger.greywolf.devtools.base.registrars;
 
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
+import com.techsenger.greywolf.devtools.base.i18n.BaseDevToolsBundle;
 import com.techsenger.greywolf.storage.ui.AppStorageComponentFactory;
 import com.techsenger.greywolf.storage.ui.operation.OperationErrorDialogConfig;
 import com.techsenger.greywolf.storage.ui.operation.OperationErrorDialogParams;
 import com.techsenger.greywolf.storage.ui.operation.OperationErrorDialogPort;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.storage.base.UriUtils;
 import javafx.event.ActionEvent;
 
@@ -42,11 +44,11 @@ public class OperationErrorItemHandler extends AbstractAppHandler<ActionEvent> {
         var app = getApp();
         var config = app.getConfigManager().getOrCreateConfig(OperationErrorDialogConfig.class,
                 OperationErrorDialogConfig::new);
-        var params = new OperationErrorDialogParams(config, app.getSettings());
+        var params = new OperationErrorDialogParams(config, app);
         var view = AppStorageComponentFactory.createOperationErrorDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
         OperationErrorDialogPort port = view.getViewModel();
-        port.setMessage("Access denied while copying the file");
+        port.setMessage(I18nUtils.getText(app.getBundleRegistry(), BaseDevToolsBundle.Registrars.ACCESS_DENIED));
         var storage = app.getFileStorageRegistry().getPrimaryStorage().orElseThrow();
         // Long enough to force the readonly path field to scroll past its start, verifying it lands on the end.
         var sourceUri = UriUtils.resolvePath(storage.getUri(),

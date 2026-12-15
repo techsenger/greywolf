@@ -17,8 +17,10 @@
 package com.techsenger.greywolf.storage.base.transfer;
 
 import com.techsenger.annotations.Nullable;
+import com.techsenger.greywolf.storage.base.i18n.AppStorageBaseBundle;
 import com.techsenger.greywolf.storage.base.operation.ErrorResolution;
 import com.techsenger.greywolf.storage.base.operation.RunControl;
+import com.techsenger.shellfx.base.i18n.TextKey;
 import com.techsenger.shellfx.storage.base.FileStorage;
 import com.techsenger.shellfx.storage.base.OperationType;
 import com.techsenger.shellfx.storage.base.UriUtils;
@@ -300,7 +302,7 @@ public abstract class AbstractTransferer {
                     cleanupPartialFile(targetStorage, effectiveTarget, task);
                     return TaskOutcome.CANCELLED;
                 }
-                var failure = new FailedOperation(task, ex, describeError(ex));
+                var failure = new FailedOperation(task, ex, describeError(ex), String.valueOf(ex.getMessage()));
                 var resolution = stickyErrorResolution == ErrorResolution.SKIP_ALL
                         ? ErrorResolution.SKIP : listener.onError(failure);
                 if (resolution == ErrorResolution.SKIP_ALL) {
@@ -311,9 +313,7 @@ public abstract class AbstractTransferer {
                     continue;
                 }
                 if (resolution == ErrorResolution.ABORT) {
-                    // Unlike OperationErrorDialog, this alert has no separate path field, so the path is
-                    // folded back into this one line instead of being dropped.
-                    listener.onAborted(failure.message() + " " + task.source().getUri());
+                    listener.onAborted(failure);
                     return TaskOutcome.ABORTED;
                 }
                 failures.add(failure);
@@ -406,13 +406,13 @@ public abstract class AbstractTransferer {
      * Describes {@code ex} without naming the failed file - callers that show this alongside a separate path
      * field (e.g. {@code OperationErrorDialog}) would otherwise show the same file identified twice.
      */
-    private String describeError(Exception ex) {
+    private TextKey describeError(Exception ex) {
         if (ex instanceof AccessDeniedException) {
-            return "Access denied while transferring the file";
+            return AppStorageBaseBundle.Transfer.ACCESS_DENIED;
         }
         if (ex instanceof NoSuchFileException) {
-            return "The file no longer exists";
+            return AppStorageBaseBundle.Transfer.NOT_FOUND;
         }
-        return "Couldn't transfer the file: " + ex.getMessage();
+        return AppStorageBaseBundle.Transfer.FAILED;
     }
 }

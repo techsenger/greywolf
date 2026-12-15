@@ -16,6 +16,8 @@
 
 package com.techsenger.greywolf.storage.ui.name;
 
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.dialogs.text.TextsDialogView;
 
@@ -32,10 +34,11 @@ public final class NameDialogView extends TextsDialogView<NameDialogViewModel<?>
     @Override
     protected void build() {
         super.build();
-        getTextLabel().setText(switch (getViewModel().getType()) {
-            case CREATE_FILE -> "File Name";
-            case CREATE_FOLDER -> "Folder Name";
-            case RENAME -> "New Name";
-        });
+        var key = switch (getViewModel().getType()) {
+            case CREATE_FILE -> AppStorageUiBundle.Name.FILE_NAME;
+            case CREATE_FOLDER -> AppStorageUiBundle.Name.FOLDER_NAME;
+            case RENAME -> AppStorageUiBundle.Name.NEW_NAME;
+        };
+        getTextLabel().setText(I18nUtils.getText(getViewModel().getBundleRegistry(), key));
     }
 }

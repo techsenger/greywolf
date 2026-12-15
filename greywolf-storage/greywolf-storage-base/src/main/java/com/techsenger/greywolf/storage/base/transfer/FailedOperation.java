@@ -16,14 +16,22 @@
 
 package com.techsenger.greywolf.storage.base.transfer;
 
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.i18n.TextKey;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
+
 /**
  * A single task that could not be completed, kept for the end-of-operation summary instead of aborting the
  * whole run.
  *
  * @param task the task that failed.
  * @param cause the exception raised while attempting it.
- * @param message an already human-readable description of {@code cause}, suitable for display as-is.
+ * @param messageKey an already human-readable description of {@code cause}, suitable for display as-is.
  * @author Pavel Castornii
  */
-public record FailedOperation(TransferTask task, Exception cause, String message) {
+public record FailedOperation(TransferTask task, Exception cause, TextKey messageKey, String messageArgument) {
+
+    public String message(BundleRegistry registry) {
+        return I18nUtils.getText(registry, messageKey).formatted(messageArgument);
+    }
 }

@@ -25,18 +25,23 @@ import com.techsenger.greywolf.storage.base.transfer.ConflictDecision;
 import com.techsenger.greywolf.storage.base.transfer.ConflictResolution;
 import com.techsenger.greywolf.storage.base.transfer.CopyConflict;
 import com.techsenger.greywolf.storage.base.transfer.FailedOperation;
+import com.techsenger.greywolf.storage.base.transfer.SelfTransferException;
 import com.techsenger.greywolf.storage.base.transfer.TransferListener;
 import com.techsenger.greywolf.storage.base.transfer.TransferPlan;
 import com.techsenger.greywolf.storage.base.transfer.TransferProgress;
 import com.techsenger.greywolf.storage.base.transfer.TransferScanner;
-import com.techsenger.greywolf.storage.ui.operation.DialogParamsFactory;
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
 import com.techsenger.greywolf.storage.ui.operation.DialogTimer;
 import com.techsenger.greywolf.storage.ui.operation.OperationDialogs;
 import com.techsenger.greywolf.storage.ui.operation.OperationTimings;
-import com.techsenger.shellfx.core.config.ConfigManager;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.i18n.TextKey;
+import com.techsenger.shellfx.core.ShellContextAccess;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogType;
 import com.techsenger.shellfx.dialogs.progress.ProgressDialogButtons;
+import com.techsenger.shellfx.dialogs.progress.ProgressDialogConfig;
+import com.techsenger.shellfx.dialogs.progress.ProgressDialogParams;
 import com.techsenger.shellfx.dialogs.progress.ProgressDialogPort;
 import com.techsenger.shellfx.material.UiExecutor;
 import com.techsenger.shellfx.material.button.ResultButtonName;
@@ -91,8 +96,8 @@ public abstract class AbstractTransferOperation {
 
         @Override
         public void onScanProgress(int foldersFound, int filesFound, long bytesFound) {
-            UiExecutor.execute(() -> dialog.setMessage("Found " + foldersFound + " folder(s), "
-                    + filesFound + " file(s), " + FileUtils.formatSize(bytesFound) + "."));
+            UiExecutor.execute(() -> dialog.setMessage(getI18nText(AppStorageUiBundle.SCAN_PROGRESS)
+                    .formatted(foldersFound, filesFound, FileUtils.formatSize(bytesFound))));
         }
 
         @Override
@@ -108,7 +113,11 @@ public abstract class AbstractTransferOperation {
             UiExecutor.execute(() -> timer.finish(() -> {
                 closeDialog();
                 phase = Phase.FINISHED;
-                dialogs.showAlert(AlertDialogType.ERROR, "Couldn't scan the marked files: " + ex.getMessage());
+                var reason = ex instanceof SelfTransferException selfTransfer
+                        ? getI18nText(AppStorageUiBundle.Transfer.SELF_TRANSFER).formatted(selfTransfer.getSourceName())
+                        : ex.getMessage();
+                dialogs.showAlert(AlertDialogType.ERROR,
+                        getI18nText(AppStorageUiBundle.Transfer.SCAN_FAILED).formatted(reason));
             }));
         }
 
@@ -138,8 +147,9 @@ public abstract class AbstractTransferOperation {
         @Override
         public ConflictDecision onConflict(CopyConflict conflict) {
             return OperationDialogs.blockingAsk(future -> {
-                var config = configManager.getOrCreateConfig(ConflictDialogConfig.class, ConflictDialogConfig::new);
-                var params = new ConflictDialogParams(config, dialogParams.getSettings());
+                var config = contextAccess.getConfigManager().getOrCreateConfig(ConflictDialogConfig.class,
+                        ConflictDialogConfig::new);
+                var params = new ConflictDialogParams(config, contextAccess);
                 ConflictDialogPort conflictDialog = composer.openConflictDialog(params);
                 conflictDialog.setFilePath(conflict.task().targetUri().toString());
                 conflictDialog.setOnResult((buttonName) -> {
@@ -158,16 +168,18 @@ public abstract class AbstractTransferOperation {
 
         @Override
         public ErrorResolution onError(FailedOperation failure) {
-            return dialogs.askErrorResolution(failure.message(), failure.task().source().getUri().toString());
+            return dialogs.askErrorResolution(failure.message(contextAccess.getBundleRegistry()),
+                    failure.task().source().getUri().toString());
         }
 
         @Override
         public void onCompleted(int filesCopied, int filesSkipped, List<FailedOperation> failures) {
             UiExecutor.execute(() -> finishTransfer(() -> {
                 if (!failures.isEmpty()) {
+                    var text = getI18nText(move ? AppStorageUiBundle.Transfer.MOVE_SUMMARY
+                            : AppStorageUiBundle.Transfer.COPY_SUMMARY);
                     dialogs.showAlert(AlertDialogType.WARNING,
-                            filesCopied + " " + pastTense + ", " + filesSkipped + " skipped, " + failures.size()
-                            + " failed.");
+                            text.formatted(filesCopied, filesSkipped, failures.size()));
                 }
             }));
         }
@@ -178,9 +190,13 @@ public abstract class AbstractTransferOperation {
         }
 
         @Override
-        public void onAborted(String reason) {
-            UiExecutor.execute(() -> finishTransfer(() -> dialogs.showAlert(AlertDialogType.ERROR,
-                    Character.toUpperCase(verb.charAt(0)) + verb.substring(1) + " aborted: " + reason)));
+        public void onAborted(FailedOperation failure) {
+            var reason = failure.message(contextAccess.getBundleRegistry()) + " " + failure.task().source().getUri();
+            UiExecutor.execute(() -> finishTransfer(() -> {
+                var text = getI18nText(move ? AppStorageUiBundle.Transfer.MOVE_ABORTED
+                        : AppStorageUiBundle.Transfer.COPY_ABORTED);
+                dialogs.showAlert(AlertDialogType.ERROR, text.formatted(reason));
+            }));
         }
 
         /**
@@ -206,13 +222,11 @@ public abstract class AbstractTransferOperation {
 
     private final @Nullable StorageFile initialTarget;
 
-    private final ConfigManager configManager;
-
     private final OperationDialogs dialogs;
 
-    private final String verb;
+    private final boolean move;
 
-    private final String pastTense;
+    private final ShellContextAccess contextAccess;
 
     private final TransferScanner scanner = new TransferScanner();
 
@@ -239,12 +253,10 @@ public abstract class AbstractTransferOperation {
         this.initialTarget = initialTarget;
         this.transferer = transferer;
         this.operationType = operationType;
-        var move = operationType == TransferOperationType.MOVE;
-        this.verb = move ? "move" : "copy";
-        this.pastTense = move ? "moved" : "copied";
+        this.move = operationType == TransferOperationType.MOVE;
+        this.contextAccess = dialogParams.getContextAccess();
         this.dialogParams = dialogParams;
-        this.configManager = dialogParams.getConfigManager();
-        this.dialogs = new OperationDialogs(composer, configManager, dialogParams.getSettings());
+        this.dialogs = new OperationDialogs(composer, contextAccess);
     }
 
     public void setOnFinished(Consumer<StorageFile> onFinished) {
@@ -293,8 +305,8 @@ public abstract class AbstractTransferOperation {
             openScanDialog(parent, resolved.getName(), dialog);
         } catch (IOException ex) {
             phase = Phase.FINISHED;
-            dialogs.showAlert(AlertDialogType.ERROR, "Couldn't open the folder of '" + resolved.getName() + "': "
-                    + ex.getMessage());
+            dialogs.showAlert(AlertDialogType.ERROR, getI18nText(AppStorageUiBundle.Transfer.OPEN_FOLDER_FAILED)
+                    .formatted(resolved.getName(), ex.getMessage()));
         }
     }
 
@@ -322,11 +334,12 @@ public abstract class AbstractTransferOperation {
                 configDialog.isRegexSelected());
         this.targetDirectory = targetDirectory;
         phase = Phase.SCANNING;
-        var params = DialogParamsFactory.createProgressParams(configManager, WindowType.NESTED,
-                dialogParams.getSettings());
+        var config = contextAccess.getConfigManager().getOrCreateConfig(ProgressDialogConfig.class,
+                ProgressDialogConfig::new);
+        var params = new ProgressDialogParams(config, contextAccess, WindowType.NESTED);
         var deferredDialog = composer.createProgressDialog(params);
         ProgressDialogPort dialog = deferredDialog.port();
-        dialog.setTitle("Scanning");
+        dialog.setTitle(getI18nText(AppStorageUiBundle.SCANNING));
         dialog.setRightButtons(ProgressDialogButtons.CANCEL);
         dialog.setOnResult((name) -> {
             if (name == ProgressDialogButtons.CANCEL) {
@@ -344,9 +357,9 @@ public abstract class AbstractTransferOperation {
 
     private void openTransferringDialog(TransferPlan plan) {
         phase = Phase.TRANSFERRING;
-        var config = configManager.getOrCreateConfig(TransferringDialogConfig.class,
+        var config = contextAccess.getConfigManager().getOrCreateConfig(TransferringDialogConfig.class,
                 TransferringDialogConfig::new);
-        var params = new TransferringDialogParams(config, dialogParams.getSettings(), operationType);
+        var params = new TransferringDialogParams(config, contextAccess, operationType);
         TransferringDialogPort dialog = composer.openTransferringDialog(params);
         dialog.setOnResult((name) -> {
             if (name == TransferringDialogButtons.CANCEL) {
@@ -364,7 +377,13 @@ public abstract class AbstractTransferOperation {
      */
     private void confirmCancel(Runnable pause, Runnable cancel, Runnable resume) {
         pause.run();
-        dialogs.confirm("Cancel the " + verb + " operation?", cancel, resume);
+        var key = move ? AppStorageUiBundle.Transfer.MOVE_CANCEL_QUESTION
+                : AppStorageUiBundle.Transfer.COPY_CANCEL_QUESTION;
+        dialogs.confirm(getI18nText(key), cancel, resume);
+    }
+
+    private String getI18nText(TextKey key) {
+        return I18nUtils.getText(contextAccess.getBundleRegistry(), key);
     }
 
     private ConflictDecision toConflictDecision(ResultButtonName buttonName, boolean applyToAll) {

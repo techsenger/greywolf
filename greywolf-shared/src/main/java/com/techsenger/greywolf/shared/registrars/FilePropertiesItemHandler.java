@@ -65,7 +65,7 @@ public class FilePropertiesItemHandler extends AbstractAppHandler<ActionEvent> {
         }
         var config = getApp().getConfigManager().getOrCreateConfig(FilePropertiesDialogConfig.class,
                 FilePropertiesDialogConfig::new);
-        var params = new FilePropertiesDialogParams(config, getApp().getSettings(), file);
+        var params = new FilePropertiesDialogParams(config, getApp(), file);
         var dialogView = AppStorageComponentFactory.createFilePropertiesDialog(getApp().getStylesheetRegistry(),
                 params);
         container.addDialog(dialogView);

@@ -32,10 +32,10 @@ import com.techsenger.greywolf.core.workspace.WorkspaceView;
 import com.techsenger.fontjars.inter.Inter;
 import com.techsenger.fontjars.jetbrainsmono.JetBrainsMono;
 import com.techsenger.shellfx.base.registrar.RegistrarManager;
-import com.techsenger.shellfx.core.area.AreaParams;
 import com.techsenger.shellfx.core.window.AbstractWindowView;
 import com.techsenger.shellfx.icons.Fonts;
 import com.techsenger.shellfx.icons.IconStylesheetFactory;
+import com.techsenger.shellfx.layout.tabhost.TabHostParams;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.storage.icons.StorageIconStylesheetFactory;
 import com.techsenger.shellfx.storage.ui.registrars.ChooserDialogControlRegistrar;
@@ -101,8 +101,8 @@ public class JavaFxApplication extends Application {
                 new ShellControlRegistrar(app),
                 new PanelControlRegistrar(app),
                 new WorkspaceControlRegistrar(app),
-                new PlacesAreaControlRegistrar(app, app.getFileStorageRegistry()),
-                new ChooserDialogControlRegistrar(app.getControlRegistry(), app.getFileStorageRegistry())))
+                new PlacesAreaControlRegistrar(app),
+                new ChooserDialogControlRegistrar(app)))
                 .registerAll();
         AppShellPort shellPort = shell.getViewModel();
         shellPort.onPluginsUpdated();
@@ -131,7 +131,7 @@ public class JavaFxApplication extends Application {
     }
 
     private WorkspaceView createWorkspace() {
-        var params = new AreaParams(null);
+        var params = new TabHostParams(null, shell.getContext().getBundleRegistry());
         return AppCoreComponentFactory.createWorkspace(shell.getContext(), params);
     }
 }

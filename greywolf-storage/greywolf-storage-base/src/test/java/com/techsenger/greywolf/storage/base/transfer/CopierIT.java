@@ -114,8 +114,9 @@ public class CopierIT {
             }
 
             @Override
-            public void onAborted(String reason) {
-                future.complete(new CopyResult(0, 0, List.of(), progressUpdates, false, reason));
+            public void onAborted(FailedOperation failure) {
+                future.complete(new CopyResult(0, 0, List.of(), progressUpdates, false,
+                        failure.task().source().getUri().toString()));
             }
         });
         return future.get(TIMEOUT_SECONDS, TimeUnit.SECONDS);
@@ -349,7 +350,7 @@ public class CopierIT {
             }
 
             @Override
-            public void onAborted(String reason) {
+            public void onAborted(FailedOperation failure) {
                 future.complete(false);
             }
         });

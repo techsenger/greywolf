@@ -85,8 +85,30 @@ public final class NavigatorTabViewModel extends AbstractHostTabViewModel<Naviga
     }
 
     @Override
+    public CloseCheckResult isReadyToClose() {
+        return CloseCheckResult.READY;
+    }
+
+    @Override
+    public void prepareToClose(Consumer<ClosePreparationResult> resultCallback) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
     protected NavigatorTabParams getParams() {
         return (NavigatorTabParams) super.getParams();
+    }
+
+    @Override
+    protected void postInitialize() {
+        super.postInitialize();
+        setIcon(NavigatorIcons.NAVIGATOR);
+        ValueUtils.callAndAddListener(placement, (ov, oldV, newV) -> applyPlacement(oldV, newV));
+    }
+
+    @Override
+    protected NavigatorTabConfig getConfig() {
+        return (NavigatorTabConfig) super.getConfig();
     }
 
     /**
@@ -105,28 +127,6 @@ public final class NavigatorTabViewModel extends AbstractHostTabViewModel<Naviga
         return placement;
     }
 
-    @Override
-    public CloseCheckResult isReadyToClose() {
-        return CloseCheckResult.READY;
-    }
-
-    @Override
-    public void prepareToClose(Consumer<ClosePreparationResult> resultCallback) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    @Override
-    protected void postInitialize() {
-        super.postInitialize();
-        setIcon(NavigatorIcons.NAVIGATOR);
-        ValueUtils.callAndAddListener(placement, (ov, oldV, newV) -> applyPlacement(oldV, newV));
-    }
-
-    @Override
-    protected NavigatorTabConfig getConfig() {
-        return (NavigatorTabConfig) super.getConfig();
-    }
-
     /**
      * Brings the tab in line with its placement changing - both a transition between a panel and the workspace
      * (including the initial attach) and a move from one panel to the other. Layout, toolbar and location
@@ -141,8 +141,7 @@ public final class NavigatorTabViewModel extends AbstractHostTabViewModel<Naviga
             composer.layout(newPlacement);
             if (newPlacement == Placement.WORKSPACE && composer.getLocationTabPort() == null) {
                 var context = composer.getShellPort().getContextAccess();
-                var params = new LocationTabParams(LocationMode.TREE_AND_PLACES, context.getFileStorageRegistry(),
-                        context.getSettings());
+                var params = new LocationTabParams(context, LocationMode.TREE_AND_PLACES);
                 var locationPort = composer.openLocationTab(params);
                 var directory = composer.getAreaPort().getDirectory();
                 if (directory != null) {

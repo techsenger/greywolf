@@ -17,9 +17,11 @@
 package com.techsenger.greywolf.storage.base.delete;
 
 import com.techsenger.annotations.Nullable;
+import com.techsenger.greywolf.storage.base.i18n.AppStorageBaseBundle;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.base.operation.ErrorResolution;
 import com.techsenger.greywolf.storage.base.operation.RunControl;
+import com.techsenger.shellfx.base.i18n.TextKey;
 import com.techsenger.shellfx.storage.base.OperationType;
 import java.io.IOException;
 import java.nio.file.AccessDeniedException;
@@ -132,7 +134,7 @@ public final class Deleter {
                 itemsDone++;
                 return EntryOutcome.CONTINUE;
             } catch (Exception ex) {
-                var failure = new FailedDeletion(entry, ex, describeError(ex));
+                var failure = new FailedDeletion(entry, ex, describeError(ex), String.valueOf(ex.getMessage()));
                 var resolution = stickyErrorResolution == ErrorResolution.SKIP_ALL
                         ? ErrorResolution.SKIP : listener.onError(failure);
                 if (resolution == ErrorResolution.SKIP_ALL) {
@@ -143,9 +145,7 @@ public final class Deleter {
                     continue;
                 }
                 if (resolution == ErrorResolution.ABORT) {
-                    // Unlike OperationErrorDialog, the abort alert has no separate path field, so the path is
-                    // folded back into this one line instead of being dropped.
-                    listener.onAborted(failure.message() + " " + entry.getUri());
+                    listener.onAborted(failure);
                     return EntryOutcome.ABORTED;
                 }
                 failures.add(failure);
@@ -192,13 +192,13 @@ public final class Deleter {
      * Describes {@code ex} without naming the failed entry - callers show this alongside a separate path field,
      * so naming it here would identify the same entry twice.
      */
-    private String describeError(Exception ex) {
+    private TextKey describeError(Exception ex) {
         if (ex instanceof AccessDeniedException) {
-            return "Access denied while deleting";
+            return AppStorageBaseBundle.Delete.ACCESS_DENIED;
         }
         if (ex instanceof DirectoryNotEmptyException) {
-            return "The folder is not empty";
+            return AppStorageBaseBundle.Delete.NOT_EMPTY;
         }
-        return "Couldn't delete: " + ex.getMessage();
+        return AppStorageBaseBundle.Delete.FAILED;
     }
 }

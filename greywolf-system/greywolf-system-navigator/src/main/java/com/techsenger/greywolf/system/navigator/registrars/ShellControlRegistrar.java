@@ -24,10 +24,11 @@ import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.core.slots.AppShellSlots;
 import com.techsenger.greywolf.core.slots.PanelTabDockSlots;
 import com.techsenger.greywolf.system.navigator.NavigatorFileColumns;
-import com.techsenger.greywolf.system.navigator.actions.NavigatorActions.Name;
+import com.techsenger.greywolf.system.navigator.actions.NavigatorActions;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
 import com.techsenger.greywolf.system.navigator.area.ViewModeType;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
 import com.techsenger.greywolf.system.navigator.location.LocationMode;
 import com.techsenger.greywolf.system.navigator.location.LocationTabPort;
 import com.techsenger.greywolf.system.navigator.location.LocationTabView;
@@ -36,6 +37,7 @@ import com.techsenger.greywolf.system.navigator.slots.NavigatorShellSlots;
 import com.techsenger.greywolf.system.navigator.style.NavigatorIcons;
 import com.techsenger.greywolf.system.navigator.utils.AcceleratorUtils;
 import com.techsenger.greywolf.system.navigator.utils.ComponentUtils;
+import com.techsenger.shellfx.base.i18n.TextKey;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.registries.SimpleGroupProvider;
 import com.techsenger.shellfx.material.icon.FontIconView;
@@ -43,6 +45,7 @@ import com.techsenger.shellfx.material.menu.DynamicMenu;
 import com.techsenger.shellfx.material.table.TableColumnName;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.storage.ui.FileColumns;
+import com.techsenger.shellfx.storage.ui.i18n.StorageUiBundle;
 import java.util.Objects;
 import java.util.function.Predicate;
 import javafx.beans.value.ObservableValue;
@@ -111,25 +114,33 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
         registerViewMenuGroup();
         registerModeMenu();
-        registerModeItem(ViewModeType.LIST, Name.MODE_LIST, "_List", 100);
-        registerModeItem(ViewModeType.TILES, Name.MODE_TILES, "_Tiles", 200);
-        registerModeItem(ViewModeType.DETAILS, Name.MODE_DETAILS, "_Details", 300);
+        registerModeItem(ViewModeType.LIST, NavigatorActions.Name.MODE_LIST, AppNavigatorBundle.Registrars.MODE_LIST,
+                100);
+        registerModeItem(ViewModeType.TILES, NavigatorActions.Name.MODE_TILES,
+                AppNavigatorBundle.Registrars.MODE_TILES, 200);
+        registerModeItem(ViewModeType.DETAILS, NavigatorActions.Name.MODE_DETAILS,
+                AppNavigatorBundle.Registrars.MODE_DETAILS, 300);
         registerColumnsMenu();
-        registerColumnItem(FileColumns.SIZE, Name.COLUMN_SIZE, 100);
-        registerColumnItem(NavigatorFileColumns.TYPE, Name.COLUMN_TYPE, 200);
-        registerColumnItem(FileColumns.LAST_MODIFIED, Name.COLUMN_LAST_MODIFIED, 300);
-        registerLocationModeItem(LocationMode.TREE, Name.LOCATION_TREE, "_Tree", 300);
-        registerLocationModeItem(LocationMode.PLACES, Name.LOCATION_PLACES, "_Places", 400);
-        registerLocationModeItem(LocationMode.TREE_AND_PLACES, Name.LOCATION_TREE_AND_PLACES,
-                "Tree & Pl_aces", 500);
+        registerColumnItem(FileColumns.SIZE, StorageUiBundle.SIZE_COLUMN, NavigatorActions.Name.COLUMN_SIZE, 100);
+        registerColumnItem(NavigatorFileColumns.TYPE, AppNavigatorBundle.TYPE_COLUMN,
+                NavigatorActions.Name.COLUMN_TYPE, 200);
+        registerColumnItem(FileColumns.LAST_MODIFIED, StorageUiBundle.MODIFIED_COLUMN,
+                NavigatorActions.Name.COLUMN_LAST_MODIFIED, 300);
+        registerLocationModeItem(LocationMode.TREE, NavigatorActions.Name.LOCATION_TREE,
+                AppNavigatorBundle.Registrars.LOCATION_TREE, 300);
+        registerLocationModeItem(LocationMode.PLACES, NavigatorActions.Name.LOCATION_PLACES,
+                AppNavigatorBundle.Registrars.LOCATION_PLACES, 400);
+        registerLocationModeItem(LocationMode.TREE_AND_PLACES, NavigatorActions.Name.LOCATION_TREE_AND_PLACES,
+                AppNavigatorBundle.Registrars.LOCATION_TREE_AND_PLACES, 500);
 
         registerPanelNavigatorItem();
     }
 
     private void registerShellNavigatorItem() {
         register(AppShellSlots.FileMenu.NEW_GROUP, 100, () -> {
-            var item = new MenuItem("_Navigator", new FontIconView(NavigatorIcons.NAVIGATOR));
-            AcceleratorUtils.bindHotkey(item, Name.NEW_NAVIGATOR, getApp().getActionRegistry());
+            var item = new MenuItem(getI18nText(AppNavigatorBundle.Registrars.NAVIGATOR),
+                    new FontIconView(NavigatorIcons.NAVIGATOR));
+            AcceleratorUtils.bindHotkey(item, NavigatorActions.Name.NEW_NAVIGATOR, getApp().getActionRegistry());
             item.setOnAction(new ShellNavigatorItemHandler(getApp()));
             return new SimpleControlProvider<>(item);
         });
@@ -142,7 +153,7 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerRunItem() {
         register(AppShellSlots.FileMenu.RUN_GROUP, 100, () -> new FocusedControlProvider<>(
-                new MenuItem("_Run"), Name.RUN, getShell()) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.RUN)), NavigatorActions.Name.RUN, getShell()) {
 
             @Override
             public void initialize(AppShellView v) {
@@ -155,7 +166,7 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerOpenItems() {
         register(AppShellSlots.FileMenu.OPEN_GROUP, 100, () -> new FocusedControlProvider<>(
-                new MenuItem("_Open"), Name.OPEN, getShell()) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.OPEN)), NavigatorActions.Name.OPEN, getShell()) {
 
             @Override
             public void initialize(AppShellView v) {
@@ -172,7 +183,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(AppShellSlots.FileMenu.OPEN_GROUP, 200, () -> new FocusedControlProvider<>(
-                new MenuItem("Open in _New Tab"), Name.OPEN_IN_NEW_TAB, getShell()) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.FILE_OPEN_IN_NEW_TAB)),
+                NavigatorActions.Name.OPEN_IN_NEW_TAB, getShell()) {
 
             @Override
             public void initialize(AppShellView v) {
@@ -190,7 +202,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(AppShellSlots.FileMenu.OPEN_GROUP, 300, () -> new FocusedControlProvider<>(
-                new MenuItem("Open in _System"), Name.OPEN_IN_SYSTEM, getShell()) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.OPEN_IN_SYSTEM)),
+                NavigatorActions.Name.OPEN_IN_SYSTEM, getShell()) {
 
             @Override
             public void initialize(AppShellView v) {
@@ -210,7 +223,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerPropertiesItem() {
         register(NavigatorShellSlots.FileMenu.PROPERTIES_GROUP, 100, () -> new FocusedControlProvider<>(
-                new MenuItem("Propert_ies"), Name.PROPERTIES, getShell()) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.FILE_PROPERTIES)),
+                NavigatorActions.Name.PROPERTIES, getShell()) {
 
             @Override
             public void initialize(AppShellView v) {
@@ -230,7 +244,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerSendToItem() {
         register(NavigatorShellSlots.FileMenu.OTHER_PANEL_GROUP, 100, () -> new FocusedControlProvider<>(
-                new MenuItem("Send _to Other Panel"), Name.SEND_TO, getShell()) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.SEND_TO)),
+                NavigatorActions.Name.SEND_TO, getShell()) {
 
             @Override
             public void initialize(AppShellView v) {
@@ -243,7 +258,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerSendCurrentItem() {
         register(NavigatorShellSlots.FileMenu.OTHER_PANEL_GROUP, 200, () -> new FocusedControlProvider<>(
-                new MenuItem("Send Current to _Other Panel"), Name.SEND_CURRENT, getShell()) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.SEND_CURRENT)),
+                NavigatorActions.Name.SEND_CURRENT, getShell()) {
 
             @Override
             public void initialize(AppShellView v) {
@@ -258,13 +274,15 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
     }
 
     private void registerMarkMenu() {
-        register(NavigatorShellSlots.MarkMenu.MENU, () -> new SimpleControlProvider<>(new DynamicMenu("_Mark")));
+        register(NavigatorShellSlots.MarkMenu.MENU, () -> new SimpleControlProvider<>(
+                new DynamicMenu(getI18nText(AppNavigatorBundle.Registrars.MARK_MENU))));
         register(NavigatorShellSlots.MarkMenu.DEFAULT_GROUP, SimpleGroupProvider::new);
     }
 
     private void registerMarkItem() {
         register(NavigatorShellSlots.MarkMenu.DEFAULT_GROUP, 100, () -> new FocusedControlProvider<>(
-                new MenuItem("_Mark..."), Name.MARK, getShell()) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.MARK_ITEM)),
+                NavigatorActions.Name.MARK, getShell()) {
 
             @Override
             public void initialize(AppShellView v) {
@@ -277,7 +295,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerUnmarkItem() {
         register(NavigatorShellSlots.MarkMenu.DEFAULT_GROUP, 200, () -> new FocusedControlProvider<>(
-                new MenuItem("_Unmark..."), Name.UNMARK, getShell()) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.UNMARK)),
+                NavigatorActions.Name.UNMARK, getShell()) {
 
             @Override
             public void initialize(AppShellView v) {
@@ -290,7 +309,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerInvertItem() {
         register(NavigatorShellSlots.MarkMenu.DEFAULT_GROUP, 300, () -> new FocusedControlProvider<>(
-                new MenuItem("_Invert Marking"), Name.INVERT_MARKING, getShell()) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.INVERT_MARKING)),
+                NavigatorActions.Name.INVERT_MARKING, getShell()) {
 
             @Override
             public void initialize(AppShellView v) {
@@ -303,7 +323,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerMarkAllItem() {
         register(NavigatorShellSlots.MarkMenu.DEFAULT_GROUP, 400, () -> new FocusedControlProvider<>(
-                new MenuItem("Mark _All"), Name.MARK_ALL, getShell()) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.MARK_ALL)),
+                NavigatorActions.Name.MARK_ALL, getShell()) {
 
             @Override
             public void initialize(AppShellView v) {
@@ -316,7 +337,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerUnmarkAllItem() {
         register(NavigatorShellSlots.MarkMenu.DEFAULT_GROUP, 500, () -> new FocusedControlProvider<>(
-                new MenuItem("U_nmark All"), Name.UNMARK_ALL, getShell()) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.UNMARK_ALL)),
+                NavigatorActions.Name.UNMARK_ALL, getShell()) {
 
             @Override
             public void initialize(AppShellView v) {
@@ -333,13 +355,15 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerColumnsMenu() {
         register(NavigatorShellSlots.ColumnsMenu.MENU,
-                () -> new SimpleControlProvider<>(new DynamicMenu("_Columns")));
+                () -> new SimpleControlProvider<>(new DynamicMenu(getI18nText(
+                        AppNavigatorBundle.Registrars.COLUMNS_MENU))));
         register(NavigatorShellSlots.ColumnsMenu.DEFAULT_GROUP, SimpleGroupProvider::new);
     }
 
-    private void registerColumnItem(TableColumnName columnName, Name actionName, int position) {
+    private void registerColumnItem(TableColumnName columnName, TextKey textKey, NavigatorActions.Name actionName,
+            int position) {
         register(NavigatorShellSlots.ColumnsMenu.DEFAULT_GROUP, position, () -> new SelectedControlProvider<>(
-                new CheckMenuItem(columnName.getText()), getShell(), actionName, CheckMenuItem::setSelected) {
+                new CheckMenuItem(getI18nText(textKey)), getShell(), actionName, CheckMenuItem::setSelected) {
 
             @Override
             protected ObservableValue<Boolean> observeSelected() {
@@ -371,13 +395,15 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
     }
 
     private void registerModeMenu() {
-        register(NavigatorShellSlots.ModeMenu.MENU, () -> new SimpleControlProvider<>(new DynamicMenu("_Mode")));
+        register(NavigatorShellSlots.ModeMenu.MENU, () -> new SimpleControlProvider<>(
+                new DynamicMenu(getI18nText(AppNavigatorBundle.Registrars.MODE_MENU))));
         register(NavigatorShellSlots.ModeMenu.DEFAULT_GROUP, SimpleGroupProvider::new);
     }
 
-    private void registerModeItem(ViewModeType modeType, Name actionName, String text, int position) {
+    private void registerModeItem(ViewModeType modeType, NavigatorActions.Name actionName, TextKey textKey,
+            int position) {
         register(NavigatorShellSlots.ModeMenu.DEFAULT_GROUP, position, () -> new SelectedControlProvider<>(
-                new RadioMenuItem(text), getShell(), actionName, RadioMenuItem::setSelected) {
+                new RadioMenuItem(getI18nText(textKey)), getShell(), actionName, RadioMenuItem::setSelected) {
 
             @Override
             protected ObservableValue<Boolean> observeSelected() {
@@ -397,9 +423,10 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
         });
     }
 
-    private void registerLocationModeItem(LocationMode mode, Name actionName, String text, int position) {
+    private void registerLocationModeItem(LocationMode mode, NavigatorActions.Name actionName, TextKey textKey,
+            int position) {
         register(NavigatorShellSlots.ViewMenu.NAVIGATOR_GROUP, position, () -> new SelectedControlProvider<>(
-                new CheckMenuItem(text), getShell(), actionName, CheckMenuItem::setSelected) {
+                new CheckMenuItem(getI18nText(textKey)), getShell(), actionName, CheckMenuItem::setSelected) {
 
             @Override
             protected ObservableValue<Boolean> observeSelected() {
@@ -420,8 +447,10 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
     }
 
     private void registerPanelNavigatorItem() {
-        register(PanelTabDockSlots.NewMenu.DEFAULT_GROUP, 100, () -> new SimpleControlProvider<PanelTabDockView,
-                MenuItem>(new MenuItem("New _Navigator", new FontIconView(NavigatorIcons.NAVIGATOR))) {
+        register(PanelTabDockSlots.NewMenu.DEFAULT_GROUP, 100,
+                () -> new SimpleControlProvider<PanelTabDockView, MenuItem>(
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.NEW_NAVIGATOR),
+                new FontIconView(NavigatorIcons.NAVIGATOR))) {
 
             @Override
             public void initialize(PanelTabDockView view) {

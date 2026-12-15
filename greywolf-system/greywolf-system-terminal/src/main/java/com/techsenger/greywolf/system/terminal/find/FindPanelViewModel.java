@@ -16,10 +16,8 @@
 
 package com.techsenger.greywolf.system.terminal.find;
 
-import com.techsenger.jeditermfx.core.model.TerminalTextBuffer;
 import com.techsenger.patternfx.mvvm.ChildComposer;
 import com.techsenger.shellfx.shared.find.AbstractFindPanelViewModel;
-import com.techsenger.shellfx.shared.find.FindTrigger;
 import com.techsenger.shellfx.shared.find.TextMatcherFactory;
 import com.techsenger.toolkit.fx.value.ObservableSource;
 import com.techsenger.toolkit.fx.value.SimpleObservableSource;
@@ -32,15 +30,12 @@ import java.util.concurrent.CompletableFuture;
 public final class FindPanelViewModel extends AbstractFindPanelViewModel<ChildComposer, TerminalNavigableFindResult>
         implements FindPanelPort {
 
-    private final TerminalTextBuffer textBuffer;
-
     private final ObservableSource<Void> selectNextMatchSource = new SimpleObservableSource<>();
 
     private final ObservableSource<Void> selectPrevMatchSource = new SimpleObservableSource<>();
 
     public FindPanelViewModel(FindPanelParams params) {
-        super(params, FindTrigger.ON_SUBMIT);
-        this.textBuffer = params.getTextBuffer();
+        super(params);
     }
 
     @Override
@@ -58,7 +53,9 @@ public final class FindPanelViewModel extends AbstractFindPanelViewModel<ChildCo
     protected CompletableFuture<TerminalNavigableFindResult> onFind() {
         var matcher = TextMatcherFactory.create(getEditedFindText(), isMatchCaseSelected(), isWholeWordSelected(),
                 isRegExpSelected());
-        var result = matcher == null ? new TerminalFindResult() : TerminalFinder.find(textBuffer, matcher.pattern());
+        var result = matcher == null
+                ? new TerminalFindResult()
+                : TerminalFinder.find(getParams().getTextBuffer(), matcher.pattern());
         return CompletableFuture.completedFuture(new TerminalNavigableFindResult(result,
                 () -> selectNextMatchSource.next(null), () -> selectPrevMatchSource.next(null)));
     }

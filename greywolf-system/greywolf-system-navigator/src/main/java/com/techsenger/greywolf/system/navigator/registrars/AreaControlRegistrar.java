@@ -19,7 +19,7 @@ package com.techsenger.greywolf.system.navigator.registrars;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
-import com.techsenger.greywolf.system.navigator.actions.NavigatorActions.Name;
+import com.techsenger.greywolf.system.navigator.actions.NavigatorActions;
 import com.techsenger.greywolf.system.navigator.area.ContextTarget;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
@@ -27,6 +27,7 @@ import com.techsenger.greywolf.system.navigator.area.NavigatorAreaViewModel;
 import com.techsenger.greywolf.system.navigator.slots.NavigatorAreaSlots;
 import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
 import com.techsenger.shellfx.core.registries.ActionRegistry;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.core.registries.SimpleGroupProvider;
@@ -130,7 +131,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerRunItems() {
         register(ActionFileOwnerSlots.RUN_GROUP, 100, NavigatorAreaView.class, () -> new ActionControlProvider<>(
-                new MenuItem("_Run"), Name.RUN, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.RUN)),
+                NavigatorActions.Name.RUN, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -150,7 +152,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerOpenItems() {
         register(ActionFileOwnerSlots.OPEN_GROUP, 100, NavigatorAreaView.class, () -> new ActionControlProvider<>(
-                new MenuItem("_Open"), Name.OPEN, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.OPEN)),
+                NavigatorActions.Name.OPEN, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -168,7 +171,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(ActionFileOwnerSlots.OPEN_GROUP, 200, NavigatorAreaView.class, () -> new ActionControlProvider<>(
-                new MenuItem("Open in New _Tab"), Name.OPEN_IN_NEW_TAB, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.OPEN_IN_NEW_TAB)),
+                NavigatorActions.Name.OPEN_IN_NEW_TAB, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -187,7 +191,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(ActionFileOwnerSlots.OPEN_GROUP, 300, NavigatorAreaView.class, () -> new ActionControlProvider<>(
-                new MenuItem("Open in _System"), Name.OPEN_IN_SYSTEM, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.OPEN_IN_SYSTEM)),
+                NavigatorActions.Name.OPEN_IN_SYSTEM, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -207,8 +212,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerClipboardItems() {
         register(NavigatorAreaSlots.AreaMenu.CLIPBOARD_GROUP, 100, () -> new ActionControlProvider<>(
-                new MenuItem("_Copy", new FontIconView(StorageUiIcons.COPY)),
-                Name.COPY_TO_CLIPBOARD, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.COPY), new FontIconView(StorageUiIcons.COPY)),
+                NavigatorActions.Name.COPY_TO_CLIPBOARD, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -226,8 +231,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(NavigatorAreaSlots.AreaMenu.CLIPBOARD_GROUP, 200, () -> new ActionControlProvider<>(
-                new MenuItem("Cu_t", new FontIconView(StorageUiIcons.CUT)),
-                Name.CUT_TO_CLIPBOARD, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.CUT), new FontIconView(StorageUiIcons.CUT)),
+                NavigatorActions.Name.CUT_TO_CLIPBOARD, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -245,8 +250,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(NavigatorAreaSlots.AreaMenu.CLIPBOARD_GROUP, 300, () -> new ActionControlProvider<>(
-                new MenuItem("_Paste", new FontIconView(StorageUiIcons.PASTE)),
-                Name.PASTE_FROM_CLIPBOARD, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.PASTE), new FontIconView(StorageUiIcons.PASTE)),
+                NavigatorActions.Name.PASTE_FROM_CLIPBOARD, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -267,8 +272,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(NavigatorAreaSlots.AreaMenu.CLIPBOARD_GROUP, 400, () -> new ActionControlProvider<>(
-                new MenuItem("Paste into _Folder", new FontIconView(StorageUiIcons.PASTE)),
-                Name.PASTE_INTO_FOLDER, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.PASTE_INTO_FOLDER),
+                new FontIconView(StorageUiIcons.PASTE)),
+                NavigatorActions.Name.PASTE_INTO_FOLDER, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -291,7 +297,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerCreateItems() {
         register(NavigatorAreaSlots.AreaMenu.CREATE_GROUP, 100, () -> new ActionControlProvider<>(
-                new MenuItem("Create _Folder"), Name.CREATE_FOLDER, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.CREATE_FOLDER)),
+                NavigatorActions.Name.CREATE_FOLDER, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -309,7 +316,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(NavigatorAreaSlots.AreaMenu.CREATE_GROUP, 200, () -> new ActionControlProvider<>(
-                new MenuItem("Create F_ile"), Name.CREATE_FILE, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.CREATE_FILE)), NavigatorActions.Name.CREATE_FILE,
+                actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -329,7 +337,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerSendItems() {
         register(NavigatorAreaSlots.AreaMenu.OTHER_PANEL_GROUP, 100, () -> new ActionControlProvider<>(
-                new MenuItem("Co_py to Other Panel"), Name.COPY, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.COPY_TO_PANEL)),
+                NavigatorActions.Name.COPY, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -347,7 +356,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(NavigatorAreaSlots.AreaMenu.OTHER_PANEL_GROUP, 200, () -> new ActionControlProvider<>(
-                new MenuItem("_Move to Other Panel"), Name.MOVE, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.MOVE_TO_PANEL)),
+                NavigatorActions.Name.MOVE, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -365,7 +375,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(NavigatorAreaSlots.AreaMenu.OTHER_PANEL_GROUP, 300, () -> new ActionControlProvider<>(
-                new MenuItem("Send _to Other Panel"), Name.SEND_TO, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.SEND_TO)),
+                NavigatorActions.Name.SEND_TO, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -384,7 +395,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(NavigatorAreaSlots.AreaMenu.OTHER_PANEL_GROUP, 400, () -> new ActionControlProvider<>(
-                new MenuItem("Send Current to _Other Panel"), Name.SEND_CURRENT, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.SEND_CURRENT)),
+                NavigatorActions.Name.SEND_CURRENT, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -400,8 +412,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerModifyItems() {
         register(NavigatorAreaSlots.AreaMenu.MODIFY_GROUP, 100, () -> new ActionControlProvider<>(
-                new MenuItem("_Rename", new FontIconView(StorageUiIcons.RENAME)),
-                Name.RENAME, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.RENAME),
+                        new FontIconView(StorageUiIcons.RENAME)),
+                NavigatorActions.Name.RENAME, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -419,8 +432,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(NavigatorAreaSlots.AreaMenu.MODIFY_GROUP, 200, () -> new ActionControlProvider<>(
-                new MenuItem("_Delete", new FontIconView(StorageUiIcons.DELETE)),
-                Name.DELETE, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.DELETE),
+                        new FontIconView(StorageUiIcons.DELETE)),
+                NavigatorActions.Name.DELETE, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -440,7 +454,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerMarkItems() {
         register(NavigatorAreaSlots.AreaMenu.MARK_GROUP, 100, () -> new ActionControlProvider<>(
-                new MenuItem("Mark _All"), Name.MARK_ALL, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.MARK_ALL)),
+                NavigatorActions.Name.MARK_ALL, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -451,7 +466,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(NavigatorAreaSlots.AreaMenu.MARK_GROUP, 200, () -> new ActionControlProvider<>(
-                new MenuItem("U_nmark All"), Name.UNMARK_ALL, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.UNMARK_ALL)),
+                NavigatorActions.Name.UNMARK_ALL, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -462,7 +478,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(NavigatorAreaSlots.AreaMenu.MARK_GROUP, 300, () -> new ActionControlProvider<>(
-                new MenuItem("_Invert Marking"), Name.INVERT_MARKING, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.INVERT_MARKING)),
+                NavigatorActions.Name.INVERT_MARKING, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {
@@ -475,8 +492,9 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerPropertiesItems() {
         register(NavigatorAreaSlots.AreaMenu.PROPERTIES_GROUP, 100, () -> new ActionControlProvider<>(
-                new MenuItem("_Properties", new FontIconView(StorageUiIcons.PROPERTIES)),
-                Name.PROPERTIES, actionRegistry) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.PROPERTIES),
+                        new FontIconView(StorageUiIcons.PROPERTIES)),
+                NavigatorActions.Name.PROPERTIES, actionRegistry) {
 
             @Override
             public void initialize(NavigatorAreaView view) {

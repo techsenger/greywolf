@@ -18,8 +18,10 @@ package com.techsenger.greywolf.samples.plugin.registrars;
 
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
+import com.techsenger.greywolf.samples.plugin.i18n.SamplePluginBundle;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaPort;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogType;
@@ -47,11 +49,14 @@ public class ShowFileItemHandler extends AbstractAppHandler<ActionEvent> {
     @Override
     public void handle(ActionEvent event) {
         var app = getApp();
+        var registry = app.getBundleRegistry();
         NavigatorAreaPort areaPort = areaView.getViewModel();
         var file = areaPort.getFile();
-        var params = new AlertDialogParams(WindowType.NESTED, app.getSettings(), AlertDialogType.INFO);
+        var params = new AlertDialogParams(app, WindowType.NESTED, AlertDialogType.INFO);
         var dialogPort = areaView.getComposer().openAlertDialog(params);
-        dialogPort.setMessage(file != null ? "Current file: " + file.getName() : "No file is selected");
+        dialogPort.setMessage(file != null
+                ? I18nUtils.getText(registry, SamplePluginBundle.Registrars.CURRENT_FILE).formatted(file.getName())
+                : I18nUtils.getText(registry, SamplePluginBundle.Registrars.NO_FILE));
         dialogPort.setVisible(true);
     }
 }

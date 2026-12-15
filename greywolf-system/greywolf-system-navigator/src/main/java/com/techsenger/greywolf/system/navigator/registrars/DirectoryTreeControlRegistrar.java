@@ -22,6 +22,7 @@ import com.techsenger.greywolf.system.navigator.utils.ComponentUtils;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeView;
 import com.techsenger.greywolf.shared.slots.DirectoryTreeSlots.NodeMenu;
 import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import javafx.scene.control.MenuItem;
 
@@ -49,7 +50,7 @@ public class DirectoryTreeControlRegistrar extends AbstractAppControlRegistrar {
     @Override
     public void register() {
         register(ActionFileOwnerSlots.OPEN_GROUP, 100, VIEW_CLASS, () -> new SimpleControlProvider<>(
-                new MenuItem("_Open")) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.OPEN))) {
 
             @Override
             public void initialize(DirectoryTreeView<?> view) {
@@ -61,7 +62,7 @@ public class DirectoryTreeControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(ActionFileOwnerSlots.OPEN_GROUP, 200, VIEW_CLASS, () -> new SimpleControlProvider<>(
-                new MenuItem("Open in New _Tab")) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.OPEN_IN_NEW_TAB))) {
 
             @Override
             public void initialize(DirectoryTreeView<?> view) {
@@ -73,7 +74,7 @@ public class DirectoryTreeControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(NodeMenu.SEND_GROUP, 100, () -> new SimpleControlProvider<>(
-                new MenuItem("Send _to Other Panel")) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.SEND_TO))) {
 
             @Override
             public void initialize(DirectoryTreeView<?> view) {

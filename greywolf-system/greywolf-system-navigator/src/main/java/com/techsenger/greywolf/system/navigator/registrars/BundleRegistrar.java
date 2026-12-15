@@ -16,25 +16,25 @@
 
 package com.techsenger.greywolf.system.navigator.registrars;
 
-import com.techsenger.greywolf.core.GreyWolfApp;
-import com.techsenger.greywolf.system.navigator.actions.NavigatorActions;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
 import com.techsenger.shellfx.base.registrar.AbstractRegistrar;
 import com.techsenger.shellfx.base.registries.BundleRegistry;
+import java.util.ResourceBundle;
 
 /**
- * Registers the bundle with the texts of the actions of the Navigator plugin.
+ * Registers the bundle with the texts of the module.
  *
  * @author Pavel Castornii
  */
 public class BundleRegistrar extends AbstractRegistrar<BundleRegistry> {
 
-    public BundleRegistrar(GreyWolfApp app) {
-        super(app.getBundleRegistry());
+    public BundleRegistrar(BundleRegistry registry) {
+        super(registry);
     }
 
     @Override
     public void register() {
-        addRegistration(getRegistry().register(NavigatorActions.Bundle.NAVIGATOR,
-                NavigatorActions.loadBundle()));
+        var bundle = ResourceBundle.getBundle(AppNavigatorBundle.class.getPackageName() + ".navigator");
+        addRegistration(getRegistry().register(AppNavigatorBundle.class, bundle));
     }
 }

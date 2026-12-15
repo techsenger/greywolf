@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.greywolf.storage.ui.operation.DetailsDialogParams;
-import com.techsenger.shellfx.core.settings.ShellSettings;
+import com.techsenger.shellfx.core.ShellContextAccess;
 import com.techsenger.shellfx.core.window.WindowType;
 import java.util.Objects;
 
@@ -32,9 +32,9 @@ public class TransferringDialogParams extends DetailsDialogParams {
 
     private final TransferOperationType operationType;
 
-    public TransferringDialogParams(TransferringDialogConfig config, ShellSettings settings,
+    public TransferringDialogParams(TransferringDialogConfig config, ShellContextAccess contextAccess,
             TransferOperationType operationType) {
-        super(config, WindowType.NESTED, settings);
+        super(config, contextAccess, WindowType.NESTED);
         this.operationType = operationType;
     }
 
@@ -50,7 +50,6 @@ public class TransferringDialogParams extends DetailsDialogParams {
     @Override
     public void validate() {
         super.validate();
-        Objects.requireNonNull(getConfig());
         Objects.requireNonNull(operationType, "Operation type can't be null");
     }
 }

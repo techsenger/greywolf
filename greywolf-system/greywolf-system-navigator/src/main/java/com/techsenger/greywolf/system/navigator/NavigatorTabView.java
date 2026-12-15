@@ -35,7 +35,6 @@ import com.techsenger.greywolf.system.navigator.location.LocationTabViewModel;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarParams;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarPort;
 import com.techsenger.greywolf.system.navigator.toolbar.ToolBarView;
-import com.techsenger.shellfx.core.area.AreaParams;
 import com.techsenger.shellfx.core.dialog.DialogView;
 import com.techsenger.shellfx.core.registries.ControlBuilder;
 import com.techsenger.shellfx.core.tab.AbstractHostTabView;
@@ -47,6 +46,7 @@ import com.techsenger.shellfx.layout.dockhost.TabDockComposer;
 import com.techsenger.shellfx.layout.dockhost.TabDockPort;
 import com.techsenger.shellfx.layout.dockhost.TabDockView;
 import com.techsenger.shellfx.layout.dockhost.TabDockViewModel;
+import com.techsenger.shellfx.layout.tabhost.TabHostParams;
 import com.techsenger.shellfx.storage.ui.view.ActionFileOwnerView;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -226,15 +226,15 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
 
         protected ToolBarView createToolBar(NavigatorAreaPort areaPort) {
             var context = getShell().getContext();
-            var params = new ToolBarParams(context.getFileStorageRegistry(), context.getSettings(),
-                    getViewModel().getInitialDirectory());
+            var params = new ToolBarParams(context, getViewModel().getInitialDirectory());
             var builder = new ControlBuilder(context.getSlotRegistry(), context.getControlRegistry());
             return AppNavigatorComponentFactory.createToolBar(builder, context.getStylesheetRegistry(), areaPort, this,
                     params);
         }
 
         protected DockHostView<?> createLayout() {
-            var params = new DockHostParams(getViewModel().getConfig().getDockHost());
+            var params = new DockHostParams(getViewModel().getConfig().getDockHost(),
+                    getShell().getContext().getBundleRegistry());
             return LayoutComponentFactory.createDockHost(params);
         }
 
@@ -257,7 +257,8 @@ public final class NavigatorTabView extends AbstractHostTabView<NavigatorTabView
          * already STANDALONE when opened; {@link #ensureAccessoryTabDock()} attaches it appropriately either way.
          */
         protected TabDockView<?> createAccessoryTabDock() {
-            var viewModel = new TabDockViewModel<TabDockComposer>(new AreaParams(null));
+            var params = new TabHostParams(null, getShell().getContext().getBundleRegistry());
+            var viewModel = new TabDockViewModel<TabDockComposer>(params);
             var dock = new AccessoryTabDockView(viewModel, this::detachEmbeddedAccessory);
             dock.initialize();
             return dock;

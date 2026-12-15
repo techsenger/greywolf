@@ -44,7 +44,7 @@ public class TransferringItemHandler extends AbstractAppHandler<ActionEvent> {
         var app = getApp();
         var config = app.getConfigManager().getOrCreateConfig(TransferringDialogConfig.class,
                 TransferringDialogConfig::new);
-        var params = new TransferringDialogParams(config, app.getSettings(), TransferOperationType.COPY);
+        var params = new TransferringDialogParams(config, app, TransferOperationType.COPY);
         var view = AppStorageComponentFactory.createTransferringDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
         TransferringDialogPort port = view.getViewModel();

@@ -39,7 +39,8 @@ public class TerminalItemHandler extends AbstractAppHandler<ActionEvent> {
         var workspace = shell.getComposer().getWorkspace();
         var config = shell.getContext().getConfigManager()
                 .getOrCreateConfig(TerminalTabConfig.class, TerminalTabConfig::new);
-        var params = new TerminalTabParams(config, System.getProperty("user.home"));
+        var params = new TerminalTabParams(config, shell.getContext().getBundleRegistry(),
+                System.getProperty("user.home"));
         var view = AppTerminalComponentFactory.createTerminalTab(shell, workspace, params);
         workspace.getComposer().addTab(view);
         view.requestFocus();

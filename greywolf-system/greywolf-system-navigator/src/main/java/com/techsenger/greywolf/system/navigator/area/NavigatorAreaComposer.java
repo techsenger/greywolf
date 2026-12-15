@@ -17,9 +17,9 @@
 package com.techsenger.greywolf.system.navigator.area;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.AppSettings;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogParams;
 import com.techsenger.greywolf.system.navigator.mark.MarkDialogPort;
+import com.techsenger.shellfx.core.ShellContextAccess;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.ui.delete.DeleteOperation;
 import com.techsenger.greywolf.storage.ui.name.NameDialogParams;
@@ -28,7 +28,6 @@ import com.techsenger.greywolf.storage.ui.transfer.CopyOperation;
 import com.techsenger.greywolf.storage.ui.transfer.MoveOperation;
 import com.techsenger.greywolf.storage.ui.transfer.TransferDialogParams;
 import com.techsenger.patternfx.mvvm.ChildComposer;
-import com.techsenger.shellfx.core.config.ConfigManager;
 import com.techsenger.shellfx.core.dialog.DialogPort;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogPort;
@@ -102,9 +101,8 @@ public interface NavigatorAreaComposer extends ChildComposer {
      * Creates a delete run, without starting it - the view model must feed it the marked sources, then call
      * {@code DeleteOperation#start} itself once ready.
      *
-     * @param configManager provides the configs of the dialogs the run opens.
-     * @param settings the settings of those dialogs.
+     * @param contextAccess the context of the dialogs the run opens.
      * @return the not-yet-started operation.
      */
-    DeleteOperation createDeleteOperation(ConfigManager configManager, AppSettings settings);
+    DeleteOperation createDeleteOperation(ShellContextAccess contextAccess);
 }

@@ -61,7 +61,9 @@ public class OpenInTerminalItemHandler extends AbstractAppHandler<ActionEvent> {
         var shell = getShell();
         var config = shell.getContext().getConfigManager()
                 .getOrCreateConfig(TerminalTabConfig.class, TerminalTabConfig::new);
-        var view = AppTerminalComponentFactory.createTerminalTab(shell, container, new TerminalTabParams(config, path));
+        var view = AppTerminalComponentFactory.createTerminalTab(shell, container,
+                new TerminalTabParams(config, shell.getContext().getBundleRegistry(),
+                path));
         container.getComposer().addTab(view);
         view.requestFocus();
     }

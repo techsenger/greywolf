@@ -17,9 +17,11 @@
 package com.techsenger.greywolf.storage.ui.delete;
 
 import com.techsenger.greywolf.storage.base.delete.DeleteProgress;
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
 import com.techsenger.greywolf.storage.ui.operation.AbstractDetailsDialogView;
 import com.techsenger.greywolf.storage.ui.operation.ProgressFormats;
 import com.techsenger.greywolf.storage.ui.operation.ProgressViewUtils;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.material.button.ResultButton;
 import com.techsenger.shellfx.material.style.Spacing;
@@ -43,7 +45,7 @@ public final class DeletingDialogView extends AbstractDetailsDialogView<Deleting
 
     private final GridPane mainGridPane = new GridPane();
 
-    private final Label currentLabel = new Label("Deleting");
+    private final Label currentLabel = new Label();
 
     private final Label currentValueLabel = new Label();
 
@@ -52,37 +54,37 @@ public final class DeletingDialogView extends AbstractDetailsDialogView<Deleting
      */
     private final HBox currentValueBox = new HBox(currentValueLabel);
 
-    private final Label totalItemsLabel = new Label("Total Items");
+    private final Label totalItemsLabel = new Label();
 
     private final ProgressBar totalItemsBar = new ProgressBar(0);
 
     private final Label totalItemsPercentLabel = new Label();
 
-    private final Label detailsLabel = new Label("Details");
+    private final Label detailsLabel = new Label();
 
     private final GridPane detailsGridPane = new GridPane();
 
-    private final Label totalItemsAbsoluteLabel = new Label("Total Items");
+    private final Label totalItemsAbsoluteLabel = new Label();
 
     private final Label totalItemsAbsoluteValueLabel = new Label();
 
-    private final Label totalSizeAbsoluteLabel = new Label("Total Size");
+    private final Label totalSizeAbsoluteLabel = new Label();
 
     private final Label totalSizeAbsoluteValueLabel = new Label();
 
-    private final Label elapsedLabel = new Label("Elapsed");
+    private final Label elapsedLabel = new Label();
 
     private final Label elapsedValueLabel = new Label();
 
-    private final Label etaLabel = new Label("ETA");
+    private final Label etaLabel = new Label();
 
     private final Label etaValueLabel = new Label();
 
-    private final Label speedLabel = new Label("Speed");
+    private final Label speedLabel = new Label();
 
     private final Label speedValueLabel = new Label();
 
-    private final ResultButton cancelButton = new ResultButton(DeletingDialogButtons.CANCEL, "Cancel");
+    private final ResultButton cancelButton = new ResultButton(DeletingDialogButtons.CANCEL);
 
     public DeletingDialogView(DeletingDialogViewModel<?> viewModel, StylesheetRegistry stylesheetRegistry) {
         super(viewModel, stylesheetRegistry);
@@ -96,6 +98,16 @@ public final class DeletingDialogView extends AbstractDetailsDialogView<Deleting
     @Override
     protected void build() {
         super.build();
+        var registry = getViewModel().getBundleRegistry();
+        currentLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Delete.CURRENT));
+        totalItemsLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Delete.TOTAL_ITEMS));
+        detailsLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.DETAILS));
+        totalItemsAbsoluteLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Delete.TOTAL_ITEMS));
+        totalSizeAbsoluteLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.TOTAL_SIZE));
+        elapsedLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.ELAPSED));
+        etaLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Delete.ETA));
+        speedLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Delete.SPEED));
+        cancelButton.setText(I18nUtils.getText(registry, AppStorageUiBundle.CANCEL));
         var css = ProgressFormats.class.getResource("progress-dialog.css").toExternalForm();
         getContentBox().getStylesheets().add(css);
 
@@ -200,6 +212,7 @@ public final class DeletingDialogView extends AbstractDetailsDialogView<Deleting
                 progress.totalBytes()));
         elapsedValueLabel.setText(ProgressFormats.formatDuration(progress.elapsedMillis()));
         etaValueLabel.setText(ProgressFormats.formatDuration(progress.estimatedRemainingMillis()));
-        speedValueLabel.setText(String.format("%.1f items/s", progress.itemsPerSecond()));
+        speedValueLabel.setText(I18nUtils.getText(getViewModel().getBundleRegistry(),
+                AppStorageUiBundle.Delete.ITEMS_PER_SECOND).formatted(progress.itemsPerSecond()));
     }
 }

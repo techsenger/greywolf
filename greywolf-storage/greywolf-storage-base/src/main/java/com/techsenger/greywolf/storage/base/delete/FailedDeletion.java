@@ -16,6 +16,9 @@
 
 package com.techsenger.greywolf.storage.base.delete;
 
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.i18n.TextKey;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.storage.base.StorageFile;
 
 /**
@@ -23,9 +26,12 @@ import com.techsenger.shellfx.storage.base.StorageFile;
  *
  * @param file the entry that failed.
  * @param cause the exception raised while deleting it.
- * @param message an already human-readable description of {@code cause}, suitable for display as-is.
+ * @param messageKey an already human-readable description of {@code cause}, suitable for display as-is.
  * @author Pavel Castornii
  */
-public record FailedDeletion(StorageFile file, Exception cause, String message) {
+public record FailedDeletion(StorageFile file, Exception cause, TextKey messageKey, String messageArgument) {
 
+    public String message(BundleRegistry registry) {
+        return I18nUtils.getText(registry, messageKey).formatted(messageArgument);
+    }
 }

@@ -16,10 +16,9 @@
 
 package com.techsenger.greywolf.system.navigator.toolbar;
 
+import com.techsenger.greywolf.core.AppShellContextAccess;
 import com.techsenger.greywolf.core.panels.AbstractPanelToolBarViewModel;
-import com.techsenger.shellfx.core.settings.ShellSettings;
 import com.techsenger.shellfx.storage.base.StorageFile;
-import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 
 /**
  *
@@ -27,14 +26,8 @@ import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
  */
 public final class ToolBarViewModel extends AbstractPanelToolBarViewModel<ToolBarComposer> implements ToolBarPort {
 
-    private final FileStorageRegistry storageRegistry;
-
-    private final ShellSettings settings;
-
     public ToolBarViewModel(ToolBarParams params) {
         super(params);
-        this.storageRegistry = params.getStorageRegistry();
-        this.settings = params.getSettings();
     }
 
     @Override
@@ -47,12 +40,8 @@ public final class ToolBarViewModel extends AbstractPanelToolBarViewModel<ToolBa
         return (ToolBarParams) super.getParams();
     }
 
-    FileStorageRegistry getStorageRegistry() {
-        return storageRegistry;
-    }
-
-    ShellSettings getSettings() {
-        return settings;
+    AppShellContextAccess getContextAccess() {
+        return getParams().getContextAccess();
     }
 
     StorageFile getInitialDirectory() {

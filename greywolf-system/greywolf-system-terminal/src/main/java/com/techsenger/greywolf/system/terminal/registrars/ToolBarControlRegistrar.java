@@ -24,6 +24,7 @@ import com.techsenger.greywolf.shared.style.SharedIcons;
 import com.techsenger.greywolf.system.terminal.area.TerminalAreaPort;
 import com.techsenger.greywolf.system.terminal.area.TerminalCommand;
 import com.techsenger.greywolf.system.terminal.area.TerminalPaletteType;
+import com.techsenger.greywolf.system.terminal.i18n.AppTerminalBundle;
 import com.techsenger.greywolf.system.terminal.slots.ToolBarSlots;
 import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.greywolf.system.terminal.toolbar.ToolBarView;
@@ -131,52 +132,65 @@ public class ToolBarControlRegistrar extends AbstractAppControlRegistrar {
     }
 
     private void registerNewButton() {
-        register(ToolBarSlots.DEFAULT_GROUP, 100, () -> new ButtonProvider(SharedIcons.ADD, "New",
+        register(ToolBarSlots.DEFAULT_GROUP, 100,
+                () -> new ButtonProvider(SharedIcons.ADD, getI18nText(AppTerminalBundle.Registrars.NEW_TOOL_TIP),
                 null, TerminalAreaPort::onAddNew));
     }
 
     private void registerClearButton() {
-        register(ToolBarSlots.DEFAULT_GROUP, 200, () -> new ButtonProvider(SharedIcons.CLEAR, "Clear",
+        register(ToolBarSlots.DEFAULT_GROUP, 200,
+                () -> new ButtonProvider(SharedIcons.CLEAR, getI18nText(AppTerminalBundle.Registrars.CLEAR),
                 null, area -> area.onCommand(TerminalCommand.CLEAR)));
     }
 
     private void registerCopyButton() {
-        register(ToolBarSlots.DEFAULT_GROUP, 300, () -> new ButtonProvider(SharedIcons.COPY, "Copy",
+        register(ToolBarSlots.DEFAULT_GROUP, 300,
+                () -> new ButtonProvider(SharedIcons.COPY, getI18nText(AppTerminalBundle.Registrars.COPY),
                 area -> area.selectedTextProperty().isNull(), area -> area.onCommand(TerminalCommand.COPY)));
     }
 
     private void registerPasteButton() {
-        register(ToolBarSlots.DEFAULT_GROUP, 400, () -> new ButtonProvider(SharedIcons.PASTE, "Paste",
+        register(ToolBarSlots.DEFAULT_GROUP, 400,
+                () -> new ButtonProvider(SharedIcons.PASTE, getI18nText(AppTerminalBundle.Registrars.PASTE),
                 null, area -> area.onCommand(TerminalCommand.PASTE)));
     }
 
     private void registerSelectAllButton() {
-        register(ToolBarSlots.DEFAULT_GROUP, 500, () -> new ButtonProvider(SharedIcons.SELECT_ALL, "Select All",
+        register(ToolBarSlots.DEFAULT_GROUP, 500,
+                () -> new ButtonProvider(SharedIcons.SELECT_ALL,
+                        getI18nText(AppTerminalBundle.Registrars.SELECT_ALL),
                 null, area -> area.onCommand(TerminalCommand.SELECT_ALL)));
     }
 
     private void registerFindButton() {
-        register(ToolBarSlots.DEFAULT_GROUP, 600, () -> new ButtonProvider(SharedIcons.FIND, "Find",
+        register(ToolBarSlots.DEFAULT_GROUP, 600,
+                () -> new ButtonProvider(SharedIcons.FIND, getI18nText(AppTerminalBundle.Registrars.FIND),
                 null, TerminalAreaPort::onShowFind));
     }
 
     private void registerPageUpButton() {
-        register(ToolBarSlots.DEFAULT_GROUP, 700, () -> new ButtonProvider(TerminalIcons.PAGE_UP, "Page Up",
+        register(ToolBarSlots.DEFAULT_GROUP, 700,
+                () -> new ButtonProvider(TerminalIcons.PAGE_UP, getI18nText(AppTerminalBundle.Registrars.PAGE_UP),
                 null, area -> area.onCommand(TerminalCommand.PAGE_UP)));
     }
 
     private void registerPageDownButton() {
-        register(ToolBarSlots.DEFAULT_GROUP, 800, () -> new ButtonProvider(TerminalIcons.PAGE_DOWN, "Page Down",
+        register(ToolBarSlots.DEFAULT_GROUP, 800,
+                () -> new ButtonProvider(TerminalIcons.PAGE_DOWN,
+                        getI18nText(AppTerminalBundle.Registrars.PAGE_DOWN),
                 null, area -> area.onCommand(TerminalCommand.PAGE_DOWN)));
     }
 
     private void registerLineUpButton() {
-        register(ToolBarSlots.DEFAULT_GROUP, 900, () -> new ButtonProvider(TerminalIcons.LINE_UP, "Line Up",
+        register(ToolBarSlots.DEFAULT_GROUP, 900,
+                () -> new ButtonProvider(TerminalIcons.LINE_UP, getI18nText(AppTerminalBundle.Registrars.LINE_UP),
                 null, area -> area.onCommand(TerminalCommand.LINE_UP)));
     }
 
     private void registerLineDownButton() {
-        register(ToolBarSlots.DEFAULT_GROUP, 1000, () -> new ButtonProvider(TerminalIcons.LINE_DOWN, "Line Down",
+        register(ToolBarSlots.DEFAULT_GROUP, 1000,
+                () -> new ButtonProvider(TerminalIcons.LINE_DOWN,
+                        getI18nText(AppTerminalBundle.Registrars.LINE_DOWN),
                 null, area -> area.onCommand(TerminalCommand.LINE_DOWN)));
     }
 
@@ -194,12 +208,13 @@ public class ToolBarControlRegistrar extends AbstractAppControlRegistrar {
     }
 
     private void registerPaletteLabel() {
-        register(ToolBarSlots.DEFAULT_GROUP, 10050, () -> new SimpleControlProvider<>(new Label("Palette")));
+        register(ToolBarSlots.DEFAULT_GROUP, 10050,
+                () -> new SimpleControlProvider<>(new Label(getI18nText(AppTerminalBundle.Registrars.PALETTE))));
     }
 
     private void registerPaletteComboBox() {
-        register(ToolBarSlots.DEFAULT_GROUP, 10100, () -> new SimpleControlProvider<ToolBarView,
-                ComboBox<TerminalPaletteType>>() {
+        register(ToolBarSlots.DEFAULT_GROUP, 10100,
+                () -> new SimpleControlProvider<ToolBarView, ComboBox<TerminalPaletteType>>() {
 
             private @Nullable ChangeListener<TerminalPaletteType> paletteTypeListener;
 
@@ -219,7 +234,7 @@ public class ToolBarControlRegistrar extends AbstractAppControlRegistrar {
                             if (item == null || empty) {
                                 setGraphic(null);
                             } else {
-                                setText(item.getName());
+                                setText(item.getText(getApp().getBundleRegistry()));
                             }
                         }
                     };

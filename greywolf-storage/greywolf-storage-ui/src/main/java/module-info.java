@@ -35,9 +35,11 @@ module com.techsenger.greywolf.storage.ui {
 
     exports com.techsenger.greywolf.storage.ui;
     exports com.techsenger.greywolf.storage.ui.delete;
+    exports com.techsenger.greywolf.storage.ui.i18n;
     exports com.techsenger.greywolf.storage.ui.name;
     exports com.techsenger.greywolf.storage.ui.operation;
     exports com.techsenger.greywolf.storage.ui.properties;
+    exports com.techsenger.greywolf.storage.ui.registrars;
     exports com.techsenger.greywolf.storage.ui.slots;
     exports com.techsenger.greywolf.storage.ui.style;
     exports com.techsenger.greywolf.storage.ui.transfer;

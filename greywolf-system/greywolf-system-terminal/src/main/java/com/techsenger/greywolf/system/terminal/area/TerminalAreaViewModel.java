@@ -20,10 +20,10 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.pty4j.PtyProcess;
 import com.pty4j.PtyProcessBuilder;
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.AppSettings;
-import com.techsenger.greywolf.system.terminal.TerminalTabPort;
+import com.techsenger.greywolf.core.AppShellContextAccess;
 import com.techsenger.greywolf.system.terminal.find.FindPanelPort;
 import com.techsenger.jeditermfx.core.util.Platform;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.area.AbstractAreaViewModel;
 import com.techsenger.shellfx.core.config.ConfigUtils;
 import com.techsenger.shellfx.core.settings.SettingsListener;
@@ -46,12 +46,6 @@ import javafx.beans.property.SimpleObjectProperty;
  */
 public class TerminalAreaViewModel extends AbstractAreaViewModel<TerminalAreaComposer>
         implements TerminalAreaPort {
-
-    private final AppSettings settings;
-
-    private final TerminalTabPort tab;
-
-    private final String path;
 
     private final ObservableSource<Void> createTerminalSource = new SimpleObservableSource<>();
 
@@ -77,14 +71,11 @@ public class TerminalAreaViewModel extends AbstractAreaViewModel<TerminalAreaCom
 
     public TerminalAreaViewModel(TerminalAreaParams params) {
         super(params);
-        this.settings = params.getSettings();
-        this.tab = params.getTab();
-        this.path = params.getPath();
     }
 
     @Override
     public void onAddNew() {
-        tab.getComposerAccess().openNewTerminal(path);
+        getParams().getTab().getComposerAccess().openNewTerminal(getParams().getPath());
     }
 
     @Override
@@ -196,21 +187,21 @@ public class TerminalAreaViewModel extends AbstractAreaViewModel<TerminalAreaCom
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        this.ttyConnector = createTtyConnector(path);
+        this.ttyConnector = createTtyConnector(getParams().getPath());
         this.settingsProvider = createSettingsProvider();
         this.paletteType.addListener((ov, oldV, newV) -> {
             terminalPalette.setPaletteType(newV);
             requestFocus();
         });
         createTerminalSource.next(null);
-        settings.addListener(settingsListener);
+        getContextAccess().getSettings().addListener(settingsListener);
     }
 
     @Override
     protected void postDeinitialize() {
         super.postDeinitialize();
         this.ttyConnector.close();
-        settings.removeListener(settingsListener);
+        getContextAccess().getSettings().removeListener(settingsListener);
     }
 
     protected void onOpenLink(String url) {
@@ -231,6 +222,10 @@ public class TerminalAreaViewModel extends AbstractAreaViewModel<TerminalAreaCom
         requestFocus();
     }
 
+    BundleRegistry getBundleRegistry() {
+        return getContextAccess().getBundleRegistry();
+    }
+
     ObservableSource<Void> createTerminalSource() {
         return createTerminalSource;
     }
@@ -244,9 +239,10 @@ public class TerminalAreaViewModel extends AbstractAreaViewModel<TerminalAreaCom
     }
 
     private TerminalSettingsProvider createSettingsProvider() {
-        this.appliedTheme = settings.getAppearance().getTheme();
+        var appearance = getContextAccess().getSettings().getAppearance();
+        this.appliedTheme = appearance.getTheme();
         this.terminalPalette = new TerminalPalette(appliedTheme, getPaletteType());
-        return new TerminalSettingsProvider(settings.getAppearance().getMonospaceFont(), terminalPalette);
+        return new TerminalSettingsProvider(appearance.getMonospaceFont(), terminalPalette);
     }
 
     private PtyProcessTtyConnector createTtyConnector(String directory) {
@@ -270,11 +266,15 @@ public class TerminalAreaViewModel extends AbstractAreaViewModel<TerminalAreaCom
     }
 
     private void applySettings() {
-        var theme = settings.getAppearance().getTheme();
+        var theme = getContextAccess().getSettings().getAppearance().getTheme();
         if (theme != appliedTheme) {
             appliedTheme = theme;
             terminalPalette.setTheme(theme);
             requestFocus();
         }
+    }
+
+    private AppShellContextAccess getContextAccess() {
+        return getParams().getContextAccess();
     }
 }

@@ -18,8 +18,10 @@ package com.techsenger.greywolf.core.internal.plugin;
 
 import atlantafx.base.theme.Styles;
 import com.techsenger.annotations.Nullable;
+import com.techsenger.greywolf.core.i18n.AppCoreBundle;
 import com.techsenger.greywolf.core.style.CoreIcons;
-import com.techsenger.shellfx.core.ShellContext;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.i18n.TextKey;
 import com.techsenger.shellfx.core.dialog.AbstractDialogView;
 import com.techsenger.shellfx.core.dialog.DialogView;
 import com.techsenger.shellfx.core.window.AbstractFrameWindowView;
@@ -34,6 +36,7 @@ import com.techsenger.shellfx.material.style.Spacing;
 import com.techsenger.shellfx.material.style.StyleClasses;
 import com.techsenger.shellfx.shared.style.SharedIcons;
 import com.techsenger.shellfx.storage.ui.StorageComponentFactory;
+import com.techsenger.shellfx.storage.ui.StorageShellContext;
 import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogParams;
 import com.techsenger.shellfx.storage.ui.chooser.FileChooserDialogPort;
 import com.techsenger.toolkit.fx.Spacer;
@@ -119,39 +122,39 @@ public final class PluginDialogView extends AbstractDialogView<PluginDialogViewM
 
     private final VBox leftBox = new VBox(toolBar, tableView);
 
-    private final Label nameLabel = new Label("Name");
+    private final Label nameLabel = new Label();
 
     private final TextField nameTextField = new TextField();
 
-    private final Label versionLabel = new Label("Version");
+    private final Label versionLabel = new Label();
 
     private final TextField versionTextField = new TextField();
 
-    private final Label stateLabel = new Label("State");
+    private final Label stateLabel = new Label();
 
     private final TextField stateTextField = new TextField();
 
-    private final Label categoryLabel = new Label("Category");
+    private final Label categoryLabel = new Label();
 
     private final TextField categoryTextField = new TextField();
 
-    private final Label vendorLabel = new Label("Vendor");
+    private final Label vendorLabel = new Label();
 
     private final TextField vendorTextField = new TextField();
 
-    private final Label pricingLabel = new Label("Pricing");
+    private final Label pricingLabel = new Label();
 
     private final TextField pricingTextField = new TextField();
 
-    private final Label licenseLabel = new Label("License");
+    private final Label licenseLabel = new Label();
 
     private final TextField licenseTextField = new TextField();
 
-    private final Label homepageLabel = new Label("Homepage");
+    private final Label homepageLabel = new Label();
 
     private final Hyperlink homepageHyperlink = new Hyperlink();
 
-    private final Label descriptionLabel = new Label("Description");
+    private final Label descriptionLabel = new Label();
 
     private final TextArea descriptionTextArea = new TextArea();
 
@@ -159,13 +162,13 @@ public final class PluginDialogView extends AbstractDialogView<PluginDialogViewM
 
     private final SplitPane splitPane = new SplitPane(leftBox, gridPane);
 
-    private final ResultButton closeButton = new ResultButton(PluginDialogButtons.CLOSE, "Close");
+    private final ResultButton closeButton = new ResultButton(PluginDialogButtons.CLOSE);
 
     private final CheckBox selectAllCheckBox = new CheckBox();
 
-    private final ShellContext context;
+    private final StorageShellContext context;
 
-    public PluginDialogView(PluginDialogViewModel viewModel, ShellContext context) {
+    public PluginDialogView(PluginDialogViewModel viewModel, StorageShellContext context) {
         super(viewModel, context.getStylesheetRegistry());
         this.context = context;
     }
@@ -188,6 +191,16 @@ public final class PluginDialogView extends AbstractDialogView<PluginDialogViewM
     @Override
     protected void build() {
         super.build();
+        nameLabel.setText(getI18nText(AppCoreBundle.Plugin.NAME));
+        versionLabel.setText(getI18nText(AppCoreBundle.Plugin.VERSION));
+        stateLabel.setText(getI18nText(AppCoreBundle.Plugin.STATE));
+        categoryLabel.setText(getI18nText(AppCoreBundle.Plugin.CATEGORY));
+        vendorLabel.setText(getI18nText(AppCoreBundle.Plugin.VENDOR));
+        pricingLabel.setText(getI18nText(AppCoreBundle.Plugin.PRICING));
+        licenseLabel.setText(getI18nText(AppCoreBundle.Plugin.LICENSE));
+        homepageLabel.setText(getI18nText(AppCoreBundle.Plugin.HOMEPAGE));
+        descriptionLabel.setText(getI18nText(AppCoreBundle.Plugin.DESCRIPTION));
+        closeButton.setText(getI18nText(AppCoreBundle.Plugin.CLOSE));
         var css = PluginDialogView.class.getResource("plugin-dialog.css").toExternalForm();
         getContentBox().getStylesheets().add(css);
         buildToolBar();
@@ -246,13 +259,17 @@ public final class PluginDialogView extends AbstractDialogView<PluginDialogViewM
 
     private void buildToolBar() {
         toolBar.getStyleClass().addAll(StyleClasses.BLEND, StyleClasses.LOCAL);
-        setupButton(this.addButton, "Add");
-        setupButton(this.removeButton, "Remove");
-        setupButton(this.installButton, "Install");
-        setupButton(this.uninstallButton, "Uninstall");
-        setupButton(this.activateButton, "Activate");
-        setupButton(this.deactivateButton, "Deactivate");
-        setupButton(this.refreshButton, "Refresh");
+        setupButton(this.addButton, getI18nText(AppCoreBundle.Plugin.ADD));
+        setupButton(this.removeButton, getI18nText(AppCoreBundle.Plugin.REMOVE));
+        setupButton(this.installButton, getI18nText(AppCoreBundle.Plugin.INSTALL));
+        setupButton(this.uninstallButton, getI18nText(AppCoreBundle.Plugin.UNINSTALL));
+        setupButton(this.activateButton, getI18nText(AppCoreBundle.Plugin.ACTIVATE));
+        setupButton(this.deactivateButton, getI18nText(AppCoreBundle.Plugin.DEACTIVATE));
+        setupButton(this.refreshButton, getI18nText(AppCoreBundle.Plugin.REFRESH));
+    }
+
+    private String getI18nText(TextKey key) {
+        return I18nUtils.getText(getViewModel().getBundleRegistry(), key);
     }
 
     private void setupButton(Button button, String tooltip) {
@@ -272,28 +289,33 @@ public final class PluginDialogView extends AbstractDialogView<PluginDialogViewM
         checkColumn.getStyleClass().add("check-column-header");
         this.tableView.getColumns().add(checkColumn);
 
-        TableColumn<ObservablePlugin, String> nameColumn = new TableColumn<>("Name");
+        TableColumn<ObservablePlugin, String> nameColumn = new TableColumn<>(getI18nText(AppCoreBundle.Plugin.NAME));
         nameColumn.setCellValueFactory(cellData -> cellData.getValue().nameProperty());
         nameColumn.setEditable(false);
         this.tableView.getColumns().add(nameColumn);
 
-        TableColumn<ObservablePlugin, String> categoryColumn = new TableColumn<>("Category");
+        TableColumn<ObservablePlugin, String> categoryColumn = new TableColumn<>(
+                getI18nText(AppCoreBundle.Plugin.CATEGORY));
         categoryColumn.setCellValueFactory(cellData -> {
             var cat = cellData.getValue().getCategory();
-            return new ReadOnlyObjectWrapper<>(cat == null ? null : cat.getText());
+            return new ReadOnlyObjectWrapper<>(cat == null ? null : cat.getText(getViewModel().getBundleRegistry()));
         });
         categoryColumn.setEditable(false);
         this.tableView.getColumns().add(categoryColumn);
 
-        TableColumn<ObservablePlugin, String> stateColumn = new TableColumn<>("State");
-        stateColumn.setCellValueFactory(cellData -> cellData.getValue().stateProperty().map(PluginState::getText));
+        TableColumn<ObservablePlugin, String> stateColumn = new TableColumn<>(getI18nText(AppCoreBundle.Plugin.STATE));
+        stateColumn.setCellValueFactory(
+                cellData -> cellData.getValue().stateProperty().map(
+                        state -> state.getText(getViewModel().getBundleRegistry())));
         stateColumn.setEditable(false);
         this.tableView.getColumns().add(stateColumn);
 
-        TableColumn<ObservablePlugin, String> pricingColumn = new TableColumn<>("Pricing");
+        TableColumn<ObservablePlugin, String> pricingColumn = new TableColumn<>(
+                getI18nText(AppCoreBundle.Plugin.PRICING));
         pricingColumn.setCellValueFactory(cellData -> {
             var pricing = cellData.getValue().getPricing();
-            return new ReadOnlyObjectWrapper<>(pricing == null ? null : pricing.getText());
+            return new ReadOnlyObjectWrapper<>(pricing == null ? null
+                    : pricing.getText(getViewModel().getBundleRegistry()));
         });
         pricingColumn.setEditable(false);
         this.tableView.getColumns().add(pricingColumn);
@@ -405,9 +427,11 @@ public final class PluginDialogView extends AbstractDialogView<PluginDialogViewM
         } else {
             nameTextField.setText(plugin.getName());
             versionTextField.setText(plugin.getComponentConfig().getVersion().getFull());
-            stateTextField.setText(plugin.getState().getText());
-            categoryTextField.setText(plugin.getCategory() == null ? null : plugin.getCategory().getText());
-            pricingTextField.setText(plugin.getPricing() == null ? null : plugin.getPricing().getText());
+            stateTextField.setText(plugin.getState().getText(getViewModel().getBundleRegistry()));
+            categoryTextField.setText(plugin.getCategory() == null ? null
+                    : plugin.getCategory().getText(getViewModel().getBundleRegistry()));
+            pricingTextField.setText(plugin.getPricing() == null ? null
+                    : plugin.getPricing().getText(getViewModel().getBundleRegistry()));
             vendorTextField.setText(plugin.getVendor());
             licenseTextField.setText(plugin.getLicense());
             homepageHyperlink.setText(plugin.getHomepage());

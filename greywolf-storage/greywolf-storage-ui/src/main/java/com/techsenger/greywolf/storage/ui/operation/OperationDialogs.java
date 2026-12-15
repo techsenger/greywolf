@@ -17,8 +17,7 @@
 package com.techsenger.greywolf.storage.ui.operation;
 
 import com.techsenger.greywolf.storage.base.operation.ErrorResolution;
-import com.techsenger.shellfx.core.config.ConfigManager;
-import com.techsenger.shellfx.core.settings.ShellSettings;
+import com.techsenger.shellfx.core.ShellContextAccess;
 import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogButtons;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
@@ -60,14 +59,11 @@ public final class OperationDialogs {
 
     private final OperationComposer composer;
 
-    private final ConfigManager configManager;
+    private final ShellContextAccess contextAccess;
 
-    private final ShellSettings settings;
-
-    public OperationDialogs(OperationComposer composer, ConfigManager configManager, ShellSettings settings) {
+    public OperationDialogs(OperationComposer composer, ShellContextAccess contextAccess) {
         this.composer = composer;
-        this.configManager = configManager;
-        this.settings = settings;
+        this.contextAccess = contextAccess;
     }
 
     /**
@@ -77,7 +73,7 @@ public final class OperationDialogs {
      * @param message the text to show.
      */
     public void showAlert(AlertDialogType type, String message) {
-        var params = new AlertDialogParams(WindowType.NESTED, settings, type);
+        var params = new AlertDialogParams(contextAccess, WindowType.NESTED, type);
         var dialog = composer.openAlertDialog(params);
         dialog.setMessage(message);
         dialog.setVisible(true);
@@ -91,7 +87,7 @@ public final class OperationDialogs {
      * @param onNo runs when the user declines.
      */
     public void confirm(String message, Runnable onYes, Runnable onNo) {
-        var params = new AlertDialogParams(WindowType.NESTED, settings, AlertDialogType.CONFIRMATION);
+        var params = new AlertDialogParams(contextAccess, WindowType.NESTED, AlertDialogType.CONFIRMATION);
         var dialog = composer.openAlertDialog(params);
         dialog.setMessage(message);
         dialog.setOnResult((name) -> {
@@ -115,9 +111,10 @@ public final class OperationDialogs {
      */
     public ErrorResolution askErrorResolution(String message, String filePath) {
         return blockingAsk(future -> {
-            var config = configManager.getOrCreateConfig(OperationErrorDialogConfig.class,
+            var config = contextAccess.getConfigManager().getOrCreateConfig(OperationErrorDialogConfig.class,
                     OperationErrorDialogConfig::new);
-            var dialog = composer.openOperationErrorDialog(new OperationErrorDialogParams(config, settings));
+            var dialog = composer.openOperationErrorDialog(new OperationErrorDialogParams(config,
+                    contextAccess));
             dialog.setMessage(message);
             dialog.setFilePath(filePath);
             dialog.setOnResult((buttonName) -> {

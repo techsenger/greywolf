@@ -43,7 +43,7 @@ public class RenameItemHandler extends AbstractAppHandler<ActionEvent> {
         var app = getApp();
         var config = app.getConfigManager().getOrCreateConfig(NameDialogConfig.class,
                 NameDialogConfig::new);
-        var params = new NameDialogParams(config, app.getSettings(), NameDialogType.RENAME);
+        var params = new NameDialogParams(config, app, NameDialogType.RENAME);
         var view = AppStorageComponentFactory.createNameDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
         TextsDialogPort port = view.getViewModel();

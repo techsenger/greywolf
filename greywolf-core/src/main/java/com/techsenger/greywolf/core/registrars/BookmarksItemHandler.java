@@ -41,14 +41,11 @@ public class BookmarksItemHandler extends AbstractAppHandler<ActionEvent> {
     @Override
     public void handle(ActionEvent event) {
         var app = getApp();
-        var storageRegistry = app.getFileStorageRegistry();
-        if (storageRegistry.getBookmarkStorage().isEmpty()) {
+        if (app.getFileStorageRegistry().getBookmarkStorage().isEmpty()) {
             return;
         }
-        var configManager = app.getConfigManager();
-        var config = configManager.getOrCreateConfig(BookmarksDialogConfig.class, BookmarksDialogConfig::new);
-        var params = new BookmarksDialogParams(config, WindowType.TOP_LEVEL, app.getSettings(), storageRegistry,
-                configManager);
+        var config = app.getConfigManager().getOrCreateConfig(BookmarksDialogConfig.class, BookmarksDialogConfig::new);
+        var params = new BookmarksDialogParams(config, app, WindowType.TOP_LEVEL);
         var view = StorageComponentFactory.createBookmarksDialog(app, params);
         view.getWindow().initOwner(getShell().getWindow());
         view.getWindow().initModality(Modality.APPLICATION_MODAL);

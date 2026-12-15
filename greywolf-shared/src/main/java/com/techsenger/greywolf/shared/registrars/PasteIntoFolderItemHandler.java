@@ -73,9 +73,9 @@ public class PasteIntoFolderItemHandler extends AbstractAppHandler<ActionEvent> 
             return;
         }
         var cut = content.getOperation() == ClipboardOperation.CUT;
-        var configManager = getApp().getConfigManager();
-        var config = configManager.getOrCreateConfig(TargetDialogConfig.class, TargetDialogConfig::new);
-        var params = new TargetDialogParams(config, getApp().getSettings(), configManager,
+        var config = getApp().getConfigManager().getOrCreateConfig(TargetDialogConfig.class,
+                TargetDialogConfig::new);
+        var params = new TargetDialogParams(config, getApp(),
                 cut ? TransferOperationType.MOVE : TransferOperationType.COPY, content.getFiles(),
                 content.getDirectory());
         var composer = new DefaultTransferComposer(container, getApp().getStylesheetRegistry());

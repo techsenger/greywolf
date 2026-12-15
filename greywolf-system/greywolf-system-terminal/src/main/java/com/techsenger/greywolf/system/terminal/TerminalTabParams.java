@@ -16,6 +16,7 @@
 
 package com.techsenger.greywolf.system.terminal;
 
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.tab.TabParams;
 import java.util.Objects;
 
@@ -27,9 +28,16 @@ public class TerminalTabParams extends TabParams {
 
     private final String path;
 
-    public TerminalTabParams(TerminalTabConfig config, String path) {
+    private final BundleRegistry bundleRegistry;
+
+    public TerminalTabParams(TerminalTabConfig config, BundleRegistry bundleRegistry, String path) {
         super(config);
         this.path = path;
+        this.bundleRegistry = bundleRegistry;
+    }
+
+    public BundleRegistry getBundleRegistry() {
+        return bundleRegistry;
     }
 
     public String getPath() {

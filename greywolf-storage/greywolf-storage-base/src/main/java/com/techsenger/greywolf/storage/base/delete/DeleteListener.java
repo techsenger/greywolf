@@ -61,9 +61,9 @@ public interface DeleteListener {
     void onCancelled();
 
     /**
-     * Reports that the run was aborted by the user's choice after a failure.
+     * Reports that the user chose to abort the run after a failure.
      *
-     * @param reason a human-readable description of why the run was aborted.
+     * @param failure the failure the user was asked about, the same as passed to {@code onError}.
      */
-    void onAborted(String reason);
+    void onAborted(FailedDeletion failure);
 }

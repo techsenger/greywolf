@@ -126,18 +126,20 @@ public final class TerminalTabView extends AbstractTabView<TerminalTabViewModel>
         }
 
         private DockHostView<?> createLayout() {
-            var params = new DockHostParams(getViewModel().getConfig().getDockHost());
+            var params = new DockHostParams(getViewModel().getConfig().getDockHost(),
+                    getShell().getContext().getBundleRegistry());
             return LayoutComponentFactory.createDockHost(params);
         }
 
         private TerminalTabView createTerminal(String path) {
-            var params = new TerminalTabParams(getViewModel().getConfig(), path);
+            var params = new TerminalTabParams(getViewModel().getConfig(),
+                    getShell().getContext().getBundleRegistry(), path);
             return AppTerminalComponentFactory.createTerminalTab(getShell(), tabContainer, params);
         }
 
         private TerminalAreaView createArea() {
             var params = new TerminalAreaParams(getViewModel().getConfig().getArea(),
-                    getShell().getContext().getSettings(), getViewModel(), getViewModel().getPath());
+                    getShell().getContext(), getViewModel(), getViewModel().getPath());
             return AppTerminalComponentFactory.createTerminalArea(params);
         }
     }

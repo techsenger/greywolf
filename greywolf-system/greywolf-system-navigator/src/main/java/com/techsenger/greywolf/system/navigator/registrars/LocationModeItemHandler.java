@@ -55,7 +55,7 @@ public class LocationModeItemHandler extends AbstractAppHandler<ActionEvent> {
             var port = composer.getLocationTabPort();
             if (port == null) {
                 var context = getShell().getContext();
-                var params = new LocationTabParams(mode, context.getFileStorageRegistry(), context.getSettings());
+                var params = new LocationTabParams(context, mode);
                 var locationPort = composer.openLocationTab(params);
                 var directory = composer.getAreaPort().getDirectory();
                 if (directory != null) {

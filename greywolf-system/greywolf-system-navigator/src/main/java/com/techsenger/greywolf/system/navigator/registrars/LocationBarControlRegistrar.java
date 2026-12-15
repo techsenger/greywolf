@@ -19,6 +19,7 @@ package com.techsenger.greywolf.system.navigator.registrars;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
 import com.techsenger.greywolf.system.navigator.utils.ComponentUtils;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.storage.ui.location.LocationBarView;
@@ -49,7 +50,7 @@ public class LocationBarControlRegistrar extends AbstractAppControlRegistrar {
     @Override
     public void register() {
         register(ActionFileOwnerSlots.OPEN_GROUP, 100, VIEW_CLASS, () -> new SimpleControlProvider<>(
-                new MenuItem("_Open")) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.OPEN))) {
 
             @Override
             public void initialize(LocationBarView<?> view) {
@@ -61,7 +62,7 @@ public class LocationBarControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(ActionFileOwnerSlots.OPEN_GROUP, 200, VIEW_CLASS, () -> new SimpleControlProvider<>(
-                new MenuItem("Open in New _Tab")) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.OPEN_IN_NEW_TAB))) {
 
             @Override
             public void initialize(LocationBarView<?> view) {
@@ -73,7 +74,7 @@ public class LocationBarControlRegistrar extends AbstractAppControlRegistrar {
         });
 
         register(SegmentMenu.SEND_GROUP, 100, () -> new SimpleControlProvider<>(
-                new MenuItem("Send _to Other Panel")) {
+                new MenuItem(getI18nText(AppNavigatorBundle.Registrars.SEND_TO))) {
 
             @Override
             public void initialize(LocationBarView<?> view) {

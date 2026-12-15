@@ -40,9 +40,8 @@ public class CreateFolderItemHandler extends AbstractAppHandler<ActionEvent> {
     @Override
     public void handle(ActionEvent event) {
         var app = getApp();
-        var config = app.getConfigManager().getOrCreateConfig(NameDialogConfig.class,
-                NameDialogConfig::new);
-        var params = new NameDialogParams(config, app.getSettings(), NameDialogType.CREATE_FOLDER);
+        var config = app.getConfigManager().getOrCreateConfig(NameDialogConfig.class, NameDialogConfig::new);
+        var params = new NameDialogParams(config, app, NameDialogType.CREATE_FOLDER);
         var view = AppStorageComponentFactory.createNameDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
         TextsDialogPort port = view.getViewModel();

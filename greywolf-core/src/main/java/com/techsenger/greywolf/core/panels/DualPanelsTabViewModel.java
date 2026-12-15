@@ -16,7 +16,9 @@
 
 package com.techsenger.greywolf.core.panels;
 
+import com.techsenger.greywolf.core.i18n.AppCoreBundle;
 import com.techsenger.greywolf.core.style.CoreIcons;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.tab.AbstractHostTabViewModel;
@@ -56,7 +58,7 @@ public final class DualPanelsTabViewModel extends AbstractHostTabViewModel<DualP
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        setTitle("Dual Panels");
+        setTitle(I18nUtils.getText(getParams().getBundleRegistry(), AppCoreBundle.Panels.DUAL_PANELS_TITLE));
         setIcon(CoreIcons.DUAL_PANELS);
     }
 

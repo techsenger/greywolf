@@ -19,6 +19,7 @@ package com.techsenger.greywolf.system.terminal.registrars;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
 import com.techsenger.greywolf.core.slots.WorkspaceSlots;
+import com.techsenger.greywolf.system.terminal.i18n.AppTerminalBundle;
 import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.material.icon.FontIconView;
@@ -39,7 +40,8 @@ public class WorkspaceControlRegistrar extends AbstractAppControlRegistrar {
     @Override
     public void register() {
         register(WorkspaceSlots.NewMenu.DEFAULT_GROUP, 200, () -> {
-            var item = new MenuItem("New _Terminal", new FontIconView(TerminalIcons.TERMINAL));
+            var item = new MenuItem(getI18nText(AppTerminalBundle.Registrars.NEW_TERMINAL),
+                    new FontIconView(TerminalIcons.TERMINAL));
             item.setOnAction(new TerminalItemHandler(getApp()));
             return new SimpleControlProvider<>(item);
         });

@@ -17,12 +17,15 @@
 package com.techsenger.greywolf.storage.ui.properties;
 
 import com.techsenger.annotations.Nullable;
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.storage.ui.style.FileLabels;
 import com.techsenger.shellfx.core.dialog.AbstractDialogView;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.material.button.ResultButton;
 import com.techsenger.shellfx.material.style.Spacing;
 import com.techsenger.shellfx.material.textfield.CopyableTextField;
+import com.techsenger.shellfx.storage.base.FileEntryType;
 import com.techsenger.shellfx.storage.base.FileStorageType;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.shellfx.storage.ui.DateTimeUtils;
@@ -41,37 +44,37 @@ public final class FilePropertiesDialogView extends AbstractDialogView<FilePrope
 
     private static final String NO_DATA = "–";
 
-    private final Label nameLabel = new Label("Name");
+    private final Label nameLabel = new Label();
 
     private final CopyableTextField nameTextField = new CopyableTextField();
 
-    private final Label uriLabel = new Label("URI");
+    private final Label uriLabel = new Label();
 
     private final CopyableTextField uriTextField = new CopyableTextField();
 
-    private final Label pathLabel = new Label("Path");
+    private final Label pathLabel = new Label();
 
     private final CopyableTextField pathTextField = new CopyableTextField();
 
-    private final Label typeLabel = new Label("Type");
+    private final Label typeLabel = new Label();
 
     private final CopyableTextField typeTextField = new CopyableTextField();
 
-    private final Label sizeLabel = new Label("Size");
+    private final Label sizeLabel = new Label();
 
     private final CopyableTextField sizeTextField = new CopyableTextField();
 
-    private final Label createdTimeLabel = new Label("Created");
+    private final Label createdTimeLabel = new Label();
 
     private final CopyableTextField createdTimeTextField = new CopyableTextField();
 
-    private final Label modifiedTimeLabel = new Label("Modified");
+    private final Label modifiedTimeLabel = new Label();
 
     private final CopyableTextField modifiedTimeTextField = new CopyableTextField();
 
     private final GridPane gridPane = new GridPane();
 
-    private final ResultButton closeButton = new ResultButton(FilePropertiesDialogButtons.CLOSE, "Close");
+    private final ResultButton closeButton = new ResultButton(FilePropertiesDialogButtons.CLOSE);
 
     public FilePropertiesDialogView(FilePropertiesDialogViewModel<?> viewModel, StylesheetRegistry stylesheetRegistry) {
         super(viewModel, stylesheetRegistry);
@@ -85,6 +88,15 @@ public final class FilePropertiesDialogView extends AbstractDialogView<FilePrope
     @Override
     protected void build() {
         super.build();
+        var registry = getViewModel().getBundleRegistry();
+        nameLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Properties.NAME));
+        uriLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Properties.URI));
+        pathLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Properties.PATH));
+        typeLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Properties.TYPE));
+        sizeLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Properties.SIZE));
+        createdTimeLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Properties.CREATED));
+        modifiedTimeLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Properties.MODIFIED));
+        closeButton.setText(I18nUtils.getText(registry, AppStorageUiBundle.Properties.CLOSE));
         addRow(nameLabel, nameTextField);
         addRow(uriLabel, uriTextField);
         addRow(pathLabel, pathTextField);
@@ -146,7 +158,12 @@ public final class FilePropertiesDialogView extends AbstractDialogView<FilePrope
         } else {
             pathTextField.setText(file.getUri().getPath());
         }
-        typeTextField.setText(FileLabels.ofEntryOrFileType(file));
+        // the type of a regular file isn't known until the file is refined, and a virtual file has none
+        if (file.getEntryType() == FileEntryType.FILE && file.getType() == null) {
+            typeTextField.setText(NO_DATA);
+        } else {
+            typeTextField.setText(FileLabels.ofEntryOrFileType(getViewModel().getBundleRegistry(), file));
+        }
         var size = file.getSize();
         sizeTextField.setText(size != null ? FileUtils.formatSize(size) : NO_DATA);
         var createdTime = file.getCreatedTime();

@@ -46,6 +46,7 @@ module com.techsenger.greywolf.system.navigator {
     exports com.techsenger.greywolf.system.navigator;
     exports com.techsenger.greywolf.system.navigator.actions;
     exports com.techsenger.greywolf.system.navigator.area;
+    exports com.techsenger.greywolf.system.navigator.i18n;
     exports com.techsenger.greywolf.system.navigator.mark;
     exports com.techsenger.greywolf.system.navigator.slots;
     exports com.techsenger.greywolf.system.navigator.style;

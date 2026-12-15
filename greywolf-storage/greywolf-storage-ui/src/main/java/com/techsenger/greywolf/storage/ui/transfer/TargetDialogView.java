@@ -16,6 +16,8 @@
 
 package com.techsenger.greywolf.storage.ui.transfer;
 
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.material.textfield.CopyableTextField;
 import javafx.scene.control.Label;
@@ -29,7 +31,7 @@ import javafx.scene.layout.Priority;
  */
 public final class TargetDialogView extends AbstractTransferDialogView<TargetDialogViewModel<?>> {
 
-    private final Label sourceLabel = new Label("Source");
+    private final Label sourceLabel = new Label();
 
     private final CopyableTextField sourceField = new CopyableTextField();
 
@@ -39,6 +41,7 @@ public final class TargetDialogView extends AbstractTransferDialogView<TargetDia
 
     @Override
     protected void buildCounterpartRow(GridPane gridPane, int row) {
+        sourceLabel.setText(I18nUtils.getText(getViewModel().getBundleRegistry(), AppStorageUiBundle.Transfer.SOURCE));
         sourceField.setEditable(false);
         sourceField.setMaxWidth(Double.MAX_VALUE);
         sourceLabel.setMinWidth(Label.USE_PREF_SIZE);

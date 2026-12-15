@@ -16,7 +16,7 @@
 
 package com.techsenger.greywolf.system.terminal.area;
 
-import com.techsenger.greywolf.core.AppSettings;
+import com.techsenger.greywolf.core.AppShellContextAccess;
 import com.techsenger.greywolf.system.terminal.TerminalTabPort;
 import com.techsenger.shellfx.core.area.AreaParams;
 import java.util.Objects;
@@ -27,22 +27,22 @@ import java.util.Objects;
  */
 public class TerminalAreaParams extends AreaParams {
 
-    private final AppSettings settings;
+    private final AppShellContextAccess contextAccess;
 
     private final TerminalTabPort tab;
 
     private final String path;
 
-    public TerminalAreaParams(TerminalAreaConfig config, AppSettings settings, TerminalTabPort tab,
+    public TerminalAreaParams(TerminalAreaConfig config, AppShellContextAccess contextAccess, TerminalTabPort tab,
             String path) {
         super(config);
-        this.settings = settings;
+        this.contextAccess = contextAccess;
         this.tab = tab;
         this.path = path;
     }
 
-    public AppSettings getSettings() {
-        return settings;
+    public AppShellContextAccess getContextAccess() {
+        return contextAccess;
     }
 
     public TerminalTabPort getTab() {
@@ -62,7 +62,7 @@ public class TerminalAreaParams extends AreaParams {
     public void validate() {
         super.validate();
         Objects.requireNonNull(getConfig());
-        Objects.requireNonNull(settings);
+        Objects.requireNonNull(contextAccess);
         Objects.requireNonNull(tab);
         Objects.requireNonNull(path);
     }

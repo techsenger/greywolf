@@ -20,6 +20,7 @@ import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.slots.PanelTabDockSlots;
 import com.techsenger.greywolf.core.panels.PanelTabDockView;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
+import com.techsenger.greywolf.system.terminal.i18n.AppTerminalBundle;
 import com.techsenger.greywolf.system.terminal.style.TerminalIcons;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.material.icon.FontIconView;
@@ -40,7 +41,8 @@ public class PanelControlRegistrar extends AbstractAppControlRegistrar {
     @Override
     public void register() {
         register(PanelTabDockSlots.NewMenu.DEFAULT_GROUP, 200, () -> new SimpleControlProvider<>(
-                new MenuItem("New _Terminal", new FontIconView(TerminalIcons.TERMINAL))) {
+                new MenuItem(getI18nText(AppTerminalBundle.Registrars.NEW_TERMINAL),
+                        new FontIconView(TerminalIcons.TERMINAL))) {
 
             @Override
             public void initialize(PanelTabDockView view) {

@@ -50,6 +50,7 @@ module com.techsenger.greywolf.core {
     exports com.techsenger.greywolf.core;
     exports com.techsenger.greywolf.core.clipboard;
     exports com.techsenger.greywolf.core.config;
+    exports com.techsenger.greywolf.core.i18n;
     exports com.techsenger.greywolf.core.panels;
     exports com.techsenger.greywolf.core.plugin;
     exports com.techsenger.greywolf.core.registrar;

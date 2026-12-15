@@ -16,14 +16,16 @@
 
 package com.techsenger.greywolf.core.internal.about;
 
+import com.techsenger.greywolf.core.i18n.AppCoreBundle;
 import com.techsenger.greywolf.core.project.ProjectInfo;
 import com.techsenger.greywolf.core.style.CoreIcons;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.dialog.AbstractDialogViewModel;
 import com.techsenger.shellfx.core.window.WindowComposer;
 import java.util.function.Consumer;
-import javafx.application.HostServices;
 
 /**
  *
@@ -35,13 +37,10 @@ public final class AboutDialogViewModel<C extends WindowComposer> extends Abstra
 
     private static final String DONATE_URL = "https://github.com/sponsors/techsenger";
 
-    private final HostServices hostServices;
-
     private final String version;
 
     public AboutDialogViewModel(AboutDialogParams params) {
         super(params);
-        this.hostServices = params.getHostServices();
         var projectVersion = ProjectInfo.getVersion();
         this.version = projectVersion.toString();
     }
@@ -73,7 +72,7 @@ public final class AboutDialogViewModel<C extends WindowComposer> extends Abstra
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        setTitle("About Techsenger GreyWolf");
+        setTitle(I18nUtils.getText(getBundleRegistry(), AppCoreBundle.About.TITLE));
         setIcon(CoreIcons.ABOUT);
         setResizable(false);
         setLeftButtons(AboutDialogButtons.CONTRIBUTE);
@@ -87,12 +86,16 @@ public final class AboutDialogViewModel<C extends WindowComposer> extends Abstra
         });
     }
 
+    BundleRegistry getBundleRegistry() {
+        return getParams().getContextAccess().getBundleRegistry();
+    }
+
     /**
      * Opens the address in the browser of the user.
      *
      * @param url the address to open
      */
     void onOpenUrl(String url) {
-        hostServices.showDocument(url);
+        getParams().getContextAccess().getHostServices().showDocument(url);
     }
 }

@@ -16,6 +16,9 @@
 
 package com.techsenger.greywolf.storage.ui.operation;
 
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.dialog.AbstractDialogViewModel;
@@ -38,6 +41,10 @@ public final class OperationErrorDialogViewModel<C extends WindowComposer> exten
 
     public OperationErrorDialogViewModel(OperationErrorDialogParams params) {
         super(params);
+    }
+
+    public BundleRegistry getBundleRegistry() {
+        return getParams().getContextAccess().getBundleRegistry();
     }
 
     @Override
@@ -88,7 +95,7 @@ public final class OperationErrorDialogViewModel<C extends WindowComposer> exten
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        setTitle("Error");
+        setTitle(I18nUtils.getText(getBundleRegistry(), AppStorageUiBundle.Operation.ERROR_TITLE));
         setIcon(DialogIcons.ERROR);
         setResizable(true);
         setRightButtons(OperationErrorDialogButtons.ABORT, OperationErrorDialogButtons.RETRY,

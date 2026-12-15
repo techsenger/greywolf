@@ -16,9 +16,8 @@
 
 package com.techsenger.greywolf.storage.ui.transfer;
 
+import com.techsenger.shellfx.core.ShellContextAccess;
 import com.techsenger.shellfx.storage.base.StorageFile;
-import com.techsenger.shellfx.core.config.ConfigManager;
-import com.techsenger.shellfx.core.settings.ShellSettings;
 import java.util.List;
 import java.util.Objects;
 
@@ -37,9 +36,9 @@ public final class TargetDialogParams extends TransferDialogParams {
      *
      * @param sourceDirectory the directory the source files are in; all of them are in one directory.
      */
-    public TargetDialogParams(TargetDialogConfig config, ShellSettings settings, ConfigManager configManager,
+    public TargetDialogParams(TargetDialogConfig config, ShellContextAccess contextAccess,
             TransferOperationType operationType, List<StorageFile> sourceFiles, StorageFile sourceDirectory) {
-        super(config, settings, configManager, operationType, sourceFiles);
+        super(config, contextAccess, operationType, sourceFiles);
         this.sourceDirectory = sourceDirectory;
     }
 

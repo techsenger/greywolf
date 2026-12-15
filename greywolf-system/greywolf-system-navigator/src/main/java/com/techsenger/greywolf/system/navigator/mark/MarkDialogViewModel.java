@@ -17,7 +17,10 @@
 package com.techsenger.greywolf.system.navigator.mark;
 
 import com.techsenger.annotations.Unmodifiable;
-import com.techsenger.shellfx.storage.base.FileType;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.i18n.TextKey;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.config.ConfigUtils;
@@ -25,6 +28,7 @@ import com.techsenger.shellfx.core.dialog.AbstractDialogViewModel;
 import com.techsenger.shellfx.core.window.WindowComposer;
 import com.techsenger.shellfx.material.button.ResultButtonName;
 import com.techsenger.shellfx.storage.base.FileEntryType;
+import com.techsenger.shellfx.storage.base.FileType;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -47,14 +51,12 @@ import javafx.collections.ObservableMap;
 public final class MarkDialogViewModel<C extends WindowComposer> extends AbstractDialogViewModel<C>
         implements MarkDialogPort {
 
-    private static String titleFor(MarkOperationType operationType) {
+    private static TextKey titleFor(MarkOperationType operationType) {
         return switch (operationType) {
-            case MARK -> "Marking";
-            case UNMARK -> "Unmarking";
+            case MARK -> AppNavigatorBundle.Mark.MARKING;
+            case UNMARK -> AppNavigatorBundle.Mark.UNMARKING;
         };
     }
-
-    private final MarkOperationType operationType;
 
     private final StringProperty mask = new SimpleStringProperty();
 
@@ -80,7 +82,6 @@ public final class MarkDialogViewModel<C extends WindowComposer> extends Abstrac
 
     public MarkDialogViewModel(MarkDialogParams params) {
         super(params);
-        this.operationType = params.getOperationType();
     }
 
     @Override
@@ -95,7 +96,7 @@ public final class MarkDialogViewModel<C extends WindowComposer> extends Abstrac
 
     @Override
     public MarkOperationType getOperationType() {
-        return operationType;
+        return getParams().getOperationType();
     }
 
     @Override
@@ -184,6 +185,10 @@ public final class MarkDialogViewModel<C extends WindowComposer> extends Abstrac
         super.onResult(buttonName);
     }
 
+    protected BundleRegistry getBundleRegistry() {
+        return getParams().getContextAccess().getBundleRegistry();
+    }
+
     @Override
     protected MarkDialogParams getParams() {
         return (MarkDialogParams) super.getParams();
@@ -192,7 +197,7 @@ public final class MarkDialogViewModel<C extends WindowComposer> extends Abstrac
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        setTitle(titleFor(operationType));
+        setTitle(I18nUtils.getText(getBundleRegistry(), titleFor(getOperationType())));
         setResizable(false);
         setRightButtons(MarkDialogButtons.CANCEL, MarkDialogButtons.APPLY, MarkDialogButtons.OK);
         setButtonDefault(MarkDialogButtons.OK, true);

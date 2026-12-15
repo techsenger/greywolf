@@ -16,7 +16,9 @@
 
 package com.techsenger.greywolf.storage.ui.name;
 
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.config.ConfigUtils;
 import com.techsenger.shellfx.core.window.WindowComposer;
 import com.techsenger.shellfx.dialogs.text.TextDialogButtons;
@@ -33,15 +35,12 @@ import javafx.collections.ListChangeListener;
  */
 public final class NameDialogViewModel<C extends WindowComposer> extends TextsDialogViewModel<C> {
 
-    private final NameDialogType type;
-
     public NameDialogViewModel(NameDialogParams params) {
         super(params);
-        this.type = params.getType();
     }
 
     public NameDialogType getType() {
-        return type;
+        return getParams().getType();
     }
 
     @Override
@@ -66,16 +65,20 @@ public final class NameDialogViewModel<C extends WindowComposer> extends TextsDi
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        setTitle(switch (type) {
-            case CREATE_FILE -> "Create File";
-            case CREATE_FOLDER -> "Create Folder";
-            case RENAME -> "Rename";
-        });
-        setIcon(switch (type) {
-            case CREATE_FILE -> StorageUiIcons.CREATE_FILE;
-            case CREATE_FOLDER -> StorageUiIcons.CREATE_FOLDER;
-            case RENAME -> StorageUiIcons.RENAME;
-        });
+        switch (getType()) {
+            case CREATE_FILE -> {
+                setTitle(I18nUtils.getText(getBundleRegistry(), AppStorageUiBundle.Name.CREATE_FILE));
+                setIcon(StorageUiIcons.CREATE_FILE);
+            }
+            case CREATE_FOLDER -> {
+                setTitle(I18nUtils.getText(getBundleRegistry(), AppStorageUiBundle.Name.CREATE_FOLDER));
+                setIcon(StorageUiIcons.CREATE_FOLDER);
+            }
+            case RENAME -> {
+                setTitle(I18nUtils.getText(getBundleRegistry(), AppStorageUiBundle.Name.RENAME));
+                setIcon(StorageUiIcons.RENAME);
+            }
+        }
         setResizable(false);
     }
 

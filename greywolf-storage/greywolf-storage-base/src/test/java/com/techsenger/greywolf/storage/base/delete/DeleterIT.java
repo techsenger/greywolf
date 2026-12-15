@@ -144,9 +144,9 @@ public class DeleterIT {
             }
 
             @Override
-            public void onAborted(String reason) {
+            public void onAborted(FailedDeletion failure) {
                 future.complete(new DeleteResult(0, 0, List.of(), progressUpdates, errorRequests.get(), false,
-                        reason));
+                        failure.file().getUri().toString()));
             }
         });
         return future.get(TIMEOUT_SECONDS, TimeUnit.SECONDS);
@@ -387,7 +387,7 @@ public class DeleterIT {
             }
 
             @Override
-            public void onAborted(String reason) {
+            public void onAborted(FailedDeletion failure) {
                 future.complete(false);
             }
         });

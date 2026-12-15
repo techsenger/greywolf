@@ -18,6 +18,7 @@ package com.techsenger.greywolf.samples.plugin.registrars;
 
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
+import com.techsenger.greywolf.samples.plugin.i18n.SamplePluginBundle;
 import com.techsenger.greywolf.system.navigator.area.NavigatorAreaView;
 import com.techsenger.greywolf.samples.plugin.style.PluginIcons;
 import com.techsenger.greywolf.storage.ui.slots.ActionFileOwnerSlots;
@@ -46,7 +47,8 @@ public class AreaControlRegistrar extends AbstractAppControlRegistrar {
             @Override
             public void initialize(NavigatorAreaView view) {
                 super.initialize(view);
-                var item = new MenuItem("Sample plugin item", new FontIconView(PluginIcons.ROCKET));
+                var item = new MenuItem(getI18nText(SamplePluginBundle.Registrars.ITEM),
+                        new FontIconView(PluginIcons.ROCKET));
                 item.setOnAction(new ShowFileItemHandler(getApp(), view));
                 setControl(item);
             }

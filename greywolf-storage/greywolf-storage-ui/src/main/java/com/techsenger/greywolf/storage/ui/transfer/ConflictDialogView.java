@@ -17,6 +17,8 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import atlantafx.base.theme.Styles;
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.dialog.AbstractDialogView;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.material.button.ResultButton;
@@ -34,19 +36,19 @@ import javafx.scene.layout.VBox;
  */
 public final class ConflictDialogView extends AbstractDialogView<ConflictDialogViewModel<?>> {
 
-    private final Label messageLabel = new Label("A file or folder with this name already exists");
+    private final Label messageLabel = new Label();
 
     private final TextArea pathTextArea = new TextArea();
 
     private final VBox mainBox = new VBox(Spacing.getVertical(), messageLabel, pathTextArea);
 
-    private final CheckBox applyToAllCheckBox = new CheckBox("Apply to all conflicts");
+    private final CheckBox applyToAllCheckBox = new CheckBox();
 
-    private final ResultButton skipButton = new ResultButton(ConflictDialogButtons.SKIP, "Skip");
+    private final ResultButton skipButton = new ResultButton(ConflictDialogButtons.SKIP);
 
-    private final ResultButton renameButton = new ResultButton(ConflictDialogButtons.RENAME, "Rename");
+    private final ResultButton renameButton = new ResultButton(ConflictDialogButtons.RENAME);
 
-    private final ResultButton overwriteButton = new ResultButton(ConflictDialogButtons.OVERWRITE, "Overwrite");
+    private final ResultButton overwriteButton = new ResultButton(ConflictDialogButtons.OVERWRITE);
 
     public ConflictDialogView(ConflictDialogViewModel<?> viewModel, StylesheetRegistry stylesheetRegistry) {
         super(viewModel, stylesheetRegistry);
@@ -60,6 +62,12 @@ public final class ConflictDialogView extends AbstractDialogView<ConflictDialogV
     @Override
     protected void build() {
         super.build();
+        var registry = getViewModel().getBundleRegistry();
+        messageLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.CONFLICT_MESSAGE));
+        applyToAllCheckBox.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.APPLY_TO_ALL));
+        skipButton.setText(I18nUtils.getText(registry, AppStorageUiBundle.SKIP));
+        renameButton.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.RENAME));
+        overwriteButton.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.OVERWRITE));
         getIconViewBox().getStyleClass().add(Styles.WARNING);
         messageLabel.setWrapText(true);
         pathTextArea.setEditable(false);

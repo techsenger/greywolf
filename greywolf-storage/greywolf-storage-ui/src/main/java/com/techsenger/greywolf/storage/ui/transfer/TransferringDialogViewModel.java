@@ -19,8 +19,10 @@ package com.techsenger.greywolf.storage.ui.transfer;
 import com.techsenger.annotations.Nullable;
 import com.techsenger.greywolf.storage.base.transfer.AbstractTransferer;
 import com.techsenger.greywolf.storage.base.transfer.TransferProgress;
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
 import com.techsenger.greywolf.storage.ui.operation.AbstractDetailsDialogViewModel;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.window.WindowComposer;
@@ -37,18 +39,15 @@ import javafx.beans.property.SimpleObjectProperty;
 public final class TransferringDialogViewModel<C extends WindowComposer> extends AbstractDetailsDialogViewModel<C>
         implements TransferringDialogPort {
 
-    private final TransferOperationType operationType;
-
     private final ObjectProperty<@Nullable TransferProgress> progress = new SimpleObjectProperty<>();
 
     public TransferringDialogViewModel(TransferringDialogParams params) {
         super(params);
-        this.operationType = params.getOperationType();
     }
 
     @Override
     public TransferOperationType getOperationType() {
-        return operationType;
+        return getParams().getOperationType();
     }
 
     @Override
@@ -84,7 +83,9 @@ public final class TransferringDialogViewModel<C extends WindowComposer> extends
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        setTitle(operationType == TransferOperationType.MOVE ? "Moving Files" : "Copying Files");
+        var titleKey = getOperationType() == TransferOperationType.MOVE
+                ? AppStorageUiBundle.Transfer.MOVING_TITLE : AppStorageUiBundle.Transfer.COPYING_TITLE;
+        setTitle(I18nUtils.getText(getBundleRegistry(), titleKey));
         setIcon(StorageUiIcons.OPERATION_PROGRESS);
         setResizable(false);
         setRightButtons(TransferringDialogButtons.CANCEL);

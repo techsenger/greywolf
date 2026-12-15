@@ -20,6 +20,8 @@ import atlantafx.base.theme.Styles;
 import com.techsenger.shellfx.storage.base.FileType;
 import com.techsenger.shellfx.storage.ui.style.FileLabels;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.dialog.AbstractDialogView;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.material.button.ResultButton;
@@ -51,7 +53,7 @@ public final class MarkDialogView extends AbstractDialogView<MarkDialogViewModel
 
     private static final int TYPE_COLUMN_COUNT = 2;
 
-    private final Label maskLabel = new Label("Mask");
+    private final Label maskLabel = new Label();
 
     private final ComboBox<String> maskComboBox = new ComboBox<>();
 
@@ -62,9 +64,9 @@ public final class MarkDialogView extends AbstractDialogView<MarkDialogViewModel
 
     private final HBox maskBox = new HBox(maskComboBox, caseSensitiveButton, regexButton);
 
-    private final Label entryTypeLabel = new Label("Entry Type");
+    private final Label entryTypeLabel = new Label();
 
-    private final Label fileTypeLabel = new Label("File Type");
+    private final Label fileTypeLabel = new Label();
 
     private final GridPane entryTypeGridPane = new GridPane();
 
@@ -76,11 +78,11 @@ public final class MarkDialogView extends AbstractDialogView<MarkDialogViewModel
 
     private final GridPane gridPane = new GridPane();
 
-    private final ResultButton cancelButton = new ResultButton(MarkDialogButtons.CANCEL, "Cancel");
+    private final ResultButton cancelButton = new ResultButton(MarkDialogButtons.CANCEL);
 
-    private final ResultButton applyButton = new ResultButton(MarkDialogButtons.APPLY, "Apply");
+    private final ResultButton applyButton = new ResultButton(MarkDialogButtons.APPLY);
 
-    private final ResultButton okButton = new ResultButton(MarkDialogButtons.OK, "OK");
+    private final ResultButton okButton = new ResultButton(MarkDialogButtons.OK);
 
     public MarkDialogView(MarkDialogViewModel<?> viewModel, StylesheetRegistry stylesheetRegistry) {
         super(viewModel, stylesheetRegistry);
@@ -94,6 +96,13 @@ public final class MarkDialogView extends AbstractDialogView<MarkDialogViewModel
     @Override
     protected void build() {
         super.build();
+        var registry = getViewModel().getBundleRegistry();
+        maskLabel.setText(I18nUtils.getText(registry, AppNavigatorBundle.Mark.MASK));
+        entryTypeLabel.setText(I18nUtils.getText(registry, AppNavigatorBundle.Mark.ENTRY_TYPE));
+        fileTypeLabel.setText(I18nUtils.getText(registry, AppNavigatorBundle.Mark.FILE_TYPE));
+        cancelButton.setText(I18nUtils.getText(registry, AppNavigatorBundle.Mark.CANCEL));
+        applyButton.setText(I18nUtils.getText(registry, AppNavigatorBundle.Mark.APPLY));
+        okButton.setText(I18nUtils.getText(registry, AppNavigatorBundle.Mark.OK));
         maskComboBox.setEditable(true);
         caseSensitiveButton.getStyleClass().addAll(StyleClasses.SQUARE, Styles.FLAT, StyleClasses.SIZE_M);
         regexButton.getStyleClass().addAll(StyleClasses.SQUARE, Styles.FLAT, StyleClasses.SIZE_M);
@@ -175,7 +184,7 @@ public final class MarkDialogView extends AbstractDialogView<MarkDialogViewModel
     }
 
     private void addEntryTypeCheckBox(FileEntryType entryType, int column, int row) {
-        var checkBox = new CheckBox(FileLabels.ofEntryType(entryType));
+        var checkBox = new CheckBox(FileLabels.ofEntryType(getViewModel().getBundleRegistry(), entryType));
         checkBox.setOnAction(e -> getViewModel().onEntryTypeChanged(entryType, checkBox.isSelected()));
         checkBoxesByEntryType.put(entryType, checkBox);
         entryTypeGridPane.add(checkBox, column, row);
@@ -190,7 +199,7 @@ public final class MarkDialogView extends AbstractDialogView<MarkDialogViewModel
         var types = FileType.values();
         for (var i = 0; i < types.length; i++) {
             var type = types[i];
-            var checkBox = new CheckBox(FileLabels.ofFileType(type));
+            var checkBox = new CheckBox(FileLabels.ofFileType(getViewModel().getBundleRegistry(), type));
             checkBox.setOnAction(e -> getViewModel().onFileTypeChanged(type, checkBox.isSelected()));
             checkBoxesByFileType.put(type, checkBox);
             fileTypeGridPane.add(checkBox, i % TYPE_COLUMN_COUNT, i / TYPE_COLUMN_COUNT);

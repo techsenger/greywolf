@@ -16,8 +16,8 @@
 
 package com.techsenger.greywolf.storage.ui.operation;
 
+import com.techsenger.shellfx.core.ShellContextAccess;
 import com.techsenger.shellfx.core.dialog.DialogParams;
-import com.techsenger.shellfx.core.settings.ShellSettings;
 import com.techsenger.shellfx.core.window.WindowType;
 import java.util.Objects;
 
@@ -29,8 +29,8 @@ import java.util.Objects;
  */
 public class DetailsDialogParams extends DialogParams {
 
-    public DetailsDialogParams(DetailsDialogConfig config, WindowType windowType, ShellSettings settings) {
-        super(config, windowType, settings);
+    public DetailsDialogParams(DetailsDialogConfig config, ShellContextAccess contextAccess, WindowType windowType) {
+        super(config, contextAccess, windowType);
     }
 
     @Override

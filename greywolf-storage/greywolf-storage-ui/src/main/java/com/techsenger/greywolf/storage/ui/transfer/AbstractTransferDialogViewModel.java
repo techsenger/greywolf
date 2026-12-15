@@ -17,8 +17,11 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.annotations.Unmodifiable;
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
 import com.techsenger.shellfx.storage.base.StorageFile;
 import com.techsenger.greywolf.storage.ui.style.StorageUiIcons;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.config.ConfigUtils;
@@ -47,10 +50,6 @@ import javafx.collections.ObservableList;
 public abstract class AbstractTransferDialogViewModel<C extends TransferDialogComposer>
         extends AbstractDialogViewModel<C> implements TransferDialogPort {
 
-    private final TransferOperationType operationType;
-
-    private final List<StorageFile> sourceFiles;
-
     private final StringProperty mask = new SimpleStringProperty();
 
     private final ObservableList<String> masks = FXCollections.observableArrayList();
@@ -69,8 +68,14 @@ public abstract class AbstractTransferDialogViewModel<C extends TransferDialogCo
 
     protected AbstractTransferDialogViewModel(TransferDialogParams params) {
         super(params);
-        this.sourceFiles = params.getSourceFiles();
-        this.operationType = params.getOperationType();
+    }
+
+    public BundleRegistry getBundleRegistry() {
+        return getParams().getContextAccess().getBundleRegistry();
+    }
+
+    public TransferOperationType getOperationType() {
+        return getParams().getOperationType();
     }
 
     @Override
@@ -94,7 +99,7 @@ public abstract class AbstractTransferDialogViewModel<C extends TransferDialogCo
 
     @Override
     public @Unmodifiable List<StorageFile> getSourceFiles() {
-        return sourceFiles;
+        return getParams().getSourceFiles();
     }
 
     @Override
@@ -220,7 +225,10 @@ public abstract class AbstractTransferDialogViewModel<C extends TransferDialogCo
     @Override
     protected void postInitialize() {
         super.postInitialize();
-        setTitle(operationType == TransferOperationType.MOVE ? "Move" : "Copy");
+        var operationType = getOperationType();
+        var titleKey = operationType == TransferOperationType.MOVE
+                ? AppStorageUiBundle.Transfer.MOVE_TITLE : AppStorageUiBundle.Transfer.COPY_TITLE;
+        setTitle(I18nUtils.getText(getBundleRegistry(), titleKey));
         setIcon(operationType == TransferOperationType.MOVE ? StorageUiIcons.MOVE : StorageUiIcons.COPY_TO);
         setResizable(false);
         setRightButtons(TransferDialogButtons.CANCEL, TransferDialogButtons.OK);

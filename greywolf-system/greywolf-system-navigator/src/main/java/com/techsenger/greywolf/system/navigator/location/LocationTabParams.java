@@ -16,8 +16,7 @@
 
 package com.techsenger.greywolf.system.navigator.location;
 
-import com.techsenger.greywolf.core.AppSettings;
-import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
+import com.techsenger.greywolf.core.AppShellContextAccess;
 import com.techsenger.shellfx.core.tab.TabParams;
 
 /**
@@ -28,26 +27,26 @@ public class LocationTabParams extends TabParams {
 
     private final LocationMode mode;
 
-    private final FileStorageRegistry storageRegistry;
+    private final AppShellContextAccess contextAccess;
 
-    private final AppSettings settings;
-
-    public LocationTabParams(LocationMode mode, FileStorageRegistry storageRegistry, AppSettings settings) {
+    /**
+     * Creates params.
+     *
+     * @param mode the mode of the tab
+     * @param contextAccess the access to the context of the shell, whose settings, texts and registry of the storages
+     *     the tab and its components use
+     */
+    public LocationTabParams(AppShellContextAccess contextAccess, LocationMode mode) {
         super(null);
         this.mode = mode;
-        this.storageRegistry = storageRegistry;
-        this.settings = settings;
+        this.contextAccess = contextAccess;
     }
 
     public LocationMode getMode() {
         return mode;
     }
 
-    public FileStorageRegistry getStorageRegistry() {
-        return storageRegistry;
-    }
-
-    public AppSettings getSettings() {
-        return settings;
+    public AppShellContextAccess getContextAccess() {
+        return contextAccess;
     }
 }

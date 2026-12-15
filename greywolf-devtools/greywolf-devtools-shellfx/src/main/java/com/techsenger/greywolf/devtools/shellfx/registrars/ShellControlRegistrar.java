@@ -19,6 +19,7 @@ package com.techsenger.greywolf.devtools.shellfx.registrars;
 import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.slots.AppShellSlots;
 import com.techsenger.greywolf.core.registrar.AbstractAppControlRegistrar;
+import com.techsenger.greywolf.devtools.shellfx.i18n.ShellFxDevToolsBundle;
 import com.techsenger.shellfx.core.registries.SimpleControlProvider;
 import com.techsenger.shellfx.devtools.style.DevToolsIcons;
 import com.techsenger.shellfx.material.icon.FontIconView;
@@ -41,7 +42,8 @@ public class ShellControlRegistrar extends AbstractAppControlRegistrar {
 
     private void registerShellFxToolsItem() {
         register(AppShellSlots.DevToolsMenu.BASE_GROUP, 200, () -> {
-            var item = new MenuItem("ShellFX Tools", new FontIconView(DevToolsIcons.TOOLS));
+            var item = new MenuItem(getI18nText(ShellFxDevToolsBundle.Registrars.TOOLS),
+                    new FontIconView(DevToolsIcons.TOOLS));
             item.setOnAction(new ShellFxToolsItemHandler(getApp()));
             return new SimpleControlProvider<>(item);
         });

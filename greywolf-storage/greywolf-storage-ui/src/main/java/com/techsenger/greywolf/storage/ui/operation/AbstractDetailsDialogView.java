@@ -17,6 +17,8 @@
 package com.techsenger.greywolf.storage.ui.operation;
 
 import atlantafx.base.theme.Styles;
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.dialog.AbstractDialogView;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.material.icon.FontIconView;
@@ -35,7 +37,7 @@ import javafx.scene.control.Button;
 public abstract class AbstractDetailsDialogView<V extends AbstractDetailsDialogViewModel<?>>
         extends AbstractDialogView<V> {
 
-    private final Button detailsButton = new Button("Details", new FontIconView(SharedIcons.CHEVRON_DOWN));
+    private final Button detailsButton = new Button(null, new FontIconView(SharedIcons.CHEVRON_DOWN));
 
     private boolean fittedToDetails;
 
@@ -62,6 +64,8 @@ public abstract class AbstractDetailsDialogView<V extends AbstractDetailsDialogV
     @Override
     protected void build() {
         super.build();
+        var registry = getViewModel().getBundleRegistry();
+        detailsButton.setText(I18nUtils.getText(registry, AppStorageUiBundle.DETAILS));
         detailsButton.getStyleClass().addAll(StyleClasses.SIZE_L, Styles.FLAT);
         getLeftBottomBox().getChildren().add(detailsButton);
     }

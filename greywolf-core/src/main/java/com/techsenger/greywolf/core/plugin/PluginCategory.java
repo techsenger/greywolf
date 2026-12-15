@@ -16,51 +16,57 @@
 
 package com.techsenger.greywolf.core.plugin;
 
+import com.techsenger.greywolf.core.i18n.AppCoreBundle;
+import com.techsenger.shellfx.base.i18n.Multilingual;
+import com.techsenger.shellfx.base.i18n.TextKey;
+
 /**
  *
  * @author Pavel Castornii
  */
-public enum PluginCategory {
+@SuppressWarnings("ImmutableEnumChecker")
+public enum PluginCategory implements Multilingual {
 
     /**
      * Foundational environment tools, such as a navigator, terminal, process manager, resource monitor,
      * services, and environment variables.
      */
-    SYSTEM("System"),
+    SYSTEM(AppCoreBundle.Plugin.CATEGORY_SYSTEM),
 
     /**
      * File copying, archiving, comparison, search, splitting, directory comparison, indexing, organizing files
      * by type, bookmarked navigation, backup, deduplication, and disk usage.
      */
-    TOOLS("Tools"),
+    TOOLS(AppCoreBundle.Plugin.CATEGORY_TOOLS),
 
     /**
      * Tools for viewing file contents without editing them.
      */
-    VIEWERS("Viewers"),
+    VIEWERS(AppCoreBundle.Plugin.CATEGORY_VIEWERS),
 
     /**
      * Tools for editing file contents.
      */
-    EDITORS("Editors"),
+    EDITORS(AppCoreBundle.Plugin.CATEGORY_EDITORS),
 
     /**
      * Network file system providers, such as Samba, FTP, SFTP, WebDAV, and cloud storage.
      */
-    STORAGES("Storages"),
+    STORAGES(AppCoreBundle.Plugin.CATEGORY_STORAGES),
 
     /**
      * Tools for inspecting and debugging GreyWolf itself and the frameworks it is built on.
      */
-    DEVTOOLS("DevTools");
+    DEVTOOLS(AppCoreBundle.Plugin.CATEGORY_DEVTOOLS);
 
-    private final String text;
+    private final TextKey textKey;
 
-    PluginCategory(String text) {
-        this.text = text;
+    PluginCategory(TextKey textKey) {
+        this.textKey = textKey;
     }
 
-    public String getText() {
-        return text;
+    @Override
+    public TextKey getTextKey() {
+        return textKey;
     }
 }

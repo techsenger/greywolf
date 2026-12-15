@@ -16,20 +16,21 @@
 
 package com.techsenger.greywolf.core.panels;
 
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.area.AreaConfig;
-import com.techsenger.shellfx.core.area.AreaParams;
+import com.techsenger.shellfx.layout.tabhost.TabHostParams;
 import java.util.Objects;
 
 /**
  *
  * @author Pavel Castornii
  */
-public class PanelTabDockParams extends AreaParams {
+public class PanelTabDockParams extends TabHostParams {
 
     private final Panel panel;
 
-    public PanelTabDockParams(AreaConfig config, Panel panel) {
-        super(config);
+    public PanelTabDockParams(AreaConfig config, BundleRegistry bundleRegistry, Panel panel) {
+        super(config, bundleRegistry);
         this.panel = panel;
     }
 

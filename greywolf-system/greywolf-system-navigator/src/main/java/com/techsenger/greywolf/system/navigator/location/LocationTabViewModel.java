@@ -17,14 +17,16 @@
 package com.techsenger.greywolf.system.navigator.location;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.greywolf.core.AppSettings;
+import com.techsenger.greywolf.core.AppShellContextAccess;
 import com.techsenger.greywolf.shared.directory.DirectoryTreeParams;
 import com.techsenger.greywolf.storage.ui.view.DirectoryListenerPort;
+import com.techsenger.greywolf.system.navigator.i18n.AppNavigatorBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.registries.BundleRegistry;
 import com.techsenger.shellfx.core.close.CloseCheckResult;
 import com.techsenger.shellfx.core.close.ClosePreparationResult;
 import com.techsenger.shellfx.core.tab.AbstractTabViewModel;
 import com.techsenger.shellfx.storage.base.StorageFile;
-import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 import com.techsenger.shellfx.storage.ui.place.PlacesAreaParams;
 import java.util.function.Consumer;
 import javafx.beans.property.ObjectProperty;
@@ -37,18 +39,12 @@ import javafx.beans.property.SimpleObjectProperty;
 public final class LocationTabViewModel extends AbstractTabViewModel<LocationTabComposer>
         implements LocationTabPort, DirectoryListenerPort {
 
-    private final FileStorageRegistry storageRegistry;
-
-    private final AppSettings settings;
-
     private final ObjectProperty<LocationMode> mode = new SimpleObjectProperty<>();
 
     private final ObjectProperty<@Nullable StorageFile> directory = new SimpleObjectProperty<>();
 
     public LocationTabViewModel(LocationTabParams params) {
         super(params);
-        this.storageRegistry = params.getStorageRegistry();
-        this.settings = params.getSettings();
     }
 
     @Override
@@ -102,6 +98,11 @@ public final class LocationTabViewModel extends AbstractTabViewModel<LocationTab
     }
 
     @Override
+    protected AppShellContextAccess getContextAccess() {
+        return getParams().getContextAccess();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         directory.addListener((ov, oldV, newV) -> pushDirectoryToChildren());
@@ -113,18 +114,22 @@ public final class LocationTabViewModel extends AbstractTabViewModel<LocationTab
         setMode(getParams().getMode());
     }
 
+    BundleRegistry getBundleRegistry() {
+        return getContextAccess().getBundleRegistry();
+    }
+
     private @Nullable DirectoryTreeParams createDirectoryTreeParams(LocationMode mode) {
         if (mode == LocationMode.PLACES) {
             return null;
         }
-        return new DirectoryTreeParams(storageRegistry::getAllStorages, storageRegistry, settings);
+        return new DirectoryTreeParams(getContextAccess());
     }
 
     private @Nullable PlacesAreaParams createPlacesAreaParams(LocationMode mode) {
         if (mode == LocationMode.TREE) {
             return null;
         }
-        return new PlacesAreaParams(storageRegistry, settings);
+        return new PlacesAreaParams(getContextAccess());
     }
 
     private void pushDirectoryToChildren() {
@@ -143,10 +148,11 @@ public final class LocationTabViewModel extends AbstractTabViewModel<LocationTab
     }
 
     private String titleFor(LocationMode mode) {
+        var registry = getBundleRegistry();
         return switch (mode) {
-            case TREE -> "Tree";
-            case PLACES -> "Places";
-            case TREE_AND_PLACES -> "Tree & Places";
+            case TREE -> I18nUtils.getText(registry, AppNavigatorBundle.Location.TREE);
+            case PLACES -> I18nUtils.getText(registry, AppNavigatorBundle.Location.PLACES);
+            case TREE_AND_PLACES -> I18nUtils.getText(registry, AppNavigatorBundle.Location.TREE_AND_PLACES);
         };
     }
 }

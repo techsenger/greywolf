@@ -16,13 +16,13 @@
 
 package com.techsenger.greywolf.core;
 
-import com.techsenger.shellfx.core.ShellContext;
+import com.techsenger.shellfx.storage.ui.StorageShellContext;
 
 /**
  * The whole context of the GreyWolf shell, available to views.
  *
  * @author Pavel Castornii
  */
-public interface AppShellContext extends AppShellContextAccess, ShellContext {
+public interface AppShellContext extends AppShellContextAccess, StorageShellContext {
 
 }

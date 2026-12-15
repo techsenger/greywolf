@@ -16,10 +16,9 @@
 
 package com.techsenger.greywolf.system.navigator.toolbar;
 
+import com.techsenger.greywolf.core.AppShellContextAccess;
 import com.techsenger.shellfx.core.area.AreaParams;
-import com.techsenger.shellfx.core.settings.ShellSettings;
 import com.techsenger.shellfx.storage.base.StorageFile;
-import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
 
 /**
  *
@@ -27,32 +26,25 @@ import com.techsenger.shellfx.storage.base.registries.FileStorageRegistry;
  */
 public class ToolBarParams extends AreaParams {
 
-    private final FileStorageRegistry storageRegistry;
-
-    private final ShellSettings settings;
+    private final AppShellContextAccess contextAccess;
 
     private final StorageFile initialDirectory;
 
     /**
      * Creates params.
      *
-     * @param storageRegistry the registry whose storages the location bar offers
-     * @param settings the settings of the shell
+     * @param contextAccess the access to the context of the shell, whose settings and registry of the storages the
+     *     location bar uses
      * @param initialDirectory the directory the location bar shows before the area has read it
      */
-    public ToolBarParams(FileStorageRegistry storageRegistry, ShellSettings settings, StorageFile initialDirectory) {
+    public ToolBarParams(AppShellContextAccess contextAccess, StorageFile initialDirectory) {
         super(null);
-        this.storageRegistry = storageRegistry;
-        this.settings = settings;
+        this.contextAccess = contextAccess;
         this.initialDirectory = initialDirectory;
     }
 
-    public FileStorageRegistry getStorageRegistry() {
-        return storageRegistry;
-    }
-
-    public ShellSettings getSettings() {
-        return settings;
+    public AppShellContextAccess getContextAccess() {
+        return contextAccess;
     }
 
     public StorageFile getInitialDirectory() {

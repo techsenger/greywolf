@@ -41,7 +41,7 @@ public class MarkItemHandler extends AbstractAppHandler<ActionEvent> {
     public void handle(ActionEvent event) {
         var app = getApp();
         var config = app.getConfigManager().getOrCreateConfig(MarkDialogConfig.class, MarkDialogConfig::new);
-        var params = new MarkDialogParams(config, app.getSettings(), MarkOperationType.MARK);
+        var params = new MarkDialogParams(config, app, MarkOperationType.MARK);
         var view = AppNavigatorComponentFactory.createMarkDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
         MarkDialogPort port = view.getViewModel();

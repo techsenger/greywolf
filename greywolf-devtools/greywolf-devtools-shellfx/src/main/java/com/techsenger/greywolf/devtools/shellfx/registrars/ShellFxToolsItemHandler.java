@@ -20,6 +20,8 @@ import com.techsenger.greywolf.core.GreyWolfApp;
 import com.techsenger.greywolf.core.AppShellView;
 import com.techsenger.greywolf.core.registrar.AbstractAppHandler;
 import com.techsenger.connectorfx.LocalConnector;
+import com.techsenger.greywolf.devtools.shellfx.i18n.ShellFxDevToolsBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.tab.TabView;
 import com.techsenger.shellfx.core.window.FrameWindowPort;
 import com.techsenger.shellfx.core.window.WindowType;
@@ -85,12 +87,12 @@ public class ShellFxToolsItemHandler extends AbstractAppHandler<ActionEvent> {
 
     private void showAlreadyOpenAlert(AppShellView shell) {
         var app = getApp();
-        var params = new AlertDialogParams(WindowType.TOP_LEVEL, app.getSettings(), AlertDialogType.INFO);
+        var params = new AlertDialogParams(app, WindowType.TOP_LEVEL, AlertDialogType.INFO);
         var view = DialogsComponentFactory.createAlertDialog(app.getStylesheetRegistry(), params);
         view.getWindow().initOwner(shell.getWindow());
         view.getWindow().initModality(Modality.APPLICATION_MODAL);
         AlertDialogPort port = view.getViewModel();
-        port.setMessage("DevTools are already open in this tab.");
+        port.setMessage(I18nUtils.getText(app.getBundleRegistry(), ShellFxDevToolsBundle.Registrars.ALREADY_OPEN));
         port.setVisible(true);
     }
 
@@ -99,17 +101,16 @@ public class ShellFxToolsItemHandler extends AbstractAppHandler<ActionEvent> {
         var connector = new LocalConnector(shell.getWindow(), null);
         var configManager = context.getConfigManager();
         var config = configManager.getOrCreateConfig(DevToolsTabDockConfig.class, DevToolsTabDockConfig::new);
-        var params = new DevToolsTabDockParams(config, DevToolsHostType.SPLIT_SPACE, context.getSettings(),
-                connector, shell.getWindow().hashCode());
+        var params = new DevToolsTabDockParams(config, context, DevToolsHostType.SPLIT_SPACE, connector,
+                shell.getWindow().hashCode());
         return DevToolsComponentFactory.createDevToolsTabDock(shell, shell, params);
     }
 
     private DevToolsWindowView<?> createDevToolsWindow(AppShellView shell) {
         var context = shell.getContext();
-        var settings = context.getSettings();
-        var configManager = context.getConfigManager();
-        var config = configManager.getOrCreateConfig(DevToolsWindowConfig.class, DevToolsWindowConfig::new);
-        var params = new DevToolsWindowParams(config, settings, configManager);
+        var config = context.getConfigManager().getOrCreateConfig(DevToolsWindowConfig.class,
+                DevToolsWindowConfig::new);
+        var params = new DevToolsWindowParams(config, context);
         return DevToolsComponentFactory.createDevToolsWindow(shell, params);
     }
 }

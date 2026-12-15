@@ -17,9 +17,11 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.greywolf.storage.base.transfer.TransferProgress;
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
 import com.techsenger.greywolf.storage.ui.operation.AbstractDetailsDialogView;
 import com.techsenger.greywolf.storage.ui.operation.ProgressFormats;
 import com.techsenger.greywolf.storage.ui.operation.ProgressViewUtils;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.material.button.ResultButton;
 import com.techsenger.shellfx.material.style.Spacing;
@@ -44,11 +46,11 @@ public final class TransferringDialogView extends AbstractDetailsDialogView<Tran
 
     private final GridPane mainGridPane = new GridPane();
 
-    private final Label fromLabel = new Label("From");
+    private final Label fromLabel = new Label();
 
     private final Label fromValueLabel = new Label();
 
-    private final Label toLabel = new Label("To");
+    private final Label toLabel = new Label();
 
     private final Label toValueLabel = new Label();
 
@@ -57,55 +59,55 @@ public final class TransferringDialogView extends AbstractDetailsDialogView<Tran
      */
     private final HBox toValueBox = new HBox(toValueLabel);
 
-    private final Label currentFileLabel = new Label("Current File");
+    private final Label currentFileLabel = new Label();
 
     private final ProgressBar currentFileBar = new ProgressBar(0);
 
     private final Label currentFilePercentLabel = new Label();
 
-    private final Label totalSizeLabel = new Label("Total Size");
+    private final Label totalSizeLabel = new Label();
 
     private final ProgressBar totalSizeBar = new ProgressBar(0);
 
     private final Label totalSizePercentLabel = new Label();
 
-    private final Label detailsLabel = new Label("Details");
+    private final Label detailsLabel = new Label();
 
     private final GridPane detailsGridPane = new GridPane();
 
-    private final Label fileSizeLabel = new Label("File Size");
+    private final Label fileSizeLabel = new Label();
 
     private final Label fileSizeValueLabel = new Label();
 
-    private final Label fileEtaLabel = new Label("File ETA");
+    private final Label fileEtaLabel = new Label();
 
     private final Label fileEtaValueLabel = new Label();
 
-    private final Label totalFilesAbsoluteLabel = new Label("Total Files");
+    private final Label totalFilesAbsoluteLabel = new Label();
 
     private final Label totalFilesAbsoluteValueLabel = new Label();
 
-    private final Label totalSizeAbsoluteLabel = new Label("Total Size");
+    private final Label totalSizeAbsoluteLabel = new Label();
 
     private final Label totalSizeAbsoluteValueLabel = new Label();
 
-    private final Label elapsedLabel = new Label("Elapsed");
+    private final Label elapsedLabel = new Label();
 
     private final Label elapsedValueLabel = new Label();
 
-    private final Label totalEtaLabel = new Label("Total ETA");
+    private final Label totalEtaLabel = new Label();
 
     private final Label totalEtaValueLabel = new Label();
 
-    private final Label currentSpeedLabel = new Label("Current Speed");
+    private final Label currentSpeedLabel = new Label();
 
     private final Label currentSpeedValueLabel = new Label();
 
-    private final Label averageSpeedLabel = new Label("Average Speed");
+    private final Label averageSpeedLabel = new Label();
 
     private final Label averageSpeedValueLabel = new Label();
 
-    private final ResultButton cancelButton = new ResultButton(TransferringDialogButtons.CANCEL, "Cancel");
+    private final ResultButton cancelButton = new ResultButton(TransferringDialogButtons.CANCEL);
 
     public TransferringDialogView(TransferringDialogViewModel<?> viewModel, StylesheetRegistry stylesheetRegistry) {
         super(viewModel, stylesheetRegistry);
@@ -119,6 +121,21 @@ public final class TransferringDialogView extends AbstractDetailsDialogView<Tran
     @Override
     protected void build() {
         super.build();
+        var registry = getViewModel().getBundleRegistry();
+        fromLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.FROM));
+        toLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.TO));
+        currentFileLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.CURRENT_FILE));
+        totalSizeLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.TOTAL_SIZE));
+        detailsLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.DETAILS));
+        fileSizeLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.FILE_SIZE));
+        fileEtaLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.FILE_ETA));
+        totalFilesAbsoluteLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.TOTAL_FILES));
+        totalSizeAbsoluteLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.TOTAL_SIZE));
+        elapsedLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.ELAPSED));
+        totalEtaLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.TOTAL_ETA));
+        currentSpeedLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.CURRENT_SPEED));
+        averageSpeedLabel.setText(I18nUtils.getText(registry, AppStorageUiBundle.Transfer.AVERAGE_SPEED));
+        cancelButton.setText(I18nUtils.getText(registry, AppStorageUiBundle.CANCEL));
         var css = ProgressFormats.class.getResource("progress-dialog.css").toExternalForm();
         getContentBox().getStylesheets().add(css);
 
@@ -259,7 +276,13 @@ public final class TransferringDialogView extends AbstractDetailsDialogView<Tran
                 progress.totalBytes()));
         elapsedValueLabel.setText(ProgressFormats.formatDuration(progress.elapsedMillis()));
         totalEtaValueLabel.setText(ProgressFormats.formatDuration(progress.estimatedRemainingMillis()));
-        currentSpeedValueLabel.setText(FileUtils.formatSize(progress.currentBytesPerSecond()) + "/s");
-        averageSpeedValueLabel.setText(FileUtils.formatSize(progress.averageBytesPerSecond()) + "/s");
+        currentSpeedValueLabel.setText(formatSpeed(progress.currentBytesPerSecond()));
+        averageSpeedValueLabel.setText(formatSpeed(progress.averageBytesPerSecond()));
+    }
+
+    private String formatSpeed(long bytesPerSecond) {
+        var format = I18nUtils.getText(getViewModel().getBundleRegistry(),
+                AppStorageUiBundle.Transfer.PER_SECOND);
+        return format.formatted(FileUtils.formatSize(bytesPerSecond));
     }
 }

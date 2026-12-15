@@ -16,11 +16,8 @@
 
 package com.techsenger.greywolf.shared.directory;
 
-import com.techsenger.greywolf.core.AppSettings;
-import com.techsenger.shellfx.base.registry.ItemRegistry;
+import com.techsenger.greywolf.core.AppShellContextAccess;
 import com.techsenger.shellfx.core.area.AreaParams;
-import com.techsenger.shellfx.storage.base.FileStorage;
-import com.techsenger.shellfx.storage.base.StorageProvider;
 
 /**
  *
@@ -28,36 +25,20 @@ import com.techsenger.shellfx.storage.base.StorageProvider;
  */
 public class DirectoryTreeParams extends AreaParams {
 
-    private final StorageProvider storageProvider;
-
-    private final ItemRegistry<FileStorage> storageRegistry;
-
-    private final AppSettings settings;
+    private final AppShellContextAccess contextAccess;
 
     /**
      * Creates params.
      *
-     * @param storageProvider tells the storages the tree shows, each time they are needed
-     * @param storageRegistry tells when the storages change, so the tree asks the provider again
-     * @param settings the settings
+     * @param contextAccess the access to the context of the shell, whose settings the tree follows and whose
+     *     registry of the storages it shows
      */
-    public DirectoryTreeParams(StorageProvider storageProvider, ItemRegistry<FileStorage> storageRegistry,
-            AppSettings settings) {
+    public DirectoryTreeParams(AppShellContextAccess contextAccess) {
         super(null);
-        this.storageProvider = storageProvider;
-        this.storageRegistry = storageRegistry;
-        this.settings = settings;
+        this.contextAccess = contextAccess;
     }
 
-    public StorageProvider getStorageProvider() {
-        return storageProvider;
-    }
-
-    public ItemRegistry<FileStorage> getStorageRegistry() {
-        return storageRegistry;
-    }
-
-    public AppSettings getSettings() {
-        return settings;
+    public AppShellContextAccess getContextAccess() {
+        return contextAccess;
     }
 }

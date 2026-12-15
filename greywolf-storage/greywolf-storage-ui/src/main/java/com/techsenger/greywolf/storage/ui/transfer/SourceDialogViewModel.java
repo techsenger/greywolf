@@ -17,6 +17,9 @@
 package com.techsenger.greywolf.storage.ui.transfer;
 
 import com.techsenger.annotations.Nullable;
+import com.techsenger.greywolf.storage.ui.i18n.AppStorageUiBundle;
+import com.techsenger.shellfx.base.i18n.I18nUtils;
+import com.techsenger.shellfx.base.i18n.TextKey;
 import com.techsenger.shellfx.core.config.ConfigUtils;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogParams;
 import com.techsenger.shellfx.dialogs.alert.AlertDialogType;
@@ -26,7 +29,6 @@ import com.techsenger.shellfx.storage.base.FileStorage;
 import com.techsenger.shellfx.storage.base.FormatException;
 import com.techsenger.shellfx.storage.base.OperationType;
 import com.techsenger.shellfx.storage.base.StorageFile;
-import com.techsenger.shellfx.storage.base.StorageProvider;
 import com.techsenger.shellfx.storage.base.UriUtils;
 import java.net.URI;
 import java.nio.file.NoSuchFileException;
@@ -59,10 +61,6 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
 
     }
 
-    private final StorageProvider storageProvider;
-
-    private final @Nullable StorageFile currentFile;
-
     /**
      * The live text currently shown in the target field, exactly as typed. Arbitrary in-progress keystrokes are
      * not a storage-confirmed value; only {@code resolveTarget} may turn it into one.
@@ -85,8 +83,6 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
 
     public SourceDialogViewModel(SourceDialogParams params) {
         super(params);
-        this.storageProvider = params.getStorageProvider();
-        this.currentFile = params.getCurrentFile();
         var initialTarget = params.getTarget();
         var storage = initialTarget.getStorage();
         setTarget(storage.getLocationConverter().toLocation(initialTarget.getUri()));
@@ -169,7 +165,7 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
     }
 
     private void showWarning(String text) {
-        var params = new AlertDialogParams(getWindowType(), getSettings(), AlertDialogType.WARNING);
+        var params = new AlertDialogParams(getParams().getContextAccess(), getWindowType(), AlertDialogType.WARNING);
         var dialog = getComposer().openAlertDialog(params);
         dialog.setMessage(text);
         dialog.setVisible(true);
@@ -178,13 +174,13 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
     /**
      * Every storage {@code resolveTarget} should try, the storage of the target directory first - it is the most
      * likely match, so it gets a dedicated first attempt instead of landing wherever it does in the pool of
-     * {@link #storageProvider}.
+     * the storage registry.
      */
     private List<FileStorage> candidateStorages() {
         var candidates = new ArrayList<FileStorage>();
         var candidate = getInitialTarget().getStorage();
         candidates.add(candidate);
-        for (var storage : storageProvider.getStorages()) {
+        for (var storage : getParams().getContextAccess().getFileStorageRegistry().getAllStorages()) {
             if (!storage.getUri().equals(candidate.getUri())) {
                 candidates.add(storage);
             }
@@ -214,7 +210,7 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
             }
         }
         if (targetStorage == null || targetUri == null) {
-            return new Resolution(null, "Couldn't resolve target '" + text + "'.");
+            return new Resolution(null, describe(AppStorageUiBundle.Transfer.TARGET_UNRESOLVED, text));
         }
         StorageFile resolved;
         try {
@@ -222,12 +218,16 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
         } catch (NoSuchFileException ex) {
             return resolveNewFile(targetStorage, targetUri, text);
         } catch (Exception ex) {
-            return new Resolution(null, "'" + text + "' does not exist.");
+            return new Resolution(null, describe(AppStorageUiBundle.Transfer.TARGET_MISSING, text));
         }
         if (!resolved.isDirectory()) {
-            return new Resolution(null, "'" + text + "' is not a folder.");
+            return new Resolution(null, describe(AppStorageUiBundle.Transfer.TARGET_NOT_FOLDER, text));
         }
         return new Resolution(resolved, null);
+    }
+
+    private String describe(TextKey key, String text) {
+        return I18nUtils.getText(getBundleRegistry(), key).formatted(text);
     }
 
     /**
@@ -237,22 +237,22 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
      * so it must not run on the UI thread.
      */
     private Resolution resolveNewFile(FileStorage storage, URI uri, String text) {
+        var currentFile = getParams().getCurrentFile();
         var parentUri = UriUtils.getParentUri(storage.getUri(), uri);
         if (currentFile == null || parentUri == null || uri.getPath().endsWith("/")) {
-            return new Resolution(null, "'" + text + "' does not exist.");
+            return new Resolution(null, describe(AppStorageUiBundle.Transfer.TARGET_MISSING, text));
         }
         if (getSourceFiles().size() != 1) {
-            return new Resolution(null,
-                    "'" + text + "' does not exist. A new name can be given to a single object only.");
+            return new Resolution(null, describe(AppStorageUiBundle.Transfer.TARGET_SINGLE_ONLY, text));
         }
         StorageFile parent;
         try {
             parent = storage.getFile(parentUri, OperationType.SECONDARY);
         } catch (Exception ex) {
-            return new Resolution(null, "The folder of '" + text + "' does not exist.");
+            return new Resolution(null, describe(AppStorageUiBundle.Transfer.TARGET_PARENT_MISSING, text));
         }
         if (!parent.isDirectory()) {
-            return new Resolution(null, "The folder of '" + text + "' is not a folder.");
+            return new Resolution(null, describe(AppStorageUiBundle.Transfer.TARGET_PARENT_NOT_FOLDER, text));
         }
         var segments = UriUtils.getPathSegments(storage.getUri(), uri);
         return new Resolution(storage.createVirtual(uri, currentFile.getEntryType(),
@@ -288,7 +288,7 @@ public final class SourceDialogViewModel<C extends TransferDialogComposer>
         var texts = new ArrayList<String>(uris.size());
         for (var uri : uris) {
             var text = UriUtils.toHumanString(uri);
-            for (var storage : storageProvider.getStorages()) {
+            for (var storage : getParams().getContextAccess().getFileStorageRegistry().getAllStorages()) {
                 if (storage.refersToStorage(uri)) {
                     text = storage.getLocationConverter().toLocation(uri);
                     break;

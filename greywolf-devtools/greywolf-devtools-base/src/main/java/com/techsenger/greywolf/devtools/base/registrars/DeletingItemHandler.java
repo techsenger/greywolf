@@ -43,7 +43,7 @@ public class DeletingItemHandler extends AbstractAppHandler<ActionEvent> {
         var app = getApp();
         var config = app.getConfigManager().getOrCreateConfig(DeletingDialogConfig.class,
                 DeletingDialogConfig::new);
-        var params = new DeletingDialogParams(config, app.getSettings());
+        var params = new DeletingDialogParams(config, app);
         var view = AppStorageComponentFactory.createDeletingDialog(app.getStylesheetRegistry(), params);
         app.getShell().getComposer().addDialog(view);
         DeletingDialogPort port = view.getViewModel();
