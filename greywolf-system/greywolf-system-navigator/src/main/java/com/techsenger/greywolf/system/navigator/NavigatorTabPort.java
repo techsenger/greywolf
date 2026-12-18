@@ -76,7 +76,7 @@ public interface NavigatorTabPort extends HostTabPort, FileReceiverPort {
 
         /**
          * Returns the port of this tab's composed location tab, or {@code null} when it isn't currently
-         * shown. The location tab composes a directory tree and/or a flat Personal/Recents places list
+         * shown. The location tab composes a directory tree and/or a flat General/Recents places list
          * depending on its own mode - see {@link LocationMode}.
          */
         @Nullable LocationTabPort getLocationTabPort();

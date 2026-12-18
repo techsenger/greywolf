@@ -17,7 +17,7 @@
 package com.techsenger.greywolf.system.navigator.location;
 
 /**
- * Which of the location tab's two halves (a directory tree, and a flat Personal/Storages places list) are
+ * Which of the location tab's two halves (a directory tree, and a flat General/Storages places list) are
  * currently composed and shown.
  *
  * @author Pavel Castornii

@@ -22,7 +22,7 @@ import com.techsenger.shellfx.core.tab.TabPort;
 import javafx.beans.property.ObjectProperty;
 
 /**
- * A single location tab that composes a directory tree and/or a flat Personal/Storages places list,
+ * A single location tab that composes a directory tree and/or a flat General/Storages places list,
  * depending on {@link #getMode()} - one tab, one set of chrome (title, close button), rather than a separate
  * tab per combination.
  *

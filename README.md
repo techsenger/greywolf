@@ -91,7 +91,7 @@ assembles compatible component versions according to their declared requirements
 
 **Navigator**
 - Three view modes: list, tiles, and details.
-- A sidebar with a directory tree, a list of places (Personal and Storages), or both, alongside a location bar.
+- A sidebar with a directory tree, a list of places (General and Storages), or both, alongside a location bar.
 - Back, forward, and up navigation with history.
 - File marking: individually, by range, by wildcard mask, or by regular expression, with support for inverting the
   selection.
