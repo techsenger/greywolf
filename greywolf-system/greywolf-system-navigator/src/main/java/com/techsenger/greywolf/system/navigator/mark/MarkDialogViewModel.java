@@ -185,10 +185,6 @@ public final class MarkDialogViewModel<C extends WindowComposer> extends Abstrac
         super.onResult(buttonName);
     }
 
-    protected BundleRegistry getBundleRegistry() {
-        return getParams().getContextAccess().getBundleRegistry();
-    }
-
     @Override
     protected MarkDialogParams getParams() {
         return (MarkDialogParams) super.getParams();
@@ -241,6 +237,10 @@ public final class MarkDialogViewModel<C extends WindowComposer> extends Abstrac
     @Override
     protected MarkDialogConfig getConfig() {
         return (MarkDialogConfig) super.getConfig();
+    }
+
+    BundleRegistry getBundleRegistry() {
+        return getParams().getContextAccess().getBundleRegistry();
     }
 
     /**
